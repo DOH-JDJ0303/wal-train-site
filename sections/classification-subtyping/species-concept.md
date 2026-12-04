@@ -6,9 +6,9 @@ title: What Is a Species?
 description: Why species identification comes first, and why species definitions for bacteria, viruses, and fungi are less consistent than they appear.
 ---
 
-## Species identification comes first
+## Importance of species identification
 
-When a sample is sequenced, the first question is usually *what organism is this?* Species identification is the first level of classification we perform with genomic data, and nearly every downstream decision depends on it:
+When a sample is sequenced, the first question is usually *what organism is this?* Species identification is often the first level of classification we perform with genomic data, and nearly every downstream decision can depend on it:
 
 - **Which reference genome** to compare against
 - **Which typing scheme** applies (an MLST scheme, a clade system, an influenza subtype)
@@ -23,7 +23,7 @@ Species             e.g. Escherichia coli · Candidozyma auris · Influenza A
         └── Genome-wide relatedness   cgMLST, core-SNP, phylogenetics
 ```
 
-## There is no single species definition
+## How species are defined
 
 "Species" sounds like a fixed biological unit, but in microbiology it is partly a practical convention. Definitions differ between groups of organisms, and they have changed over time as methods have changed:
 
@@ -37,7 +37,7 @@ As a result, two organisms in the "same species" may be far more different from 
 
 The names of bacteria (and archaea) follow the **International Code of Nomenclature of Prokaryotes**, which sets the rules for how names are formed, published, and used [1]. The Code governs *names*, not where species boundaries fall: it does not define what a species is, and it states that "Nothing in this Code may be construed to restrict the freedom of taxonomic thought or action" [1]. How bacterial species are defined is ultimately up to the scientific community, through published species descriptions and the methods that come into common use.
 
-Today, the most widely used genomic yardstick is **average nucleotide identity (ANI)**: the average identity of the regions two genomes share. Genomes that share roughly **95–96% ANI** or more are generally considered the same species [2]. Pairs of genomes between about 85% and 95% ANI are comparatively rare, which is why this threshold works for most species, but the authors of an ANI user's guide recommend adjusting it when a group's own ANI values show the gap in a different place [2].
+Today, the most widely used genomic methodf for defining <u>bacterial</u> species is **average nucleotide identity (ANI)**: the average identity of the regions two genomes share. Genomes that share roughly **95–96% ANI** or more are generally considered the same species [2]. Pairs of genomes between about 85% and 95% ANI are comparatively rare, which is why this threshold works for most species, but the authors of an ANI user's guide recommend adjusting it when a group's own ANI values show the gap in a different place [2].
 
 This works well for most bacteria, but there are well-known exceptions where names and genomes disagree:
 
