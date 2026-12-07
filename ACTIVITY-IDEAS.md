@@ -1,10 +1,17 @@
-# Candidate hands-on activities: High-Resolution Genomic Relatedness
+# Candidate hands-on activities: relatedness and tree building
 
 Planning notes, not learner-facing. Excluded from the Jekyll build.
 
-The lectures in `sections/genomic-relatedness/` are drafted. This file works through
-candidate activities for the same section, including the three ideas already under
-consideration, and ranks them by payoff against build effort.
+The lectures in `sections/genomic-relatedness/` and the three inherited lectures in
+`sections/phylogenetic-methods/` are drafted. This file works through candidate
+activities for both sections, including the three ideas already under consideration, and
+ranks them by payoff against build effort.
+
+**Section assignment.** Four of these activities were originally scoped to the
+relatedness section and have been reassigned, on the rule that relatedness owns *how the
+number is produced*, tree building owns *what happens when it becomes a tree*, and
+phylogenomic evidence owns *what it means for an investigation*. The destination column
+below is authoritative.
 
 Every activity here is built on the same principle: **make a distance move without
 changing any biology.** That is the hardest thing to convey in a lecture and the
@@ -14,31 +21,35 @@ easiest thing to demonstrate at a terminal.
 
 ## Summary
 
-| # | Activity | Demonstrates | Lecture | Effort | Runtime | Priority |
-|---|----------|--------------|---------|--------|---------|----------|
-| A1 | Recombination distorts the tree | Horizontal change breaks tree assumptions | 4 | Medium | 20–40 min | **Build first** |
-| A2 | How much genome are you comparing? | The core is an intersection and it shrinks | 2 | Low–med | 15–30 min | **Build first** |
-| A3 | One event, four answers | Gene events skew distance measures | 4 | Medium | 10–15 min | **Build first** |
-| A4 | Reference choice changes the conclusion | Reference bias, callable fraction | 3 | Low | 15–25 min | High |
-| A5 | What the assembler hides | Substrate error profiles | 3 | Medium | 30–60 min | High |
-| A6 | Allele counts are not SNP counts | cgMLST compression and saturation | 4 | Med–high | 20–40 min | Medium |
-| A7 | The missing invariant sites | Ascertainment bias in SNP alignments | 4 | **Very low** | 2–5 min | High (cheap) |
-| A8 | Picking a threshold | Thresholds are local calibrations | 5 | Low | 15 min | Medium |
-| A9 | A sample is a population | Within-host diversity, mixed infections | 5 | Low–med | 20–30 min | Medium |
-| A10 | The same gene, five times over | Homoplasy of mobile elements | 2 / 4 | Low | 10 min | Medium (add-on) |
+| # | Activity | Demonstrates | Destination section | Pairs with | Effort | Runtime | Priority |
+|---|----------|--------------|---------------------|-----------|--------|---------|----------|
+| A1 | Recombination distorts the tree | Horizontal change breaks tree assumptions | **Tree building** | Recombination and Tree Inference | Medium | 20–40 min | **Build first** |
+| A2 | How much genome are you comparing? | The core is an intersection and it shrinks | Relatedness | Pangenome, Core, and Accessory | Low–med | 15–30 min | **Build first** |
+| A3 | One event, four answers | Gene events skew distance measures | Relatedness | Methods for Measuring Relatedness | Medium | 10–15 min | **Build first** |
+| A4 | Reference choice changes the conclusion | Reference bias, callable fraction | Relatedness | Reads, Assemblies, and Reference Choice | Low | 15–25 min | High |
+| A5 | What the assembler hides | Substrate error profiles | Relatedness | Reads, Assemblies, and Reference Choice | Medium | 30–60 min | High |
+| A6 | Allele counts are not SNP counts | cgMLST compression and saturation | Relatedness | Methods for Measuring Relatedness | Med–high | 20–40 min | Medium |
+| A7 | The missing invariant sites | Ascertainment bias in SNP alignments | **Tree building** | Branch Lengths, Invariant Sites, and Time | **Very low** | 2–5 min | High (cheap) |
+| A8 | Picking a threshold | Thresholds are local calibrations | **Phylogenomic evidence** | — (section not yet written) | Low | 15 min | Medium |
+| A9 | A sample is a population | Substrate hides mixed populations | Relatedness (split) | Reads, Assemblies, and Reference Choice | Low–med | 20–30 min | Medium |
+| A10 | The same gene, five times over | Homoplasy of mobile elements | **Tree building** | Trees from Distances and Trees from Characters | Low | 10 min | Medium (add-on) |
 
 A2 is drafted at `sections/genomic-relatedness/core-genome-diversity.md` as a worked
 example of the shape. The rest are specified below but not written.
 
-**Minimum viable set:** A7 (cheapest, 15-minute bolt-on), A2 (drafted), A1 (highest
-payoff). Those three cover the three ideas already under consideration plus the
-correction most often missing from real pipelines.
+**Minimum viable set:** A7 (cheapest, 15-minute bolt-on, tree building), A2 (drafted,
+relatedness), A1 (highest payoff, tree building). Those three cover the three ideas
+already under consideration plus the correction most often missing from real pipelines.
+Note that two of the three now sit in the tree-building section, so building them means
+that section gets its first activities before its lecture set is complete.
 
 ---
 
 ## A1. Recombination distorts the tree
 
-*Idea already under consideration.*
+*Idea already under consideration. Reassigned to the tree-building section — it builds two
+trees and compares their topology. Pairs with
+`sections/phylogenetic-methods/recombination-and-trees.md`.*
 
 **What it demonstrates.** Recombination imports divergent sequence in tracts. Those
 tracts inflate local SNV density, which inflates pairwise distances and pulls tree
@@ -218,6 +229,9 @@ building one, and pre-stage it.
 
 ## A7. The missing invariant sites
 
+*Reassigned to the tree-building section. Pairs with
+`sections/phylogenetic-methods/branch-lengths-and-time.md`.*
+
 **What it demonstrates.** A SNP-only alignment has no constant sites, so branch lengths
 are badly overestimated unless the model is told how many invariant sites were removed.
 
@@ -244,6 +258,10 @@ standalone session.
 
 ## A8. Picking a threshold
 
+*Reassigned to the phylogenomic-evidence section, which owns threshold interpretation,
+background diversity, and epidemiological integration. That section is still a stub, so
+this activity is blocked until it has lectures to attach to.*
+
 **What it demonstrates.** Thresholds are empirical local calibrations, not constants, and
 their performance depends on the background diversity in the dataset.
 
@@ -257,8 +275,9 @@ the background set changes. Repeat with a denser background and the optimum move
 **Effort.** Low — a shipped CSV and a short script. Could also be a small interactive page
 using the site's existing question machinery.
 
-**Note.** This overlaps the *Interpreting Phylogenomic Evidence* section. It may belong
-there instead, or be split: mechanism here, interpretation there.
+**Note.** The mechanical half — that a threshold is tied to the core size and pipeline
+that produced it — is already covered by lecture 5 and demonstrated by A2, so this
+activity should carry only the interpretive half.
 
 ---
 
@@ -280,9 +299,19 @@ warning, and the assembly threw them away.
 
 **Effort.** Low to medium, fully reproducible offline once reads are staged.
 
+**Split.** The biology of within-host diversity and mixed infections is already taught in
+`population-genomics/diversity-population-structure.md`, and what it means for a
+transmission claim belongs to phylogenomic evidence. Keep only the substrate half here:
+read data exposes intermediate allele fractions, assemblies discard them and emit a
+confident consensus belonging to neither component.
+
 ---
 
 ## A10. The same gene, five times over
+
+*Reassigned to the tree-building section — the point is what a tree does with a
+homoplastic character. Pairs with
+`sections/phylogenetic-methods/trees-from-distances.md`.*
 
 **What it demonstrates.** Homoplasy. Mobile elements are gained and lost repeatedly, so
 their presence is not a marker of lineage.
@@ -335,7 +364,7 @@ point rather than the command.
 
 ## Suggested section ordering
 
-Lectures are currently 1–5. With activities interleaved:
+### High-Resolution Genomic Relatedness
 
 | Order | Page | Type |
 |-------|------|------|
@@ -345,13 +374,44 @@ Lectures are currently 1–5. With activities interleaved:
 | 4 | Reads, Assemblies, and Reference Choice | Lecture |
 | 5 | Reference choice changes the conclusion (A4) | Activity |
 | 6 | Methods for Measuring Relatedness | Lecture |
-| 7 | The missing invariant sites (A7) | Activity |
-| 8 | Recombination distorts the tree (A1) | Activity |
-| 9 | One event, four answers (A3) | Activity |
-| 10 | Confounders and Choosing a Method | Lecture |
+| 7 | One event, four answers (A3) | Activity |
+| 8 | Confounders and Choosing a Method | Lecture |
 
-A5, A6, A9, and A10 are candidates for a second pass, or for the case-studies section
-where they can be folded into a scenario rather than taught as mechanisms.
+A5, A6, and A9 are candidates for a second pass. The drafted A2 currently carries
+`order: 6` so it sorts after the five lectures; renumber when the section is finalized.
 
-The drafted A2 currently carries `order: 6` so it sorts after the five lectures. Renumber
-when the section is finalized.
+### Phylogenetic Methods and Tree Building
+
+Three lectures are in place, inherited from the relatedness drafts. Orders are 1–3 and
+will need renumbering once the missing lectures are written.
+
+| Order | Page | Status |
+|-------|------|--------|
+| — | Substitution models and model selection | **Not written** |
+| 1 | Trees from Distances and Trees from Characters | Drafted |
+| — | Rooting | **Not written** |
+| 2 | Branch Lengths, Invariant Sites, and Time | Drafted |
+| — | Support values: bootstrap, aLRT, posterior probabilities | **Not written** |
+| 3 | Recombination and Tree Inference | Drafted |
+| — | A7, the missing invariant sites | Activity, not written |
+| — | A1, recombination distorts the tree | Activity, not written |
+| — | A10, the same gene five times over | Activity add-on, not written |
+
+The three missing lectures are the section's own material rather than inherited, so they
+need writing from scratch. Suggested scope:
+
+- **Substitution models** — JC69 through GTR, rate heterogeneity, model selection with
+  ModelFinder, and why model choice matters less than people fear for topology and more
+  than they expect for branch lengths.
+- **Rooting** — outgroup, midpoint, and molecular-clock rooting; why an unrooted tree
+  carries no direction of time; the practical problem of choosing an outgroup close
+  enough to align and distant enough to be outside the clade.
+- **Support values** — what a bootstrap resamples and what it does not test, why high
+  support on a recombining alignment is not reassuring, and the distinction between
+  support for a split and confidence in the whole topology.
+
+### Interpreting Phylogenomic Evidence
+
+Still a stub. It has inherited one activity (A8) and the interpretive halves of the
+threshold and mixed-sample material. Worth recording so the relatedness and tree-building
+lectures can link forward to it once it exists.

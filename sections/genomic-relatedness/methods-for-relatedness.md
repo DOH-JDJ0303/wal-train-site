@@ -3,17 +3,16 @@ layout: lecture
 section: genomic-relatedness
 order: 4
 title: Methods for Measuring Relatedness
-description: Core-genome SNV, core-gene alignment, cgMLST, gene presence/absence, and distance-based methods, with the unit each one counts and the way each one fails.
-duration: 40 min
+description: Core-genome SNV, core-gene alignment, cgMLST, gene presence/absence, and sketch distances, with the unit each one counts and the way each one fails.
+duration: 35 min
 objectives:
   - Describe the unit of comparison for each of the main relatedness methods.
-  - Explain why a SNV-only alignment needs an ascertainment-bias correction.
   - Separate reference-based versus reference-free from character-based versus distance-based.
   - Explain why allele identifiers are nominal rather than ordinal, and why that compression is also a benefit.
-  - Explain why gene presence/absence should not be folded into a distance and read as a tree.
+  - Explain why gene presence/absence should be analyzed as content rather than folded into a distance.
 ---
 
-Each method below is described the same way: the unit it counts, what it captures, what it misses, and how it fails.
+Each method below is described the same way: the unit it counts, what it captures, what it misses, and how it fails. How these outputs behave once they become trees is covered in [Phylogenetic Methods and Tree Building](../../phylogenetic-methods/).
 
 ## Core-genome SNV
 
@@ -23,10 +22,10 @@ Each method below is described the same way: the unit it counts, what it capture
 
 Core-SNV analysis is typically reference-mapped, so the "core" is really the jointly callable fraction of the reference. Reference choice and coverage both define it.
 
-**Recombinant tracts must be masked**, using Gubbins or ClonalFrameML. The word "masked" is deliberate: these tools identify regions of elevated SNV density and remove them from the alignment. They do not remove recombination from the organism, and they cannot detect recombination between near-identical sequences.
+**Recombinant tracts inflate the count.** A single recombination event can replace a segment with a divergent version carrying dozens of differences, and a naive SNV count treats those as dozens of independent events. Pipelines therefore detect and mask recombinant regions — with Gubbins or ClonalFrameML — before counting differences. The word "mask" is deliberate: these tools remove regions of elevated SNV density from the alignment, they do not remove recombination from the organism, and they cannot detect recombination between near-identical sequences.
 
-> A SNV-only alignment contains no invariant sites. Tree inference on it needs an ascertainment-bias correction — `+ASC` in IQ-TREE, or an explicit count of constant sites — or branch lengths will be badly overestimated.
-{: .important}
+> Masking changes both the distances and the tree built from them. The effect on topology, and how to compare a masked tree with an unmasked one, are covered in [Recombination and Tree Inference](../../phylogenetic-methods/recombination-and-trees/).
+{: .note}
 
 **Misses:** accessory content, and anything absent from the reference.
 
@@ -49,19 +48,18 @@ Two axes are commonly conflated here, and keeping them apart resolves most of th
 | Coordinate system | Reference-based vs reference-free |
 | What is retained | Character-based (per-site states) vs distance-based (one number per pair) |
 
-**Reference-free alignment** — parSNP, PanGraph, PGGB — keeps a multi-sample site matrix and therefore supports model-based inference. Reference-free does not imply low resolution.
+**Reference-free alignment** — parSNP, PanGraph, PGGB — keeps a multi-sample site matrix. Reference-free does not imply low resolution.
 
-**Reference-free sketching** — Mash, sourmash — and **ANI** reduce to pairwise distances. That reduction is what costs you:
-
-- No record of which sites agree or disagree across samples
-- Restricted to distance-based trees such as neighbor-joining or UPGMA
-- No substitution models, no ancestral state reconstruction, no molecular dating
+**Reference-free sketching** — Mash, sourmash — and **ANI** reduce each pair to a single number. Once that reduction happens there is no record of which sites agree or disagree across samples, which rules out every analysis that needs per-site states. What exactly is foreclosed, and why a distance tree is weaker than a character-based one, is covered in [Trees from Distances and Trees from Characters](../../phylogenetic-methods/trees-from-distances/).
 
 ### A note on ANI
 
+ANI is used for species-level questions, covered in [Genome-Based Species Identification](../../classification-subtyping/species-identification/). One property of it matters for relatedness work.
+
 ANI is computed only over the **alignable fraction**. Fragments of the query with no homolog in the reference are dropped from the average, not scored as differences. Two genomes can therefore differ by hundreds of kilobases of accessory content and still sit at 99.9% ANI.
 
-ANI measures sequence divergence in shared regions. The gene-content signal is in a different number, the **alignment fraction**, which is reported separately and routinely ignored. Report both or neither.
+> ANI measures sequence divergence in shared regions and says nothing about content. The content signal is in a different number, the **alignment fraction**, which is reported separately and routinely ignored. Report both or neither.
+{: .important}
 
 By contrast, Mash and other Jaccard-based sketch distances *do* respond to gene content, because unshared k-mers enter the denominator. That is arguably a defect rather than a feature: Mash converts Jaccard to an estimated substitution distance under the assumption of equal content, so accessory variation inflates the distance and is then read as divergence.
 
@@ -79,11 +77,11 @@ Failure modes:
 | **Assembly completeness** | A locus missed because of a coverage gap or contig break scores identically to a true deletion |
 | **Annotation dependence** | Results shift with the gene caller and the clustering identity threshold |
 | **Non-independence** | A single plasmid acquisition produces tens to hundreds of correlated differences |
-| **Homoplasy** | Repeated independent gain and loss of the same element |
+| **Repeated gain and loss** | The same element appears in unrelated lineages |
 
 The non-independence problem is the one most often overlooked. Counting loci rather than events systematically overstates divergence: one horizontal event can add 80 "differences," and a distance built from those 80 treats them as 80 pieces of evidence.
 
-Analyze presence/absence as a matrix in its own right. Do not fold it into a distance and read the result as a tree.
+Analyze presence/absence as a matrix in its own right. Do not fold it into a distance and read the result as a tree — a dendrogram built from gene content is a clustering of content, not a phylogeny, for reasons set out in the tree-building section.
 
 ## Allele differences (MLST and cgMLST)
 
@@ -123,7 +121,7 @@ If you need a measure that behaves like evolution, go back to the underlying all
 ## Summary
 
 - Each method counts a different unit, and the units do not convert.
-- SNV-only alignments need a constant-site correction before tree inference.
+- Recombinant tracts inflate SNV counts and are masked before counting, not removed from the organism.
 - Reference-free is not the same as distance-based; only the latter costs you the character matrix.
 - ANI measures divergence in shared regions and says nothing about content unless alignment fraction is reported too.
 - Allele identifiers are categorical labels; their compression dampens recombination and destroys linearity at the same time.

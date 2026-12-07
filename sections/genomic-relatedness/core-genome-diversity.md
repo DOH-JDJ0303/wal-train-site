@@ -276,6 +276,10 @@ than the calibration intended.
 base pairs alongside it, and which isolates were in the analysis. A count without its
 denominator cannot be compared with anything.
 
+How to choose a threshold in the first place, and how to weigh it against background
+diversity and epidemiological evidence, is covered in
+[Interpreting Phylogenomic Evidence in Outbreak Investigations](../../phylogenomic-evidence/).
+
 **Two things are both called the core genome.** The nucleotide core is a length of
 alignable sequence; the gene core is a count of shared loci. Published analyses use both
 and rarely say which, so a core-SNP paper and a core-gene paper are not reporting on the
