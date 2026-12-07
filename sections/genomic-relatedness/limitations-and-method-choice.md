@@ -50,6 +50,8 @@ Threshold selection for an investigation, and the weighting of genomic against e
 
 ## Method selection
 
+Method selection also entails the substrate and reference decisions covered in [Choosing a Substrate and a Reference](../substrate-and-reference/); the table below states the method only.
+
 | Question | Method | Limitation to state |
 |----------|--------|---------------------|
 | Transmission or outbreak linkage | Core-genome SNV from reads, recombination masked | Reference-dependent; threshold requires local calibration |

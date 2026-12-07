@@ -24,14 +24,14 @@ easiest thing to demonstrate at a terminal.
 | # | Activity | Demonstrates | Destination section | Pairs with | Effort | Runtime | Priority |
 |---|----------|--------------|---------------------|-----------|--------|---------|----------|
 | A1 | Recombination distorts the tree | Horizontal change breaks tree assumptions | **Tree building** | Recombination and Tree Inference | Medium | 20–40 min | **Build first** |
-| A2 | How much genome are you comparing? | The core is an intersection and it shrinks | Relatedness | What the Core Genome Costs | Low–med | 15–30 min | **Build first** |
+| A2 | How much genome are you comparing? | The core is an intersection and it shrinks | Relatedness | Why We Focus on the Core Genome | Low–med | 15–30 min | **Build first** |
 | A3 | One event, four answers | Gene events skew distance measures | Relatedness | Methods for Measuring Relatedness | Medium | 10–15 min | **Build first** |
-| A4 | Reference choice changes the conclusion | Reference bias, callable fraction | Relatedness | Reads, Assemblies, and Reference Choice | Low | 15–25 min | High |
-| A5 | What the assembler hides | Substrate error profiles | Relatedness | Reads, Assemblies, and Reference Choice | Medium | 30–60 min | High |
+| A4 | Reference choice changes the conclusion | Reference bias, callable fraction | Relatedness | Choosing a Substrate and a Reference | Low | 15–25 min | High |
+| A5 | What the assembler hides | Substrate error profiles | Relatedness | Choosing a Substrate and a Reference | Medium | 30–60 min | High |
 | A6 | Allele counts are not SNP counts | cgMLST compression and saturation | Relatedness | Methods for Measuring Relatedness | Med–high | 20–40 min | Medium |
 | A7 | The missing invariant sites | Ascertainment bias in SNP alignments | **Tree building** | Branch Lengths, Invariant Sites, and Time | **Very low** | 2–5 min | High (cheap) |
 | A8 | Picking a threshold | Thresholds are local calibrations | **Phylogenomic evidence** | — (section not yet written) | Low | 15 min | Medium |
-| A9 | A sample is a population | Substrate hides mixed populations | Relatedness (split) | Reads, Assemblies, and Reference Choice | Low–med | 20–30 min | Medium |
+| A9 | A sample is a population | Substrate hides mixed populations | Relatedness (split) | Choosing a Substrate and a Reference | Low–med | 20–30 min | Medium |
 | A10 | The same gene, five times over | Homoplasy of mobile elements | **Tree building** | Trees from Distances and Trees from Characters | Low | 10 min | Medium (add-on) |
 
 A2 is drafted at `sections/genomic-relatedness/core-genome-diversity.md` as a worked
@@ -368,14 +368,17 @@ point rather than the command.
 
 | Order | Page | Type |
 |-------|------|------|
-| 1 | What Genomic Relatedness Measures | Lecture |
-| 2 | What the Core Genome Costs | Lecture |
+| 1 | How We Measure Differences | Lecture |
+| 2 | Why We Focus on the Core Genome | Lecture |
 | 3 | How much genome are you comparing? (A2) | Activity |
-| 4 | Reads, Assemblies, and Reference Choice | Lecture |
-| 5 | Reference choice changes the conclusion (A4) | Activity |
-| 6 | Methods for Measuring Relatedness | Lecture |
-| 7 | One event, four answers (A3) | Activity |
+| 4 | Methods for Measuring Relatedness | Lecture |
+| 5 | One event, four answers (A3) | Activity |
+| 6 | Choosing a Substrate and a Reference | Lecture |
+| 7 | Reference choice changes the conclusion (A4) | Activity |
 | 8 | Confounders and Method Selection | Lecture |
+
+The lectures currently carry orders 1-5 with the activity at 6; the interleaving above
+requires renumbering once the remaining activities exist.
 
 A5, A6, and A9 are candidates for a second pass. The drafted A2 currently carries
 `order: 6` so it sorts after the five lectures; renumber when the section is finalized.
@@ -424,10 +427,12 @@ genome biology rather than measurement. Lecture orders shifted accordingly:
 | 4 | Genetic Diversity and Population Structure | was 3; its own pangenome section removed as duplicative |
 | 5 | Species Delineation and Bringing It Together | was 4 |
 
-The relatedness section retains only the measurement consequences, as
-`what-the-core-costs.md`: shrinkage altering a pairwise distance, the two senses of "core
-genome", and why bacterial and fungal analyses compare a partition rather than the whole
-genome.
+The relatedness section retains the measurement consequences, as
+`why-the-core-genome.md`: why high-resolution comparison concentrates on the core given
+what is known about vertical inheritance and recombination, that recombination
+nonetheless acts within the core, shrinkage altering a pairwise distance, the two senses
+of "core genome", and why bacterial and fungal analyses compare a partition rather than
+the whole genome.
 
 ### Interpreting Phylogenomic Evidence
 

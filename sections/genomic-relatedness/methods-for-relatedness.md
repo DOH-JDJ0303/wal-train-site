@@ -1,13 +1,13 @@
 ---
 layout: lecture
 section: genomic-relatedness
-order: 4
+order: 3
 title: Methods for Measuring Relatedness
 description: Core-genome SNV, core-gene alignment, cgMLST, gene presence and absence, and sketch distances, with the unit each counts and the conditions under which each fails.
 duration: 35 min
 objectives:
   - State the unit of comparison for each of the principal relatedness methods.
-  - Distinguish reference dependence from distance reduction as independent properties of a method.
+  - Identify which methods retain per-position states and which reduce to a distance.
   - Explain why allele identifiers are nominal rather than ordinal, and why that compression confers robustness to recombination.
   - Explain why gene presence and absence should be analysed as content rather than reduced to a distance.
 ---
@@ -39,18 +39,16 @@ It has one advantage over reference-mapped core SNV. Because each gene is aligne
 
 The approach is reference-free and therefore applicable across genomes more divergent than a single reference can accommodate.
 
-## Reference dependence and distance reduction
+## Reference-free methods
 
-Two properties are commonly conflated. Separating them resolves most of the resulting confusion.
+[How We Measure Differences](../measuring-differences/) distinguished character-based from distance-based measurement. That distinction is independent of whether a method uses a reference, and conflating the two is a common source of confusion.
 
 | Property | Alternatives |
 |----------|-------------|
 | Coordinate system | Reference-based or reference-free |
 | Information retained | Per-position states, or one distance per pair |
 
-**Reference-free alignment** — Parsnp [4,5], PanGraph [6] — retains a multi-sample matrix of per-position states. Reference independence does not imply reduced resolution.
-
-**Sketch methods** such as Mash [7], and **average nucleotide identity**, reduce each pair to a single value. Once that reduction has occurred there is no record of which positions agree or disagree, which precludes any analysis requiring per-position states. The specific consequences are addressed in [Trees from Distances and Trees from Characters](../../phylogenetic-methods/trees-from-distances/).
+The two combine freely. **Reference-free alignment** — Parsnp [4,5], PanGraph [6] — retains a multi-sample matrix of per-position states, so reference independence does not imply reduced resolution or a loss of the ability to model evolution. **Sketch methods** such as Mash [7] and **average nucleotide identity** are reference-free and also distance-based, and it is the second property rather than the first that limits what they support.
 
 ### Average nucleotide identity
 
@@ -98,7 +96,7 @@ An allele is a distinct sequence variant of a locus, so a single nucleotide diff
 ### Practical considerations
 
 - **Missing data affects every value.** Whether uncalled loci are excluded pairwise or scored as differences should be stated, together with callable locus counts.
-- Novel alleles arising from assembly consensus errors originate in the substrate, as described in [the previous lecture](../reads-assemblies-references/).
+- Novel alleles arising from assembly consensus errors originate in the substrate rather than in the scheme, as described in [Choosing a Substrate and a Reference](../substrate-and-reference/).
 - The principal advantage is operational. A predefined scheme provides nomenclature that is stable across laboratories and over time, which is why surveillance networks adopt it; sharing schemes and allele definitions between laboratories is itself a standardisation problem requiring dedicated infrastructure [10].
 - A scheme requires substantial effort to define and curate, is considered stable only once sufficient diversity has been analysed [9], and caps resolution at the loci it contains.
 
@@ -120,7 +118,7 @@ Where a measure that scales with divergence is required, the underlying allele s
 
 - Each method counts a different unit, and the units do not convert between one another.
 - Recombinant tracts inflate SNV counts and are masked before counting; masking does not remove recombination from the organism.
-- Reference independence and distance reduction are separate properties; only the second removes per-position information.
+- Reference independence and distance reduction are separate properties, and a reference-free method may retain per-position states.
 - ANI measures divergence within shared regions and describes content only when alignment fraction is reported alongside it.
 - Allele identifiers are categorical; their compression confers robustness to recombination and removes linearity.
 - Gene presence and absence describes content rather than divergence and should be analysed as such.

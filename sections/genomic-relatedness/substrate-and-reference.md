@@ -1,19 +1,23 @@
 ---
 layout: lecture
 section: genomic-relatedness
-order: 3
-title: "Reads, Assemblies, and Reference Choice"
-description: How the choice between read alignment and assembly determines the error profile of a distance, and how reference selection determines how much genome is compared.
+order: 4
+title: "Choosing a Substrate and a Reference"
+description: "Two selection decisions that determine the error profile of a distance and how much genome is compared: whether to call variants from reads or from assemblies, and which reference to call against."
 duration: 35 min
 objectives:
-  - Describe what genome assembly optimises for and the artefacts this produces.
+  - Select a substrate for a given analysis and state the artefacts that choice admits.
   - Describe the per-site evidence that read alignment retains and assembly discards.
   - Explain why substrate choice and reference dependence are coupled in practice.
-  - State the criteria governing reference selection and the trade-offs between them.
+  - Apply the criteria governing reference selection and weigh the trade-offs between them.
   - State the minimum information required to interpret a reported genomic distance.
 ---
 
-Variants may be called from aligned sequencing reads or from assembled contigs. The two substrates have different error profiles, and the choice precedes every method described in the following lecture. It should be stated explicitly in any analysis.
+[Methods for Measuring Relatedness](../methods-for-relatedness/) set out what each method counts. Selecting a method is not sufficient on its own: two further decisions determine what the resulting figure means, and both are made before any method produces a number.
+
+The first is the **substrate**: whether variants are called from aligned sequencing reads or from assembled contigs. The two have different error profiles. The second, for any method that requires a reference, is **which reference** to call against, which determines how much genome enters the comparison at all.
+
+Neither decision is a detail of implementation. Reference selection in particular is a principal determinant of whether a variant call is reliable, independently of which pipeline performs it [4]. Both should be stated explicitly in any analysis.
 
 ## What assembly optimises for
 
@@ -66,7 +70,7 @@ Partial exceptions exist, each with an associated cost:
 
 For read-based methods, the objective is to maximise the proportion of each sample's genome that both maps and is callable, since only positions present and callable in all samples — or in a defined majority — enter the comparison.
 
-Reference selection is not a secondary consideration. In an evaluation of 209 SNP-calling pipelines across ten clinically common bacterial species, reference genome selection was a principal determinant of reliable variant calling irrespective of which pipeline was used [4].
+The evaluation cited above examined 209 SNP-calling pipelines across ten clinically common bacterial species, and found reference genome selection to be a principal determinant of reliable calling in every one of them [4].
 
 ### The comparable genome is an intersection
 

@@ -12,7 +12,7 @@ objectives:
   - Show that a pairwise SNP distance depends on which other isolates are in the analysis
   - Explain why a SNP threshold does not transfer between sample sets
 prerequisites:
-  - Completed the lecture [What the Core Genome Costs](../what-the-core-costs/)
+  - Completed the lecture [Why We Focus on the Core Genome](../why-the-core-genome/)
   - A Linux, macOS, or WSL terminal with [micromamba](https://mamba.readthedocs.io/en/latest/installation/micromamba-installation.html) installed
 ---
 

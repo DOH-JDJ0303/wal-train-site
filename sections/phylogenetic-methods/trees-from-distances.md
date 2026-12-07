@@ -12,7 +12,7 @@ objectives:
   - Explain why gene content should be mapped onto a tree rather than used to construct one.
 ---
 
-[Methods for Measuring Relatedness](../../genomic-relatedness/methods-for-relatedness/) distinguished two independent properties of a relatedness method: whether it requires a reference, and whether it retains per-position states. The second property determines what inference is subsequently possible.
+[How We Measure Differences](../../genomic-relatedness/measuring-differences/) distinguished character-based from distance-based measurement, and listed the analyses that the second form precludes. This lecture concerns what that distinction means for tree inference specifically.
 
 ## Two forms of input
 
