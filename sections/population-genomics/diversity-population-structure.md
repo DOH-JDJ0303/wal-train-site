@@ -1,11 +1,10 @@
 ---
 layout: lecture
 section: population-genomics
-order: 3
+order: 4
 title: Genetic Diversity and Population Structure
-description: The pangenome, how genetic diversity is measured, within-host diversity, and why background population structure matters for detecting outbreaks.
+description: How genetic diversity is measured, within-host diversity, and why background population structure matters for detecting outbreaks.
 objectives:
-  - Distinguish core and accessory genome diversity.
   - Describe common measures of genetic diversity and what each captures.
   - Explain how population structure influences genomic relatedness.
   - Explain why background diversity is needed to interpret a potential outbreak cluster.
@@ -13,22 +12,7 @@ objectives:
 
 ## Levels of genetic diversity
 
-Genetic diversity can be described at many levels: individual **nucleotides**, **alleles** of a gene, the **genes** a genome carries, whole **genomes**, **lineages**, and entire **populations**. Different typing and comparison methods look at different levels, which is one reason they can give different answers about the same isolates.
-
-## The microbial pangenome
-
-Isolates of the same bacterial species often differ not only in sequence but in which genes they carry. The **pangenome** is the full set of genes found across all sampled isolates of a species [1]. It is usually divided into:
-
-- **Core genome**: genes present in all (or nearly all) isolates.
-- **Accessory genome**: genes present in some isolates but not others. **Isolate-specific genes**, found in only one isolate, are a subset of the accessory genome.
-
-Picture a gene presence/absence table for five isolates. Some rows are filled in for every isolate (core), some for two or three (shared accessory), and some for only one (unique).
-
-A few points are worth keeping in mind:
-
-- **Open and closed pangenomes.** In an *open* pangenome, each newly sequenced genome keeps adding new genes. In a *closed* pangenome, new genomes add few or none.
-- **Genes are gained and lost** over time, often through mobile genetic elements.
-- **The pangenome depends on sampling.** Adding more isolates, or more diverse ones, changes what counts as core and accessory. A "core genome" defined from a small or narrow collection is not the same as one defined from the whole species.
+Genetic diversity can be described at many levels: individual **nucleotides**, **alleles** of a gene, the **genes** a genome carries, whole **genomes**, **lineages**, and entire **populations**. Different typing and comparison methods look at different levels, which is one reason they can give different answers about the same isolates. Variation in gene content, and the division of a pangenome into core and accessory fractions, is covered in [Pangenome, Core, and Accessory](../pangenome-core-accessory/).
 
 ## Measuring genetic diversity
 
@@ -45,7 +29,7 @@ None of these is "the" genetic distance. A SNP distance over the core genome, an
 
 ## Within-host diversity
 
-An infection is often a population of genetically diverse cells, not a single genotype [2]:
+An infection is often a population of genetically diverse cells, not a single genotype [1]:
 
 - **Mixed infections** involve more than one distinct strain at once.
 - **Within-host diversification** occurs as the pathogen population grows and evolves during infection.
@@ -64,8 +48,7 @@ This affects how we read SNP distances. Two isolates from a transmission pair ca
 <details class="hint" markdown="1">
 <summary>References for this section</summary>
 
-1. Tettelin H, Masignani V, Cieslewicz MJ, *et al.* (2005). Genome analysis of multiple pathogenic isolates of *Streptococcus agalactiae*: implications for the microbial "pan-genome". *PNAS* 102:13950–13955. [doi:10.1073/pnas.0506758102](https://doi.org/10.1073/pnas.0506758102)
-2. Didelot X, Walker AS, Peto TE, Crook DW, Wilson DJ (2016). Within-host evolution of bacterial pathogens. *Nature Reviews Microbiology* 14:150–162. [doi:10.1038/nrmicro.2015.13](https://doi.org/10.1038/nrmicro.2015.13)
+1. Didelot X, Walker AS, Peto TE, Crook DW, Wilson DJ (2016). Within-host evolution of bacterial pathogens. *Nature Reviews Microbiology* 14:150–162. [doi:10.1038/nrmicro.2015.13](https://doi.org/10.1038/nrmicro.2015.13)
 </details>
 
 ## Clonal and recombining populations

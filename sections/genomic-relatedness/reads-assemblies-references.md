@@ -3,115 +3,127 @@ layout: lecture
 section: genomic-relatedness
 order: 3
 title: "Reads, Assemblies, and Reference Choice"
-description: Why the same isolates give different distances depending on whether you start from reads or assemblies, and how reference selection decides how much genome you get to compare.
+description: How the choice between read alignment and assembly determines the error profile of a distance, and how reference selection determines how much genome is compared.
 duration: 35 min
 objectives:
-  - Explain what an assembler optimizes for and which artifacts that produces.
-  - Explain what read alignment retains that an assembly discards.
-  - Explain why substrate choice and reference-dependence are coupled in practice.
-  - List the criteria for selecting a reference, and the trade-offs between them.
-  - State the minimum that should be reported alongside any genomic distance.
+  - Describe what genome assembly optimises for and the artefacts this produces.
+  - Describe the per-site evidence that read alignment retains and assembly discards.
+  - Explain why substrate choice and reference dependence are coupled in practice.
+  - State the criteria governing reference selection and the trade-offs between them.
+  - State the minimum information required to interpret a reported genomic distance.
 ---
 
-The same variant class can be called from aligned reads or from assembled contigs. The two have different error profiles, and the choice sits upstream of every method in the next lecture. It should be stated explicitly in any analysis.
+Variants may be called from aligned sequencing reads or from assembled contigs. The two substrates have different error profiles, and the choice precedes every method described in the following lecture. It should be stated explicitly in any analysis.
 
-## What assembly optimizes for
+## What assembly optimises for
 
-An assembler has to emit a single contiguous consensus path. At every ambiguous point — a repeat boundary, a low-coverage region, a heterozygous or mixed site — it commits to one sequence.
+An assembler must output a single contiguous consensus sequence. At each ambiguous position — a repeat boundary, a region of low coverage, a heterozygous or mixed site — it resolves the ambiguity in favour of one base.
 
-The critical property is that **the output carries no record of that uncertainty**. A base supported by 80 clean reads and a base chosen by coin-flip between two equally supported alternatives are written into the FASTA identically.
+The consequence is that the output retains no record of that uncertainty. A base supported by high, consistent coverage and a base selected between two equally supported alternatives are represented identically in the resulting FASTA file.
 
-Characteristic artifacts:
+The characteristic artefacts are:
 
 - Collapsed or expanded repeat copies
-- Consensus base errors in low-coverage regions
-- Misassembly at repeat boundaries
+- Consensus errors in regions of low coverage
+- Mis-assembly at repeat boundaries
 - Chimeric joins
 - Indel errors in homopolymers and tandem repeats
 
-The exact profile depends on platform, assembler, and polishing, so it varies between laboratories and over time as chemistries change.
+The specific profile depends on sequencing platform, assembler and polishing strategy, so it differs between laboratories and changes as chemistries and software are updated.
 
 ## What read alignment retains
 
-Mapping reads to a reference keeps the per-site evidence: depth, allele fraction, base quality, mapping quality, strand balance.
+Aligning reads to a reference preserves the per-site evidence: depth, allele fraction, base quality, mapping quality and strand balance.
 
-This is what allows a variant caller to apply explicit thresholds and emit a **no-call** rather than a wrong call. The output is a set of variants *plus* a callable mask saying where a call could be made at all.
+This allows a variant caller to apply explicit thresholds and to emit a no-call rather than an incorrect call. The output comprises a set of variants together with a mask specifying where a call could be made.
 
-> With read-based calling the denominator is knowable: you can report what fraction of the core was actually assessed. An assembly presents every position as called, whether or not the evidence supported it.
+> Read-based calling makes the denominator explicit: the proportion of the core actually assessed can be reported. An assembly presents every position as called, irrespective of the supporting evidence.
 {: .note}
 
-## Consequences for distance
+## Consequences for a reported distance
 
-- Assembly-derived SNV counts include a baseline of assembly artifacts that are not evolutionary differences.
-- That error is **not randomly distributed**. It concentrates in repeats, MGEs, and low-coverage regions, which are often the same regions across samples. Artifacts can therefore appear as shared variants and generate structure that looks real.
-- Assemblies discard within-sample allele fraction entirely, so mixed infections, within-host variants, and contamination are invisible. Read data exposes them as intermediate allele fractions.
-- Mixing substrates across a dataset — your own reads plus downloaded assemblies — introduces differing error profiles that can present as batch structure.
+- Assembly-derived SNV counts include a component of assembly artefact that does not represent evolutionary divergence.
+- This error is not randomly distributed. It is concentrated in repeats, mobile elements and low-coverage regions, which are frequently the same regions across samples. Artefacts can therefore appear as shared variants and generate apparent structure.
+- Assemblies discard within-sample allele fraction, so mixed infections, within-host variants and contamination are not detectable from the assembly alone. Read data represents them as intermediate allele fractions.
+- Combining substrates within a dataset — locally generated reads alongside publicly available assemblies — introduces differing error profiles that may present as batch structure.
 
-## Substrate and reference-dependence are coupled
+## Substrate and reference dependence are coupled
 
-These look like two independent choices and in practice they are not.
+These appear to be independent choices and in practice are not.
 
-Short reads are individually too small to position by mutual comparison, so read-based variant calling generally needs a reference to supply a coordinate system. Assembled contigs are long enough to be aligned directly against each other, which is what makes reference-free comparison possible: all-against-all whole-genome alignment, pangenome graphs, core-gene clustering, and allele calling all operate on assemblies.
+Short reads are individually too small to be positioned by mutual comparison, so read-based variant calling requires a reference to provide a coordinate system. Assembled contigs are long enough to be aligned against one another, which is what makes reference-free comparison possible: all-against-all whole-genome alignment, pangenome graph construction, core-gene clustering and allele calling all operate on assemblies. Aligning to a single reference also cannot incorporate sequence absent from that reference, whereas de novo assembly permits non-reference sequence to be analysed [1].
 
-So in most pipelines, read-level calling confidence and reference-freedom are alternatives rather than things you can have together.
+In most pipelines, therefore, read-level calling confidence and reference independence are alternatives rather than simultaneously available.
 
-There are partial exceptions, each of which trades something away:
+Partial exceptions exist, each with an associated cost:
 
-- **Sketch and k-mer methods** run directly on reads but reduce to pairwise distances.
-- **Reference-free variant callers and graph-based mapping** (for example `vg` against a pangenome graph) reduce reference bias, but require building a graph or assemblies first and have less mature tooling.
-- **De novo assembling your own reads** is reference-free, but the moment you do, you inherit the assembly error profile above.
+- **Sketch and k-mer methods** operate directly on reads but reduce each pair to a single distance.
+- **Reference-free core alignment**, as implemented in Parsnp, constructs the core by multiple sequence alignment rather than pairwise alignment and so avoids reference bias [2,3], but operates on assemblies.
+- **Graph-based mapping** against a pangenome graph reduces reference bias while retaining read-level evidence, but requires a graph to be constructed first and has less established tooling.
+- **De novo assembly of locally generated reads** is reference-free but inherits the assembly error profile described above.
 
 ## Reference selection
 
-For read-based methods, the objective is to maximize the fraction of each sample's genome that maps *and* is callable, because only positions present and callable in all — or a defined majority of — samples enter the comparison.
+For read-based methods, the objective is to maximise the proportion of each sample's genome that both maps and is callable, since only positions present and callable in all samples — or in a defined majority — enter the comparison.
+
+Reference selection is not a secondary consideration. In an evaluation of 209 SNP-calling pipelines across ten clinically common bacterial species, reference genome selection was a principal determinant of reliable variant calling irrespective of which pipeline was used [4].
 
 ### The comparable genome is an intersection
 
-Adding one divergent sample reduces the shared denominator for every pair in the set. Two consequences:
+Sensitivity and precision both decline as the genetic distance between the reads and the reference increases, and the effect is more pronounced in diverse, recombinogenic species than in clonal ones [4]. Two consequences follow:
 
-- SNV counts from different sample sets are not directly comparable, because they were computed over differently sized cores.
-- Some pipelines mitigate this with a soft core for mapping, requiring a site to be callable in 95% of samples rather than all of them, accepting missing data in order to retain genome length.
+- SNV counts computed over different sample sets are not directly comparable, having been computed over cores of different sizes.
+- Some pipelines apply a soft core for mapping, requiring a position to be callable in 95% of samples rather than in all of them, accepting missing data in order to retain sequence length.
 
-### Reference quality matters as much as reference choice
+### Reference quality
 
-Errors in the reference propagate into every sample's calls as systematic false variants. Because every sample differs from the reference at the same position, these present as genuine shared variation rather than as noise.
+Errors in the reference propagate into the variant calls of every sample. Because all samples differ from the reference at the same position, such errors present as shared variation rather than as random noise.
 
-- Prefer a closed, complete, long-read-assembled, curated genome over a fragmented draft.
-- A draft reference also *loses* the sequence that fell out of its assembly, which is then invisible in every sample.
-- Mask the reference's own repeats, MGEs, and prophage regions before calling.
+- A closed, complete, long-read assembled and curated genome is preferable to a fragmented draft.
+- A draft reference also omits sequence absent from its own assembly, which is then undetectable in every sample.
+- Repeats, mobile elements and prophage regions in the reference should be masked before calling.
 
-### Phylogenetic placement is a trade-off, not an optimum
+### Phylogenetic placement involves a trade-off
 
-- Mapping efficiency falls with genetic distance from the reference, so samples further from it have lower callable fractions and more missing data. This can produce apparent structure that tracks distance-from-reference rather than true relatedness.
-- A reference **inside** the lineage of interest maximizes resolution but makes results incomparable with studies using a different reference.
-- A designated species or scheme reference gives cross-study comparability at the cost of a smaller core.
-- In outbreak work, a de novo assembly of one study isolate is a common choice. It maximizes overlap within the set at the expense of any external comparability.
+- Mapping efficiency declines with genetic distance from the reference, so samples more divergent from it have lower callable fractions and more missing data. This can generate apparent structure corresponding to distance from the reference rather than to relatedness among samples.
+- A reference within the lineage of interest maximises resolution but renders results incomparable with analyses using a different reference.
+- A designated species or scheme reference provides cross-study comparability at the cost of a smaller core.
+- In outbreak investigation, a de novo assembly of one isolate from the set is a common choice. It maximises overlap within the set and provides no external comparability.
 
-## Where assemblies are appropriate or necessary
+## Where assemblies are required
 
-- Locus-based methods (cgMLST, gene presence/absence) operate on gene sequences and are conventionally assembly-based.
-- Anything requiring contiguity: synteny, structural variation, MGE context, plasmid reconstruction.
-- When only assemblies are available, as for most public data.
+- Locus-based methods such as cgMLST and gene presence or absence operate on gene sequences and are conventionally assembly-based.
+- Analyses requiring contiguity: synteny, structural variation, mobile element context and plasmid reconstruction.
+- Datasets for which only assemblies are available, which includes most public data.
 
-> A single consensus error in an assembly produces a spurious novel allele, which a cgMLST scheme scores as a real locus difference. This is a substrate problem, not a scheme problem — do not widen the allele threshold to absorb an error that belongs upstream. Confirming novel alleles against reads is good practice.
+> A single consensus error in an assembly produces a novel allele, which a gene-by-gene scheme records as a locus difference indistinguishable from genuine divergence. This originates in the substrate rather than in the scheme, and widening the allele threshold to accommodate it would compromise the scheme's resolution. Confirming novel alleles against read data is preferable.
 {: .warning}
 
 ## Minimum reporting
 
-Alongside any distance, report:
+The following should accompany any reported distance:
 
-- Which substrate produced the number, and against which reference
-- Reference accession or provenance, and why it was chosen
-- Percentage of reads or genome mapped per sample
-- Final core or callable fraction **in base pairs**, not only as a percentage
-- For assembly-based work, assembly quality metrics: N50, contig count, completeness, contamination
+- The substrate used, and the reference against which calls were made
+- The reference accession or provenance, and the basis for its selection
+- The proportion of reads or of the genome mapped, per sample
+- The final core or callable fraction, in base pairs rather than as a percentage alone
+- For assembly-based analyses, assembly quality metrics: N50, contig count, completeness and contamination
 
-Where a conclusion is threshold-dependent, repeat the analysis with an alternative reference to confirm the result is not an artifact of the first.
+Where a conclusion depends on a threshold, repeating the analysis with an alternative reference establishes whether the result is robust to that choice.
 
 ## Summary
 
-- Assemblers must commit to one sequence and keep no record of uncertainty; read alignment keeps the evidence and can decline to call.
-- Assembly-based distances carry a non-random baseline of artifacts that can look like shared variation.
-- Read-level confidence and reference-freedom are, in most pipelines, alternatives.
-- Reference choice sets how much genome you compare; reference quality sets how many false shared variants you inherit.
-- A SNV count without its substrate, reference, masking, and callable fraction cannot be interpreted.
+- Assemblers must resolve ambiguity and retain no record of having done so; read alignment preserves the evidence and can decline to call.
+- Assembly-based distances carry a non-random component of artefact that can resemble shared variation.
+- Read-level confidence and reference independence are, in most pipelines, alternatives.
+- Reference selection is a principal determinant of variant-calling accuracy, and reference quality determines how many false shared variants are inherited.
+- A distance cannot be interpreted without its substrate, reference, masking and callable fraction.
+
+<details class="hint" markdown="1">
+<summary>References for this section</summary>
+
+1. Page AJ, Cummins CA, Hunt M, *et al.* (2015). Roary: rapid large-scale prokaryote pan genome analysis. *Bioinformatics* 31:3691–3693. [doi:10.1093/bioinformatics/btv421](https://doi.org/10.1093/bioinformatics/btv421)
+2. Treangen TJ, Ondov BD, Koren S, Phillippy AM (2014). The Harvest suite for rapid core-genome alignment and visualization of thousands of intraspecific microbial genomes. *Genome Biology* 15:524. [doi:10.1186/s13059-014-0524-x](https://doi.org/10.1186/s13059-014-0524-x)
+3. Kille B, Nute MG, Huang V, *et al.* (2024). Parsnp 2.0: scalable core-genome alignment for massive microbial datasets. *Bioinformatics* 40:btae311. [doi:10.1093/bioinformatics/btae311](https://doi.org/10.1093/bioinformatics/btae311)
+4. Bush SJ, Foster D, Eyre DW, *et al.* (2020). Genomic diversity affects the accuracy of bacterial single-nucleotide polymorphism-calling pipelines. *GigaScience* 9:giaa007. [doi:10.1093/gigascience/giaa007](https://doi.org/10.1093/gigascience/giaa007)
+</details>

@@ -3,70 +3,77 @@ layout: lecture
 section: genomic-relatedness
 order: 1
 title: What Genomic Relatedness Measures
-description: Why relatedness is not one quantity, what counts as a difference, and why the unit you choose determines the answer you get.
+description: Why relatedness is not a single quantity, what is counted as a difference, and why the unit of comparison determines the result.
 duration: 20 min
 objectives:
-  - State the question a relatedness measure is being asked to answer before choosing a method.
+  - Identify the question a relatedness measure is being used to answer.
   - Explain why nucleotide, allele, and gene-content differences are not interconvertible.
   - Define SNV, SNP, indel, complex variant, and the gene-level classes of variation.
 ---
 
-## Relatedness is not one quantity
+## Relatedness is not a single quantity
 
-"How related are these isolates?" is really several different questions, and they do not all need the same method or tolerate the same amount of error.
+The question "how closely related are these isolates" resolves into several distinct questions, which differ in the resolution they require and the error they tolerate.
 
-| Question | What it needs |
-|----------|---------------|
-| Is isolate A the source of isolate B? | The highest resolution available, and a defensible threshold |
-| What lineages exist in this population? | Breadth across diversity, robustness to recombination |
-| What species is this? | Low resolution, wide applicability, no reference required |
+| Question | Requirements |
+|----------|--------------|
+| Is isolate A the source of isolate B? | Maximum available resolution and a locally calibrated threshold |
+| Which lineages are present in this population? | Coverage across diversity; robustness to recombination |
+| Which species is this isolate? | Low resolution, broad applicability, no reference required |
 
-Start with the question. A method that is excellent for species identification can be useless for transmission, and the reverse.
+The question determines the method. An approach that performs well for species assignment may be unsuitable for inferring transmission, and the converse also holds.
 
-## The unit of comparison decides the answer
+## The unit of comparison determines the result
 
-Relatedness is almost always expressed as **dissimilarity**: a count or a distance. The unit of that count can be a nucleotide, an allele, a gene, or a structural feature, and **the unit determines what counts as a difference**.
+Relatedness is conventionally expressed as dissimilarity: a count or a distance. The unit may be a nucleotide, an allele, a gene, or a structural feature, and the unit defines what is counted as a difference.
 
-These units are not interconvertible. "Twelve differences" means something completely different depending on what was being counted, which is why a bare number is uninterpretable without its method. Much of this section is about what each unit counts and what it ignores.
+These units are not interconvertible. A reported figure of twelve differences denotes a different quantity depending on what was counted, which is why a distance cannot be interpreted without its method. The remainder of this section concerns what each unit captures and what it omits.
 
-Two constraints carry over from [Mutation, Recombination, and Horizontal Gene Transfer](../../population-genomics/mutation-recombination/) and are assumed from here on:
+Two constraints established in [Mutation, Recombination, and Horizontal Gene Transfer](../../population-genomics/mutation-recombination/) are assumed throughout:
 
-- **Horizontal change breaks the methods below.** Recombination and gene transfer introduce many differences in a single event, so a count that treats them as independent is inflated. Nearly every method in this section assumes change accumulated vertically, and much of the practical work is detecting horizontal change and setting it aside.
-- **A distance is not an interval.** Converting differences into elapsed time needs a clock rate, and rates vary by organism, lineage, and locus. A distance is evidence about relatedness, not a measurement of time. Tree-based dating is covered in [Phylogenetic Methods and Tree Building](../../phylogenetic-methods/).
+- **Horizontal transfer violates the assumptions of these methods.** Recombination and gene transfer introduce multiple differences in a single event, so a count treating them as independent is inflated [1]. Most methods in this section assume variation accumulated vertically, and detecting and excluding horizontally acquired sequence is a substantial part of applying them.
+- **A distance is not an interval.** Converting differences to elapsed time requires a substitution rate, and rates vary among organisms, lineages and loci. Tree-based dating is addressed in [Phylogenetic Methods and Tree Building](../../phylogenetic-methods/).
 
 ## Classes of variation
 
 ### SNV and SNP
 
-These terms are used interchangeably in practice, and it is worth knowing that they are not the same thing.
+The two terms are used interchangeably in practice and are not strictly synonymous.
 
 - A **single-nucleotide variant (SNV)** is any single-nucleotide difference observed between sequences.
-- A **single-nucleotide polymorphism (SNP)** is, strictly, a variant *segregating in a population* above some frequency, classically 1%.
+- A **single-nucleotide polymorphism (SNP)** is, strictly, a variant segregating within a population above some frequency, conventionally 1%.
 
-Microbial genomics generally ignores the distinction and most pipelines say "SNP" for what is really an SNV. SNV is the defensible term for a single observed difference between two genomes; SNP is the defensible term for a site that varies across a collection. Pick one convention for a document and keep it.
+Most microbial pipelines report "SNPs" where the quantity measured is an SNV. SNV is the defensible term for an observed difference between two genomes, and SNP for a site that varies across a collection. A single convention should be adopted within a document and applied consistently.
 
-### Indels
+### Insertions and deletions
 
-Insertions and deletions relative to a comparator. Their reliability depends strongly on length and context: 1–3 bp calls are usually sound, while longer indels and those in homopolymers or tandem repeats are platform-dependent artifacts about as often as they are biology. This is why many bacterial pipelines exclude indels from distance calculations entirely.
+Indels are insertions or deletions relative to a comparator. Their reliability depends on length and sequence context: short indels are generally well resolved, whereas indels in homopolymers and tandem repeats are frequently platform-dependent artefacts. Indel calling also requires different algorithms from substitution calling and is often evaluated separately or not at all [2], which is one reason many bacterial pipelines exclude indels from distance calculations.
 
 ### Complex variants
 
-Clustered substitutions and indels that are better explained as one event than as several independent ones. Counting them as independent differences inflates a distance, sometimes severely. In bacteria a tight cluster of SNVs is usually the footprint of recombination, or of alignment error, rather than several coincident point mutations.
+Clustered substitutions and indels that are more parsimoniously explained as a single event than as multiple independent ones. Counting the constituent differences independently inflates a distance. In bacteria, a dense local cluster of SNVs is more often the footprint of recombination or of alignment error than of coincident point mutation [1].
 
 ### Gene-level differences
 
-| Class | What it describes |
-|-------|-------------------|
-| **Presence / absence** | Whether a locus is there at all |
+| Class | Quantity described |
+|-------|--------------------|
+| **Presence or absence** | Whether a locus is present at all |
 | **Synteny** | Order and genomic context, independent of presence |
 | **Copy number** | Multiplicity of a locus that is present |
 
-These carry real biological signal, especially for antimicrobial resistance and virulence, but they are produced by horizontal processes and so behave very differently from nucleotide differences in any distance calculation.
+These carry biological signal, particularly for antimicrobial resistance and virulence determinants. Because they arise predominantly through horizontal processes, they behave differently from nucleotide differences in any distance calculation.
 
 ## Summary
 
-- Decide which question you are answering before choosing a unit of comparison.
-- Nucleotide, allele, and gene-content differences are different units and cannot be converted into one another.
-- SNV and SNP are not synonyms, though they are used as such.
-- Indels and complex variants are frequently excluded from bacterial distances, for reasons of calling reliability rather than biology.
-- A distance without its method, and without what was masked, cannot be interpreted.
+- The question being asked determines the appropriate unit of comparison.
+- Nucleotide, allele, and gene-content differences are distinct units and cannot be converted between one another.
+- SNV and SNP are not synonyms, although they are used as such.
+- Indels and complex variants are frequently excluded from bacterial distances for reasons of calling reliability rather than biological irrelevance.
+- A distance cannot be interpreted without the method that produced it and the regions that were excluded.
+
+<details class="hint" markdown="1">
+<summary>References for this section</summary>
+
+1. Croucher NJ, Page AJ, Connor TR, *et al.* (2015). Rapid phylogenetic analysis of large samples of recombinant bacterial whole genome sequences using Gubbins. *Nucleic Acids Research* 43:e15. [doi:10.1093/nar/gku1196](https://doi.org/10.1093/nar/gku1196)
+2. Bush SJ, Foster D, Eyre DW, *et al.* (2020). Genomic diversity affects the accuracy of bacterial single-nucleotide polymorphism-calling pipelines. *GigaScience* 9:giaa007. [doi:10.1093/gigascience/giaa007](https://doi.org/10.1093/gigascience/giaa007)
+</details>

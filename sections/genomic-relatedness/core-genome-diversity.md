@@ -12,7 +12,7 @@ objectives:
   - Show that a pairwise SNP distance depends on which other isolates are in the analysis
   - Explain why a SNP threshold does not transfer between sample sets
 prerequisites:
-  - Completed the lecture [Pangenome, Core, and Accessory](../core-and-accessory/)
+  - Completed the lecture [What the Core Genome Costs](../what-the-core-costs/)
   - A Linux, macOS, or WSL terminal with [micromamba](https://mamba.readthedocs.io/en/latest/installation/micromamba-installation.html) installed
 ---
 
@@ -23,9 +23,9 @@ prerequisites:
         the blocks marked TODO. The teaching point does not depend on the exact
         values, but learners should see the same numbers you do. -->
 
-The core genome is the sequence present in every isolate being compared. That sounds like a property of the organism, and it is not: it is an **intersection**, so it depends entirely on which isolates are in the set.
+The core genome is the sequence present in every isolate being compared. It is an **intersection**, and therefore a property of the sample set rather than of the organism.
 
-In this activity you will build the core genome four times for the same starting isolates, adding more diverse genomes each time. Two isolates stay in the analysis from beginning to end and never change. You will watch their SNP distance change anyway.
+In this activity you will build the core genome four times over the same starting isolates, adding progressively more divergent genomes at each step. Two isolates remain in the analysis throughout and neither assembly changes. Their reported SNP distance changes regardless.
 
 ## Set up the software
 
@@ -127,7 +127,7 @@ ls set1 set4
 
 ## Build the core genome for each set
 
-Parsnp aligns the genomes to one another and reports the **core genome**: the positions present in every genome in the set. The `-r !` flag lets Parsnp pick a reference from the set itself, and `-c` forces it to keep every genome rather than discarding divergent ones.
+Parsnp [3] aligns the genomes to one another and reports the **core genome**: the positions present in every genome in the set. The `-r !` flag lets Parsnp pick a reference from the set itself, and `-c` forces it to keep every genome rather than discarding divergent ones.
 
 ```bash
 for n in 1 2 3 4; do
@@ -181,7 +181,7 @@ set     genomes core_bp
 
 ## Track one pair across all four sets
 
-This is the part that matters. Two isolates — `GCA_032856485.1` and `GCA_058079015.1` — are in every set, and neither of them changes. Extract the core SNP alignment from each run and compute their distance:
+Two isolates — `GCA_032856485.1` and `GCA_058079015.1` — are in every set, and neither of them changes. Extract the core SNP alignment from each run and compute their distance:
 
 ```bash
 for n in 1 2 3 4; do
@@ -212,23 +212,23 @@ set4    ...
 <details class="solution" markdown="1">
 <summary>Why the distance moved</summary>
 
-Neither isolate changed. What changed is the set of positions both of them are *compared
-at*. Each new genome removes from the core any position it does not share, and those
-positions are removed for every pair in the analysis — including the two isolates that
-were already closely related.
+Neither isolate changed. What changed is the set of positions at which they are compared.
+Each added genome removes from the core any position it does not share, and those
+positions are removed for every pair in the analysis, including the pair that was already
+closely related.
 
-So the pair is now being compared over a smaller stretch of genome. Some of the positions
-where they differed have been dropped along with everything else the new genomes do not
-share, and their SNP count falls.
+The pair is therefore compared over a shorter stretch of sequence. Some of the positions
+at which they differed have been removed along with everything else the added genomes do
+not share, and the count falls accordingly.
 
-The pair did not become more similar. The measurement got smaller.
+The isolates did not become more similar. The quantity being measured became smaller.
 </details>
 
 {% include question.html id="core-diversity-threshold" %}
 
 ## Optional: the other kind of core genome
 
-The core you just measured is a **nucleotide** core: alignable positions. A core defined over **genes** is a different object, and the lecture noted that the two are not comparable. If you have time, annotate the assemblies and build a gene-level pangenome:
+The core you just measured is a **nucleotide** core: alignable positions. A core defined over **genes** is a different object, and the lecture noted that the two are not comparable. If time allows, annotate the assemblies with Prokka [4] and build a gene-level pangenome:
 
 ```bash
 micromamba create -y -n pangenome -c conda-forge -c bioconda prokka panaroo
@@ -256,21 +256,21 @@ head -3 panaroo_out/summary_statistics.txt
 ## What this shows
 {: .no-step}
 
-**The core genome is a property of your sample set, not of the organism.** It is the
-intersection of everything in the analysis. Adding one divergent genome removes sequence
-from the comparison for every pair, including pairs that were already close together.
+**The core genome is a property of the sample set rather than of the organism.** It is the
+intersection of all genomes in the analysis. One divergent genome removes sequence from
+the comparison for every pair, including pairs that were already closely related.
 
-**A pairwise SNP distance depends on which other isolates are in the run.** This is the
-uncomfortable consequence. The number you report for two isolates is not a measurement of
-those two isolates alone — it is a measurement made over whatever core the whole set
-happened to produce. Re-run the analysis with different isolates included and the number
-changes.
+**A pairwise SNP distance depends on which other isolates are in the analysis.** A value
+reported for two isolates is not a measurement of those isolates alone; it is a
+measurement taken over whichever core the full set produced. Repeating the analysis with a
+different set of isolates included yields a different value.
 
-**So a SNP threshold does not transfer.** A threshold calibrated on a tight set of
-outbreak isolates was calibrated over a large core. Applied to an analysis that included
-background diversity, the same threshold is now being used on distances computed over a
-smaller core, which systematically produces smaller numbers. Isolates will appear closer
-than the calibration intended.
+**A SNP threshold therefore does not transfer between analyses.** A threshold calibrated
+on a narrow set of outbreak isolates was calibrated over a large core. Applied to an
+analysis containing background diversity, it is applied to distances computed over a
+smaller core, which systematically produces lower counts, and isolates appear more closely
+related than the calibration intended. This effect compounds with the decline in
+variant-calling accuracy that accompanies increasing diversity within a collection [1].
 
 **Report the denominator.** Whenever you report a SNP distance, report the core size in
 base pairs alongside it, and which isolates were in the analysis. A count without its
@@ -290,4 +290,13 @@ same object.
 | Unit | Base pairs of alignable sequence | Count of shared loci |
 | Depends on | Alignment, reference, coverage | Annotation, clustering threshold |
 | Includes intergenic regions | Yes | No |
-| Shrinks with diversity | Yes | Yes, and also with annotation quality |
+| Decreases with added diversity | Yes | Yes, and also with annotation quality [2] |
+
+<details class="hint" markdown="1">
+<summary>References for this activity</summary>
+
+1. Bush SJ, Foster D, Eyre DW, *et al.* (2020). Genomic diversity affects the accuracy of bacterial single-nucleotide polymorphism-calling pipelines. *GigaScience* 9:giaa007. [doi:10.1093/gigascience/giaa007](https://doi.org/10.1093/gigascience/giaa007)
+2. Tonkin-Hill G, MacAlasdair N, Ruis C, *et al.* (2020). Producing polished prokaryotic pangenomes with the Panaroo pipeline. *Genome Biology* 21:180. [doi:10.1186/s13059-020-02090-4](https://doi.org/10.1186/s13059-020-02090-4)
+3. Treangen TJ, Ondov BD, Koren S, Phillippy AM (2014). The Harvest suite for rapid core-genome alignment and visualization of thousands of intraspecific microbial genomes. *Genome Biology* 15:524. [doi:10.1186/s13059-014-0524-x](https://doi.org/10.1186/s13059-014-0524-x)
+4. Seemann T (2014). Prokka: rapid prokaryotic genome annotation. *Bioinformatics* 30:2068–2069. [doi:10.1093/bioinformatics/btu153](https://doi.org/10.1093/bioinformatics/btu153)
+</details>

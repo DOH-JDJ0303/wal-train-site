@@ -3,79 +3,89 @@ layout: lecture
 section: phylogenetic-methods
 order: 3
 title: Recombination and Tree Inference
-description: Why one tree is the wrong model for a recombining population, what masking does to topology, and how to tell whether masking changed your conclusion.
+description: Why a single tree is an inadequate model for a recombining population, what masking does to topology, and how to establish whether masking altered a conclusion.
 duration: 30 min
 objectives:
-  - Explain why recombination means different genome regions support different trees.
-  - Describe what Gubbins and ClonalFrameML detect and what they cannot detect.
-  - Compare a masked and an unmasked tree and quantify the difference.
-  - Recognize when a network is a better model than a tree.
+  - Explain why recombination causes different genomic regions to support different trees.
+  - State what Gubbins and ClonalFrameML detect and the limits of that detection.
+  - Compare a masked and an unmasked tree and quantify the difference between them.
+  - Identify the conditions under which a network is a more appropriate model than a tree.
 ---
 
-[Mutation, Recombination, and Horizontal Gene Transfer](../../population-genomics/mutation-recombination/) established that recombination breaks the assumption of a single genome-wide tree, and [Methods for Measuring Relatedness](../../genomic-relatedness/methods-for-relatedness/) covered what it does to a SNV count. This lecture is about what it does to the tree.
+[Mutation, Recombination, and Horizontal Gene Transfer](../../population-genomics/mutation-recombination/) established that recombination violates the assumption of a single genome-wide tree, and [Methods for Measuring Relatedness](../../genomic-relatedness/methods-for-relatedness/) addressed its effect on variant counts. This lecture concerns its effect on the inferred tree.
 
-## One tree, several histories
+## One tree, multiple histories
 
-A phylogeny claims that one branching pattern generated the data. Homologous recombination violates that directly: a recombined segment has a different ancestry from the rest of the genome, so different regions support different trees.
+A phylogeny asserts that a single branching pattern generated the data. Homologous recombination violates that assertion directly: a recombinant segment has a different ancestry from the remainder of the genome, so different regions support different trees.
 
-What a tree builder does with contradictory signal is not to report the contradiction. It returns a single tree, usually the one favored by whichever signal is strongest, with support values that may look perfectly healthy. The conflict is invisible in the output.
+A tree-inference program does not report such a conflict. It returns a single tree, generally the one favoured by the predominant signal, and support values may appear unremarkable. The conflict is not visible in the output.
 
 Two distinct effects follow:
 
-- **Branch lengths inflate.** A recombined tract contributes many differences from a single event, and the model attributes them to substitution along the branch.
-- **Topology shifts.** Two isolates that each received the same divergent tract from a shared donor look like relatives, because the imported sequence is genuinely shared — just not inherited from a common ancestor within the tree.
+- **Branch lengths are inflated.** A recombinant tract contributes many differences from one event, which the model attributes to substitution along the branch [1].
+- **Topology shifts.** Isolates that have each received the same divergent tract from a common donor resemble close relatives, because the imported sequence is genuinely shared, though not inherited from a common ancestor within the tree.
 
-The second is the serious one. An inflated branch length is a wrong number; a shifted topology is a wrong relationship.
+The second is the more consequential. An inflated branch length is an incorrect quantity; a shifted topology is an incorrect relationship.
 
-## What the masking tools do
+## What the masking tools detect
 
-**Gubbins** iterates: build a tree, find regions of unusually high SNV density on each branch, mark them as recombinant, remove them, rebuild the tree, repeat until stable. Output includes the masked alignment, the final tree, and a per-branch record of the detected recombination blocks.
+**Gubbins** proceeds iteratively: a tree is inferred, regions of elevated SNV density are identified on each branch, those regions are marked as recombinant and removed, and the tree is re-inferred until the result is stable [1]. The outputs comprise the masked alignment, the final tree, and a per-branch record of detected recombination blocks.
 
-**ClonalFrameML** fits an explicit model of recombination along the branches of a starting tree, estimating the rate, length, and divergence of imported tracts.
+**ClonalFrameML** fits an explicit model of recombination along the branches of a starting tree, estimating the rate, mean length and divergence of imported tracts [2].
 
-Both detect recombination as **elevated local SNV density**, which bounds what they can find:
+Both identify recombination as **elevated local density of difference**, which bounds what they can detect:
 
-- **Recombination between near-identical sequences is invisible.** If the donor and recipient barely differ, the imported tract carries almost no differences, so there is no density anomaly to detect. In a tight outbreak set this is the common case, which means a clean Gubbins run does not prove the absence of recombination.
-- **Very short tracts** fall below the detection window.
+- **Recombination between similar sequences is not detectable.** Where donor and recipient differ little, the imported tract carries few differences and produces no density anomaly. Within a closely related collection this is the common case, so a result showing little recombination is weak evidence of a clonal history.
+- **Short tracts** fall below the detection window.
 - **Recombination on terminal branches** is harder to distinguish from accumulated substitution.
-- **Dense, genome-wide recombination** can leave no clear baseline to call anomalies against, and the method degrades.
+- **Dense, genome-wide recombination** leaves no clear baseline against which anomalies can be called, and detection performance degrades.
 
-> Masking removes regions of elevated SNV density from the alignment. It does not remove recombination from the organism, and a clean result is weak evidence of a clonal history.
+> Masking removes regions of elevated difference density from the alignment. It does not remove the effects of recombination from the organism, and the absence of detected recombination is not evidence of its absence.
 {: .warning}
 
 ## Comparing the masked and unmasked trees
 
-Run both and compare them deliberately, rather than keeping only the masked tree.
+Both trees should be inferred and compared, rather than retaining only the masked tree.
 
-**Pairwise distances.** Recompute with `snp-dists` before and after. Pay attention to pairs that cross a decision threshold in one and not the other — those are the cases where masking changed an answer, not just a number.
+**Pairwise distances.** Recompute before and after masking. The informative cases are pairs that fall on opposite sides of a decision threshold in the two analyses, since those are the instances in which masking altered a conclusion rather than only a value.
 
-**Topology.** The Robinson-Foulds distance counts the splits present in one tree and absent in the other:
+**Topology.** The Robinson-Foulds distance counts the splits present in one tree and absent from the other [3]:
 
 ```bash
 # ete3, or TreeDist / phangorn in R
 ete3 compare -t unmasked.treefile -r masked.treefile --unrooted
 ```
 
-A small RF distance with large distance changes means masking corrected the branch lengths but not the relationships, which is the benign case. A large RF distance means the recombination was structuring the tree, and the unmasked tree was telling you a different story about who is related to whom.
+A small Robinson-Foulds distance accompanied by large changes in pairwise distance indicates that masking corrected branch lengths without altering relationships. A large Robinson-Foulds distance indicates that recombination was structuring the tree, and that the unmasked tree supported different relationships. The measure saturates readily, since relocating a single tip can produce a large value, so it indicates the magnitude of disagreement rather than its nature; inspecting which splits differ is also necessary.
 
-**The block plot.** Gubbins' recombination predictions, plotted against the tree, show where the imported tracts sit and which branches carry them. Several isolates sharing one large block is a single event, not independent evolution — and it is the clearest way to see why the unmasked distances were wrong.
+**The recombination block plot.** Gubbins' predictions, plotted against the tree, show the locations of imported tracts and the branches carrying them. Several isolates sharing one large block indicates a single event rather than independent accumulation.
 
-## When a tree is the wrong model
+## When a tree is an inadequate model
 
-Recombination rates vary widely among bacteria. At one extreme, organisms like *Salmonella* and *Listeria* are clonal enough that masking changes little and a tree is a good model. At the other, species such as *Streptococcus pneumoniae*, *Campylobacter jejuni*, and *Neisseria* recombine frequently enough that no single tree represents the history well.
+Recombination rates vary widely among bacteria [4]. In comparatively clonal organisms, masking changes little and a tree is an adequate model. In frequently recombining species, no single tree represents the history well.
 
-When recombination is pervasive, the honest representations are:
+Where recombination is pervasive, the more appropriate representations are:
 
-- A **network** or **ancestral recombination graph**, which represents multiple histories explicitly
-- A **pangenome graph**, which represents structural and content variation alongside sequence
-- **Per-locus trees** compared against each other, rather than one concatenated tree
+- A **network** or ancestral recombination graph, which represents multiple histories explicitly
+- A **pangenome graph**, which represents structural and content variation alongside sequence [5]
+- **Per-locus trees**, compared against one another rather than concatenated into one tree
 
-These are less convenient and far less common in routine public health work. The practical compromise is to mask, build the tree, and state plainly that the tree is a summary of the non-recombinant fraction of the genome.
+These are less convenient and less common in routine public health analysis. The practical compromise is to mask, infer the tree, and describe it as a summary of the non-recombinant fraction of the genome.
 
 ## Summary
 
-- Recombination means different regions have different ancestries; a tree builder resolves the conflict silently rather than reporting it.
-- Inflated branch lengths are a wrong number; shifted topology is a wrong relationship.
-- Gubbins and ClonalFrameML detect elevated SNV density, so they miss recombination between similar sequences — common in outbreak sets.
-- Compare masked and unmasked trees by Robinson-Foulds distance and by which pairs cross a threshold.
-- In heavily recombining species a network or per-locus trees are the correct model, and a masked tree should be described as what it is.
+- Recombination gives different regions different ancestries; tree inference resolves the conflict silently rather than reporting it.
+- Inflated branch lengths are an incorrect quantity; shifted topology is an incorrect relationship.
+- Gubbins and ClonalFrameML detect elevated density of difference and therefore cannot detect recombination between similar sequences, which is the common case within closely related collections.
+- Masked and unmasked trees should be compared by Robinson-Foulds distance and by which pairs cross a decision threshold.
+- In frequently recombining species a network or per-locus trees are the more appropriate model, and a masked tree should be described as such.
+
+<details class="hint" markdown="1">
+<summary>References for this section</summary>
+
+1. Croucher NJ, Page AJ, Connor TR, *et al.* (2015). Rapid phylogenetic analysis of large samples of recombinant bacterial whole genome sequences using Gubbins. *Nucleic Acids Research* 43:e15. [doi:10.1093/nar/gku1196](https://doi.org/10.1093/nar/gku1196)
+2. Didelot X, Wilson DJ (2015). ClonalFrameML: efficient inference of recombination in whole bacterial genomes. *PLoS Computational Biology* 11:e1004041. [doi:10.1371/journal.pcbi.1004041](https://doi.org/10.1371/journal.pcbi.1004041)
+3. Robinson DF, Foulds LR (1981). Comparison of phylogenetic trees. *Mathematical Biosciences* 53:131–147. [doi:10.1016/0025-5564(81)90043-2](https://doi.org/10.1016/0025-5564%2881%2990043-2)
+4. Vos M, Didelot X (2009). A comparison of homologous recombination rates in bacteria and archaea. *The ISME Journal* 3:199–208. [doi:10.1038/ismej.2008.93](https://doi.org/10.1038/ismej.2008.93)
+5. Noll N, Molari M, Shaw LP, Neher RA (2023). PanGraph: scalable bacterial pan-genome graph construction. *Microbial Genomics* 9:mgen001034. [doi:10.1099/mgen.0.001034](https://doi.org/10.1099/mgen.0.001034)
+</details>

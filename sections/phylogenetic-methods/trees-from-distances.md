@@ -3,76 +3,83 @@ layout: lecture
 section: phylogenetic-methods
 order: 1
 title: Trees from Distances and Trees from Characters
-description: What a per-site character matrix lets you do that a pairwise distance does not, and why a dendrogram is not always a phylogeny.
+description: What a per-position character matrix permits that a pairwise distance does not, and why a clustering dendrogram and a phylogeny constitute different claims.
 duration: 30 min
 objectives:
   - Distinguish character-based from distance-based tree inference.
-  - Explain what is foreclosed once data is reduced to pairwise distances.
-  - Explain why a clustering dendrogram and a phylogeny are different claims.
-  - Recognize when a tree built from gene content is being over-interpreted.
+  - State which analyses become unavailable once data are reduced to pairwise distances.
+  - Explain why a clustering dendrogram and a phylogeny constitute different claims.
+  - Explain why gene content should be mapped onto a tree rather than used to construct one.
 ---
 
-[Methods for Measuring Relatedness](../../genomic-relatedness/methods-for-relatedness/) distinguished two independent axes: whether a method uses a reference, and whether it retains per-site states. The second axis is the one that decides what you can do next.
+[Methods for Measuring Relatedness](../../genomic-relatedness/methods-for-relatedness/) distinguished two independent properties of a relatedness method: whether it requires a reference, and whether it retains per-position states. The second property determines what inference is subsequently possible.
 
-## Two kinds of input
+## Two forms of input
 
-**Character-based input** is a matrix: one row per sample, one column per site or locus, a state in every cell. A core-SNV alignment, a core-gene alignment, and a cgMLST allele profile are all of this kind.
+**Character-based input** is a matrix with one row per sample and one column per position or locus, carrying a state in every cell. Core-SNV alignments, core-gene alignments and cgMLST allele profiles are all of this form.
 
-**Distance-based input** is one number per pair of samples. A Mash distance matrix, an ANI matrix, and any matrix produced by counting differences and discarding their positions are of this kind.
+**Distance-based input** is a single value per pair of samples. Mash distance matrices, ANI matrices, and any matrix produced by counting differences without retaining their positions are of this form.
 
-Note that a character matrix can always be reduced to distances, and the reduction is one-way. Once you have the distances you cannot recover which sites disagreed.
+A character matrix can always be reduced to distances. The reduction is not reversible: the positions at which samples disagreed cannot be recovered from the distances.
 
-## What the reduction costs
+## What the reduction precludes
 
-Several analyses need per-site states and are simply unavailable from a distance matrix:
+Several analyses require per-position states and cannot be performed on a distance matrix.
 
-| Analysis | Why it needs characters |
-|----------|------------------------|
-| **Substitution models** | They describe the probability of change at a site, so they need sites |
-| **Maximum likelihood and Bayesian inference** | They score a tree by how well it explains the observed pattern at each site |
-| **Ancestral state reconstruction** | It infers the state at internal nodes, site by site |
-| **Molecular dating** | Rate estimation is built on site patterns, not on summary distances |
-| **Bootstrap and related support** | Resampling is resampling *of sites* |
+| Analysis | Dependence on per-position states |
+|----------|-----------------------------------|
+| **Substitution models** | They specify the probability of change at a position |
+| **Maximum likelihood and Bayesian inference** | A tree is scored by how well it explains the observed pattern at each position |
+| **Ancestral state reconstruction** | States at internal nodes are inferred position by position |
+| **Molecular dating** | Rate estimation operates on site patterns rather than on summary distances |
+| **Bootstrap and related support measures** | Resampling is resampling of positions |
 
-Distance input supports tree construction by neighbor-joining or UPGMA, and little else. Those methods are fast, deterministic, and useful for a first look at a large collection, but they produce a tree by agglomeration rather than by scoring hypotheses against the data, and they offer no natural measure of how well the tree fits.
+Distance input supports tree construction by neighbor-joining [1] or UPGMA. Both are computationally inexpensive and deterministic, and both construct a tree by agglomeration rather than by evaluating competing topologies against the data, so neither provides a measure of fit.
 
-> A distance tree is a summary of a summary. It can be the right tool for dereplicating ten thousand genomes, and it is the wrong tool for arguing that two isolates are epidemiologically linked.
+> A distance tree is a summary of a summary. It is appropriate for dereplicating or organising large collections and inappropriate as the basis for an inference about epidemiological linkage.
 {: .important}
 
-## UPGMA assumes something NJ does not
+## UPGMA and neighbor-joining differ in their assumptions
 
-The two common distance methods are not equivalent.
+The two common distance methods are not interchangeable.
 
-- **UPGMA** assumes a constant rate of change in every lineage, which forces all tips to be equidistant from the root. When rates vary — as they do between lineages, and between within-host and between-host evolution — this distorts the topology, not only the branch lengths.
-- **Neighbor-joining** does not assume equal rates and is generally the safer default of the two.
+- **UPGMA** assumes a constant rate of change across lineages, which constrains all tips to be equidistant from the root. Where rates vary among lineages, this distorts topology as well as branch lengths.
+- **Neighbor-joining** does not assume rate constancy [1] and is, of the two, the more defensible default. It is statistically consistent given sufficient data, and it performs local optimisation to select pairs for agglomeration rather than optimising a global criterion [2].
 
-A UPGMA dendrogram is still common in clustering software, including software used for outbreak detection. It is worth knowing which one a tool produced before reading its shape.
+UPGMA dendrograms remain common in clustering software, including software applied to outbreak detection. Which method produced a given dendrogram determines how its shape should be read.
 
 ## A dendrogram is not necessarily a phylogeny
 
-Both are trees in the graph-theoretic sense. They make different claims.
+Both are trees in the graph-theoretic sense. They constitute different claims.
 
 | | Clustering dendrogram | Phylogeny |
 |---|---|---|
-| Claims | These samples are similar by some measure | These samples share common ancestors in this pattern |
-| Branch lengths mean | Distance in the chosen measure | Inferred evolutionary change |
-| Internal nodes mean | A grouping decision | A hypothetical ancestor |
-| Valid when | Always, by construction | Only if the data were generated by a tree |
+| Claim | These samples are similar under the chosen measure | These samples share common ancestors in this pattern |
+| Branch lengths denote | Distance in the chosen measure | Inferred evolutionary change |
+| Internal nodes denote | A grouping decision | A hypothetical ancestor |
+| Valid when | By construction | Only if the data were generated by a single tree |
 
-The practical consequence is that a dendrogram cannot be wrong about ancestry, because it never claimed any. A phylogeny can be, and the most common way is that the data were not generated by a single tree at all.
+A dendrogram cannot be incorrect about ancestry, having made no claim about it. A phylogeny can be, and the most common cause is that the data were not generated by a single tree.
 
-## Trees from gene content
+## Trees constructed from gene content
 
-Gene presence/absence can be converted into a distance and clustered, and the output looks like a phylogeny. It should not be read as one.
+Gene presence and absence can be converted to a distance and clustered, and the result resembles a phylogeny. It should not be interpreted as one.
 
-Mobile genetic elements are gained and lost repeatedly and independently, so identical content can be convergent rather than inherited. A plasmid acquired twice in unrelated lineages places those lineages together. Worse, the differences are not independent: one acquisition contributes many correlated loci, so the apparent support for that grouping is inflated by exactly the thing that makes it spurious.
+Mobile genetic elements are gained and lost independently in separate lineages, so identical content may be convergent rather than inherited: an element acquired twice in unrelated lineages groups those lineages together. The differences are also not independent, since one acquisition contributes many correlated loci, so the apparent support for such a grouping is inflated by the same process that makes it spurious.
 
-Analyze gene content as a matrix, and if you want it on a tree, **map it onto a tree built from core sequence** rather than building a tree out of it. That is also the clearest way to show homoplasy: the same element appearing in several unrelated clades.
+Gene content should be analysed as a matrix. Where a visual representation on a tree is wanted, content should be **mapped onto a tree inferred from core sequence** rather than used to construct the tree. This is also the clearest means of demonstrating recurrent gain and loss, which appears as the same element distributed across unrelated clades.
 
 ## Summary
 
-- Character matrices support model-based inference, dating, ancestral reconstruction, and resampling support; distance matrices support neither.
-- The reduction from characters to distances is one-way.
-- UPGMA assumes equal rates and can distort topology; neighbor-joining does not.
-- A clustering dendrogram and a phylogeny make different claims, and only the second can be wrong about ancestry.
-- Build trees from core sequence and map gene content onto them, not the reverse.
+- Character matrices support model-based inference, dating, ancestral reconstruction and resampling-based support; distance matrices support none of these.
+- The reduction from characters to distances is not reversible.
+- UPGMA assumes rate constancy and can distort topology; neighbor-joining does not make that assumption.
+- A clustering dendrogram and a phylogeny constitute different claims, and only the latter can be incorrect about ancestry.
+- Trees should be inferred from core sequence, with gene content mapped onto them.
+
+<details class="hint" markdown="1">
+<summary>References for this section</summary>
+
+1. Saitou N, Nei M (1987). The neighbor-joining method: a new method for reconstructing phylogenetic trees. *Molecular Biology and Evolution* 4:406–425. [doi:10.1093/oxfordjournals.molbev.a040454](https://doi.org/10.1093/oxfordjournals.molbev.a040454)
+2. Gascuel O, Steel M (2006). Neighbor-joining revealed. *Molecular Biology and Evolution* 23:1997–2000. [doi:10.1093/molbev/msl072](https://doi.org/10.1093/molbev/msl072)
+</details>

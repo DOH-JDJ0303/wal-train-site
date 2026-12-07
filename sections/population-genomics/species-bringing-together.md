@@ -1,7 +1,7 @@
 ---
 layout: lecture
 section: population-genomics
-order: 4
+order: 5
 title: Species Delineation and Bringing It Together
 description: How genomic species boundaries are drawn and where they fail, and how evolutionary context shapes the interpretation of a SNP distance.
 objectives:

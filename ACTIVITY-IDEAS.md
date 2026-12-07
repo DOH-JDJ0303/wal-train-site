@@ -24,7 +24,7 @@ easiest thing to demonstrate at a terminal.
 | # | Activity | Demonstrates | Destination section | Pairs with | Effort | Runtime | Priority |
 |---|----------|--------------|---------------------|-----------|--------|---------|----------|
 | A1 | Recombination distorts the tree | Horizontal change breaks tree assumptions | **Tree building** | Recombination and Tree Inference | Medium | 20–40 min | **Build first** |
-| A2 | How much genome are you comparing? | The core is an intersection and it shrinks | Relatedness | Pangenome, Core, and Accessory | Low–med | 15–30 min | **Build first** |
+| A2 | How much genome are you comparing? | The core is an intersection and it shrinks | Relatedness | What the Core Genome Costs | Low–med | 15–30 min | **Build first** |
 | A3 | One event, four answers | Gene events skew distance measures | Relatedness | Methods for Measuring Relatedness | Medium | 10–15 min | **Build first** |
 | A4 | Reference choice changes the conclusion | Reference bias, callable fraction | Relatedness | Reads, Assemblies, and Reference Choice | Low | 15–25 min | High |
 | A5 | What the assembler hides | Substrate error profiles | Relatedness | Reads, Assemblies, and Reference Choice | Medium | 30–60 min | High |
@@ -369,13 +369,13 @@ point rather than the command.
 | Order | Page | Type |
 |-------|------|------|
 | 1 | What Genomic Relatedness Measures | Lecture |
-| 2 | Pangenome, Core, and Accessory | Lecture |
+| 2 | What the Core Genome Costs | Lecture |
 | 3 | How much genome are you comparing? (A2) | Activity |
 | 4 | Reads, Assemblies, and Reference Choice | Lecture |
 | 5 | Reference choice changes the conclusion (A4) | Activity |
 | 6 | Methods for Measuring Relatedness | Lecture |
 | 7 | One event, four answers (A3) | Activity |
-| 8 | Confounders and Choosing a Method | Lecture |
+| 8 | Confounders and Method Selection | Lecture |
 
 A5, A6, and A9 are candidates for a second pass. The drafted A2 currently carries
 `order: 6` so it sorts after the five lectures; renumber when the section is finalized.
@@ -409,6 +409,25 @@ need writing from scratch. Suggested scope:
 - **Support values** — what a bootstrap resamples and what it does not test, why high
   support on a recombining alignment is not reassuring, and the distinction between
   support for a split and confidence in the whole topology.
+
+### Foundations of Microbial Population Genomics
+
+The partition material (pangenome, core, accessory, thresholds, mobile element classes)
+now sits in this section as `pangenome-core-accessory.md` at order 3, since it describes
+genome biology rather than measurement. Lecture orders shifted accordingly:
+
+| Order | Page | Change |
+|-------|------|--------|
+| 1 | Why Evolution Matters | unchanged |
+| 2 | Mutation, Recombination, and Horizontal Gene Transfer | unchanged |
+| 3 | Pangenome, Core, and Accessory | **new** |
+| 4 | Genetic Diversity and Population Structure | was 3; its own pangenome section removed as duplicative |
+| 5 | Species Delineation and Bringing It Together | was 4 |
+
+The relatedness section retains only the measurement consequences, as
+`what-the-core-costs.md`: shrinkage altering a pairwise distance, the two senses of "core
+genome", and why bacterial and fungal analyses compare a partition rather than the whole
+genome.
 
 ### Interpreting Phylogenomic Evidence
 

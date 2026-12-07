@@ -3,126 +3,139 @@ layout: lecture
 section: genomic-relatedness
 order: 4
 title: Methods for Measuring Relatedness
-description: Core-genome SNV, core-gene alignment, cgMLST, gene presence/absence, and sketch distances, with the unit each one counts and the way each one fails.
+description: Core-genome SNV, core-gene alignment, cgMLST, gene presence and absence, and sketch distances, with the unit each counts and the conditions under which each fails.
 duration: 35 min
 objectives:
-  - Describe the unit of comparison for each of the main relatedness methods.
-  - Separate reference-based versus reference-free from character-based versus distance-based.
-  - Explain why allele identifiers are nominal rather than ordinal, and why that compression is also a benefit.
-  - Explain why gene presence/absence should be analyzed as content rather than folded into a distance.
+  - State the unit of comparison for each of the principal relatedness methods.
+  - Distinguish reference dependence from distance reduction as independent properties of a method.
+  - Explain why allele identifiers are nominal rather than ordinal, and why that compression confers robustness to recombination.
+  - Explain why gene presence and absence should be analysed as content rather than reduced to a distance.
 ---
 
-Each method below is described the same way: the unit it counts, what it captures, what it misses, and how it fails. How these outputs behave once they become trees is covered in [Phylogenetic Methods and Tree Building](../../phylogenetic-methods/).
+Each method below is described in the same terms: the unit it counts, what it captures, what it omits, and the conditions under which it fails. The behaviour of these outputs once they are used to infer trees is addressed in [Phylogenetic Methods and Tree Building](../../phylogenetic-methods/).
 
 ## Core-genome SNV
 
-**Unit:** nucleotide site.
+**Unit:** nucleotide position.
 
-**Captures:** vertical substitution at the highest resolution available. This is the method for transmission and outbreak questions.
+**Captures:** vertically accumulated substitution at the highest available resolution. This is the method used for transmission and outbreak questions.
 
-Core-SNV analysis is typically reference-mapped, so the "core" is really the jointly callable fraction of the reference. Reference choice and coverage both define it.
+Core-SNV analysis is generally reference-mapped, so the core is the jointly callable fraction of the reference, determined by reference selection and coverage [1].
 
-**Recombinant tracts inflate the count.** A single recombination event can replace a segment with a divergent version carrying dozens of differences, and a naive SNV count treats those as dozens of independent events. Pipelines therefore detect and mask recombinant regions — with Gubbins or ClonalFrameML — before counting differences. The word "mask" is deliberate: these tools remove regions of elevated SNV density from the alignment, they do not remove recombination from the organism, and they cannot detect recombination between near-identical sequences.
+**Recombinant tracts inflate the count.** A single recombination event may replace a segment with a divergent homologue carrying many differences, which an uncorrected count records as many independent events [2]. Pipelines therefore detect and mask recombinant regions using Gubbins [2] or ClonalFrameML [3] before counting differences. These methods identify regions of elevated SNV density and exclude them from the alignment; they do not remove the effects of recombination from the organism, and they have limited power where donor and recipient sequences are similar.
 
-> Masking changes both the distances and the tree built from them. The effect on topology, and how to compare a masked tree with an unmasked one, are covered in [Recombination and Tree Inference](../../phylogenetic-methods/recombination-and-trees/).
+> Masking alters both the distances and any tree inferred from them. The effect on topology is addressed in [Recombination and Tree Inference](../../phylogenetic-methods/recombination-and-trees/).
 {: .note}
 
-**Misses:** accessory content, and anything absent from the reference.
+**Omits:** accessory content, and any sequence absent from the reference.
 
 ## Core gene
 
-**Unit:** nucleotide site, within genes only.
+**Unit:** nucleotide position within coding sequence.
 
-This behaves like core-genome SNV but excludes intergenic regions, so total resolution is lower and there is no regulatory-region signal.
+This resembles core-genome SNV but excludes intergenic regions, which lowers total resolution and removes regulatory-region signal.
 
-It has one real advantage over reference-mapped core SNV: because each gene is aligned independently, indels and complex variants can legitimately be included. Per-gene alignment, ideally codon-aware, is what makes those columns trustworthy. Concatenating the aligned genes then gives a character matrix.
+It has one advantage over reference-mapped core SNV. Because each gene is aligned independently, insertions, deletions and complex variants can be included: per-gene alignment, preferably codon-aware, produces alignment columns in which such variants can be called with reasonable confidence. The aligned genes are then concatenated to form a character matrix.
 
-It is reference-free, so it works across more divergent genomes than a single reference can support.
+The approach is reference-free and therefore applicable across genomes more divergent than a single reference can accommodate.
 
-## Reference-free and distance-based methods
+## Reference dependence and distance reduction
 
-Two axes are commonly conflated here, and keeping them apart resolves most of the confusion:
+Two properties are commonly conflated. Separating them resolves most of the resulting confusion.
 
-| Axis | Options |
-|------|---------|
-| Coordinate system | Reference-based vs reference-free |
-| What is retained | Character-based (per-site states) vs distance-based (one number per pair) |
+| Property | Alternatives |
+|----------|-------------|
+| Coordinate system | Reference-based or reference-free |
+| Information retained | Per-position states, or one distance per pair |
 
-**Reference-free alignment** — parSNP, PanGraph, PGGB — keeps a multi-sample site matrix. Reference-free does not imply low resolution.
+**Reference-free alignment** — Parsnp [4,5], PanGraph [6] — retains a multi-sample matrix of per-position states. Reference independence does not imply reduced resolution.
 
-**Reference-free sketching** — Mash, sourmash — and **ANI** reduce each pair to a single number. Once that reduction happens there is no record of which sites agree or disagree across samples, which rules out every analysis that needs per-site states. What exactly is foreclosed, and why a distance tree is weaker than a character-based one, is covered in [Trees from Distances and Trees from Characters](../../phylogenetic-methods/trees-from-distances/).
+**Sketch methods** such as Mash [7], and **average nucleotide identity**, reduce each pair to a single value. Once that reduction has occurred there is no record of which positions agree or disagree, which precludes any analysis requiring per-position states. The specific consequences are addressed in [Trees from Distances and Trees from Characters](../../phylogenetic-methods/trees-from-distances/).
 
-### A note on ANI
+### Average nucleotide identity
 
-ANI is used for species-level questions, covered in [Genome-Based Species Identification](../../classification-subtyping/species-identification/). One property of it matters for relatedness work.
+ANI is used primarily for species-level assignment, addressed in [Genome-Based Species Identification](../../classification-subtyping/species-identification/). One property is relevant to relatedness work.
 
-ANI is computed only over the **alignable fraction**. Fragments of the query with no homolog in the reference are dropped from the average, not scored as differences. Two genomes can therefore differ by hundreds of kilobases of accessory content and still sit at 99.9% ANI.
+ANI is computed over the alignable fraction only. Query fragments with no homologue in the reference are excluded from the average rather than scored as differences. Two genomes may therefore differ by a substantial quantity of accessory sequence while retaining very high ANI.
 
-> ANI measures sequence divergence in shared regions and says nothing about content. The content signal is in a different number, the **alignment fraction**, which is reported separately and routinely ignored. Report both or neither.
+> ANI measures sequence divergence within shared regions and does not describe gene content. Content is reflected in the alignment fraction, which is reported separately and frequently omitted. Both values should be reported together.
 {: .important}
 
-By contrast, Mash and other Jaccard-based sketch distances *do* respond to gene content, because unshared k-mers enter the denominator. That is arguably a defect rather than a feature: Mash converts Jaccard to an estimated substitution distance under the assumption of equal content, so accessory variation inflates the distance and is then read as divergence.
+Jaccard-based sketch distances behave differently: unshared k-mers enter the denominator, so gene content does affect the distance. Mash converts the Jaccard index to an estimated mutation rate under an evolutionary model that assumes comparable content [7], so accessory variation inflates the estimate and may be interpreted as divergence.
 
-## Gene presence / absence
+## Gene presence and absence
 
-**Unit:** locus, usually binary.
+**Unit:** locus, generally scored as binary.
 
-This is **not a measure of evolution**. There is no time dimension and no substitution process.
-
-Failure modes:
+This is not a measure of evolutionary divergence. There is no time dimension and no substitution process.
 
 | Failure mode | Effect |
 |--------------|--------|
-| **Paralogy** | Gene families collapse or split depending on clustering parameters |
-| **Assembly completeness** | A locus missed because of a coverage gap or contig break scores identically to a true deletion |
-| **Annotation dependence** | Results shift with the gene caller and the clustering identity threshold |
-| **Non-independence** | A single plasmid acquisition produces tens to hundreds of correlated differences |
-| **Repeated gain and loss** | The same element appears in unrelated lineages |
+| **Paralogy** | Gene families merge or split according to clustering parameters |
+| **Assembly completeness** | A locus missed through a coverage gap or contig break is scored identically to a deletion |
+| **Annotation dependence** | Results shift with the gene caller and the clustering identity threshold [8] |
+| **Non-independence** | A single acquisition event introduces many correlated locus differences |
+| **Recurrent gain and loss** | The same element is present in lineages not sharing recent ancestry |
 
-The non-independence problem is the one most often overlooked. Counting loci rather than events systematically overstates divergence: one horizontal event can add 80 "differences," and a distance built from those 80 treats them as 80 pieces of evidence.
+Non-independence is the most consequential and the most often overlooked. Counting loci rather than events overstates divergence: a single plasmid acquisition may contribute on the order of a hundred locus differences, which a distance treats as a hundred independent observations.
 
-Analyze presence/absence as a matrix in its own right. Do not fold it into a distance and read the result as a tree — a dendrogram built from gene content is a clustering of content, not a phylogeny, for reasons set out in the tree-building section.
+Presence and absence should be analysed as a matrix in its own right rather than reduced to a distance and interpreted as a phylogeny; a dendrogram derived from gene content describes the distribution of that content rather than ancestry.
 
-## Allele differences (MLST and cgMLST)
+## Allele differences: MLST and cgMLST
 
 **Unit:** locus, carrying a categorical allele identifier.
 
-An allele is a distinct sequence variant of a locus. A single nucleotide difference anywhere in the locus defines a new allele.
+An allele is a distinct sequence variant of a locus, so a single nucleotide difference anywhere within the locus defines a new allele [9].
 
-> Allele identifiers are **nominal, not ordinal**. Identifier 7 and identifier 412 carry no information about how far apart they are; the numbering reflects discovery order, not divergence.
+> Allele identifiers are nominal rather than ordinal. Identifiers 7 and 412 convey no information about the divergence between them; numbering reflects order of discovery.
 {: .important}
 
-### Compression is both the cost and the benefit
+### Compression is both the limitation and the advantage
 
-- **Cost:** one SNV and fifty SNVs both score as one allele difference. The measure is non-linear in true divergence and saturates.
-- **Benefit:** one recombination event that replaces a whole locus also scores as one difference. This is precisely what makes allele counting robust to recombination, and it is why surveillance schemes tolerate the loss of resolution.
+- **Limitation:** one difference and fifty differences within a locus are both recorded as a single allele difference. The measure is non-linear in divergence and saturates.
+- **Advantage:** a recombination event replacing an entire locus is likewise recorded as one difference, which is the basis of the method's relative robustness to recombination.
 
 ### Practical considerations
 
-- **Missing data drives results.** Decide explicitly whether uncalled loci are dropped pairwise or scored as differences, and report callable locus counts.
-- Spurious novel alleles from assembly consensus errors are a substrate problem, covered in [the previous lecture](../reads-assemblies-references/).
-- The principal advantage is operational: a fixed, predefined scheme gives stable nomenclature comparable across laboratories and over years. This is why surveillance networks use it.
-- The scheme requires substantial upfront work to define and curate, and **resolution is capped by the scheme, not by the data**.
+- **Missing data affects every value.** Whether uncalled loci are excluded pairwise or scored as differences should be stated, together with callable locus counts.
+- Novel alleles arising from assembly consensus errors originate in the substrate, as described in [the previous lecture](../reads-assemblies-references/).
+- The principal advantage is operational. A predefined scheme provides nomenclature that is stable across laboratories and over time, which is why surveillance networks adopt it; sharing schemes and allele definitions between laboratories is itself a standardisation problem requiring dedicated infrastructure [10].
+- A scheme requires substantial effort to define and curate, is considered stable only once sufficient diversity has been analysed [9], and caps resolution at the loci it contains.
 
-If you need a measure that behaves like evolution, go back to the underlying allele sequences rather than the identifiers.
+Where a measure that scales with divergence is required, the underlying allele sequences rather than the identifiers provide it.
 
-## Side by side
+## Comparison
 
 | | Core SNV | Core gene | cgMLST | Presence/absence | Sketch / ANI |
 |---|---|---|---|---|---|
-| Unit | Site | Site (coding) | Locus allele | Locus | Whole genome |
-| Reference needed | Usually | No | No (needs a scheme) | No | No |
-| Character matrix | Yes | Yes | Allele profile | Binary matrix | No, distance only |
+| Unit | Position | Position (coding) | Locus allele | Locus | Whole genome |
+| Reference required | Generally | No | No; requires a scheme | No | No |
+| Per-position states retained | Yes | Yes | Allele profile | Binary matrix | No |
 | Resolution | Highest | High | High, saturating | Low | Low |
-| Robust to recombination | No, mask it | Partly | Yes, by compression | No | No |
-| Cross-laboratory comparability | Poor | Moderate | Excellent | Poor | Moderate |
-| Supports dating | Yes | Yes | No | No | No |
+| Robust to recombination | No; masking required | Partly | By compression | No | No |
+| Cross-laboratory comparability | Low | Moderate | High | Low | Moderate |
+| Supports molecular dating | Yes | Yes | No | No | No |
 
 ## Summary
 
-- Each method counts a different unit, and the units do not convert.
-- Recombinant tracts inflate SNV counts and are masked before counting, not removed from the organism.
-- Reference-free is not the same as distance-based; only the latter costs you the character matrix.
-- ANI measures divergence in shared regions and says nothing about content unless alignment fraction is reported too.
-- Allele identifiers are categorical labels; their compression dampens recombination and destroys linearity at the same time.
-- Gene presence/absence is content, not evolution, and should be analyzed as content.
+- Each method counts a different unit, and the units do not convert between one another.
+- Recombinant tracts inflate SNV counts and are masked before counting; masking does not remove recombination from the organism.
+- Reference independence and distance reduction are separate properties; only the second removes per-position information.
+- ANI measures divergence within shared regions and describes content only when alignment fraction is reported alongside it.
+- Allele identifiers are categorical; their compression confers robustness to recombination and removes linearity.
+- Gene presence and absence describes content rather than divergence and should be analysed as such.
+
+<details class="hint" markdown="1">
+<summary>References for this section</summary>
+
+1. Bush SJ, Foster D, Eyre DW, *et al.* (2020). Genomic diversity affects the accuracy of bacterial single-nucleotide polymorphism-calling pipelines. *GigaScience* 9:giaa007. [doi:10.1093/gigascience/giaa007](https://doi.org/10.1093/gigascience/giaa007)
+2. Croucher NJ, Page AJ, Connor TR, *et al.* (2015). Rapid phylogenetic analysis of large samples of recombinant bacterial whole genome sequences using Gubbins. *Nucleic Acids Research* 43:e15. [doi:10.1093/nar/gku1196](https://doi.org/10.1093/nar/gku1196)
+3. Didelot X, Wilson DJ (2015). ClonalFrameML: efficient inference of recombination in whole bacterial genomes. *PLoS Computational Biology* 11:e1004041. [doi:10.1371/journal.pcbi.1004041](https://doi.org/10.1371/journal.pcbi.1004041)
+4. Treangen TJ, Ondov BD, Koren S, Phillippy AM (2014). The Harvest suite for rapid core-genome alignment and visualization of thousands of intraspecific microbial genomes. *Genome Biology* 15:524. [doi:10.1186/s13059-014-0524-x](https://doi.org/10.1186/s13059-014-0524-x)
+5. Kille B, Nute MG, Huang V, *et al.* (2024). Parsnp 2.0: scalable core-genome alignment for massive microbial datasets. *Bioinformatics* 40:btae311. [doi:10.1093/bioinformatics/btae311](https://doi.org/10.1093/bioinformatics/btae311)
+6. Noll N, Molari M, Shaw LP, Neher RA (2023). PanGraph: scalable bacterial pan-genome graph construction. *Microbial Genomics* 9:mgen001034. [doi:10.1099/mgen.0.001034](https://doi.org/10.1099/mgen.0.001034)
+7. Ondov BD, Treangen TJ, Melsted P, *et al.* (2016). Mash: fast genome and metagenome distance estimation using MinHash. *Genome Biology* 17:132. [doi:10.1186/s13059-016-0997-x](https://doi.org/10.1186/s13059-016-0997-x)
+8. Tonkin-Hill G, MacAlasdair N, Ruis C, *et al.* (2020). Producing polished prokaryotic pangenomes with the Panaroo pipeline. *Genome Biology* 21:180. [doi:10.1186/s13059-020-02090-4](https://doi.org/10.1186/s13059-020-02090-4)
+9. Silva M, Machado MP, Silva DN, *et al.* (2018). chewBBACA: A complete suite for gene-by-gene schema creation and strain identification. *Microbial Genomics* 4:e000166. [doi:10.1099/mgen.0.000166](https://doi.org/10.1099/mgen.0.000166)
+10. Mamede R, Vila-Cerqueira P, Silva M, Carriço JA, Ramirez M (2021). Chewie Nomenclature Server (chewie-NS): a deployable nomenclature server for easy sharing of core and whole genome MLST schemas. *Nucleic Acids Research* 49:D660–D666. [doi:10.1093/nar/gkaa889](https://doi.org/10.1093/nar/gkaa889)
+</details>
