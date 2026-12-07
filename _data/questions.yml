@@ -116,3 +116,45 @@ flu-why-subtype:
   type: open
   question: "Both viruses are influenza A. Why is it more useful to describe them by subtype than by species?"
   sample_answer: "The species \"influenza A\" includes viruses whose genomes are very different: these two share only about 85% identity across the parts that could be compared at all. The subtype, based on the HA and NA surface proteins, tells you far more about the virus: how it interacts with the immune system, which vaccines and antivirals are relevant, and which other viruses it can sensibly be compared with."
+
+# ---- High-Resolution Genomic Relatedness -----------------------------
+
+core-diversity-predict:
+  type: choice
+  question: "You are about to build the core genome for four sets of isolates. Each set contains the one before it, plus more diverse genomes. What do you expect to happen to the size of the core genome?"
+  options:
+    - "It grows, because there is more sequence in the analysis"
+    - "It stays the same, because the original isolates have not changed"
+    - "It shrinks, because fewer positions are shared by every genome"
+  answer: 3
+  explanation: "The core is an intersection: a position only counts if every genome in the set has it. Adding sequence to the analysis cannot add positions to the intersection, and any position the new genomes lack is removed."
+
+core-diversity-shrink:
+  type: open
+  question: "Between which two sets did the core genome drop the most, and what was added at that step?"
+  sample_answer: "The largest drop comes with the step that crosses a major divergence boundary, usually the addition of the other species in tier 4, and often the phylogroup step in tier 3. A genome that shares less sequence with the rest of the set removes more from the intersection, so the size of the drop tracks how divergent the added genomes are rather than how many were added."
+
+core-diversity-pair:
+  type: choice
+  question: "The same two isolates are in all four sets, and neither assembly changed. Their SNP distance still differs between sets. Why?"
+  options:
+    - "The isolates became more closely related as the analysis grew"
+    - "They are being compared over a smaller core, so some of the positions where they differed were dropped"
+    - "Parsnp calls variants less accurately in larger sets"
+  answer: 2
+  explanation: "Nothing about the pair changed. The set of positions at which they are compared changed. Positions not shared by every genome in the set are removed from the core, including positions where this pair happened to differ, so the count falls. The pair did not get closer; the measurement got smaller."
+
+core-diversity-two-cores:
+  type: open
+  question: "You now have a core measured in base pairs and a core measured in genes, for the same isolates. Why can these two numbers not be compared, and what would you need to state in a methods section to make your result interpretable?"
+  sample_answer: "One is a length of alignable nucleotide sequence, including intergenic regions, and depends on alignment and coverage. The other is a count of loci shared across annotations, excludes intergenic sequence, and depends on the gene caller and the clustering identity threshold. They describe different objects. A methods section needs to say which definition was used, the tool and version, the core threshold, the resulting core size, and which isolates were in the analysis, because the distances reported depend on all of these."
+
+core-diversity-threshold:
+  type: choice
+  question: "A published study reports that isolates within 10 SNPs are epidemiologically linked. You apply that cutoff to your own analysis, which includes a set of diverse background isolates the study did not have. What is the risk?"
+  options:
+    - "None, a SNP is a SNP"
+    - "Your core is smaller, so distances are systematically lower and unrelated isolates may fall under the cutoff"
+    - "Your core is larger, so distances are systematically higher and real links will be missed"
+  answer: 2
+  explanation: "Added background diversity shrinks the core, so fewer positions contribute to each pairwise count and every distance is computed over less sequence. The threshold was calibrated against a larger denominator, so applying it unchanged makes isolates look closer than the original calibration intended."

@@ -71,6 +71,7 @@ defaults:
 exclude:
   - README.md
   - AUTHORING.md
+  - ACTIVITY-IDEAS.md
   - Gemfile
   - Gemfile.lock
   - vendor
