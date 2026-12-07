@@ -17,6 +17,8 @@ Every activity here is built on the same principle: **make a distance move witho
 changing any biology.** That is the hardest thing to convey in a lecture and the
 easiest thing to demonstrate at a terminal.
 
+
+
 ---
 
 ## Summary
