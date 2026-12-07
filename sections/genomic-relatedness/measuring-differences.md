@@ -13,17 +13,19 @@ objectives:
   - Define the nucleotide-level and gene-level units of difference and explain why they are not interconvertible.
 ---
 
-Every method in this section ends at the same place: a number expressing how dissimilar two isolates are. What that number means depends on three decisions made before it is produced.
+In this lecture, we will explore multiple ways to measure the genetic relatedness of two or more microbial samples. In each case, we will be exploring methods to calculate a genetic **distance** which can be used to differentiate closely and disperately related organisms. While there are many distance-based methods that can be employed, their usage is often highly dependent on the question we are trying to answer.
 
-1. **How the difference is computed** — what is placed in the numerator and, more importantly, what is placed in the denominator.
-2. **Whether samples are compared pairwise or collectively** — which determines whether two numbers from the same analysis can be compared with one another.
-3. **Which genomic unit is counted** — nucleotides, genes, or alleles.
+Critical questions that we must ask:
 
-Each is treated in turn below. None of them is a detail of implementation; each changes the number.
+1. **How is the distance computed?**
+2. **What is the genomic unit being compared?**
+3. **Are samples compared pairwise or collectively?**
 
-## Computing a difference
+The importance of these questions and how we can answer them will be covered in more detail throughout this section.
 
-Every measure of dissimilarity has the same shape: a count of what differs, divided by a count of what was compared. Measures differ mainly in the second quantity, and that is usually what makes two reported values incomparable.
+## Common Distance Metrics
+
+As we will see below, genetic distance methods generally follow the same formula - what is different divided by what was compared. Even more, we will see that the distinction between many of these measures of relatedness is simply what is being compared. The example below represent some of the most common measures of genomic relatendess that may be used directly or may be used as input for more complicated models, as we will explore in the phylogenetic tree building sections.
 
 ### Hamming distance
 
@@ -57,16 +59,6 @@ The asymmetry is the point. Because the denominator is one sample rather than th
 - Detecting a plasmid or a gene cluster within a complete genome
 - Comparing a fragmented draft assembly against a closed genome, where the draft is incomplete through sequencing rather than through biology
 
-### Identity over shared regions
-
-Average nucleotide identity takes a third approach: the query is fragmented, fragments are mapped to the reference, and identity is averaged over those that map [3]. Fragments with no homologue are excluded from the average rather than counted as differences.
-
-The denominator is therefore the **alignable fraction**, not the genome. Two isolates can differ by a substantial quantity of accessory sequence and retain very high ANI, because that sequence never entered the calculation. This is why the alignment fraction must be reported alongside the identity value; it is addressed again in [Methods for Measuring Relatedness](../methods-for-relatedness/).
-
-### Derived measures
-
-Some values in common use are transformations of the above rather than independent measures. The Mash distance converts a Jaccard index estimated from k-mer sketches into an estimated rate of sequence mutation, under an evolutionary model [4]. That conversion assumes the two genomes have comparable content, so differences in gene content inflate the estimate and are then read as sequence divergence.
-
 ### Summary of measures
 
 | Measure | Input | Denominator | Symmetric | Typical use |
@@ -74,25 +66,23 @@ Some values in common use are transformations of the above rather than independe
 | Hamming distance | Aligned sequences or equal-length profiles | Positions compared | Yes | Core-SNV distance, allele and gene profiles |
 | Jaccard distance | Feature sets | The union | Yes | Sketch comparison, gene content |
 | Containment | Feature sets | One set | **No** | Detecting a smaller sample within a larger one |
-| ANI | Genome fragments | Alignable fraction | Approximately | Species-level assignment |
-| Mash distance | k-mer sketches | The union, then transformed | Yes | Rapid screening of large collections |
 
 > Two dissimilarity values computed with different denominators are not comparable, even when both are expressed on a scale from zero to one.
 {: .important}
 
-## Pairwise or collective comparison
+## Pairwise vs collective comparison
 
-The second decision concerns how a set of more than two samples is handled, and it is the decision most often left implicit.
+When comparing two isolates, we are often only concerned with identifying what is different between the pair being examined. However, as we introduce more samples, we must consider if the distance method used is being applied uniformly across all comparisons. This ultimately comes down to understanding how the "what was compared" portion of the distance calculation was defined.
 
 ![Three isolates compared pairwise over three different denominators, and collectively over one common core]({{ '/assets/images/pairwise-vs-collective.svg' | relative_url }})
 
-In a **pairwise** comparison, each pair is evaluated independently, over whatever sequence or features that particular pair happens to share. This is how sketch distances, ANI and pairwise alignment operate. Each value is internally valid, and each has its own denominator.
+In a **pairwise** comparison, each pair is evaluated independently. There is no gaurentee that what is being compared between any two samples will remain the same.
 
-In a **collective** comparison, one common frame is established across all samples first — a multiple alignment, a shared core, or a fixed locus scheme [5] — and every pair is then evaluated over that same frame. The common frame is necessarily smaller than any pairwise overlap, because it is the intersection of all of them.
+In a **collective** comparison, the content being compared is standardized for each sample. This means that all comparisons performed for sample A and B were also performed for sample A and sample C.
 
 ### Consequence: whether values can be compared with one another
 
-Under pairwise comparison, the statement that isolates 1 and 2 differ by 40 and isolates 1 and 3 differ by 60 does not establish that the second pair is more divergent, because the two figures were computed over different amounts of sequence. Under collective comparison it does, because the denominator is shared.
+Under pairwise comparison, the statement that isolates 1 and 2 differ by 40 and isolates 1 and 3 differ by 60 does not necessarily establish that the second pair is more divergent, because the two figures were computed over different amounts of sequence. Under collective comparison it does, because the denominator is shared.
 
 This is the cost of the collective approach reappearing as its benefit. Restricting every pair to the common frame discards sequence that individual pairs share, which is why the common core shrinks as diversity is added — the subject of [Why We Focus on the Core Genome](../why-the-core-genome/). What is bought is commensurability.
 
