@@ -26,28 +26,23 @@ The importance of these questions and how we can answer them will be covered in 
 
 As we will see below, genetic distance methods generally follow the same formula:
 
-**what is different divided by what was compared**
-
-![A distance is what is different divided by what was compared, with the denominator named for each measure: positions compared for Hamming, the union of features for Jaccard]({{ '/assets/images/distance-formula.svg' | relative_url }})
-
-> Every measure in this section shares this shape. What changes between them is the denominator — what was compared — and that is what decides whether two distances can be read against one another.
-{: .important}
+![Basic Distance Formula]({{ '/assets/images/distance-formula.svg' | relative_url }})
 
 Even more, we will see that the distinction between many of these measures of relatedness is simply what is being compared. The examples below represent some of the most common measures of genomic relatedness that may be used directly or may be used as input for more complicated models, as we will explore in the phylogenetic tree building sections.
 
 ### Hamming distance
 
-The Hamming distance is the number of positions at which two sequences of equal length differ.
+The Hamming distance is the number of positions at which two _sequences_ of equal length differ.
 
-![Two twelve-position sequences aligned one above the other, with three differing positions marked, over a denominator of twelve positions compared]({{ '/assets/images/hamming-distance.svg' | relative_url }})
+![Hamming distance]({{ '/assets/images/hamming-distance.svg' | relative_url }})
 
-This is the measure underlying most of the methods we will cover. For example, a core-SNV distance is a Hamming distance over an alignment, an allele profile comparison is a Hamming distance over loci [1], and a gene presence and absence comparison is a Hamming distance over a binary vector. What changes between them is the unit occupying each column, not the arithmetic.
+This is the measure underlying most of the methods we will cover. For example, a core-SNV distance is a Hamming distance over an alignment, an allele profile comparison is a Hamming distance over loci [1], and a gene presence-absence comparison is a Hamming distance over a binary vector. What changes between them is the unit occupying each position, not the arithmetic.
 
 ### Jaccard distance
 
 Where no alignment exists, samples can be represented as **sets** of features — k-mers, genes, loci — and compared by set operations. The **Jaccard index** is the size of the intersection of features divided by the size of the union of features. The **Jaccard distance** is one minus the Jaccard index.
 
-![Two overlapping sets of genomic features, eight in one isolate and twelve in the other with six shared, giving a Jaccard index of 0.43 over a union of fourteen]({{ '/assets/images/jaccard-distance.svg' | relative_url }})
+![Jaccard index and distance]({{ '/assets/images/jaccard-distance.svg' | relative_url }})
 
 This method is often more efficient than the Hamming distance and is therefore preferred when speed is more important than accuracy.
 
@@ -87,9 +82,9 @@ Because gene-level differences arise predominantly through horizontal processes,
 
 ### The same pair under different units
 
-![One pair of isolates counted four ways, giving nine, five, three and one difference]({{ '/assets/images/genomic-units.svg' | relative_url }})
+<!-- This figure should move up to the top of the genomic unit section and should not quantify the difference but instead just show the different units -->
 
-The figure shows one isolate pair scored under four unit choices, giving four different figures. None is incorrect. They answer different questions, and they cannot be converted into one another: nine nucleotide differences do not imply three allele differences in any general way, because the relationship depends on how the changes are distributed across loci.
+![One pair of isolates counted four ways, giving nine, five, three and one difference]({{ '/assets/images/genomic-units.svg' | relative_url }})
 
 ## How the basis for comparison is defined
 
@@ -104,13 +99,11 @@ With a **group-defined** basis, the content being compared is standardized for e
 > Note that the comparison itself is pairwise either way. Counting SNVs between two isolates in a core genome alignment is a pairwise comparison, and so is a Jaccard distance between two k-mer sketches. What differs is whether the basis was settled for that pair alone or for the whole group in advance.
 {: .note}
 
-A scheme fixes the basis earlier still. In a gene-by-gene scheme the loci are defined before any sample is sequenced [1], so the basis is group-defined not by the run but by the scheme — which is why allele profiles remain comparable between laboratories.
-
 ### Consequence: whether values can be compared with one another
 
-Under a pair-defined basis, the statement that isolates 1 and 2 differ by 40 and isolates 1 and 3 differ by 60 does not necessarily establish that the second pair is more divergent, because the two figures were computed over different amounts of sequence. Under a group-defined basis it does, because the denominator is shared.
+Under a pair-defined basis, the statement that isolates 1 and 2 differ by 40 and isolates 1 and 3 differ by 60 does not necessarily establish that the second pair is more divergent, because the two figures were computed over different amounts of sequence. Under a group-defined basis it does, because the denominator is shared. 
 
-This is the cost of a group-defined basis reappearing as its benefit. Restricting every pair to the common basis discards sequence that individual pairs share, which is why the common core shrinks as diversity is added — the subject of [Why We Focus on the Core Genome](../why-the-core-genome/). What is bought is a shared scale.
+<!-- Add a note, section, or just a simple statment here noting that group-defined may limit what is compared if it is not in all samples  -->
 
 ### Consequence: which methods can be applied
 
@@ -129,17 +122,9 @@ A group-defined basis also produces something a pair-defined basis cannot: a sta
 
 The analyses in the lower half evaluate a hypothesis against the observed pattern at individual positions. A distance has already summarized that pattern away, and the summary cannot be reversed: a matrix can always be reduced to distances, but distances cannot be expanded back into a matrix.
 
-Two qualifications matter. A group-defined basis is **necessary but not sufficient** for these methods, since its output can still be reduced to a distance matrix, and frequently is. And a pair-defined basis is not inferior, merely differently scoped — set-based methods require no reference, no annotation and no alignment, which makes them the appropriate tool for organizing and searching large collections. They are not an appropriate basis for a claim about transmission, which is a claim about process.
+<!-- Include a statement about how we will see examples in future sections about how group-basis is sometimes not possible, for example with pangenome-based SNV differences -->
 
 The consequences for tree inference specifically are developed in [Trees from Distances and Trees from Characters](../../phylogenetic-methods/trees-from-distances/).
-
-## Two constraints carried forward
-
-The following are established in [Mutation, Recombination, and Horizontal Gene Transfer](../../population-genomics/mutation-recombination/) and assumed throughout this section.
-
-**Horizontal transfer violates the assumptions of these methods.** Recombination and gene transfer introduce multiple differences in a single event, so a count treating them as independent is inflated [2]. Methods that model evolution assume variation accumulated vertically.
-
-**A distance is not an interval.** Converting differences to elapsed time requires a substitution rate, and rates vary among organisms, lineages and loci. Tree-based dating is addressed in [Phylogenetic Methods and Tree Building](../../phylogenetic-methods/).
 
 ## Summary
 
