@@ -24,7 +24,7 @@ Repeats, prophage, mobile elements and recombinant tracts are all candidates for
 
 ### Missing data
 
-Whether uncalled positions or loci are excluded pairwise or scored as differences affects every value in a distance matrix. Pairwise exclusion means different pairs are compared over different denominators, which is defensible but requires statement.
+Whether uncalled positions or loci are excluded pairwise or scored as differences affects every value in a distance matrix. Pairwise exclusion means different pairs are compared over different denominators, which is defensible but requires statement. The distinction between an absent feature and an uncalled one is covered in [How We Measure Differences](../measuring-differences/).
 
 ### Recurrent gain and loss
 
