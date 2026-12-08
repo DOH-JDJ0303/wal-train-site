@@ -90,38 +90,15 @@ When comparing two isolates, we are often only concerned with identifying what i
 
 With an **unstandardized** basis, each pair is evaluated independently. There is no guarantee that what is being compared between any two samples will remain the same but the content being compared is often maximized.
 
-With a **standardized** basis, the content being compared is fixed in advance and applied to every sample alike. This means that all comparisons performed for sample A and B were also performed for sample A and sample C. A core genome alignment is the common example: the core is established across every sample in the run before any pair is counted [3].
+With a **standardized** basis, the content being compared is fixed in advance and applied to every sample uniformly. This means that all comparisons performed for sample A and B were also performed for sample A and sample C. A core genome alignment is the common example: the core is established across every sample in the run before any pair is counted [3].
 
 > Note that the comparison itself is pairwise either way. Counting SNVs between two isolates in a core genome alignment is a pairwise comparison, and so is a Jaccard distance between two k-mer sketches. What differs is whether the basis was settled for that pair alone or standardized across every sample in advance.
 {: .note}
 
-### Consequence: whether values can be compared with one another
+Each method comes with its own considerations:
 
-Under an unstandardized basis, the statement that isolates 1 and 2 differ by 40 and isolates 1 and 3 differ by 60 does not necessarily establish that the second pair is more divergent, because the two figures were computed over different amounts of sequence. Under a standardized basis it does, because the denominator is shared.
-
-> A standardized basis only covers content present in every sample. Anything missing from one sample is dropped for all of them, so the comparison is limited to what every sample shares. The more samples included, and the more divergent they are, the less that is — which is the subject of [Why We Focus on the Core Genome](../why-the-core-genome/).
-{: .note}
-
-### Consequence: which methods can be applied
-
-A standardized basis also produces something an unstandardized basis cannot: a state for every sample at every position. That matrix is the input required by any method that models how differences arose.
-
-| Analysis | Needs a per-position matrix |
-| --- | --- |
-| Ranking samples by similarity | No |
-| Clustering or dereplicating a collection | No |
-| Tree by agglomeration, such as neighbor-joining [4] | No |
-| Explicit substitution model | **Yes** |
-| Maximum-likelihood or Bayesian inference | **Yes** |
-| Ancestral state reconstruction | **Yes** |
-| Molecular dating | **Yes** |
-| Bootstrap and related support measures | **Yes** |
-
-The analyses in the lower half evaluate a hypothesis against the observed pattern at individual positions. A distance has already summarized that pattern away, and the summary cannot be reversed: a matrix can always be reduced to distances, but distances cannot be expanded back into a matrix.
-
-A standardized basis is also not always available. Where samples differ enough in content that little is shared by all of them, or where the signal of interest sits in sequence that only some samples carry, there may be no common basis worth comparing over. Pangenome-based SNV analyses are the usual example: variants are called in regions that only a subset of samples carry, so each pair is effectively compared over different material. We will meet these cases again in [Why We Focus on the Core Genome](../why-the-core-genome/) and [Methods for Measuring Relatedness](../methods-for-relatedness/).
-
-The consequences for tree inference specifically are developed in [Trees from Distances and Trees from Characters](../../phylogenetic-methods/trees-from-distances/).
+Unstandardized: maximum material per pair, no commensurability across pairs
+Standardized: less material per pair, in a form that supports cross-sample inference
 
 ## Summary
 
