@@ -12,7 +12,7 @@ objectives:
   - State which downstream analyses require a per-position matrix.
 ---
 
-In this lecture, we will explore multiple ways to measure the genetic relatedness of two or more microbial samples. In each case, we will be exploring methods to calculate a genetic **distance** which can be used to differentiate closely and disparately related organisms. While there are many distance-based methods that can be employed, their usage is often highly dependent on the question we are trying to answer.
+In this lecture, we will explore multiple ways to measure the genetic relatedness of two or more microbial samples. In each case, we will be calculating a genetic **distance** using some feature of the microbial genome (e.g., nucleotides, genes, alleles). While the underlying model is largely the same across these methods, there are important differences in how each one is implemented, and these differences will often determine how the results can be used and interpreted.
 
 Critical questions that we must ask:
 
@@ -24,23 +24,23 @@ The importance of these questions and how we can answer them will be covered in 
 
 ## Common Distance Metrics
 
-As we will see below, genetic distance methods generally follow the same formula:
+As we will see, genetic distance methods generally follow the same formula:
 
 ![Basic Distance Formula]({{ '/assets/images/distance-formula.svg' | relative_url }})
 
-Even more, we will see that the distinction between many of these measures of relatedness is simply what is being compared. The examples below represent some of the most common measures of genomic relatedness that may be used directly or may be used as input for more complicated models, as we will explore in the phylogenetic tree building sections.
+Even more, we will see that the distinction between many of these measures of relatedness is simply what is being compared. The examples below represent some of the most common measures of genomic relatedness that may be used directly or may be used as input for more complicated models - as we will explore in the phylogenetic tree building sections.
 
 ### Hamming distance
 
-The Hamming distance is the number of positions at which two _sequences_ of equal length differ.
+The Hamming distance is the number of positions at which two equal-length series of values differ (e.g., two aligned sequences).
 
 ![Hamming distance]({{ '/assets/images/hamming-distance.svg' | relative_url }})
 
-This is the measure underlying most of the methods we will cover. For example, a core-SNV distance is a Hamming distance over an alignment, an allele profile comparison is a Hamming distance over loci [1], and a gene presence-absence comparison is a Hamming distance over a binary vector. What changes between them is the unit occupying each position, not the arithmetic.
+This is the measure underlying most of the methods we will cover. For example, a core-SNV distance is a Hamming distance over a core alignment, an MLST allele profile comparison is a Hamming distance over loci [1], and a gene presence-absence comparison is a Hamming distance over a binary vector. What changes between them is the unit occupying each position, not the arithmetic.
 
 ### Jaccard distance
 
-Where no alignment exists, samples can be represented as **sets** of features — k-mers, genes, loci — and compared by set operations. The **Jaccard index** is the size of the intersection of features divided by the size of the union of features. The **Jaccard distance** is one minus the Jaccard index.
+Where no alignment exists, samples can be represented as **sets** of features - k-mers, genes, loci - and compared by set operations. The **Jaccard index** is the size of the intersection of features divided by the size of the union of features. The **Jaccard distance** is one minus the Jaccard index.
 
 ![Jaccard index and distance]({{ '/assets/images/jaccard-distance.svg' | relative_url }})
 
@@ -62,12 +62,10 @@ The distance metrics we just learned can be applied using multiple genomic units
 
 ![The same pair of isolates seen at three genomic units: individual positions at the nucleotide level, whole loci at the allele level, and only the missing gene at the gene-content level]({{ '/assets/images/genomic-units.svg' | relative_url }})
 
-The three units below describe the same two isolates. A change that registers at one level may not register at another, so the unit decides what counts as a difference before any arithmetic is done.
-
 ### Nucleotide-level units
 
-- A **single-nucleotide variant (SNV)** is any single-nucleotide difference observed between sequences. This term is often used interchangeably with **single-nucleotide polymorphism (SNP)** in microbial genomics, whereas human genetics requires a SNV to be present in at least 1% of a population before it is called a SNP.
-- **Indels** are insertions or deletions relative to a comparator (e.g., reference genome or per sample).
+- A **single-nucleotide variant (SNV)** is any single-nucleotide difference observed between sequences. This term is often used interchangeably with **single-nucleotide polymorphism (SNP)** in microbial genomics, whereas human genomics requires a SNV to be present in at least 1% of a population before it is called a SNP.
+- **Indels** are insertions or deletions relative to a comparator (e.g., reference genome or between samples).
 - **Complex variants** are clustered substitutions and indels more parsimoniously explained as one event than as several independent ones. In bacteria a dense local cluster is more often the footprint of recombination or of alignment error than of coincident point mutation [2].
 
 ### Allele-level units
@@ -90,7 +88,7 @@ When comparing two isolates, we are often only concerned with identifying what i
 
 ![Three isolates compared over a pair-defined basis and over a group-defined basis]({{ '/assets/images/pair-vs-group-defined.svg' | relative_url }})
 
-With a **pair-defined** basis, each pair is evaluated independently. There is no guarantee that what is being compared between any two samples will remain the same.
+With a **pair-defined** basis, each pair is evaluated independently. There is no guarantee that what is being compared between any two samples will remain the same but the content being compared is often maximized.
 
 With a **group-defined** basis, the content being compared is standardized for each sample. This means that all comparisons performed for sample A and B were also performed for sample A and sample C. A core genome alignment is the common example: the core is established across every sample in the run before any pair is counted [3].
 
