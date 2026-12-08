@@ -90,27 +90,10 @@ When comparing two isolates, we are often only concerned with identifying what i
 
 In an **unstandardized** comparison, each pair is evaluated independently. There is no guarantee that what is being compared between any two samples will remain the same but the content being compared is often maximized.
 
-In a **standardized** comparison, the content being compared is fixed in advance and applied to every sample uniformly. This means that all comparisons performed for sample A and B were also performed for sample A and sample C. A core genome alignment is the common example: the core is established across every sample in the run before any pair is counted [3].
+In a **standardized** comparison, the content being compared is fixed in advance and applied to every sample uniformly. This means that all comparisons performed for sample A and B were also performed for sample A and sample C. A core genome alignment is the common example: the core is established across every sample in the run before any pair is counted [3]. Because the content must be present in every sample, it is often considerably less than any individual pair shares, but the distances that result can be interpreted in reference to each other.
 
 > Note that the comparison itself is pairwise either way. Counting SNVs between two isolates in a core genome alignment is a pairwise comparison, and so is a Jaccard distance between two k-mer sketches. What differs is whether the comparison was defined for that pair alone or standardized across every sample in advance.
 {: .note}
-
-Each approach comes with its own considerations. Neither one is generally better than the other, and the trade-offs often run in opposite directions.
-
-| | Unstandardized | Standardized |
-| --- | --- | --- |
-| Features compared for a given pair | As many as that pair shares | Only those every sample shares |
-| Values comparable between pairs | No, each pair has its own denominator | Yes, the denominator is shared |
-| Effect of adding another sample | None, existing distances are unchanged | All distances change as the shared content shrinks |
-| Positional context | Available within a pair, but not indexed across samples | Indexed consistently across every sample |
-| Supports methods that model evolution | No | Yes |
-| Always available | Yes | No |
-
-Comparing pairs independently does not by itself discard positional context. A pairwise alignment carries every position and all of its context; what it lacks is a common index, since position 1,247 in the A-B comparison is not position 1,247 in the A-C comparison. Merging those frames is not a post-processing step, because pairwise alignments of three or more samples are generally inconsistent with one another, and reconciling them is the same operation as building a standardized comparison in the first place. Sketch-based methods are a separate case: hashing k-mers discards position by construction, so they carry no positional information even within a pair.
-
-Methods that model evolution need a state in every cell. A substitution model assigns probabilities to changes among A, C, G and T, so each sample must hold one of those states at each position. Where a position exists in some samples and not others, the cell holds no state at all, and the model has nothing to score. This is why gene presence and absence is handled with separate gain-and-loss models rather than being folded into the same matrix.
-
-A standardized comparison is also not always available. Where samples share little, or where the signal of interest sits in sequence that only some of them carry, there may be too little common content left to compare over.
 
 ## Summary
 
