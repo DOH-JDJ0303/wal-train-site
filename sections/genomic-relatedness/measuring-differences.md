@@ -3,12 +3,12 @@ layout: lecture
 section: genomic-relatedness
 order: 1
 title: How We Measure Differences
-description: How a genetic distance is calculated, which genomic unit is counted, and why the basis for a comparison determines whether two distances share a scale.
+description: How a genetic distance is calculated, which genomic unit is counted, and why standardizing a comparison determines whether two distances share a scale.
 duration: 35 min
 objectives:
   - Explain how Hamming distance and Jaccard distance differ in what they place in the denominator.
   - Define the nucleotide-level, allele-level and gene-level units of difference and explain why they are not interconvertible.
-  - Distinguish an unstandardized basis from a standardized basis, and explain why only the latter gives distances that share a scale.
+  - Distinguish an unstandardized comparison from a standardized comparison, and explain why only the latter gives distances that share a scale.
   - State which downstream analyses require a per-position matrix.
 ---
 
@@ -18,7 +18,7 @@ Critical questions that we must ask:
 
 1. **How is the distance computed?**
 2. **What is the genomic unit being compared?**
-3. **How was the basis for comparison defined?**
+3. **Was the comparison standardized across samples?**
 
 The importance of these questions and how we can answer them will be covered in more detail throughout this section.
 
@@ -82,32 +82,44 @@ Gene-by-gene schemes assign each locus a categorical allele identifier, so that 
 
 Because gene-level differences arise predominantly through horizontal processes, they behave differently from nucleotide differences in any distance calculation.
 
-## How the basis for comparison is defined
+## Standardized and unstandardized comparisons
 
 When comparing two isolates, we are often only concerned with identifying what is different between the pair being examined. However, as we introduce more samples, we must consider if the distance method used is being applied uniformly across all comparisons. This ultimately comes down to understanding how the "compared features" portion of the distance calculation was defined.
 
-![Three isolates compared over an unstandardized basis and over a standardized basis]({{ '/assets/images/unstandardized-vs-standardized.svg' | relative_url }})
+![Three isolates compared as unstandardized comparisons and as a standardized comparison]({{ '/assets/images/unstandardized-vs-standardized.svg' | relative_url }})
 
-With an **unstandardized** basis, each pair is evaluated independently. There is no guarantee that what is being compared between any two samples will remain the same but the content being compared is often maximized.
+In an **unstandardized** comparison, each pair is evaluated independently. There is no guarantee that what is being compared between any two samples will remain the same but the content being compared is often maximized.
 
-With a **standardized** basis, the content being compared is fixed in advance and applied to every sample uniformly. This means that all comparisons performed for sample A and B were also performed for sample A and sample C. A core genome alignment is the common example: the core is established across every sample in the run before any pair is counted [3].
+In a **standardized** comparison, the content being compared is fixed in advance and applied to every sample uniformly. This means that all comparisons performed for sample A and B were also performed for sample A and sample C. A core genome alignment is the common example: the core is established across every sample in the run before any pair is counted [3].
 
-> Note that the comparison itself is pairwise either way. Counting SNVs between two isolates in a core genome alignment is a pairwise comparison, and so is a Jaccard distance between two k-mer sketches. What differs is whether the basis was settled for that pair alone or standardized across every sample in advance.
+> Note that the comparison itself is pairwise either way. Counting SNVs between two isolates in a core genome alignment is a pairwise comparison, and so is a Jaccard distance between two k-mer sketches. What differs is whether the comparison was defined for that pair alone or standardized across every sample in advance.
 {: .note}
 
-Each method comes with its own considerations:
+Each approach comes with its own considerations. Neither one is generally better than the other, and the trade-offs often run in opposite directions.
 
-Unstandardized: maximum material per pair, no commensurability across pairs
-Standardized: less material per pair, in a form that supports cross-sample inference
+| | Unstandardized | Standardized |
+| --- | --- | --- |
+| Features compared for a given pair | As many as that pair shares | Only those every sample shares |
+| Values comparable between pairs | No, each pair has its own denominator | Yes, the denominator is shared |
+| Effect of adding another sample | None, existing distances are unchanged | All distances change as the shared content shrinks |
+| Positional context | Available within a pair, but not indexed across samples | Indexed consistently across every sample |
+| Supports methods that model evolution | No | Yes |
+| Always available | Yes | No |
+
+Comparing pairs independently does not by itself discard positional context. A pairwise alignment carries every position and all of its context; what it lacks is a common index, since position 1,247 in the A-B comparison is not position 1,247 in the A-C comparison. Merging those frames is not a post-processing step, because pairwise alignments of three or more samples are generally inconsistent with one another, and reconciling them is the same operation as building a standardized comparison in the first place. Sketch-based methods are a separate case: hashing k-mers discards position by construction, so they carry no positional information even within a pair.
+
+Methods that model evolution need a state in every cell. A substitution model assigns probabilities to changes among A, C, G and T, so each sample must hold one of those states at each position. Where a position exists in some samples and not others, the cell holds no state at all, and the model has nothing to score. This is why gene presence and absence is handled with separate gain-and-loss models rather than being folded into the same matrix.
+
+A standardized comparison is also not always available. Where samples share little, or where the signal of interest sits in sequence that only some of them carry, there may be too little common content left to compare over.
 
 ## Summary
 
 - Every distance is a count of different features over a count of compared features; measures differ chiefly in the denominator, and values computed over different denominators are not comparable.
 - Hamming distance requires alignment and a position-by-position correspondence; the Jaccard distance requires neither, which is what makes set-based comparison fast.
 - Nucleotide, allele and gene-content units give different figures for the same isolate pair, and the figures do not convert between one another.
-- An unstandardized basis gives each pair its own denominator; a standardized basis imposes one, which costs sequence and buys a shared scale.
-- The comparison is pairwise either way; what differs is how the basis was defined.
-- Only a standardized basis yields a per-position matrix, and only that matrix supports substitution models, dating, ancestral reconstruction and resampling-based support.
+- An unstandardized comparison gives each pair its own denominator; a standardized comparison imposes one, which costs features and buys a shared scale.
+- The comparison is pairwise either way; what differs is whether it was defined for one pair or for every sample.
+- Only a standardized comparison yields a per-position matrix, and only that matrix supports substitution models, dating, ancestral reconstruction and resampling-based support.
 
 <details class="hint" markdown="1">
 <summary>References for this section</summary>
@@ -115,5 +127,4 @@ Standardized: less material per pair, in a form that supports cross-sample infer
 1. Silva M, Machado MP, Silva DN, *et al.* (2018). chewBBACA: A complete suite for gene-by-gene schema creation and strain identification. *Microbial Genomics* 4:e000166. [doi:10.1099/mgen.0.000166](https://doi.org/10.1099/mgen.0.000166)
 2. Croucher NJ, Page AJ, Connor TR, *et al.* (2015). Rapid phylogenetic analysis of large samples of recombinant bacterial whole genome sequences using Gubbins. *Nucleic Acids Research* 43:e15. [doi:10.1093/nar/gku1196](https://doi.org/10.1093/nar/gku1196)
 3. Treangen TJ, Ondov BD, Koren S, Phillippy AM (2014). The Harvest suite for rapid core-genome alignment and visualization of thousands of intraspecific microbial genomes. *Genome Biology* 15:524. [doi:10.1186/s13059-014-0524-x](https://doi.org/10.1186/s13059-014-0524-x)
-4. Saitou N, Nei M (1987). The neighbor-joining method: a new method for reconstructing phylogenetic trees. *Molecular Biology and Evolution* 4:406–425. [doi:10.1093/oxfordjournals.molbev.a040454](https://doi.org/10.1093/oxfordjournals.molbev.a040454)
 </details>
