@@ -103,6 +103,8 @@ Each of the preceding sections assumed that every feature could be classified as
 
 It is important to differentiate between a feature that is truly absent and a feature for which there was not enough data to make a call. These are different observations carrying different meanings, and they are frequently recorded in the same way.
 
+![Two causes of a feature having no value, and how each should be treated]({{ '/assets/images/missing-data-causes.svg' | relative_url }})
+
 > A region of low coverage is not a deletion, and a gene that is not found in an assembly is not necessarily absent from the genome. Automated annotation of prokaryotic genomes is imperfect. Fragmented assemblies, misassembly, contamination and large gene families all generate false negative gene calls, and these errors accumulate as more genomes are added to a collection [4].
 {: .important}
 

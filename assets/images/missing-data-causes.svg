@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="382" viewBox="0 0 600 382" role="img" aria-labelledby="t d" font-family="Futura, 'Century Gothic', 'Avenir Next', 'Segoe UI', system-ui, sans-serif">
+  <title id="t">Two causes of a feature having no value, and how each should be treated</title>
+  <desc id="d">Left, not enough data to make a call. At the nucleotide level the reference is continuous but sample reads stop at both edges of a window with nothing spanning it, so the call over that window is unknown. At the gene level the gene straddles a contig break and no complete call is made. Such a feature should be excluded from the comparison. Right, truly absent. Sample reads cross the junction, showing the sequence is genuinely gone, and on a contiguous assembly the neighbouring genes adjoin with no gap between them. Such a feature is a real difference, counted once rather than once per position. A method that cannot distinguish the two records them the same way.</desc>
+  <defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#F4EFE2"/><path d="M0 0 L0 6" stroke="#807E78" stroke-width="1.3"/></pattern></defs>
+  <text x="242.0" y="26.0" font-size="11" fill="#8B651C" text-anchor="middle" font-weight="600">NOT ENOUGH DATA TO CALL</text>
+  <text x="474.0" y="26.0" font-size="11" fill="#8B651C" text-anchor="middle" font-weight="600">TRULY ABSENT</text>
+  <text x="24.0" y="54.0" font-size="11" fill="#2E2B25" text-anchor="start" font-weight="600">NUCLEOTIDE LEVEL</text>
+  <path d="M160.0 50.0 L580.0 50.0" stroke="#E7E0CD" stroke-width="1"/>
+  <text x="128.0" y="78.0" font-size="9" fill="#6C6963" text-anchor="end" font-weight="400">reference</text>
+  <text x="128.0" y="110.0" font-size="9" fill="#6C6963" text-anchor="end" font-weight="400">sample reads</text>
+  <text x="128.0" y="140.0" font-size="9" fill="#6C6963" text-anchor="end" font-weight="400">call</text>
+  <rect x="136.0" y="68.0" width="212.0" height="12.0" fill="#F4EFE2" stroke="#807E78" stroke-width="1"/>
+  <path d="M215.0 64.0 L215.0 146.0" stroke="#E7E0CD" stroke-width="1" stroke-dasharray="2 2"/>
+  <path d="M269.0 64.0 L269.0 146.0" stroke="#E7E0CD" stroke-width="1" stroke-dasharray="2 2"/>
+  <path d="M140.0 98.0 L170.0 98.0" stroke="#2E2B25" stroke-width="2.4"/>
+  <path d="M314.0 98.0 L344.0 98.0" stroke="#2E2B25" stroke-width="2.4"/>
+  <path d="M140.0 105.0 L170.0 105.0" stroke="#2E2B25" stroke-width="2.4"/>
+  <path d="M314.0 105.0 L344.0 105.0" stroke="#2E2B25" stroke-width="2.4"/>
+  <path d="M140.0 112.0 L170.0 112.0" stroke="#2E2B25" stroke-width="2.4"/>
+  <path d="M314.0 112.0 L344.0 112.0" stroke="#2E2B25" stroke-width="2.4"/>
+  <text x="242.0" y="112.0" font-size="9" fill="#6C6963" text-anchor="middle" font-weight="400">no reads</text>
+  <rect x="136.0" y="130.0" width="79.0" height="12.0" fill="#F4EFE2" stroke="#807E78" stroke-width="1"/>
+  <rect x="269.0" y="130.0" width="79.0" height="12.0" fill="#F4EFE2" stroke="#807E78" stroke-width="1"/>
+  <rect x="215.0" y="130.0" width="54.0" height="12.0" fill="url(#hatch)" stroke="#807E78" stroke-width="1"/>
+  <circle cx="242.0" cy="136.0" r="7" fill="#FFFFFF" stroke="none"/>
+  <text x="242.0" y="140.0" font-size="12" fill="#8B651C" text-anchor="middle" font-weight="600">?</text>
+  <rect x="368.0" y="68.0" width="212.0" height="12.0" fill="#F4EFE2" stroke="#807E78" stroke-width="1"/>
+  <path d="M447.0 64.0 L447.0 146.0" stroke="#E7E0CD" stroke-width="1" stroke-dasharray="2 2"/>
+  <path d="M501.0 64.0 L501.0 146.0" stroke="#E7E0CD" stroke-width="1" stroke-dasharray="2 2"/>
+  <path d="M372.0 98.0 L402.0 98.0" stroke="#2E2B25" stroke-width="2.4"/>
+  <path d="M546.0 98.0 L576.0 98.0" stroke="#2E2B25" stroke-width="2.4"/>
+  <path d="M372.0 105.0 L402.0 105.0" stroke="#2E2B25" stroke-width="2.4"/>
+  <path d="M546.0 105.0 L576.0 105.0" stroke="#2E2B25" stroke-width="2.4"/>
+  <path d="M372.0 112.0 L402.0 112.0" stroke="#2E2B25" stroke-width="2.4"/>
+  <path d="M546.0 112.0 L576.0 112.0" stroke="#2E2B25" stroke-width="2.4"/>
+  <path d="M421.0 98.0 L527.0 98.0" stroke="#DCAB4F" stroke-width="2.8"/>
+  <path d="M415.0 105.0 L533.0 105.0" stroke="#DCAB4F" stroke-width="2.8"/>
+  <path d="M409.0 112.0 L539.0 112.0" stroke="#DCAB4F" stroke-width="2.8"/>
+  <rect x="368.0" y="130.0" width="79.0" height="12.0" fill="#F4EFE2" stroke="#807E78" stroke-width="1"/>
+  <rect x="501.0" y="130.0" width="79.0" height="12.0" fill="#F4EFE2" stroke="#807E78" stroke-width="1"/>
+  <rect x="447.0" y="130.0" width="54.0" height="12.0" fill="#FFFFFF" stroke="#807E78" stroke-width="1" stroke-dasharray="3 2"/>
+  <text x="242.0" y="164.0" font-size="10" fill="#6C6963" text-anchor="middle" font-weight="400">reads stop at both edges and</text>
+  <text x="242.0" y="177.0" font-size="10" fill="#6C6963" text-anchor="middle" font-weight="400">nothing spans the window</text>
+  <text x="474.0" y="164.0" font-size="10" fill="#6C6963" text-anchor="middle" font-weight="400">reads cross the junction, so the</text>
+  <text x="474.0" y="177.0" font-size="10" fill="#6C6963" text-anchor="middle" font-weight="400">sequence is genuinely gone</text>
+  <text x="24.0" y="203.0" font-size="11" fill="#2E2B25" text-anchor="start" font-weight="600">GENE LEVEL</text>
+  <path d="M160.0 199.0 L580.0 199.0" stroke="#E7E0CD" stroke-width="1"/>
+  <rect x="136.0" y="221.0" width="104.0" height="18.0" fill="#F4EFE2" stroke="#807E78" stroke-width="1"/>
+  <rect x="152.0" y="224.0" width="46.0" height="12.0" fill="#FFFFFF" stroke="#807E78" stroke-width="1" rx="2"/>
+  <rect x="210.0" y="224.0" width="30.0" height="12.0" fill="url(#hatch)" stroke="#807E78" stroke-width="1" rx="2"/>
+  <rect x="262.0" y="221.0" width="86.0" height="18.0" fill="#F4EFE2" stroke="#807E78" stroke-width="1"/>
+  <rect x="262.0" y="224.0" width="28.0" height="12.0" fill="url(#hatch)" stroke="#807E78" stroke-width="1" rx="2"/>
+  <rect x="304.0" y="224.0" width="38.0" height="12.0" fill="#FFFFFF" stroke="#807E78" stroke-width="1" rx="2"/>
+  <text x="251.0" y="254.0" font-size="9" fill="#6C6963" text-anchor="middle" font-weight="400">break</text>
+  <text x="242.0" y="271.0" font-size="10" fill="#6C6963" text-anchor="middle" font-weight="400">the gene straddles a contig break,</text>
+  <text x="242.0" y="284.0" font-size="10" fill="#6C6963" text-anchor="middle" font-weight="400">so no complete call is made</text>
+  <rect x="368.0" y="221.0" width="212.0" height="18.0" fill="#F4EFE2" stroke="#807E78" stroke-width="1"/>
+  <rect x="402.0" y="224.0" width="50.0" height="12.0" fill="#FFFFFF" stroke="#807E78" stroke-width="1" rx="2"/>
+  <rect x="458.0" y="224.0" width="50.0" height="12.0" fill="#FFFFFF" stroke="#807E78" stroke-width="1" rx="2"/>
+  <path d="M455 215 L452 220 L458 220 Z" fill="#8B651C"/>
+  <text x="455.0" y="254.0" font-size="9" fill="#6C6963" text-anchor="middle" font-weight="400">no gap</text>
+  <text x="474.0" y="271.0" font-size="10" fill="#6C6963" text-anchor="middle" font-weight="400">the assembly is contiguous and the</text>
+  <text x="474.0" y="284.0" font-size="10" fill="#6C6963" text-anchor="middle" font-weight="400">neighbouring genes adjoin</text>
+  <rect x="136.0" y="304.0" width="212.0" height="34.0" fill="#F7EDDA" stroke="#E7E0CD" stroke-width="1"/>
+  <text x="242.0" y="319.0" font-size="11" fill="#8B651C" text-anchor="middle" font-weight="600">treat as UNKNOWN</text>
+  <text x="242.0" y="333.0" font-size="10" fill="#6C6963" text-anchor="middle" font-weight="400">excluded from the comparison</text>
+  <rect x="368.0" y="304.0" width="212.0" height="34.0" fill="#F7EDDA" stroke="#E7E0CD" stroke-width="1"/>
+  <text x="474.0" y="319.0" font-size="11" fill="#8B651C" text-anchor="middle" font-weight="600">treat as a DIFFERENCE</text>
+  <text x="474.0" y="333.0" font-size="10" fill="#6C6963" text-anchor="middle" font-weight="400">a real difference, counted once</text>
+  <path d="M24.0 352.0 L580.0 352.0" stroke="#E7E0CD" stroke-width="1"/>
+  <text x="24.0" y="366.0" font-size="10" fill="#6C6963" text-anchor="start" font-weight="400">A method that cannot distinguish these two records them the same way.</text>
+</svg>
