@@ -8,7 +8,7 @@ duration: 35 min
 objectives:
   - Explain how Hamming distance and Jaccard distance differ in what they place in the denominator.
   - Define the nucleotide-level, allele-level and gene-level units of difference and explain why they are not interconvertible.
-  - Distinguish a pair-defined basis from a group-defined basis, and explain why only the latter gives distances that share a scale.
+  - Distinguish an unstandardized basis from a standardized basis, and explain why only the latter gives distances that share a scale.
   - State which downstream analyses require a per-position matrix.
 ---
 
@@ -84,27 +84,27 @@ Because gene-level differences arise predominantly through horizontal processes,
 
 ## How the basis for comparison is defined
 
-When comparing two isolates, we are often only concerned with identifying what is different between the pair being examined. However, as we introduce more samples, we must consider if the distance method used is being applied uniformly across all comparisons. This ultimately comes down to understanding how the "what was compared" portion of the distance calculation was defined.
+When comparing two isolates, we are often only concerned with identifying what is different between the pair being examined. However, as we introduce more samples, we must consider if the distance method used is being applied uniformly across all comparisons. This ultimately comes down to understanding how the "compared features" portion of the distance calculation was defined.
 
-![Three isolates compared over a pair-defined basis and over a group-defined basis]({{ '/assets/images/pair-vs-group-defined.svg' | relative_url }})
+![Three isolates compared over an unstandardized basis and over a standardized basis]({{ '/assets/images/unstandardized-vs-standardized.svg' | relative_url }})
 
-With a **pair-defined** basis, each pair is evaluated independently. There is no guarantee that what is being compared between any two samples will remain the same but the content being compared is often maximized.
+With an **unstandardized** basis, each pair is evaluated independently. There is no guarantee that what is being compared between any two samples will remain the same but the content being compared is often maximized.
 
-With a **group-defined** basis, the content being compared is standardized for each sample. This means that all comparisons performed for sample A and B were also performed for sample A and sample C. A core genome alignment is the common example: the core is established across every sample in the run before any pair is counted [3].
+With a **standardized** basis, the content being compared is fixed in advance and applied to every sample alike. This means that all comparisons performed for sample A and B were also performed for sample A and sample C. A core genome alignment is the common example: the core is established across every sample in the run before any pair is counted [3].
 
-> Note that the comparison itself is pairwise either way. Counting SNVs between two isolates in a core genome alignment is a pairwise comparison, and so is a Jaccard distance between two k-mer sketches. What differs is whether the basis was settled for that pair alone or for the whole group in advance.
+> Note that the comparison itself is pairwise either way. Counting SNVs between two isolates in a core genome alignment is a pairwise comparison, and so is a Jaccard distance between two k-mer sketches. What differs is whether the basis was settled for that pair alone or standardized across every sample in advance.
 {: .note}
 
 ### Consequence: whether values can be compared with one another
 
-Under a pair-defined basis, the statement that isolates 1 and 2 differ by 40 and isolates 1 and 3 differ by 60 does not necessarily establish that the second pair is more divergent, because the two figures were computed over different amounts of sequence. Under a group-defined basis it does, because the denominator is shared.
+Under an unstandardized basis, the statement that isolates 1 and 2 differ by 40 and isolates 1 and 3 differ by 60 does not necessarily establish that the second pair is more divergent, because the two figures were computed over different amounts of sequence. Under a standardized basis it does, because the denominator is shared.
 
-> A group-defined basis only covers content present in every sample. Anything missing from one sample is dropped for all of them, so the comparison is limited to what the whole group shares. The more samples included, and the more divergent they are, the less that is — which is the subject of [Why We Focus on the Core Genome](../why-the-core-genome/).
+> A standardized basis only covers content present in every sample. Anything missing from one sample is dropped for all of them, so the comparison is limited to what every sample shares. The more samples included, and the more divergent they are, the less that is — which is the subject of [Why We Focus on the Core Genome](../why-the-core-genome/).
 {: .note}
 
 ### Consequence: which methods can be applied
 
-A group-defined basis also produces something a pair-defined basis cannot: a state for every sample at every position. That matrix is the input required by any method that models how differences arose.
+A standardized basis also produces something an unstandardized basis cannot: a state for every sample at every position. That matrix is the input required by any method that models how differences arose.
 
 | Analysis | Needs a per-position matrix |
 | --- | --- |
@@ -119,18 +119,18 @@ A group-defined basis also produces something a pair-defined basis cannot: a sta
 
 The analyses in the lower half evaluate a hypothesis against the observed pattern at individual positions. A distance has already summarized that pattern away, and the summary cannot be reversed: a matrix can always be reduced to distances, but distances cannot be expanded back into a matrix.
 
-A group-defined basis is also not always available. Where samples differ enough in content that little is shared by all of them, or where the signal of interest sits in sequence that only some samples carry, there may be no common basis worth comparing over. Pangenome-based SNV analyses are the usual example: variants are called in regions that only a subset of samples carry, so each pair is effectively compared over different material. We will meet these cases again in [Why We Focus on the Core Genome](../why-the-core-genome/) and [Methods for Measuring Relatedness](../methods-for-relatedness/).
+A standardized basis is also not always available. Where samples differ enough in content that little is shared by all of them, or where the signal of interest sits in sequence that only some samples carry, there may be no common basis worth comparing over. Pangenome-based SNV analyses are the usual example: variants are called in regions that only a subset of samples carry, so each pair is effectively compared over different material. We will meet these cases again in [Why We Focus on the Core Genome](../why-the-core-genome/) and [Methods for Measuring Relatedness](../methods-for-relatedness/).
 
 The consequences for tree inference specifically are developed in [Trees from Distances and Trees from Characters](../../phylogenetic-methods/trees-from-distances/).
 
 ## Summary
 
-- Every distance is a count of what differs over a count of what was compared; measures differ chiefly in the denominator, and values computed over different denominators are not comparable.
+- Every distance is a count of different features over a count of compared features; measures differ chiefly in the denominator, and values computed over different denominators are not comparable.
 - Hamming distance requires alignment and a position-by-position correspondence; the Jaccard distance requires neither, which is what makes set-based comparison fast.
 - Nucleotide, allele and gene-content units give different figures for the same isolate pair, and the figures do not convert between one another.
-- A pair-defined basis gives each pair its own denominator; a group-defined basis imposes one, which costs sequence and buys a shared scale.
+- An unstandardized basis gives each pair its own denominator; a standardized basis imposes one, which costs sequence and buys a shared scale.
 - The comparison is pairwise either way; what differs is how the basis was defined.
-- Only a group-defined basis yields a per-position matrix, and only that matrix supports substitution models, dating, ancestral reconstruction and resampling-based support.
+- Only a standardized basis yields a per-position matrix, and only that matrix supports substitution models, dating, ancestral reconstruction and resampling-based support.
 
 <details class="hint" markdown="1">
 <summary>References for this section</summary>

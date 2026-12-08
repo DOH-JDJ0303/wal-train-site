@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="600" height="446" viewBox="0 0 600 446" role="img" aria-labelledby="t d" font-family="Futura, 'Century Gothic', 'Avenir Next', 'Segoe UI', system-ui, sans-serif">
-  <title id="t">Pair-defined and group-defined comparison of three isolates</title>
-  <desc id="d">Above, a pair-defined basis: each pair is compared over whatever sequence that pair happens to share, giving denominators of 2,400, 1,600 and 900 positions, so the three distances do not share a scale. Below, a group-defined basis: the same three isolates are compared over one common core of 800 positions, smaller than any pair shares, which gives every sample a state at every position. Both produce pairwise distances; what differs is how the basis was defined.</desc>
-  <text x="30.0" y="26.0" font-size="11" fill="#8B651C" text-anchor="start" font-weight="600">PAIR-DEFINED</text>
+  <title id="t">Unstandardized and standardized comparison of three isolates</title>
+  <desc id="d">Above, an unstandardized basis: each pair is compared over whatever sequence that pair happens to share, giving denominators of 2,400, 1,600 and 900 positions, so the three distances do not share a scale. Below, a standardized basis: the same three isolates are compared over one common core of 800 positions, smaller than any pair shares, which gives every sample a state at every position. Both produce pairwise distances; what differs is how the basis was defined.</desc>
+  <text x="30.0" y="26.0" font-size="11" fill="#8B651C" text-anchor="start" font-weight="600">UNSTANDARDIZED</text>
   <path d="M140 22 L570 22" stroke="#E7E0CD" stroke-width="1"/>
   <defs><clipPath id="p0"><circle cx="97" cy="84" r="30"/></clipPath></defs>
   <circle cx="97" cy="84" r="30" fill="#FFFFFF" stroke="#2E2B25" stroke-width="1.5"/>
@@ -29,7 +29,7 @@
   <text x="470.0" y="152.0" font-size="11" fill="#8B651C" text-anchor="middle" font-weight="600">900 positions</text>
   <rect x="30" y="168" width="540" height="26" fill="#F7EDDA" stroke="#E7E0CD"/>
   <text x="300.0" y="186.0" font-size="11" fill="#8B651C" text-anchor="middle" font-weight="600">Each pair sets its own denominator. The values do not share a scale.</text>
-  <text x="30.0" y="234.0" font-size="11" fill="#8B651C" text-anchor="start" font-weight="600">GROUP-DEFINED</text>
+  <text x="30.0" y="234.0" font-size="11" fill="#8B651C" text-anchor="start" font-weight="600">STANDARDIZED</text>
   <path d="M166 230 L570 230" stroke="#E7E0CD" stroke-width="1"/>
   <circle cx="152.0" cy="283.7" r="52" fill="#FFFFFF" fill-opacity="0.6" stroke="#2E2B25" stroke-width="1.5"/>
   <circle cx="124.0" cy="332.2" r="52" fill="#FFFFFF" fill-opacity="0.6" stroke="#807E78" stroke-width="1.5"/>
