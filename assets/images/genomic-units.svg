@@ -19,18 +19,18 @@
   <rect x="346.0" y="110" width="92.0" height="32" fill="none" stroke="#807E78" stroke-width="1" stroke-dasharray="3 3"/>
   <text x="392.0" y="131.0" font-size="10" fill="#807E78" text-anchor="middle" font-weight="400" font-style="italic">absent</text>
   <rect x="438.0" y="110" width="92.0" height="32" fill="#F4EFE2" stroke="#E7E0CD"/>
-  <rect x="109.8" y="110" width="5" height="32" fill="#B04A38" fill-opacity="0.8"/>
-  <path d="M112.3 148 L112.3 164" stroke="#B04A38" stroke-width="1"/>
-  <text x="112.3" y="176.0" font-size="9" fill="#B04A38" text-anchor="middle" font-weight="400">substitution</text>
-  <rect x="185.3" y="110" width="5" height="32" fill="#B04A38" fill-opacity="0.8"/>
-  <path d="M187.8 148 L187.8 148" stroke="#B04A38" stroke-width="1"/>
-  <text x="187.8" y="160.0" font-size="9" fill="#B04A38" text-anchor="middle" font-weight="400">substitution</text>
-  <rect x="219.9" y="110" width="13" height="32" fill="#B04A38" fill-opacity="0.8"/>
-  <path d="M226.4 148 L226.4 164" stroke="#B04A38" stroke-width="1"/>
-  <text x="226.4" y="176.0" font-size="9" fill="#B04A38" text-anchor="middle" font-weight="400">indel</text>
-  <rect x="291.5" y="110" width="17" height="32" fill="#B04A38" fill-opacity="0.8"/>
-  <path d="M300.0 148 L300.0 148" stroke="#B04A38" stroke-width="1"/>
-  <text x="300.0" y="160.0" font-size="9" fill="#B04A38" text-anchor="middle" font-weight="400">complex</text>
+  <rect x="109.8" y="110" width="5" height="32" fill="#8B651C" fill-opacity="0.8"/>
+  <path d="M112.3 148 L112.3 164" stroke="#8B651C" stroke-width="1"/>
+  <text x="112.3" y="176.0" font-size="9" fill="#8B651C" text-anchor="middle" font-weight="400">substitution</text>
+  <rect x="185.3" y="110" width="5" height="32" fill="#8B651C" fill-opacity="0.8"/>
+  <path d="M187.8 148 L187.8 148" stroke="#8B651C" stroke-width="1"/>
+  <text x="187.8" y="160.0" font-size="9" fill="#8B651C" text-anchor="middle" font-weight="400">substitution</text>
+  <rect x="219.9" y="110" width="13" height="32" fill="#8B651C" fill-opacity="0.8"/>
+  <path d="M226.4 148 L226.4 164" stroke="#8B651C" stroke-width="1"/>
+  <text x="226.4" y="176.0" font-size="9" fill="#8B651C" text-anchor="middle" font-weight="400">indel</text>
+  <rect x="291.5" y="110" width="17" height="32" fill="#8B651C" fill-opacity="0.8"/>
+  <path d="M300.0 148 L300.0 148" stroke="#8B651C" stroke-width="1"/>
+  <text x="300.0" y="160.0" font-size="9" fill="#8B651C" text-anchor="middle" font-weight="400">complex</text>
   <path d="M346.0 150 L438.0 150" stroke="#807E78" stroke-width="1.2" stroke-dasharray="3 3"/>
   <text x="392.0" y="164.0" font-size="9" fill="#807E78" text-anchor="middle" font-weight="400">loss</text>
   <rect x="40" y="196" width="520" height="132" fill="#F4EFE2" stroke="#E7E0CD"/>

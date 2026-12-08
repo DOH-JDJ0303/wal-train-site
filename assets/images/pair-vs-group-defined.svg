@@ -4,41 +4,41 @@
   <text x="30.0" y="26.0" font-size="11" fill="#8B651C" text-anchor="start" font-weight="600">PAIR-DEFINED</text>
   <path d="M140 22 L570 22" stroke="#E7E0CD" stroke-width="1"/>
   <defs><clipPath id="p0"><circle cx="97" cy="84" r="30"/></clipPath></defs>
-  <circle cx="97" cy="84" r="30" fill="#FFFFFF" stroke="#6B4A7C" stroke-width="1.5"/>
-  <circle cx="123" cy="84" r="30" fill="#FFFFFF" stroke="#577342" stroke-width="1.5"/>
+  <circle cx="97" cy="84" r="30" fill="#FFFFFF" stroke="#2E2B25" stroke-width="1.5"/>
+  <circle cx="123" cy="84" r="30" fill="#FFFFFF" stroke="#807E78" stroke-width="1.5"/>
   <g clip-path="url(#p0)"><circle cx="123" cy="84" r="30" fill="#DCAB4F" fill-opacity="0.65" stroke="none"/></g>
-  <circle cx="97" cy="84" r="30" fill="none" stroke="#6B4A7C" stroke-width="1.5"/>
-  <circle cx="123" cy="84" r="30" fill="none" stroke="#577342" stroke-width="1.5"/>
+  <circle cx="97" cy="84" r="30" fill="none" stroke="#2E2B25" stroke-width="1.5"/>
+  <circle cx="123" cy="84" r="30" fill="none" stroke="#807E78" stroke-width="1.5"/>
   <text x="110.0" y="136.0" font-size="11" fill="#6C6963" text-anchor="middle" font-weight="400">isolates 1 &amp; 2</text>
   <text x="110.0" y="152.0" font-size="11" fill="#8B651C" text-anchor="middle" font-weight="600">2,400 positions</text>
   <defs><clipPath id="p1"><circle cx="271" cy="84" r="30"/></clipPath></defs>
-  <circle cx="271" cy="84" r="30" fill="#FFFFFF" stroke="#6B4A7C" stroke-width="1.5"/>
-  <circle cx="309" cy="84" r="30" fill="#FFFFFF" stroke="#B04A38" stroke-width="1.5"/>
+  <circle cx="271" cy="84" r="30" fill="#FFFFFF" stroke="#2E2B25" stroke-width="1.5"/>
+  <circle cx="309" cy="84" r="30" fill="#FFFFFF" stroke="#8B651C" stroke-width="1.5"/>
   <g clip-path="url(#p1)"><circle cx="309" cy="84" r="30" fill="#DCAB4F" fill-opacity="0.65" stroke="none"/></g>
-  <circle cx="271" cy="84" r="30" fill="none" stroke="#6B4A7C" stroke-width="1.5"/>
-  <circle cx="309" cy="84" r="30" fill="none" stroke="#B04A38" stroke-width="1.5"/>
+  <circle cx="271" cy="84" r="30" fill="none" stroke="#2E2B25" stroke-width="1.5"/>
+  <circle cx="309" cy="84" r="30" fill="none" stroke="#8B651C" stroke-width="1.5"/>
   <text x="290.0" y="136.0" font-size="11" fill="#6C6963" text-anchor="middle" font-weight="400">isolates 1 &amp; 3</text>
   <text x="290.0" y="152.0" font-size="11" fill="#8B651C" text-anchor="middle" font-weight="600">1,600 positions</text>
   <defs><clipPath id="p2"><circle cx="445" cy="84" r="30"/></clipPath></defs>
-  <circle cx="445" cy="84" r="30" fill="#FFFFFF" stroke="#577342" stroke-width="1.5"/>
-  <circle cx="495" cy="84" r="30" fill="#FFFFFF" stroke="#B04A38" stroke-width="1.5"/>
+  <circle cx="445" cy="84" r="30" fill="#FFFFFF" stroke="#807E78" stroke-width="1.5"/>
+  <circle cx="495" cy="84" r="30" fill="#FFFFFF" stroke="#8B651C" stroke-width="1.5"/>
   <g clip-path="url(#p2)"><circle cx="495" cy="84" r="30" fill="#DCAB4F" fill-opacity="0.65" stroke="none"/></g>
-  <circle cx="445" cy="84" r="30" fill="none" stroke="#577342" stroke-width="1.5"/>
-  <circle cx="495" cy="84" r="30" fill="none" stroke="#B04A38" stroke-width="1.5"/>
+  <circle cx="445" cy="84" r="30" fill="none" stroke="#807E78" stroke-width="1.5"/>
+  <circle cx="495" cy="84" r="30" fill="none" stroke="#8B651C" stroke-width="1.5"/>
   <text x="470.0" y="136.0" font-size="11" fill="#6C6963" text-anchor="middle" font-weight="400">isolates 2 &amp; 3</text>
   <text x="470.0" y="152.0" font-size="11" fill="#8B651C" text-anchor="middle" font-weight="600">900 positions</text>
-  <rect x="30" y="168" width="540" height="26" fill="#F5EAE4" stroke="#E7E0CD"/>
-  <text x="300.0" y="186.0" font-size="11" fill="#B04A38" text-anchor="middle" font-weight="600">Each pair sets its own denominator. The values do not share a scale.</text>
+  <rect x="30" y="168" width="540" height="26" fill="#F7EDDA" stroke="#E7E0CD"/>
+  <text x="300.0" y="186.0" font-size="11" fill="#8B651C" text-anchor="middle" font-weight="600">Each pair sets its own denominator. The values do not share a scale.</text>
   <text x="30.0" y="234.0" font-size="11" fill="#8B651C" text-anchor="start" font-weight="600">GROUP-DEFINED</text>
   <path d="M166 230 L570 230" stroke="#E7E0CD" stroke-width="1"/>
-  <circle cx="152.0" cy="283.7" r="52" fill="#FFFFFF" fill-opacity="0.6" stroke="#6B4A7C" stroke-width="1.5"/>
-  <circle cx="124.0" cy="332.2" r="52" fill="#FFFFFF" fill-opacity="0.6" stroke="#577342" stroke-width="1.5"/>
-  <circle cx="180.0" cy="332.2" r="52" fill="#FFFFFF" fill-opacity="0.6" stroke="#B04A38" stroke-width="1.5"/>
+  <circle cx="152.0" cy="283.7" r="52" fill="#FFFFFF" fill-opacity="0.6" stroke="#2E2B25" stroke-width="1.5"/>
+  <circle cx="124.0" cy="332.2" r="52" fill="#FFFFFF" fill-opacity="0.6" stroke="#807E78" stroke-width="1.5"/>
+  <circle cx="180.0" cy="332.2" r="52" fill="#FFFFFF" fill-opacity="0.6" stroke="#8B651C" stroke-width="1.5"/>
   <defs><clipPath id="q0"><circle cx="152.0" cy="283.7" r="52"/></clipPath><clipPath id="q1"><circle cx="124.0" cy="332.2" r="52"/></clipPath></defs>
   <g clip-path="url(#q0)"><g clip-path="url(#q1)"><circle cx="180.0" cy="332.2" r="52" fill="#DCAB4F" fill-opacity="0.85" stroke="none"/></g></g>
-  <circle cx="152.0" cy="283.7" r="52" fill="none" stroke="#6B4A7C" stroke-width="1.5"/>
-  <circle cx="124.0" cy="332.2" r="52" fill="none" stroke="#577342" stroke-width="1.5"/>
-  <circle cx="180.0" cy="332.2" r="52" fill="none" stroke="#B04A38" stroke-width="1.5"/>
+  <circle cx="152.0" cy="283.7" r="52" fill="none" stroke="#2E2B25" stroke-width="1.5"/>
+  <circle cx="124.0" cy="332.2" r="52" fill="none" stroke="#807E78" stroke-width="1.5"/>
+  <circle cx="180.0" cy="332.2" r="52" fill="none" stroke="#8B651C" stroke-width="1.5"/>
   <text x="152.0" y="321.0" font-size="14" fill="#8B651C" text-anchor="middle" font-weight="600">800</text>
   <text x="152.0" y="412.0" font-size="11" fill="#8B651C" text-anchor="middle" font-weight="600">common core: 800 positions</text>
   <text x="152.0" y="428.0" font-size="10" fill="#6C6963" text-anchor="middle" font-weight="400" font-style="italic">smaller than any pair shares</text>
@@ -48,37 +48,37 @@
   <text x="305.0" y="284.0" font-size="12" fill="#2E2B25" text-anchor="middle" font-weight="400">A</text>
   <rect x="318" y="266" width="26" height="26" fill="#FFFFFF" stroke="#E7E0CD"/>
   <text x="331.0" y="284.0" font-size="12" fill="#2E2B25" text-anchor="middle" font-weight="400">C</text>
-  <rect x="344" y="266" width="26" height="26" fill="#F5EAE4" stroke="#E7E0CD"/>
-  <text x="357.0" y="284.0" font-size="12" fill="#B04A38" text-anchor="middle" font-weight="600">G</text>
+  <rect x="344" y="266" width="26" height="26" fill="#F7EDDA" stroke="#E7E0CD"/>
+  <text x="357.0" y="284.0" font-size="12" fill="#8B651C" text-anchor="middle" font-weight="600">G</text>
   <rect x="370" y="266" width="26" height="26" fill="#FFFFFF" stroke="#E7E0CD"/>
   <text x="383.0" y="284.0" font-size="12" fill="#2E2B25" text-anchor="middle" font-weight="400">T</text>
-  <rect x="396" y="266" width="26" height="26" fill="#F5EAE4" stroke="#E7E0CD"/>
-  <text x="409.0" y="284.0" font-size="12" fill="#B04A38" text-anchor="middle" font-weight="600">A</text>
+  <rect x="396" y="266" width="26" height="26" fill="#F7EDDA" stroke="#E7E0CD"/>
+  <text x="409.0" y="284.0" font-size="12" fill="#8B651C" text-anchor="middle" font-weight="600">A</text>
   <text x="284.0" y="310.0" font-size="11" fill="#6C6963" text-anchor="end" font-weight="400">2</text>
   <rect x="292" y="292" width="26" height="26" fill="#FFFFFF" stroke="#E7E0CD"/>
   <text x="305.0" y="310.0" font-size="12" fill="#2E2B25" text-anchor="middle" font-weight="400">A</text>
   <rect x="318" y="292" width="26" height="26" fill="#FFFFFF" stroke="#E7E0CD"/>
   <text x="331.0" y="310.0" font-size="12" fill="#2E2B25" text-anchor="middle" font-weight="400">C</text>
-  <rect x="344" y="292" width="26" height="26" fill="#F5EAE4" stroke="#E7E0CD"/>
-  <text x="357.0" y="310.0" font-size="12" fill="#B04A38" text-anchor="middle" font-weight="600">A</text>
+  <rect x="344" y="292" width="26" height="26" fill="#F7EDDA" stroke="#E7E0CD"/>
+  <text x="357.0" y="310.0" font-size="12" fill="#8B651C" text-anchor="middle" font-weight="600">A</text>
   <rect x="370" y="292" width="26" height="26" fill="#FFFFFF" stroke="#E7E0CD"/>
   <text x="383.0" y="310.0" font-size="12" fill="#2E2B25" text-anchor="middle" font-weight="400">T</text>
-  <rect x="396" y="292" width="26" height="26" fill="#F5EAE4" stroke="#E7E0CD"/>
-  <text x="409.0" y="310.0" font-size="12" fill="#B04A38" text-anchor="middle" font-weight="600">A</text>
+  <rect x="396" y="292" width="26" height="26" fill="#F7EDDA" stroke="#E7E0CD"/>
+  <text x="409.0" y="310.0" font-size="12" fill="#8B651C" text-anchor="middle" font-weight="600">A</text>
   <text x="284.0" y="336.0" font-size="11" fill="#6C6963" text-anchor="end" font-weight="400">3</text>
   <rect x="292" y="318" width="26" height="26" fill="#FFFFFF" stroke="#E7E0CD"/>
   <text x="305.0" y="336.0" font-size="12" fill="#2E2B25" text-anchor="middle" font-weight="400">A</text>
   <rect x="318" y="318" width="26" height="26" fill="#FFFFFF" stroke="#E7E0CD"/>
   <text x="331.0" y="336.0" font-size="12" fill="#2E2B25" text-anchor="middle" font-weight="400">C</text>
-  <rect x="344" y="318" width="26" height="26" fill="#F5EAE4" stroke="#E7E0CD"/>
-  <text x="357.0" y="336.0" font-size="12" fill="#B04A38" text-anchor="middle" font-weight="600">G</text>
+  <rect x="344" y="318" width="26" height="26" fill="#F7EDDA" stroke="#E7E0CD"/>
+  <text x="357.0" y="336.0" font-size="12" fill="#8B651C" text-anchor="middle" font-weight="600">G</text>
   <rect x="370" y="318" width="26" height="26" fill="#FFFFFF" stroke="#E7E0CD"/>
   <text x="383.0" y="336.0" font-size="12" fill="#2E2B25" text-anchor="middle" font-weight="400">T</text>
-  <rect x="396" y="318" width="26" height="26" fill="#F5EAE4" stroke="#E7E0CD"/>
-  <text x="409.0" y="336.0" font-size="12" fill="#B04A38" text-anchor="middle" font-weight="600">G</text>
+  <rect x="396" y="318" width="26" height="26" fill="#F7EDDA" stroke="#E7E0CD"/>
+  <text x="409.0" y="336.0" font-size="12" fill="#8B651C" text-anchor="middle" font-weight="600">G</text>
   <text x="292.0" y="360.0" font-size="10" fill="#6C6963" text-anchor="start" font-weight="400" font-style="italic">variable positions shaded; no sample is the reference</text>
-  <rect x="282" y="372" width="288" height="26" fill="#EDEEE5" stroke="#E7E0CD"/>
-  <text x="426.0" y="390.0" font-size="11" fill="#577342" text-anchor="middle" font-weight="600">One denominator. The values share a scale.</text>
+  <rect x="282" y="372" width="288" height="26" fill="#F4EFE2" stroke="#E7E0CD"/>
+  <text x="426.0" y="390.0" font-size="11" fill="#2E2B25" text-anchor="middle" font-weight="600">One denominator. The values share a scale.</text>
   <text x="426.0" y="420.0" font-size="11" fill="#6C6963" text-anchor="middle" font-weight="400">A per-position matrix exists, so methods that</text>
   <text x="426.0" y="436.0" font-size="11" fill="#6C6963" text-anchor="middle" font-weight="400">model evolution can be applied.</text>
 </svg>

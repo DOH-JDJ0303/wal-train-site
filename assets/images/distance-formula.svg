@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="246" viewBox="0 0 600 246" role="img" aria-labelledby="t d" font-family="Futura, 'Century Gothic', 'Avenir Next', 'Segoe UI', system-ui, sans-serif">
+  <title id="t">The shape shared by every distance measure</title>
+  <desc id="d">A distance is what is different divided by what was compared. The two measures covered differ only in the denominator: Hamming distance divides by the positions compared and Jaccard distance by the union of both feature sets.</desc>
+  <rect x="36" y="20" width="528" height="112" rx="4" fill="#F4EFE2" stroke="#E7E0CD"/>
+  <text x="118" y="86" font-size="17" fill="#2E2B25" text-anchor="end" font-weight="600">distance  =</text>
+  <text x="330" y="68" font-size="19" fill="#2E2B25" text-anchor="middle" font-weight="600">what is different</text>
+  <rect x="196" y="86" width="268" height="28" fill="#F7EDDA"/>
+  <path d="M196 80 L464 80" stroke="#8B651C" stroke-width="1.5"/>
+  <text x="330" y="106" font-size="19" fill="#8B651C" text-anchor="middle" font-weight="600">what was compared</text>
+  <text x="300" y="162" font-size="12" fill="#2E2B25" text-anchor="middle" font-weight="600">Both measures below share this shape. What changes is the denominator.</text>
+  <text x="190" y="196" font-size="11" fill="#6C6963" text-anchor="middle" font-weight="400">Hamming distance</text>
+  <path d="M106 206 L274 206" stroke="#E7E0CD" stroke-width="1"/>
+  <text x="190" y="224" font-size="13" fill="#8B651C" text-anchor="middle" font-weight="600">positions compared</text>
+  <text x="410" y="196" font-size="11" fill="#6C6963" text-anchor="middle" font-weight="400">Jaccard distance</text>
+  <path d="M326 206 L494 206" stroke="#E7E0CD" stroke-width="1"/>
+  <text x="410" y="224" font-size="13" fill="#8B651C" text-anchor="middle" font-weight="600">the union of features</text>
+</svg>
