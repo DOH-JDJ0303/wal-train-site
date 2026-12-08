@@ -60,6 +60,10 @@ This method is often more efficient than the Hamming distance and is therefore p
 
 The distance metrics we just learned can be applied using multiple genomic units. As you would imagine, the genomic unit selected will greatly impact how the relationships are interpreted.
 
+![The same pair of isolates seen at three genomic units: individual positions at the nucleotide level, whole loci at the allele level, and only the missing gene at the gene-content level]({{ '/assets/images/genomic-units.svg' | relative_url }})
+
+The three units below describe the same two isolates. A change that registers at one level may not register at another, so the unit decides what counts as a difference before any arithmetic is done.
+
 ### Nucleotide-level units
 
 - A **single-nucleotide variant (SNV)** is any single-nucleotide difference observed between sequences. This term is often used interchangeably with **single-nucleotide polymorphism (SNP)** in microbial genomics, whereas human genetics requires a SNV to be present in at least 1% of a population before it is called a SNP.
@@ -80,12 +84,6 @@ Gene-by-gene schemes assign each locus a categorical allele identifier, so that 
 
 Because gene-level differences arise predominantly through horizontal processes, they behave differently from nucleotide differences in any distance calculation.
 
-### The same pair under different units
-
-<!-- This figure should move up to the top of the genomic unit section and should not quantify the difference but instead just show the different units -->
-
-![One pair of isolates counted four ways, giving nine, five, three and one difference]({{ '/assets/images/genomic-units.svg' | relative_url }})
-
 ## How the basis for comparison is defined
 
 When comparing two isolates, we are often only concerned with identifying what is different between the pair being examined. However, as we introduce more samples, we must consider if the distance method used is being applied uniformly across all comparisons. This ultimately comes down to understanding how the "what was compared" portion of the distance calculation was defined.
@@ -101,9 +99,10 @@ With a **group-defined** basis, the content being compared is standardized for e
 
 ### Consequence: whether values can be compared with one another
 
-Under a pair-defined basis, the statement that isolates 1 and 2 differ by 40 and isolates 1 and 3 differ by 60 does not necessarily establish that the second pair is more divergent, because the two figures were computed over different amounts of sequence. Under a group-defined basis it does, because the denominator is shared. 
+Under a pair-defined basis, the statement that isolates 1 and 2 differ by 40 and isolates 1 and 3 differ by 60 does not necessarily establish that the second pair is more divergent, because the two figures were computed over different amounts of sequence. Under a group-defined basis it does, because the denominator is shared.
 
-<!-- Add a note, section, or just a simple statment here noting that group-defined may limit what is compared if it is not in all samples  -->
+> A group-defined basis only covers content present in every sample. Anything missing from one sample is dropped for all of them, so the comparison is limited to what the whole group shares. The more samples included, and the more divergent they are, the less that is — which is the subject of [Why We Focus on the Core Genome](../why-the-core-genome/).
+{: .note}
 
 ### Consequence: which methods can be applied
 
@@ -122,7 +121,7 @@ A group-defined basis also produces something a pair-defined basis cannot: a sta
 
 The analyses in the lower half evaluate a hypothesis against the observed pattern at individual positions. A distance has already summarized that pattern away, and the summary cannot be reversed: a matrix can always be reduced to distances, but distances cannot be expanded back into a matrix.
 
-<!-- Include a statement about how we will see examples in future sections about how group-basis is sometimes not possible, for example with pangenome-based SNV differences -->
+A group-defined basis is also not always available. Where samples differ enough in content that little is shared by all of them, or where the signal of interest sits in sequence that only some samples carry, there may be no common basis worth comparing over. Pangenome-based SNV analyses are the usual example: variants are called in regions that only a subset of samples carry, so each pair is effectively compared over different material. We will meet these cases again in [Why We Focus on the Core Genome](../why-the-core-genome/) and [Methods for Measuring Relatedness](../methods-for-relatedness/).
 
 The consequences for tree inference specifically are developed in [Trees from Distances and Trees from Characters](../../phylogenetic-methods/trees-from-distances/).
 
