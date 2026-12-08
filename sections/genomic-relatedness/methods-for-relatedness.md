@@ -20,32 +20,12 @@ The methods below are grouped by what they compare rather than listed individual
 
 Alignment-based methods line sequences up and compare them position by position. Because the alignment itself carries the correspondence between samples, every class of variant is available to count: substitutions, insertions, deletions and complex variants alike.
 
-### Whole genome alignment
-
-Genomes are aligned end to end, so every sample has a base called at every position.
-
-- **How the distance is computed.** Count of positions at which two sequences differ, over the positions aligned in both. Whether an indel is counted once as an event or once per position it spans will change the value substantially, and the choice is often made by the tool rather than stated in the methods.
-- **Genomic unit.** Nucleotide position, with no restriction to substitutions.
-- **Standardized.** Yes, and this is the strongest case among the methods described here. The alignment is built across all samples at once, and where genomes are colinear and fully alignable the result is complete as well as standardized.
-- **Missing data.** The dominant form is the ambiguity code arising from low or absent coverage rather than true absence. Positions above an ambiguity threshold are commonly masked, or samples above a genome-wide threshold excluded. Alignment gaps are separately ambiguous between a real deletion, an alignment artefact and missing data.
-
-### Whole gene alignment
-
-Each locus is aligned separately, across the samples that carry it.
-
-- **How the distance is computed.** Count of differing positions over positions aligned in both, within each locus. Values are then reported per locus or summed across loci, and summing reintroduces the question of what to do about loci that only some samples carry.
-- **Genomic unit.** Nucleotide position within a defined locus.
-- **Standardized.** Within a locus, yes. Across loci, only partly, because the set of loci a given pair shares is a property of that pair. A comparison standardized at the locus level can still be unstandardized at the genome level.
-- **Missing data.** A sample lacking the locus is absent from that alignment, which is a structural loss and visible as a smaller alignment. A sample carrying the locus but with ambiguous positions inside it behaves as in whole genome alignment.
-
-### Where these are used
-
 Whole genome alignment is used primarily for viral comparisons, where genomes are small, largely colinear, and effectively all core, so there is no accessory content to exclude before comparing. The practical constraint is rarely alignment and almost always missing data, since consensus genomes assembled from amplicon schemes frequently carry long runs of ambiguity where amplicons failed.
 
 > An ambiguous base is a statement about the data, not about the genome, and should not be counted as a difference. This is the distinction drawn in [How We Measure Differences](../measuring-differences/), and viral consensus sequences are where it most often decides the answer.
 {: .important}
 
-Two situations limit the approach within viruses. Where diversity is high enough that positional homology becomes uncertain, alignment stops being trustworthy and analysis moves to a gene or region. Where the genome is segmented, as in influenza, segments have separate histories because reassortment exchanges whole segments between co-infecting viruses [14], and a concatenated whole-genome comparison can therefore combine segments whose relationships genuinely differ.
+{% include method-tabs.html group="alignment" label="Alignment variations" %}
 
 ## SNV analysis
 
@@ -53,49 +33,14 @@ Two situations limit the approach within viruses. Where diversity is high enough
 
 SNV analysis counts nucleotide differences, conventionally substitutions alone. The three variations below share the arithmetic entirely and differ in which part of the genome forms the denominator, which is why their counts are not interchangeable.
 
-### Core genome SNV
-
-The denominator is the sequence callable in every sample, or in a stated majority.
-
-- **How the distance is computed.** Count of positions at which two samples carry different bases, over the positions retained in the core. Usually reported as a raw count rather than a rate, which is why the size of the core has to be reported alongside it.
-- **Genomic unit.** Nucleotide position, restricted in practice to substitutions.
-- **Standardized.** Yes. The core is established across every sample in the run before any pair is counted. The core is therefore a property of the collection, so adding a divergent sample shrinks it and moves every value in the matrix.
-- **Missing data.** Largely handled by the core definition itself. What remains is the threshold: a strict core demands every sample, a soft core tolerates a stated fraction, and relaxing the threshold typically returns substantially more variant sites.
-
-Core-SNV analysis is generally reference-mapped, so the core is the jointly callable fraction of the reference and depends on reference selection and coverage [1].
+Core-SNV analysis is generally reference-mapped, so the core is the jointly callable fraction of the reference and depends on reference selection and coverage [1]. Reference-free alignment tools such as Parsnp [4,5] and PanGraph [6] instead retain a per-position matrix without one, so reference independence does not by itself imply reduced resolution.
 
 **Recombinant tracts inflate the count.** A single recombination event may replace a segment with a divergent homologue carrying many differences, which an uncorrected count records as many independent events [2]. Pipelines therefore detect and mask recombinant regions using Gubbins [2] or ClonalFrameML [3] before counting. These methods identify regions of elevated SNV density and exclude them; they do not remove the effects of recombination from the organism, and they have limited power where donor and recipient sequences are similar.
 
 > Masking alters both the distances and any tree inferred from them. The effect on topology is addressed in [Recombination and Tree Inference](../../phylogenetic-methods/recombination-and-trees/).
 {: .note}
 
-### Core gene SNV
-
-The denominator is the concatenated alignment of genes present in every sample, or in a stated majority.
-
-- **How the distance is computed.** As above, but the denominator is assembled from annotated genes rather than from a coordinate span.
-- **Genomic unit.** Nucleotide position within coding sequence. Intergenic sequence is excluded by construction, which removes regulatory signal along with the regions hardest to align.
-- **Standardized.** Yes, with the gene set defined across the collection, and with an added dependence on annotation: the gene set is only as stable as the gene caller and the clustering identity threshold that produced it.
-- **Missing data.** Governed by the core threshold. The distinctive risk is that a gene may drop below the threshold for technical reasons rather than biological ones, since a fragmented assembly removes that gene from the core for every sample in the run.
-
-Because each gene is aligned independently, insertions, deletions and complex variants can be included, and the approach is reference-free and so applicable across genomes more divergent than a single reference can accommodate. Reference-free alignment tools such as Parsnp [4,5] and PanGraph [6] retain a per-position matrix, so reference independence does not by itself imply reduced resolution.
-
-### Pangenome SNV
-
-The denominator is a site set defined across the whole pangenome rather than the shared core.
-
-- **How the distance is computed.** Count of differing sites over sites compared, where the site set is enumerated once across the collection, either from a graph built from all samples or from k-mer context.
-- **Genomic unit.** Nucleotide, with the point of the method being that sites outside the core are reachable at all.
-- **Standardized.** The site set is standardized; the matrix is not. No sample has a call at every site, so this is the clearest case of standardization that does not survive to the denominator.
-- **Missing data.** The question that decides what the output means. Pairwise deletion gives each pair its own denominator and so undoes the standardization. Complete-case deletion restores a shared denominator but collapses the comparison back toward the core. Scoring absence as a difference inflates in proportion to the length and variability of the absent region.
-
-### Where these are used
-
-SNV analysis is the highest-resolution option available and is used where the question is transmission or outbreak linkage. In foodborne surveillance it is applied as a second-stage method, used to resolve clusters that an allele-based scheme has already identified [11]. For *Mycobacterium tuberculosis* complex it is the more discriminatory of the two routine options, and is commonly reserved for detailed cluster analysis for that reason [12].
-
-Pangenome SNV remains largely a research method. It is most useful where the signal of interest sits outside the core, and least useful where a stable, portable number is required, because its denominator is the least stable of the three.
-
-The limiting factor is rarely resolution and usually recombination. In species where homologous recombination is frequent, an uncorrected SNV count reflects imported sequence as much as vertical descent, and masking recovers only part of the difference.
+{% include method-tabs.html group="snv" label="SNV variations" %}
 
 ## Allele-based typing
 
@@ -106,35 +51,9 @@ Allele-based methods divide the genome into defined loci, assign each distinct s
 > Allele identifiers are nominal rather than ordinal. Identifiers 7 and 412 convey no information about the divergence between them; numbering reflects order of discovery.
 {: .important}
 
-### MLST and cgMLST
-
-Seven housekeeping loci in the original scheme, extended to a curated core of hundreds or thousands of loci in cgMLST.
-
-- **How the distance is computed.** Count of loci at which two samples carry different identifiers, over the loci compared. Any difference within a locus counts once, however many nucleotides differ.
-- **Genomic unit.** The locus allele, a categorical identifier.
-- **Standardized.** The strongest form described here, because the scheme is fixed in advance and independently of the collection. Adding a sample does not change the loci, which is what makes values portable between laboratories and over time. Resolution is capped by the scheme and cannot be raised by better data.
-- **Missing data.** Loci that fail to type, from low coverage, a contig break, a novel allele or an ambiguous paralog. Conventionally ignored pairwise, with a maximum-missing-loci threshold applied per sample. Without that threshold, a sample with many untyped loci drifts away from everything it is compared with, and the drift belongs to the sample rather than to any pair.
-
 **Compression is both the limitation and the advantage.** One difference and fifty differences within a locus are both recorded as a single allele difference, so the measure is non-linear in divergence and saturates. A recombination event replacing an entire locus is likewise recorded as one difference, which is the basis of the method's relative robustness to recombination.
 
-### wgMLST
-
-The scheme is extended beyond the core to accessory loci.
-
-- **How the distance is computed.** As for cgMLST, but the denominator is larger and varies between pairs, because accessory loci are present in only some samples.
-- **Genomic unit.** The locus allele. A single locus difference may now represent a gain or loss event rather than sequence divergence, and the profile does not distinguish the two.
-- **Standardized.** The scheme is fixed but occupancy is not, so standardization is weaker than cgMLST despite the same machinery.
-- **Missing data.** An untyped locus and an absent locus are both simply not in the profile, and the scheme has no slot for the difference between them.
-
-### Where these are used
-
-Allele-based typing is the method of choice wherever results must be comparable between laboratories and over time, which is the defining requirement of surveillance as opposed to a single investigation.
-
-PulseNet International adopted whole genome MLST as its standardised subtyping approach for foodborne pathogens, on the basis that it delivers sufficient resolution and epidemiological concordance while providing unambiguous nomenclature for surveillance [11]. The pathogens subtyped in the network include *Salmonella*, Shiga toxin-producing *Escherichia coli*, *Listeria monocytogenes*, *Campylobacter*, *Shigella* and *Vibrio cholerae* [11].
-
-A cgMLST scheme for *Mycobacterium tuberculosis* complex was developed to transfer genome-wide SNP diversity into an allele-numbering system, giving standardized genotyping with resolution comparable to SNP-based analysis [12]. Here the attraction is standardization rather than resolution, since SNV analysis remains the more discriminatory method.
-
-Allele-based schemes are also used deliberately in species where recombination is frequent. In *Neisseria gonorrhoeae*, a cgMLST scheme of 1,668 core loci resolved isolates into discrete and stable core genome groups, some persisting for multiple decades, in a species where strain typing had previously lacked resolution [13]. Spreading the comparison across many loci, each counted once, dilutes the effect of any individual imported tract.
+{% include method-tabs.html group="allele" label="Allele scheme variations" %}
 
 The practical costs are the mirror image of the benefits. A scheme requires substantial effort to define and curate, is considered stable only once sufficient diversity has been analysed [9], caps resolution at the loci it contains, and requires shared infrastructure so that allele definitions mean the same thing in every laboratory [10].
 

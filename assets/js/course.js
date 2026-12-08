@@ -5,6 +5,7 @@
    - Activity steps built from "## " headings, with saved progress
    - Lecture "mark complete", completion ticks in the sidebar
    - Knowledge-check questions (text, multiple choice, open)
+   - Method variation tabs (progressive enhancement over stacked sections)
    Progress is stored in this browser only (localStorage).
    ============================================================= */
 (function () {
@@ -324,11 +325,97 @@
     });
   }
 
+  // ---- method variation tabs --------------------------------------------
+  // _includes/method-tabs.html ships the variations as a stacked sequence of
+  // sections, each under its own heading. Upgrade each group into an ARIA
+  // tablist. Without this the sections stay readable in order, which is also
+  // what the print stylesheet falls back to.
+  function initMethodTabs() {
+    $$("[data-method-tabs]").forEach(function (group) {
+      var panels = $$(".method-tab", group).filter(function (p) { return p.parentNode === group; });
+      if (panels.length < 2) return;
+
+      var list = document.createElement("div");
+      list.className = "method-tabs__list";
+      list.setAttribute("role", "tablist");
+      list.setAttribute("aria-label", group.getAttribute("data-tabs-label") || "Method variations");
+
+      var tabs = panels.map(function (panel, i) {
+        if (!panel.id) panel.id = group.getAttribute("data-method-tabs") + "--" + i;
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "method-tabs__tab";
+        btn.id = panel.id + "-tab";
+        btn.setAttribute("role", "tab");
+        btn.setAttribute("aria-controls", panel.id);
+        btn.textContent = panel.getAttribute("data-tab-label") || ("Variation " + (i + 1));
+        list.appendChild(btn);
+        panel.setAttribute("role", "tabpanel");
+        panel.setAttribute("aria-labelledby", btn.id);
+        panel.setAttribute("tabindex", "0");
+        return btn;
+      });
+
+      group.insertBefore(list, group.firstChild);
+      group.classList.add("is-enhanced");
+
+      function select(i, moveFocus) {
+        tabs.forEach(function (btn, j) {
+          var on = i === j;
+          btn.setAttribute("aria-selected", on ? "true" : "false");
+          btn.setAttribute("tabindex", on ? "0" : "-1");
+          btn.classList.toggle("is-active", on);
+          panels[j].hidden = !on;
+        });
+        if (moveFocus) tabs[i].focus();
+      }
+
+      tabs.forEach(function (btn, i) {
+        btn.addEventListener("click", function () {
+          select(i);
+          if (window.history && history.replaceState) {
+            history.replaceState(null, "", "#" + panels[i].id);
+          }
+        });
+        btn.addEventListener("keydown", function (e) {
+          var next = null;
+          if (e.key === "ArrowRight") { next = (i + 1) % tabs.length; }
+          else if (e.key === "ArrowLeft") { next = (i - 1 + tabs.length) % tabs.length; }
+          else if (e.key === "Home") { next = 0; }
+          else if (e.key === "End") { next = tabs.length - 1; }
+          if (next === null) return;
+          e.preventDefault();
+          select(next, true);
+        });
+      });
+
+      // Open the panel the URL names, or the one containing the element it names,
+      // so a link to any heading inside a closed panel still lands somewhere.
+      function fromHash() {
+        var id = (location.hash || "").replace(/^#/, "");
+        if (!id) return -1;
+        var target = document.getElementById(id);
+        for (var i = 0; i < panels.length; i++) {
+          if (panels[i].id === id || (target && panels[i].contains(target))) return i;
+        }
+        return -1;
+      }
+
+      var start = fromHash();
+      select(start > -1 ? start : 0);
+      window.addEventListener("hashchange", function () {
+        var i = fromHash();
+        if (i > -1) select(i);
+      });
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     initSidebar();
     initCode();
     initSteps();
     initQuestions();
+    initMethodTabs();
     initLecture();
     initResume();
     paintCompletion();

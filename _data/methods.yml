@@ -1,0 +1,174 @@
+# Variations of each relatedness method, rendered as tabs by
+# _includes/method-tabs.html:
+#
+#     {% include method-tabs.html group="snv" %}
+#
+# Each variation answers the four critical questions from the
+# "How We Measure Differences" lecture, then names the organisms it is
+# commonly applied to in public health surveillance. Citation markers
+# refer to the reference list of the page the group is rendered on.
+#
+# Fields: id, label (the tab), heading, lead, computed, unit,
+# standardized, missing, organisms. All text fields accept markdown.
+
+alignment:
+  - id: whole-genome
+    label: Whole genome
+    heading: Whole genome alignment
+    lead: Genomes are aligned end to end, so every sample has a base called at every position.
+    computed: >-
+      Count of positions at which two sequences differ, over the positions aligned in both.
+      Whether an indel is counted once as an event or once per position it spans will change
+      the value substantially, and the choice is often made by the tool rather than stated in
+      the methods.
+    unit: Nucleotide position, with no restriction to substitutions.
+    standardized: >-
+      Yes, and the strongest case among the methods described here. The alignment is built
+      across all samples at once, and where genomes are colinear and fully alignable the
+      result is complete as well as standardized.
+    missing: >-
+      The dominant form is the ambiguity code arising from low or absent coverage rather than
+      true absence. Positions above an ambiguity threshold are commonly masked, or samples
+      above a genome-wide threshold excluded. Alignment gaps are separately ambiguous between
+      a real deletion, an alignment artefact and missing data.
+    organisms: >-
+      Viral comparisons, where genomes are small, largely colinear and effectively all core,
+      so there is no accessory content to exclude before comparing. Limited where diversity
+      makes positional homology uncertain, and where the genome is segmented, as in influenza,
+      because reassortment gives segments separate histories [14].
+  - id: whole-gene
+    label: Whole gene
+    heading: Whole gene alignment
+    lead: Each locus is aligned separately, across the samples that carry it.
+    computed: >-
+      Count of differing positions over positions aligned in both, within each locus. Values
+      are then reported per locus or summed across loci, and summing reintroduces the question
+      of what to do about loci that only some samples carry.
+    unit: Nucleotide position within a defined locus.
+    standardized: >-
+      Within a locus, yes. Across loci, only partly, because the set of loci a given pair
+      shares is a property of that pair. A comparison standardized at the locus level can
+      still be unstandardized at the genome level.
+    missing: >-
+      A sample lacking the locus is absent from that alignment, which is a structural loss and
+      visible as a smaller alignment. A sample carrying the locus but with ambiguous positions
+      inside it behaves as in whole genome alignment.
+    organisms: >-
+      Used where loci are defined in advance and compared as sequence rather than as allele
+      identifiers, including gene-level comparisons within bacterial species and analyses of
+      individual viral genes where whole-genome alignment is not appropriate.
+
+snv:
+  - id: core-genome
+    label: Core genome
+    heading: Core genome SNV
+    lead: The denominator is the sequence callable in every sample, or in a stated majority.
+    computed: >-
+      Count of positions at which two samples carry different bases, over the positions
+      retained in the core. Usually reported as a raw count rather than a rate, which is why
+      the size of the core has to be reported alongside it.
+    unit: Nucleotide position, restricted in practice to substitutions.
+    standardized: >-
+      Yes. The core is established across every sample in the run before any pair is counted,
+      so the core is a property of the collection and adding a divergent sample shrinks it and
+      moves every value in the matrix.
+    missing: >-
+      Largely handled by the core definition itself. What remains is the threshold, since a
+      strict core demands every sample and a soft core tolerates a stated fraction, and
+      relaxing the threshold typically returns substantially more variant sites.
+    organisms: >-
+      The highest-resolution option, used where the question is transmission or outbreak
+      linkage. Applied as a second-stage method in foodborne surveillance, to resolve clusters
+      an allele-based scheme has already identified [11], and as the more discriminatory of the
+      two routine options for *Mycobacterium tuberculosis* complex [12].
+  - id: core-gene
+    label: Core gene
+    heading: Core gene SNV
+    lead: The denominator is the concatenated alignment of genes present in every sample, or in a stated majority.
+    computed: >-
+      As for core genome SNV, except that the denominator is assembled from annotated genes
+      rather than from a coordinate span.
+    unit: >-
+      Nucleotide position within coding sequence. Intergenic sequence is excluded by
+      construction, which removes regulatory signal along with the regions hardest to align.
+    standardized: >-
+      Yes, with the gene set defined across the collection, and with an added dependence on
+      annotation: the gene set is only as stable as the gene caller and the clustering
+      identity threshold that produced it.
+    missing: >-
+      Governed by the core threshold. The distinctive risk is that a gene may drop below the
+      threshold for technical reasons rather than biological ones, since a fragmented assembly
+      removes that gene from the core for every sample in the run.
+    organisms: >-
+      Used where a reference-free approach is needed across genomes more divergent than a
+      single reference can accommodate, and for population structure within a species. Because
+      each gene is aligned independently, insertions, deletions and complex variants can be
+      included rather than discarded.
+  - id: pangenome
+    label: Pangenome
+    heading: Pangenome SNV
+    lead: The denominator is a site set defined across the whole pangenome rather than the shared core.
+    computed: >-
+      Count of differing sites over sites compared, where the site set is enumerated once
+      across the collection, either from a graph built from all samples or from k-mer context.
+    unit: Nucleotide, with the point of the method being that sites outside the core are reachable at all.
+    standardized: >-
+      The site set is standardized; the matrix is not. No sample has a call at every site, so
+      this is the clearest case of standardization that does not survive to the denominator.
+    missing: >-
+      The question that decides what the output means. Pairwise deletion gives each pair its
+      own denominator and so undoes the standardization. Complete-case deletion restores a
+      shared denominator but collapses the comparison back toward the core. Scoring absence as
+      a difference inflates in proportion to the length and variability of the absent region.
+    organisms: >-
+      Largely a research method rather than a routine surveillance one. Most useful where the
+      signal of interest sits outside the core, and least useful where a stable, portable
+      number is required, because its denominator is the least stable of the three.
+
+allele:
+  - id: cgmlst
+    label: cgMLST
+    heading: MLST and cgMLST
+    lead: Seven housekeeping loci in the original scheme, extended to a curated core of hundreds or thousands of loci in cgMLST.
+    computed: >-
+      Count of loci at which two samples carry different identifiers, over the loci compared.
+      Any difference within a locus counts once, however many nucleotides differ.
+    unit: The locus allele, a categorical identifier.
+    standardized: >-
+      The strongest form described here, because the scheme is fixed in advance and
+      independently of the collection. Adding a sample does not change the loci, which is what
+      makes values portable between laboratories and over time. Resolution is capped by the
+      scheme and cannot be raised by better data.
+    missing: >-
+      Loci that fail to type, from low coverage, a contig break, a novel allele or an ambiguous
+      paralog. Conventionally ignored pairwise, with a maximum-missing-loci threshold applied
+      per sample. Without that threshold, a sample with many untyped loci drifts away from
+      everything it is compared with, and the drift belongs to the sample rather than to any pair.
+    organisms: >-
+      The foodborne pathogens subtyped by PulseNet International, including *Salmonella*, Shiga
+      toxin-producing *Escherichia coli*, *Listeria monocytogenes*, *Campylobacter*, *Shigella*
+      and *Vibrio cholerae* [11]. Also *Mycobacterium tuberculosis* complex, where a scheme
+      gives standardized genotyping at resolution comparable to SNP-based analysis [12], and
+      *Neisseria gonorrhoeae*, where spreading the comparison across 1,668 core loci resolves
+      stable core genome groups in a species with frequent recombination [13].
+  - id: wgmlst
+    label: wgMLST
+    heading: wgMLST
+    lead: The scheme is extended beyond the core to accessory loci.
+    computed: >-
+      As for cgMLST, but the denominator is larger and varies between pairs, because accessory
+      loci are present in only some samples.
+    unit: >-
+      The locus allele. A single locus difference may now represent a gain or loss event rather
+      than sequence divergence, and the profile does not distinguish the two.
+    standardized: >-
+      The scheme is fixed but occupancy is not, so standardization is weaker than cgMLST
+      despite the same machinery.
+    missing: >-
+      An untyped locus and an absent locus are both simply not in the profile, and the scheme
+      has no slot for the difference between them.
+    organisms: >-
+      Adopted by PulseNet International as its standardised subtyping approach for foodborne
+      pathogens, on the basis that it delivers sufficient resolution and epidemiological
+      concordance while providing unambiguous nomenclature for surveillance [11]. Also used to
+      resolve clusters beyond the level a core scheme reaches.

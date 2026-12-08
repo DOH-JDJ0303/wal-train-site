@@ -679,3 +679,103 @@ a.cell {
 // Minima post layout tidy-up
 .post-title { font-size: 2.15rem; }
 .post-meta { color: $muted-text; }
+
+// ============================================================
+//  Method variation tabs
+//  _includes/method-tabs.html + _data/methods.yml.
+//  Without JavaScript the variations stack under their own
+//  headings; course.js adds .is-enhanced and the tablist.
+// ============================================================
+.method-tabs { margin: 1.6rem 0; }
+
+.method-tabs__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem;
+  border-bottom: 2px solid $hairline;
+}
+
+.method-tabs__tab {
+  appearance: none;
+  background: transparent;
+  border: 1px solid transparent;
+  border-bottom: none;
+  border-radius: $radius $radius 0 0;
+  color: $muted-text;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: -2px;
+  padding: 0.5rem 0.95rem;
+
+  &:hover { background: $mustard-tint; color: $mustard-hover; }
+
+  &.is-active {
+    background: $mustard-tint;
+    border-color: $hairline;
+    border-bottom: 2px solid $mustard-tint;
+    color: $mustard-deep;
+  }
+}
+
+.method-tabs.is-enhanced .method-tab {
+  background: $mustard-tint;
+  border: 1px solid $hairline;
+  border-top: none;
+  border-radius: 0 0 $radius $radius;
+  padding: 1.1rem 1.25rem 1rem;
+}
+
+.method-tabs:not(.is-enhanced) .method-tab + .method-tab { margin-top: 1.6rem; }
+
+.method-tab__heading {
+  font-size: 1.05rem;
+  margin: 0 0 0.35rem;
+}
+
+.method-tab__lead { color: $muted-text; margin: 0 0 0.3rem; }
+
+.method-tab__questions {
+  margin: 0.9rem 0 0;
+
+  dt {
+    color: $mustard-deep;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    margin-top: 0.85rem;
+    text-transform: uppercase;
+  }
+
+  dd {
+    margin: 0.2rem 0 0;
+    p { margin: 0 0 0.35rem; }
+  }
+}
+
+.method-tab__organisms {
+  border-top: 1px solid $hairline;
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+}
+
+.method-tab__organisms-label {
+  color: $mustard-deep;
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+// Printing must not lose what a closed tab is holding.
+@media print {
+  .method-tabs__list { display: none; }
+  .method-tabs .method-tab[hidden] { display: block !important; }
+  .method-tabs.is-enhanced .method-tab {
+    border-radius: $radius;
+    border-top: 1px solid $hairline;
+    & + .method-tab { margin-top: 1rem; }
+  }
+}

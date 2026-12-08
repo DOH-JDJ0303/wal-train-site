@@ -1,0 +1,43 @@
+{%- comment -%}
+  Variations of a relatedness method, rendered as tabs.
+
+    {% include method-tabs.html group="snv" %}
+
+  Content comes from _data/methods.yml, where each group is a list of
+  variations carrying the four critical questions and the organisms the
+  variation is commonly used for.
+
+  Without JavaScript the variations render as a plain stacked sequence,
+  each under its own heading. course.js upgrades the sequence into an
+  ARIA tablist; main.scss restores the stacked form for printing.
+
+  Optional: label="..." sets the accessible name of the tablist.
+{%- endcomment -%}
+{%- assign variations = site.data.methods[include.group] -%}
+{%- if variations == nil or variations.size == 0 -%}
+<p class="question-missing">Method group <code>{{ include.group }}</code> was not found in <code>_data/methods.yml</code>.</p>
+{%- else -%}
+<div class="method-tabs" data-method-tabs="{{ include.group }}" data-tabs-label="{{ include.label | default: 'Method variations' | escape }}">
+  {%- for v in variations -%}
+  <section class="method-tab" id="{{ include.group }}--{{ v.id }}" data-tab-label="{{ v.label | escape }}">
+    <h4 class="method-tab__heading">{{ v.heading | default: v.label }}</h4>
+    {%- if v.lead %}
+    <p class="method-tab__lead">{{ v.lead | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
+    {%- endif %}
+    <dl class="method-tab__questions">
+      <dt>How the distance is computed</dt>
+      <dd>{{ v.computed | markdownify }}</dd>
+      <dt>Genomic unit</dt>
+      <dd>{{ v.unit | markdownify }}</dd>
+      <dt>Standardized</dt>
+      <dd>{{ v.standardized | markdownify }}</dd>
+      <dt>Missing data</dt>
+      <dd>{{ v.missing | markdownify }}</dd>
+    </dl>
+    {%- if v.organisms %}
+    <p class="method-tab__organisms"><span class="method-tab__organisms-label">Commonly used for</span> {{ v.organisms | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
+    {%- endif %}
+  </section>
+  {%- endfor -%}
+</div>
+{%- endif -%}
