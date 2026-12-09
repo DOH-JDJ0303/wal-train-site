@@ -9,7 +9,7 @@
 # refer to the reference list of the page the group is rendered on.
 #
 # Fields: id, label (the tab), heading, lead, computed, unit,
-# standardized, missing, organisms. All text fields accept markdown.
+# standardized, missing, reported, organisms. All text fields accept markdown.
 
 alignment:
   - id: whole-genome
@@ -31,6 +31,10 @@ alignment:
       true absence. Positions above an ambiguity threshold are commonly masked, or samples
       above a genome-wide threshold excluded. Alignment gaps are separately ambiguous between
       a real deletion, an alignment artefact and missing data.
+    reported: >-
+      Usually a raw count of differing positions, and sometimes a proportion of the alignment.
+      Corrected distances are used where the alignment feeds a substitution model rather than a
+      threshold.
     organisms: >-
       Viral comparisons, where genomes are small, largely colinear and effectively all core,
       so there is no accessory content to exclude before comparing. Limited where diversity
@@ -53,6 +57,9 @@ alignment:
       A sample lacking the locus is absent from that alignment, which is a structural loss and
       visible as a smaller alignment. A sample carrying the locus but with ambiguous positions
       inside it behaves as in whole genome alignment.
+    reported: >-
+      Per locus, or summed across loci. A summed figure needs the number of loci contributing to
+      it, since that number will often vary between pairs.
     organisms: >-
       Used where loci are defined in advance and compared as sequence rather than as allele
       identifiers, including gene-level comparisons within bacterial species and analyses of
@@ -76,6 +83,10 @@ snv:
       Largely handled by the core definition itself. What remains is the threshold, since a
       strict core demands every sample and a soft core tolerates a stated fraction, and
       relaxing the threshold typically returns substantially more variant sites.
+    reported: >-
+      Conventionally a raw count, which is why the size of the core has to be reported alongside
+      it. Model-corrected distances are generally used for tree inference rather than for
+      thresholds.
     organisms: >-
       The highest-resolution option, used where the question is transmission or outbreak
       linkage. Applied as a second-stage method in foodborne surveillance, to resolve clusters
@@ -99,6 +110,9 @@ snv:
       Governed by the core threshold. The distinctive risk is that a gene may drop below the
       threshold for technical reasons rather than biological ones, since a fragmented assembly
       removes that gene from the core for every sample in the run.
+    reported: >-
+      As for core genome SNV. Because the alignment is assembled from genes, the count is
+      sometimes reported per gene as well as in total.
     organisms: >-
       Used where a reference-free approach is needed across genomes more divergent than a
       single reference can accommodate, and for population structure within a species. Because
@@ -120,6 +134,10 @@ snv:
       own denominator and so undoes the standardization. Complete-case deletion restores a
       shared denominator but collapses the comparison back toward the core. Scoring absence as
       a difference inflates in proportion to the length and variability of the absent region.
+    reported: >-
+      A count over whichever occupancy threshold was applied, so the threshold is part of the
+      figure. Tools that emit core, majority and all-sites matrices from one run report three
+      different numbers for the same pair.
     organisms: >-
       Largely a research method rather than a routine surveillance one. Most useful where the
       signal of interest sits outside the core, and least useful where a stable, portable
@@ -144,6 +162,9 @@ allele:
       paralog. Conventionally ignored pairwise, with a maximum-missing-loci threshold applied
       per sample. Without that threshold, a sample with many untyped loci drifts away from
       everything it is compared with, and the drift belongs to the sample rather than to any pair.
+    reported: >-
+      A count of differing loci, reported with the number of loci compared. Proportions are
+      uncommon, since the scheme size is fixed and already known.
     organisms: >-
       The foodborne pathogens subtyped by PulseNet International, including *Salmonella*, Shiga
       toxin-producing *Escherichia coli*, *Listeria monocytogenes*, *Campylobacter*, *Shigella*
@@ -167,6 +188,9 @@ allele:
     missing: >-
       An untyped locus and an absent locus are both simply not in the profile, and the scheme
       has no slot for the difference between them.
+    reported: >-
+      A count of differing loci. Because the denominator varies between pairs, the number of loci
+      actually compared matters more here than it does for cgMLST.
     organisms: >-
       Adopted by PulseNet International as its standardised subtyping approach for foodborne
       pathogens, on the basis that it delivers sufficient resolution and epidemiological

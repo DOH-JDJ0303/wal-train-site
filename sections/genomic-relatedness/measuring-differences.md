@@ -3,7 +3,7 @@ layout: lecture
 section: genomic-relatedness
 order: 1
 title: How We Measure Differences
-description: How a genetic distance is calculated, which genomic unit is counted, and why standardizing a comparison determines whether two distances share a scale.
+description: "The common model behind every genetic distance, and the four decisions that determine what a given distance means: the unit counted, how the compared set was defined, how missing data is handled, and what is finally reported."
 duration: 35 min
 objectives:
   - Explain how Hamming distance and Jaccard distance differ in what they place in the denominator.
@@ -11,18 +11,19 @@ objectives:
   - Distinguish an unstandardized comparison from a standardized comparison, and explain why only the latter gives distances that share a scale.
   - Differentiate a genuinely absent feature from one that could not be called, and explain how conflating the two alters a distance.
   - State which downstream analyses require a per-position matrix.
+  - Distinguish a raw count from a proportion and from a model-corrected distance, and explain why the three are not interchangeable.
 ---
 
 In this lecture, we will explore multiple ways to measure the genetic relatedness of two or more microbial samples. In each case, we will be calculating a genetic **distance** using some feature of the microbial genome (e.g., nucleotides, genes, alleles). While the underlying model is largely the same across these methods, there are important differences in how each one is implemented, and these differences will often determine how the results can be used and interpreted.
 
 Critical questions that we must ask:
 
-1. **How is the distance computed?**
-2. **What is the genomic unit being compared?**
-3. **Was the comparison standardized across samples?**
-4. **How is missing data handled?**
+1. **What is the genomic unit being compared?**
+2. **How was the set of compared features defined?**
+3. **How is missing data handled?**
+4. **What is reported, and has it been corrected?**
 
-The importance of these questions and how we can answer them will be covered in more detail throughout this section.
+Each of these is a decision about how the common model below is filled in, which is why asking how a distance was computed will generally reduce to asking these four questions rather than being a separate question of its own. The importance of each, and how we can answer them, will be covered in more detail throughout this section.
 
 ## Common Distance Metrics
 
@@ -118,6 +119,21 @@ This is particularly relevant given the different ways in which the core and acc
 
 Whether uncalled positions or loci are excluded pairwise or scored as differences affects every value in a distance matrix. Pairwise exclusion means that different pairs are compared over different denominators, which returns us to the question above: a standardized set of features does not by itself guarantee a standardized denominator.
 
+## What is reported
+
+The questions above determine the ratio. A further decision determines what is published, and the same comparison can be reported in three forms that are not interchangeable.
+
+A **raw count** is the numerator alone, such as 12 SNVs. It is the most common form in outbreak reporting and the least portable, because it carries no record of the denominator it was computed over, so a count can only be interpreted alongside the size of the compared set.
+
+A **proportion** divides by the denominator and gives a value between zero and one. Proportions computed over different denominators are comparable in expectation but not in precision, since a proportion derived from a thousand compared features carries considerably wider uncertainty than one derived from a hundred thousand.
+
+A **model-corrected distance** applies a substitution model to the proportion before reporting it. The correction accounts for positions that have changed more than once, which may now appear identical or appear to differ by a single event when several occurred, so a corrected value is generally larger than the observed proportion and is no longer a count of anything observed. The models involved, and the conditions under which the correction matters, are covered in [Phylogenetic Methods and Tree Building](../../phylogenetic-methods/).
+
+Transformations are also applied outside substitution models. Mash converts a Jaccard index into an estimated mutation rate under a model that assumes comparable content between the genomes [5], so the figure reported is an estimate derived from the ratio rather than the ratio itself.
+
+> A count, a proportion and a corrected distance for the same isolate pair are three different numbers, and which one is being reported is often not stated. The difference between them is generally largest between the most divergent samples, which is where it is most likely to change an interpretation.
+{: .important}
+
 ## Summary
 
 - Every distance is a count of different features over a count of compared features; measures differ chiefly in the denominator, and values computed over different denominators are not comparable.
@@ -127,6 +143,7 @@ Whether uncalled positions or loci are excluded pairwise or scored as difference
 - The comparison is pairwise either way; what differs is whether it was defined for one pair or for every sample.
 - An absent feature and an uncalled feature are not equivalent, and a method that does not distinguish them records as differences what should be recorded as unknown.
 - Only a standardized comparison yields a per-position matrix, and only that matrix supports substitution models, dating, ancestral reconstruction and resampling-based support.
+- The same comparison may be reported as a raw count, as a proportion, or as a model-corrected distance, and the three are not interchangeable.
 
 <details class="hint" markdown="1">
 <summary>References for this section</summary>
@@ -135,4 +152,5 @@ Whether uncalled positions or loci are excluded pairwise or scored as difference
 2. Croucher NJ, Page AJ, Connor TR, *et al.* (2015). Rapid phylogenetic analysis of large samples of recombinant bacterial whole genome sequences using Gubbins. *Nucleic Acids Research* 43:e15. [doi:10.1093/nar/gku1196](https://doi.org/10.1093/nar/gku1196)
 3. Treangen TJ, Ondov BD, Koren S, Phillippy AM (2014). The Harvest suite for rapid core-genome alignment and visualization of thousands of intraspecific microbial genomes. *Genome Biology* 15:524. [doi:10.1186/s13059-014-0524-x](https://doi.org/10.1186/s13059-014-0524-x)
 4. Tonkin-Hill G, MacAlasdair N, Ruis C, *et al.* (2020). Producing polished prokaryotic pangenomes with the Panaroo pipeline. *Genome Biology* 21:180. [doi:10.1186/s13059-020-02090-4](https://doi.org/10.1186/s13059-020-02090-4)
+5. Ondov BD, Treangen TJ, Melsted P, *et al.* (2016). Mash: fast genome and metagenome distance estimation using MinHash. *Genome Biology* 17:132. [doi:10.1186/s13059-016-0997-x](https://doi.org/10.1186/s13059-016-0997-x)
 </details>

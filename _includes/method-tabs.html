@@ -25,7 +25,7 @@
     <p class="method-tab__lead">{{ v.lead | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
     {%- endif %}
     <dl class="method-tab__questions">
-      <dt>How the distance is computed</dt>
+      <dt>What is counted</dt>
       <dd>{{ v.computed | markdownify }}</dd>
       <dt>Genomic unit</dt>
       <dd>{{ v.unit | markdownify }}</dd>
@@ -33,6 +33,8 @@
       <dd>{{ v.standardized | markdownify }}</dd>
       <dt>Missing data</dt>
       <dd>{{ v.missing | markdownify }}</dd>
+      <dt>Reported as</dt>
+      <dd>{{ v.reported | markdownify }}</dd>
     </dl>
     {%- if v.organisms %}
     <p class="method-tab__organisms"><span class="method-tab__organisms-label">Commonly used for</span> {{ v.organisms | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
