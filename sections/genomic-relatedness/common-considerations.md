@@ -3,17 +3,17 @@ layout: lecture
 section: genomic-relatedness
 order: 2
 title: Common Considerations
-description: "Three factors that act on any genomic comparison: how much diversity the analysis contains, how much of the difference between samples arrived in a single event, and whether the analysis begins from reads or from assemblies."
+description: "Two factors that act on any genomic comparison: how much diversity it contains, including the part contributed by recombination, and whether it begins from reads or from assemblies."
 duration: 40 min
 objectives:
   - Explain how increasing diversity reduces the sequence available for comparison, and why a reported distance can change without any biological change.
   - Describe how diversity affects an independent comparison differently from a joint one.
   - Explain why a closely related, high-quality reference maximises the proportion of each sample that can be compared.
-  - Distinguish differences that accumulate approximately with time from those that arrive in a single event, and explain why the distinction constrains interpretation.
+  - Explain why recombination contributes diversity that can make even closely related sequences difficult to line up.
   - Describe what an assembler discards and what read alignment retains, and explain why reads generally support more accurate calling.
 ---
 
-[How We Measure Differences](../measuring-differences/) set out four questions that determine what a distance means. The answers to those questions are not settled by arithmetic alone. Three further factors act on any comparison, and because they apply regardless of how the comparison is performed, they are considered here before the individual approaches are described.
+[How We Measure Differences](../measuring-differences/) set out four questions that determine what a distance means. The answers to those questions are not settled by arithmetic alone. Two further factors act on any comparison, and because they apply regardless of how the comparison is performed, they are considered here before the individual approaches are described.
 
 ## Diversity
 
@@ -26,6 +26,14 @@ Including too much diversity in a comparison can cause challenges. Comparing the
 ![Four words added one at a time, the arrangement widening while the part every word occupies does not]({{ '/assets/images/diversity-alignment.svg' | relative_url }})
 
 What survives that process is also reduced. Each word that joins widens the arrangement without widening the part held in common, so by the time all four are in it only two positions are occupied by every word. Those two are all that a comparison across the whole set has to work with.
+
+### Recombination is a large part of where it comes from
+
+Diversity is not only a matter of how distantly related the samples are. [Mutation, Recombination, and Horizontal Gene Transfer](../../population-genomics/mutation-recombination/) described two routes by which genomes come to differ. Substitutions accumulate gradually, passed from parent to daughter cell. Sequence also arrives horizontally, through homologous recombination and gene transfer, and a single event of that kind introduces many differences at once.
+
+This is why two isolates of the same species, or two members of an otherwise closely related population, can be far harder to line up than their ancestry would suggest. A recombined region came from somewhere else, so it has nothing to correspond to in the samples that did not receive it, and the arrangement has to make room for it in the same way it made room for *crab*.
+
+How much of a problem this is depends on the organism, since recombination rates vary widely among bacteria [2]. Where it matters, recombinant tracts can be found as regions of unusually dense difference and masked before counting, using Gubbins [4] or ClonalFrameML [5].
 
 ### The effect on independent and joint comparisons
 
@@ -52,28 +60,11 @@ Where a comparison is made against a reference, the reference is simply another 
 
 Reference quality matters separately. Errors in a reference are inherited by every sample at the same position, so they present as shared variation rather than as noise, and sequence missing from a draft reference cannot be recovered from any sample compared against it [3].
 
-## Recombination and linear evolution
-
-[Mutation, Recombination, and Horizontal Gene Transfer](../../population-genomics/mutation-recombination/) distinguished two routes by which genomes come to differ, and the distinction governs what any difference count can be taken to mean.
-
-Substitutions accumulate **vertically**, passed from parent to daughter cell, at a rate that is approximately regular. Differences of this kind accumulate roughly in proportion to elapsed time, so the count behaves approximately linearly and can be read as a measure of how long two lineages have been separated.
-
-Sequence also arrives **horizontally**, through homologous recombination and gene transfer. These events introduce many differences at once, so the count changes in a step rather than accumulating, and the sequence involved has an ancestry that differs from the rest of the genome. A single event can contribute more differences than years of vertical accumulation.
-
-> Only vertically accumulated difference carries information about elapsed time. A count that mixes the two processes is not proportional to anything, and the error is largest between the samples that have exchanged the most sequence.
-{: .important}
-
-Two responses are available, and they are not equivalent.
-
-The first is to **exclude the horizontally acquired sequence**. Restricting a comparison to the fraction of the genome shared across all samples reduces the contribution of recently transferred material, because mobile elements and other recently acquired sequence are generally not shared. This reduces the problem without removing it, since homologous recombination acts on shared sequence as readily as on the rest, and a recombinant tract replacing part of a shared region remains inside the comparison. Such tracts are detected as regions of unusually dense difference and masked before counting, using Gubbins [4] or ClonalFrameML [5]. Masking has limited power where the donor and recipient sequences are similar, and it does not remove the effects of recombination from the organism.
-
-The second is to **limit how much any one event can contribute**. If a difference is recorded once per region rather than once per nucleotide, then an event that replaces a whole region is recorded as a single difference regardless of how much sequence it carried. This bounds the influence of recombination without needing to detect it, at the cost of making the measure non-linear in divergence, since it also records a single substitution as one difference and therefore saturates.
-
-How much either response achieves depends on the organism, because recombination rates vary widely among bacteria [2].
-
 ## Reads or assemblies
 
 The final consideration is what the analysis begins from. Sequencing reads and assembled contigs have different error profiles, and reads generally support more accurate calling.
+
+![Six positions seen first as stacked reads carrying depth and allele counts, then as a single assembled contig where every position looks equally called]({{ '/assets/images/reads-vs-assembly.svg' | relative_url }})
 
 ### What an assembler must do
 
@@ -118,10 +109,9 @@ Where a conclusion depends on a threshold, repeating the analysis with an altern
 
 - The amount of diversity in an analysis is usually decided by which isolates are included, and it determines how much sequence can be compared at all.
 - The more two sequences differ, the harder it becomes to establish where they should overlap, in the same way that two dissimilar words are harder to line up than two similar ones.
+- Recombination is a large source of the diversity in a comparison, which is why isolates of one species, or of one closely related population, can still be hard to line up.
 - In an independent comparison the difficulty is contained to the pair involved, whereas in a joint comparison one very different sample can reduce what is compared for every pair, so a reported distance can change although no sample changed.
 - A reference is treated no differently from a sample, so it too must not be so different that valid comparisons become hard to find, and its own errors are inherited by every sample as shared variation.
-- Vertically accumulated difference is approximately proportional to elapsed time; horizontally acquired difference arrives in steps, so a count that mixes the two is proportional to nothing.
-- Recombination is handled either by excluding and masking the affected sequence or by limiting how much any one event can contribute, and the two responses have different costs.
 - Reads retain the per-site evidence that assemblies discard, so read-based calling is generally more accurate and can decline to call where an assembly reports a base regardless.
 
 <details class="hint" markdown="1">

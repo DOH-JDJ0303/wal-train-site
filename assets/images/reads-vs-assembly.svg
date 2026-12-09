@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="393" viewBox="0 0 600 393" role="img" aria-labelledby="t d" font-family="Futura, 'Century Gothic', 'Avenir Next', 'Segoe UI', system-ui, sans-serif">
+  <title id="t">Evidence held in read alignments and lost in an assembled contig</title>
+  <desc id="d">A schematic of six positions. Above, six reads stacked over those positions, with a count beneath each position of how many reads cover it and which bases they carry. Position three is covered by six reads carrying four G and two A. Positions five and six rest on two reads each, while position one has four reads in agreement. Below, the assembled contig gives one base per position, reading A C G T A C. The mixed position appears as a plain G and the thinly covered positions appear no differently from the well covered one. Depth, allele fraction, base quality and strand are all absent from the contig, so every position looks equally called. An assembly cannot decline to call a base, whereas read alignment can, and can say why.</desc>
+  <text x="24.0" y="30.0" font-size="11" fill="#2E2B25" text-anchor="start" font-weight="600">WHAT THE READS SHOW</text>
+  <path d="M180.6 26.0 L580.0 26.0" stroke="#E7E0CD" stroke-width="1"/>
+  <text x="122.0" y="50.0" font-size="9" fill="#6C6963" text-anchor="middle" font-weight="400">1</text>
+  <text x="162.0" y="50.0" font-size="9" fill="#6C6963" text-anchor="middle" font-weight="400">2</text>
+  <text x="202.0" y="50.0" font-size="9" fill="#8B651C" text-anchor="middle" font-weight="600">3</text>
+  <text x="242.0" y="50.0" font-size="9" fill="#6C6963" text-anchor="middle" font-weight="400">4</text>
+  <text x="282.0" y="50.0" font-size="9" fill="#8B651C" text-anchor="middle" font-weight="600">5</text>
+  <text x="322.0" y="50.0" font-size="9" fill="#6C6963" text-anchor="middle" font-weight="400">6</text>
+  <rect x="182.0" y="53.0" width="40.0" height="175.0" fill="#F7EDDA" stroke="none" stroke-width="1"/>
+  <rect x="262.0" y="141.0" width="40.0" height="87.0" fill="#F7EDDA" stroke="none" stroke-width="1"/>
+  <rect x="102.0" y="58.0" width="40.0" height="22.0" fill="#FFFFFF" stroke="#807E78" stroke-width="1"/>
+  <text x="122.0" y="73.0" font-size="11" fill="#2E2B25" text-anchor="middle" font-weight="400">A</text>
+  <rect x="142.0" y="58.0" width="40.0" height="22.0" fill="#FFFFFF" stroke="#807E78" stroke-width="1"/>
+  <text x="162.0" y="73.0" font-size="11" fill="#2E2B25" text-anchor="middle" font-weight="400">C</text>
+  <rect x="182.0" y="58.0" width="40.0" height="22.0" fill="#FFFFFF" stroke="#807E78" stroke-width="1"/>
+  <text x="202.0" y="73.0" font-size="11" fill="#2E2B25" text-anchor="middle" font-weight="400">G</text>
+  <rect x="222.0" y="58.0" width="40.0" height="22.0" fill="#FFFFFF" stroke="#807E78" stroke-width="1"/>
+  <text x="242.0" y="73.0" font-size="11" fill="#2E2B25" text-anchor="middle" font-weight="400">T</text>
+  <rect x="102.0" y="80.0" width="40.0" height="22.0" fill="#FFFFFF" stroke="#807E78" stroke-width="1"/>
+  <text x="122.0" y="95.0" font-size="11" fill="#2E2B25" text-anchor="middle" font-weight="400">A</text>
+  <rect x="142.0" y="80.0" width="40.0" height="22.0" fill="#FFFFFF" stroke="#807E78" stroke-width="1"/>
+  <text x="162.0" y="95.0" font-size="11" fill="#2E2B25" text-anchor="middle" font-weight="400">C</text>
+  <rect x="182.0" y="80.0" width="40.0" height="22.0" fill="#FFFFFF" stroke="#807E78" stroke-width="1"/>
+  <text x="202.0" y="95.0" font-size="11" fill="#2E2B25" text-anchor="middle" font-weight="400">G</text>
+  <rect x="222.0" y="80.0" width="40.0" height="22.0" fill="#FFFFFF" stroke="#807E78" stroke-width="1"/>
+  <text x="242.0" y="95.0" font-size="11" fill="#2E2B25" text-anchor="middle" font-weight="400">T</text>
+  <rect x="102.0" y="102.0" width="40.0" height="22.0" fill="#FFFFFF" stroke="#807E78" stroke-width="1"/>
+  <text x="122.0" y="117.0" font-size="11" fill="#2E2B25" text-anchor="middle" font-weight="400">A</text>
+  <rect x="142.0" y="102.0" width="40.0" height="22.0" fill="#FFFFFF" stroke="#807E78" stroke-width="1"/>
+  <text x="162.0" y="117.0" font-size="11" fill="#2E2B25" text-anchor="middle" font-weight="400">C</text>
+  <rect x="182.0" y="102.0" width="40.0" height="22.0" fill="#FFFFFF" stroke="#807E78" stroke-width="1"/>
+  <text x="202.0" y="117.0" font-size="11" fill="#2E2B25" text-anchor="middle" font-weight="400">G</text>
+  <rect x="222.0" y="102.0" width="40.0" height="22.0" fill="#FFFFFF" stroke="#807E78" stroke-width="1"/>
+  <text x="242.0" y="117.0" font-size="11" fill="#2E2B25" text-anchor="middle" font-weight="400">T</text>
+  <rect x="102.0" y="124.0" width="40.0" height="22.0" fill="#FFFFFF" stroke="#807E78" stroke-width="1"/>
+  <text x="122.0" y="139.0" font-size="11" fill="#2E2B25" text-anchor="middle" font-weight="400">A</text>
+  <rect x="142.0" y="124.0" width="40.0" height="22.0" fill="#FFFFFF" stroke="#807E78" stroke-width="1"/>
+  <text x="162.0" y="139.0" font-size="11" fill="#2E2B25" text-anchor="middle" font-weight="400">C</text>
+  <rect x="182.0" y="124.0" width="40.0" height="22.0" fill="#FFFFFF" stroke="#807E78" stroke-width="1"/>
+  <text x="202.0" y="139.0" font-size="11" fill="#2E2B25" text-anchor="middle" font-weight="400">A</text>
+  <rect x="222.0" y="124.0" width="40.0" height="22.0" fill="#FFFFFF" stroke="#807E78" stroke-width="1"/>
+  <text x="242.0" y="139.0" font-size="11" fill="#2E2B25" text-anchor="middle" font-weight="400">T</text>
+  <rect x="182.0" y="146.0" width="40.0" height="22.0" fill="#FFFFFF" stroke="#807E78" stroke-width="1"/>
+  <text x="202.0" y="161.0" font-size="11" fill="#2E2B25" text-anchor="middle" font-weight="400">G</text>
+  <rect x="222.0" y="146.0" width="40.0" height="22.0" fill="#FFFFFF" stroke="#807E78" stroke-width="1"/>
+  <text x="242.0" y="161.0" font-size="11" fill="#2E2B25" text-anchor="middle" font-weight="400">T</text>
+  <rect x="262.0" y="146.0" width="40.0" height="22.0" fill="#FFFFFF" stroke="#807E78" stroke-width="1"/>
+  <text x="282.0" y="161.0" font-size="11" fill="#2E2B25" text-anchor="middle" font-weight="400">A</text>
+  <rect x="302.0" y="146.0" width="40.0" height="22.0" fill="#FFFFFF" stroke="#807E78" stroke-width="1"/>
+  <text x="322.0" y="161.0" font-size="11" fill="#2E2B25" text-anchor="middle" font-weight="400">C</text>
+  <rect x="182.0" y="168.0" width="40.0" height="22.0" fill="#FFFFFF" stroke="#807E78" stroke-width="1"/>
+  <text x="202.0" y="183.0" font-size="11" fill="#2E2B25" text-anchor="middle" font-weight="400">A</text>
+  <rect x="222.0" y="168.0" width="40.0" height="22.0" fill="#FFFFFF" stroke="#807E78" stroke-width="1"/>
+  <text x="242.0" y="183.0" font-size="11" fill="#2E2B25" text-anchor="middle" font-weight="400">T</text>
+  <rect x="262.0" y="168.0" width="40.0" height="22.0" fill="#FFFFFF" stroke="#807E78" stroke-width="1"/>
+  <text x="282.0" y="183.0" font-size="11" fill="#2E2B25" text-anchor="middle" font-weight="400">A</text>
+  <rect x="302.0" y="168.0" width="40.0" height="22.0" fill="#FFFFFF" stroke="#807E78" stroke-width="1"/>
+  <text x="322.0" y="183.0" font-size="11" fill="#2E2B25" text-anchor="middle" font-weight="400">C</text>
+  <text x="90.0" y="128.0" font-size="10" fill="#6C6963" text-anchor="end" font-weight="400">reads</text>
+  <text x="90.0" y="208.0" font-size="9" fill="#6C6963" text-anchor="end" font-weight="400">reads here</text>
+  <text x="90.0" y="222.0" font-size="9" fill="#6C6963" text-anchor="end" font-weight="400">bases seen</text>
+  <text x="122.0" y="209.0" font-size="10" fill="#6C6963" text-anchor="middle" font-weight="400">4</text>
+  <text x="122.0" y="223.0" font-size="9" fill="#6C6963" text-anchor="middle" font-weight="400">A</text>
+  <text x="162.0" y="209.0" font-size="10" fill="#6C6963" text-anchor="middle" font-weight="400">4</text>
+  <text x="162.0" y="223.0" font-size="9" fill="#6C6963" text-anchor="middle" font-weight="400">C</text>
+  <text x="202.0" y="209.0" font-size="10" fill="#8B651C" text-anchor="middle" font-weight="600">6</text>
+  <text x="202.0" y="223.0" font-size="9" fill="#8B651C" text-anchor="middle" font-weight="400">4G 2A</text>
+  <text x="242.0" y="209.0" font-size="10" fill="#6C6963" text-anchor="middle" font-weight="400">6</text>
+  <text x="242.0" y="223.0" font-size="9" fill="#6C6963" text-anchor="middle" font-weight="400">T</text>
+  <text x="282.0" y="209.0" font-size="10" fill="#8B651C" text-anchor="middle" font-weight="600">2</text>
+  <text x="282.0" y="223.0" font-size="9" fill="#6C6963" text-anchor="middle" font-weight="400">A</text>
+  <text x="322.0" y="209.0" font-size="10" fill="#6C6963" text-anchor="middle" font-weight="400">2</text>
+  <text x="322.0" y="223.0" font-size="9" fill="#6C6963" text-anchor="middle" font-weight="400">C</text>
+  <text x="24.0" y="250.0" font-size="11" fill="#2E2B25" text-anchor="start" font-weight="600">WHAT THE ASSEMBLY SHOWS</text>
+  <path d="M210.2 246.0 L580.0 246.0" stroke="#E7E0CD" stroke-width="1"/>
+  <rect x="182.0" y="257.0" width="40.0" height="32.0" fill="#F7EDDA" stroke="none" stroke-width="1"/>
+  <rect x="262.0" y="257.0" width="40.0" height="32.0" fill="#F7EDDA" stroke="none" stroke-width="1"/>
+  <text x="90.0" y="277.0" font-size="10" fill="#6C6963" text-anchor="end" font-weight="400">contig</text>
+  <rect x="102.0" y="262.0" width="40.0" height="22.0" fill="#FFFFFF" stroke="#807E78" stroke-width="1"/>
+  <text x="122.0" y="277.0" font-size="11" fill="#2E2B25" text-anchor="middle" font-weight="400">A</text>
+  <rect x="142.0" y="262.0" width="40.0" height="22.0" fill="#FFFFFF" stroke="#807E78" stroke-width="1"/>
+  <text x="162.0" y="277.0" font-size="11" fill="#2E2B25" text-anchor="middle" font-weight="400">C</text>
+  <rect x="182.0" y="262.0" width="40.0" height="22.0" fill="#FFFFFF" stroke="#807E78" stroke-width="1"/>
+  <text x="202.0" y="277.0" font-size="11" fill="#2E2B25" text-anchor="middle" font-weight="400">G</text>
+  <rect x="222.0" y="262.0" width="40.0" height="22.0" fill="#FFFFFF" stroke="#807E78" stroke-width="1"/>
+  <text x="242.0" y="277.0" font-size="11" fill="#2E2B25" text-anchor="middle" font-weight="400">T</text>
+  <rect x="262.0" y="262.0" width="40.0" height="22.0" fill="#FFFFFF" stroke="#807E78" stroke-width="1"/>
+  <text x="282.0" y="277.0" font-size="11" fill="#2E2B25" text-anchor="middle" font-weight="400">A</text>
+  <rect x="302.0" y="262.0" width="40.0" height="22.0" fill="#FFFFFF" stroke="#807E78" stroke-width="1"/>
+  <text x="322.0" y="277.0" font-size="11" fill="#2E2B25" text-anchor="middle" font-weight="400">C</text>
+  <text x="24.0" y="310.0" font-size="10" fill="#6C6963" text-anchor="start" font-weight="400">Position 3 was 4G against 2A in the reads. It is written as a plain G.</text>
+  <text x="24.0" y="325.0" font-size="10" fill="#6C6963" text-anchor="start" font-weight="400">Positions 5 and 6 rest on 2 reads. They are written no differently from position 1, which had 4 in agreement.</text>
+  <text x="24.0" y="340.0" font-size="10" fill="#6C6963" text-anchor="start" font-weight="400">Depth, allele fraction, base quality and strand are all gone. Every position now looks called.</text>
+  <path d="M24.0 359.0 L580.0 359.0" stroke="#E7E0CD" stroke-width="1"/>
+  <text x="24.0" y="377.0" font-size="10" fill="#8B651C" text-anchor="start" font-weight="600">An assembly cannot decline to call a base. Reads can, and can say why.</text>
+</svg>
