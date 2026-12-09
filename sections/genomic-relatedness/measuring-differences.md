@@ -31,7 +31,7 @@ As we will see, genetic distance methods generally follow the same formula:
 
 ![Basic Distance Formula]({{ '/assets/images/distance-formula.svg' | relative_url }})
 
-Even more, we will see that the distinction between many of these measures of relatedness is simply what is being compared. The examples below represent some of the most common measures of genomic relatedness that may be used directly or may be used as input for more complicated models - as we will explore in the phylogenetic tree building sections.
+A difference may be expressed either as the count on its own or as that count divided by the number of features compared, and the two measures below are each one or the other. Even more, we will see that the distinction between many of these measures of relatedness is simply what is being compared. The examples below represent some of the most common measures of genomic relatedness that may be used directly or may be used as input for more complicated models - as we will explore in the phylogenetic tree building sections.
 
 ### Hamming distance
 
