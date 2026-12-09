@@ -21,11 +21,11 @@ In this context, diversity can be thought of as the relatedness of all of the sa
 
 Those differences are measured using the same features, and under the same constraints, as the distance calculation itself. The important ones may be observed at the level of individual nucleotides, or at the level of genome structure, where whole segments have been rearranged, gained or lost.
 
-Including too much diversity in a comparison can cause challenges. Comparing the words *cat* and *rat* is straightforward, since every letter but one lines up directly. Add *crab* and it is no longer obvious which letters correspond to which, gaps have to be introduced to keep the shared letters together, and more than one arrangement is defensible. Sequences behave the same way, in that the more two of them differ, the harder it becomes to establish where they should overlap.
+Including too much diversity in a comparison can cause challenges. Comparing the words *cat* and *rat* is straightforward, since every letter but one lines up directly. Adding *ant*, and then *crab*, forces gaps to be opened so that the letters they do share stay together, and it stops being obvious which letters correspond to which. Sequences behave the same way, in that the more two of them differ, the harder it becomes to establish where they should overlap.
 
-![Four words lined up together, with only two of the five positions occupied by every word]({{ '/assets/images/diversity-alignment.svg' | relative_url }})
+![Four words added one at a time, the arrangement widening while the part every word occupies does not]({{ '/assets/images/diversity-alignment.svg' | relative_url }})
 
-What survives that process is also reduced. Holding all four words in a single arrangement leaves only two positions that every word occupies, and those two are all that a comparison across the whole set has to work with.
+What survives that process is also reduced. Each word that joins widens the arrangement without widening the part held in common, so by the time all four are in it only two positions are occupied by every word. Those two are all that a comparison across the whole set has to work with.
 
 ### The effect on independent and joint comparisons
 
