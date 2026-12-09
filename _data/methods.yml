@@ -9,7 +9,7 @@
 # refer to the reference list of the page the group is rendered on.
 #
 # Fields: id, label (the tab), heading, lead, computed, unit,
-# standardized, missing, reported, organisms. All text fields accept markdown.
+# standardized, missing, reported, diversity, recombination, organisms. All text fields accept markdown.
 
 alignment:
   - id: whole-genome
@@ -35,6 +35,14 @@ alignment:
       Usually a raw count of differing positions, and sometimes a proportion of the alignment.
       Corrected distances are used where the alignment feeds a substitution model rather than a
       threshold.
+    diversity: >-
+      Highly sensitive. Correspondence has to hold across the whole genome at once, so a single
+      rearrangement or a repeat expansion invalidates it over a long stretch, and the approach
+      tends to fail relatively abruptly rather than degrading gradually.
+    recombination: >-
+      Sensitive, and conventionally uncorrected. A recombinant tract contributes every difference
+      it carries, and because all variant classes are counted rather than substitutions alone,
+      that contribution can be substantial.
     organisms: >-
       Viral comparisons, where genomes are small, largely colinear and effectively all core,
       so there is no accessory content to exclude before comparing. Limited where diversity
@@ -60,6 +68,14 @@ alignment:
     reported: >-
       Per locus, or summed across loci. A summed figure needs the number of loci contributing to
       it, since that number will often vary between pairs.
+    diversity: >-
+      Moderately sensitive. Each locus is aligned independently, so divergence that defeats one
+      locus leaves the others intact, but alignment within a locus still degrades as the sequences
+      in it diverge.
+    recombination: >-
+      Sensitive within a locus, where a recombined region contributes all of the differences it
+      carries. The effect is contained to the loci involved rather than spread across the whole
+      comparison.
     organisms: >-
       Used where loci are defined in advance and compared as sequence rather than as allele
       identifiers, including gene-level comparisons within bacterial species and analyses of
@@ -87,6 +103,14 @@ snv:
       Conventionally a raw count, which is why the size of the core has to be reported alongside
       it. Model-corrected distances are generally used for tree inference rather than for
       thresholds.
+    diversity: >-
+      Highly sensitive, in two ways at once. Reads from a sample distant from the reference map
+      less efficiently, and the core itself shrinks as diversity increases, so added diversity
+      reduces the compared set for every pair in the analysis.
+    recombination: >-
+      Sensitive, and conventionally corrected. Recombinant tracts fall inside the core as readily
+      as outside it, so they are detected as regions of unusually dense difference and masked
+      before any counting.
     organisms: >-
       The highest-resolution option, used where the question is transmission or outbreak
       linkage. Applied as a second-stage method in foodborne surveillance, to resolve clusters
@@ -113,6 +137,13 @@ snv:
     reported: >-
       As for core genome SNV. Because the alignment is assembled from genes, the count is
       sometimes reported per gene as well as in total.
+    diversity: >-
+      Sensitive, but less abruptly than whole genome alignment, since the comparison is assembled
+      from independently aligned genes. The core gene set still contracts as diversity increases,
+      and annotation quality degrades alongside it.
+    recombination: >-
+      Sensitive. A recombined core gene contributes all of its differences, and masking is applied
+      less consistently here than in reference-mapped analysis.
     organisms: >-
       Used where a reference-free approach is needed across genomes more divergent than a
       single reference can accommodate, and for population structure within a species. Because
@@ -138,6 +169,14 @@ snv:
       A count over whichever occupancy threshold was applied, so the threshold is part of the
       figure. Tools that emit core, majority and all-sites matrices from one run report three
       different numbers for the same pair.
+    diversity: >-
+      Tolerant by design, since the site set is drawn from the whole collection rather than from
+      its intersection. The cost is that occupancy falls as diversity increases, so a larger
+      proportion of the matrix holds no call.
+    recombination: >-
+      Highly sensitive, and deliberately so. Recently acquired and recombined regions are included
+      rather than excluded, so they contribute in proportion to their length and their
+      variability.
     organisms: >-
       Largely a research method rather than a routine surveillance one. Most useful where the
       signal of interest sits outside the core, and least useful where a stable, portable
@@ -165,6 +204,14 @@ allele:
     reported: >-
       A count of differing loci, reported with the number of loci compared. Proportions are
       uncommon, since the scheme size is fixed and already known.
+    diversity: >-
+      Tolerant. Each locus is called independently against a fixed scheme, so a locus that cannot
+      be called drops out without affecting the others. Tolerance is bounded by the scheme, which
+      is defined for a stated taxonomic range and does not extend beyond it.
+    recombination: >-
+      Relatively robust. Any difference within a locus counts once, so a recombined locus
+      contributes a single difference rather than every nucleotide the tract carried. This bounds
+      the effect without needing to detect it.
     organisms: >-
       The foodborne pathogens subtyped by PulseNet International, including *Salmonella*, Shiga
       toxin-producing *Escherichia coli*, *Listeria monocytogenes*, *Campylobacter*, *Shigella*
@@ -191,6 +238,12 @@ allele:
     reported: >-
       A count of differing loci. Because the denominator varies between pairs, the number of loci
       actually compared matters more here than it does for cgMLST.
+    diversity: >-
+      Tolerant for the same reason as cgMLST, though occupancy falls faster, because accessory
+      loci are present in fewer samples to begin with.
+    recombination: >-
+      Relatively robust within a locus, but gain and loss of accessory loci is itself recorded as
+      difference, so horizontally acquired content contributes directly rather than being bounded.
     organisms: >-
       Adopted by PulseNet International as its standardised subtyping approach for foodborne
       pathogens, on the basis that it delivers sufficient resolution and epidemiological

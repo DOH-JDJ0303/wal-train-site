@@ -4,8 +4,9 @@
     {% include method-tabs.html group="snv" %}
 
   Content comes from _data/methods.yml, where each group is a list of
-  variations carrying the four critical questions and the organisms the
-  variation is commonly used for.
+  variations carrying the four critical questions from that lecture, the
+  considerations from Common Considerations, and the organisms the variation
+  is commonly used for.
 
   Without JavaScript the variations render as a plain stacked sequence,
   each under its own heading. course.js upgrades the sequence into an
@@ -35,6 +36,10 @@
       <dd>{{ v.missing | markdownify }}</dd>
       <dt>Reported as</dt>
       <dd>{{ v.reported | markdownify }}</dd>
+      <dt>Sensitivity to diversity</dt>
+      <dd>{{ v.diversity | markdownify }}</dd>
+      <dt>Sensitivity to recombination</dt>
+      <dd>{{ v.recombination | markdownify }}</dd>
     </dl>
     {%- if v.organisms %}
     <p class="method-tab__organisms"><span class="method-tab__organisms-label">Commonly used for</span> {{ v.organisms | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>

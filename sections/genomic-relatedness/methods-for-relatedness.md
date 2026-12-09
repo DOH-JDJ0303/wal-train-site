@@ -1,18 +1,19 @@
 ---
 layout: lecture
 section: genomic-relatedness
-order: 2
+order: 3
 title: Methods for Measuring Relatedness
 description: The principal relatedness methods grouped by what they compare, each answered against the four questions, together with the organisms each is used for in public health surveillance.
 duration: 45 min
 objectives:
   - Group the principal relatedness methods by what each one places in the denominator.
   - Answer the four critical questions for each group of methods.
+  - State whether a given method is sensitive to diversity and to recombination, and why.
   - Identify which methods are used for which organisms in surveillance, and the reasons a method is avoided for others.
   - Explain why allele identifiers are nominal rather than ordinal, and why that compression confers robustness to recombination.
 ---
 
-The methods below are grouped by what they compare rather than listed individually. Methods within a group share a principle of comparison and differ mainly in scope, so a reader who understands the principle can usually work out the variations. Each group is then answered against the four questions raised in [How We Measure Differences](../measuring-differences/), and closes with the organisms it is commonly applied to in public health surveillance. The behaviour of these outputs once they are used to infer trees is addressed in [Phylogenetic Methods and Tree Building](../../phylogenetic-methods/).
+The methods below are grouped by what they compare rather than listed individually. Methods within a group share a principle of comparison and differ mainly in scope, so a reader who understands the principle can usually work out the variations. Each group is then answered against the four questions raised in [How We Measure Differences](../measuring-differences/), rated against the considerations set out in [Common Considerations](../common-considerations/), and closed with the organisms it is commonly applied to in public health surveillance. The behaviour of these outputs once they are used to infer trees is addressed in [Phylogenetic Methods and Tree Building](../../phylogenetic-methods/).
 
 ## Alignment-based comparison
 
@@ -68,6 +69,8 @@ Gene content methods record which genes a sample carries and compare those recor
 - **Standardized.** Formally yes, since every sample is scored against the same gene set, but the set is derived from the collection rather than fixed in advance, so values are not portable between runs.
 - **Missing data.** Invisible, because absence is recorded as a value rather than as a gap. A gene genuinely not present and a gene missed through a contig break are both a zero, and nothing downstream can separate them.
 - **Reported as.** A count, or as a Jaccard or Hamming proportion. Which denominator was used should be stated, since the two give different values for the same pair.
+- **Sensitivity to diversity.** Tolerant of sequence divergence, since only presence is recorded rather than sequence, but the gene set itself grows as diversity increases, which changes the denominator between runs.
+- **Sensitivity to recombination.** Records its product rather than being confounded by it. Gain and loss is what the method measures, so the result reflects horizontal transfer directly and should be read as content rather than as ancestry.
 
 This is not a measure of evolutionary divergence. There is no time dimension and no substitution process.
 
@@ -96,7 +99,9 @@ ANI is used primarily for species-level assignment, addressed in [Genome-Based S
 > ANI measures sequence divergence within shared regions and does not describe gene content. Content is reflected in the alignment fraction, which is reported separately and frequently omitted. Both values should be reported together.
 {: .important}
 
-Jaccard-based sketch distances behave differently, because unshared k-mers enter the denominator and gene content therefore affects the distance. Mash converts the Jaccard index to an estimated mutation rate under a model that assumes comparable content [7], so accessory variation inflates the estimate and may be read as divergence.
+Both are sensitive to diversity in a way that is easy to miss, since ANI is averaged over the alignable fraction and that fraction contracts as divergence increases, so the average is taken over progressively less sequence. Neither separates recombined sequence from vertically inherited sequence, and neither offers a correction for it.
+
+Jaccard-based sketch distances behave differently from ANI, because unshared k-mers enter the denominator and gene content therefore affects the distance. Mash converts the Jaccard index to an estimated mutation rate under a model that assumes comparable content [7], so accessory variation inflates the estimate and may be read as divergence.
 
 ## Comparison
 
@@ -113,6 +118,32 @@ Methods are rows so that the table extends as methods are added. The columns fol
 | wgMLST | Locus allele | Loci compared | Scheme fixed, occupancy varies | Untyped and absent conflated | Allele difference count |
 | Gene presence and absence | Gene, present or absent | All genes, or the union | Set derived from the run | Invisible | Count, or a proportion |
 | ANI or sketch | Whole genome | Alignable fraction, or k-mer sets | No | Excluded from the average | Percentage identity, or a rate estimate |
+
+## Two senses of "core genome"
+
+The term denotes two different objects in published work, and they are not interchangeable.
+
+| Paradigm | Referent | Determined by |
+|----------|----------|---------------|
+| Reference-mapped | The jointly callable fraction of one reference genome | Reference selection, coverage, mapping quality |
+| Pangenome or scheme | The set of loci shared across assemblies above a threshold | Annotation, clustering identity, assembly completeness |
+
+The first is a length of sequence and includes intergenic regions; the second is a set of loci and generally does not. A comparison between a core-SNV analysis and a core-gene analysis is therefore not a comparison of like quantities, and published work frequently does not state which sense is intended.
+
+## Choosing among them
+
+| Question | Method | Limitation to state |
+|----------|--------|---------------------|
+| Transmission or outbreak linkage | Core-genome SNV from reads, recombination masked | Reference-dependent; threshold requires local calibration |
+| Cross-laboratory surveillance | cgMLST | Resolution capped by the scheme |
+| Population structure within a species | Core-gene alignment | Core threshold must be reported |
+| Comparison across substantial diversity | Locus-based methods, or sketch distances for assignment | Synteny and intergenic signal are not represented |
+| Viral comparison | Whole-genome alignment | Ambiguous positions must be treated as missing rather than as differences |
+| Mobile element, plasmid or gene-flux analysis | Presence and absence matrix, or a pangenome graph | Analyse as content rather than as a tree |
+
+These methods are complementary rather than mutually exclusive, and many analyses apply a core-based method to recover the vertical signal alongside a pangenome analysis to characterise content. The principal interpretive error is treating an accessory-based or k-mer-based dendrogram as an evolutionary tree when it principally reflects the distribution of mobile elements.
+
+Threshold selection for an investigation, and the weighting of genomic against epidemiological evidence, are addressed in [Interpreting Phylogenomic Evidence in Outbreak Investigations](../../phylogenomic-evidence/).
 
 ## Summary
 
