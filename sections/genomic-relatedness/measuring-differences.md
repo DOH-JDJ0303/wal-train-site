@@ -27,15 +27,15 @@ Each of these is a decision about how the common model below is filled in, which
 
 ## Common Distance Metrics
 
-As we will see, genetic distance methods generally follow the same formula:
+As we will see, genetic distance methods often fall into two general categories:
 
 ![Basic Distance Formula]({{ '/assets/images/distance-formula.svg' | relative_url }})
 
-A difference may be expressed either as the count on its own or as that count divided by the number of features compared, and the two measures below are each one or the other. Even more, we will see that the distinction between many of these measures of relatedness is simply what is being compared. The examples below represent some of the most common measures of genomic relatedness that may be used directly or may be used as input for more complicated models - as we will explore in the phylogenetic tree building sections.
+An **absolute** distance is expressed without any context to what was compared (e.g., SNP differences), whereas a **relative** distance is expressed with context to what was compared. We will be covering two common distance metrics that fall into each of these categories - the Hamming distance (absolute) and the Jaccard distance (relative).
 
 ### Hamming distance
 
-The Hamming distance is the number of positions at which two equal-length series of values differ (e.g., two aligned sequences). It is a count, so no denominator is applied to it, although the compared set still has to be defined for the count to exist at all.
+The Hamming distance is the number of positions at which two equal-length series of values differ (e.g., two aligned sequences).
 
 ![Hamming distance]({{ '/assets/images/hamming-distance.svg' | relative_url }})
 
@@ -47,7 +47,7 @@ Where no alignment exists, samples can be represented as **sets** of features - 
 
 ![Jaccard index and distance]({{ '/assets/images/jaccard-distance.svg' | relative_url }})
 
-Because the union is part of the calculation, a Jaccard distance is always a relative value lying between zero and one, and there is no absolute form of it. This method is often more efficient than the Hamming distance and is therefore preferred when speed is more important than accuracy.
+Because the union is part of the calculation, a Jaccard distance is always a relative value lying between zero and one. This method is often more efficient than the Hamming distance and is therefore preferred when speed is more important than accuracy.
 
 ### Summary of measures
 
@@ -123,18 +123,6 @@ A related problem arises when differences attributable to missing data are treat
 This is particularly relevant given the different ways in which the core and accessory genome typically evolve, as covered in [Pangenome, Core, and Accessory](../../population-genomics/pangenome-core-accessory/). Differences within the core genome arise predominantly through substitution along a vertical line of descent, whereas differences in accessory content arise predominantly through gain and loss. A single distance that sums both is combining signals that carry different information about relatedness, and the result is often not informative in the way that a substitution count is assumed to be.
 
 Whether uncalled positions or loci are excluded pairwise or scored as differences affects every value in a distance matrix. Pairwise exclusion means that different pairs are compared over different denominators, which returns us to the question above, since a jointly defined set of features does not by itself guarantee that every pair ends up compared over the same number of them.
-
-## Absolute and relative differences
-
-A difference may be expressed in two ways, and the two measures above sit on either side of the distinction.
-
-An **absolute** value is the count itself, the number of features that differ, with no denominator applied. A distance of 12 SNVs is an absolute value. The Hamming distance is absolute by definition, since it is a count of differing positions.
-
-A **relative** value divides that count by the number of features compared, giving a figure between zero and one. The Jaccard distance is relative by definition, since the union is part of the calculation.
-
-Absolute counts are the form most often reported in outbreak work, and they are also the least portable, because the size of the compared set travels separately from the number or not at all. Two isolates reported as 12 SNVs apart may have been compared over two megabases or over four, and the reported figure is the same either way.
-
-Expressing the difference relatively does not resolve that. It makes the scale explicit, but a proportion computed over a thousand features and one computed over a hundred thousand still describe different comparisons, and the second is estimated far more precisely than the first.
 
 > Whether a difference is absolute or relative, it can only be interpreted alongside the size of the compared set. How the difference is expressed changes what the number looks like, not what it depends on.
 {: .important}
