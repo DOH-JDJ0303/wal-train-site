@@ -7,6 +7,7 @@ description: "Three factors that act on any genomic comparison: how much diversi
 duration: 40 min
 objectives:
   - Explain how increasing diversity reduces the sequence available for comparison, and why a reported distance can change without any biological change.
+  - Describe how diversity affects an independent comparison differently from a joint one.
   - Explain why a closely related, high-quality reference maximises the proportion of each sample that can be compared.
   - Distinguish differences that accumulate approximately with time from those that arrive in a single event, and explain why the distinction constrains interpretation.
   - Describe what an assembler discards and what read alignment retains, and explain why reads generally support more accurate calling.
@@ -16,43 +17,34 @@ objectives:
 
 ## Diversity
 
-The amount of diversity included in an analysis is frequently the most consequential decision made in it, and it is usually made implicitly. Deciding which isolates to include is a decision about diversity, and it is generally taken for epidemiological reasons rather than analytical ones.
+In this context, diversity can be thought of as the relatedness of all of the samples in a comparison. A highly diverse comparison is one that contains one or more samples that are very different from the rest.
 
-### Correspondence becomes harder to establish
+Those differences are measured using the same features, and under the same constraints, as the distance calculation itself. The important ones may be observed at the level of individual nucleotides, or at the level of genome structure, where whole segments have been rearranged, gained or lost.
 
-Comparing two genomes requires knowing which part of one corresponds to which part of the other. That correspondence is what makes a difference countable, and establishing it becomes progressively harder as sequences diverge. Repetitive sequence, rearrangement and the gain and loss of segments all accumulate with divergence, and each of them weakens the assumption that a given part of one genome has a single counterpart in the other.
+Including too much diversity in a comparison can cause challenges. Comparing the words *pattern* and *patterns* is straightforward, since every letter but one lines up directly. Comparing *pattern* and *paternal* is considerably harder, because it is no longer obvious which letters correspond to which, and more than one arrangement is possible. Sequences behave the same way, in that the more two of them differ, the harder it becomes to establish where they should overlap.
 
-The size of the unit over which correspondence has to hold matters here. Correspondence that must hold across a whole genome at once fails sooner than correspondence that only has to hold within a short, independently compared stretch, because a single rearrangement invalidates the former while leaving most of the latter intact.
+### The effect on independent and joint comparisons
 
-The effect on accuracy is measurable. Across ten clinically common bacterial species, the accuracy of single-nucleotide variant calling declines as intra-species diversity increases, and both sensitivity and precision fall as the genetic distance between a sample and its reference grows [1]. The effect is more pronounced in diverse, recombinogenic species than in clonal ones [1].
+This is a problem for both kinds of comparison described in [How We Measure Differences](../measuring-differences/), although it affects them differently.
 
-### The compared set is an intersection
+In an **independent** comparison, the difficulty is contained to the pair involved. Where one sample is too different to line up against another, that particular comparison fails or becomes unreliable, and the remaining pairs are generally unaffected.
 
-Whatever is being compared, a feature generally contributes only if it can be assessed in every sample. The compared set is therefore an intersection, and adding a divergent sample removes features from it for all pairs in the analysis, including pairs that were already closely related.
+In a **joint** comparison, the difficulty spreads. This is particularly true of methods that keep only the features found in every sample, since a single very different sample then reduces what is available to all of them. The result is either a failure to compare all of the samples together, or a comparison that still runs but is biased, because every pair is now being compared over less content than it otherwise would have been.
 
 > Two isolates compared within a narrow collection and then within a broader one are compared over different amounts of sequence. The distance between them can change although neither sample changed.
 {: .important}
 
-Two consequences follow, and both are frequently overlooked:
-
-- **Counts from different analyses are not directly comparable.** Two studies reporting distances for the same isolates may have computed them over compared sets of very different sizes.
-- **Thresholds do not transfer.** A cutoff calibrated against known epidemiology within one collection was calibrated over that collection's compared set. Applied to an analysis containing more background diversity, the same cutoff is applied to distances computed over less sequence.
+This is also why a threshold calibrated within one collection will often not transfer to another containing more background diversity, since the same cutoff is then applied to distances computed over less content.
 
 The activity [How Much Genome Are You Actually Comparing?](../core-genome-diversity/) measures this directly, holding one isolate pair fixed across four sample sets of increasing diversity.
 
-### Reference selection follows from this
+### The reference is treated no differently
 
-Where a comparison is made against a reference rather than among the samples themselves, the reference becomes part of the diversity problem. Reads from a sample distant from the reference map less efficiently, so a smaller proportion of that sample can be assessed at all. The objective is therefore to maximise the proportion of each sample that both maps and can be called, which in practice means selecting a reference closely related to the samples being compared. The evaluation cited above examined 209 variant-calling pipelines across ten species and found reference selection to be a principal determinant of reliable calling in every one of them [1].
+Where a comparison is made against a reference rather than among the samples themselves, the reference is simply another sequence that everything else has to be lined up against, and the difficulty described above applies to it in the same way. If the reference is too different from the samples, finding valid comparisons becomes harder and less of each sample can be assessed at all.
 
-**Reference quality matters separately from relatedness.** Errors in a reference propagate into the calls of every sample, and because all samples differ from the reference at the same position, such errors generally present as shared variation rather than as random noise. A closed, complete, long-read assembled genome is preferable to a fragmented draft. A draft also omits sequence missing from its own assembly, and sequence absent from a reference cannot be recovered from any sample compared against it [3]. Repeats, mobile elements and prophage regions should be masked before calling.
+Selecting a reference closely related to the samples is therefore how diversity is controlled in a reference-based comparison. An evaluation of 209 variant-calling pipelines across ten bacterial species found reference selection to be a principal determinant of reliable calling in every one of them, with sensitivity and precision both falling as the distance between a sample and its reference grew [1].
 
-Placement of the reference involves a trade-off with no general answer:
-
-- A reference **within the lineage of interest** maximises the proportion of each sample that can be compared, but makes results incomparable with analyses that used a different reference.
-- A **designated species reference** provides comparability across studies at the cost of a smaller compared set.
-- A **de novo assembly of one isolate from the set** maximises overlap within that set and provides no external comparability.
-
-Samples more divergent from the reference have less sequence assessed and more missing data, which can generate apparent structure corresponding to distance from the reference rather than to relatedness among the samples.
+Reference quality matters separately from relatedness. Errors in a reference propagate into the calls of every sample, and because all samples differ from the reference at the same position, those errors generally present as shared variation rather than as random noise. Sequence missing from a draft reference also cannot be recovered from any sample compared against it [3]. A reference drawn from within the lineage of interest will generally maximise what can be compared, at the cost of making the results harder to compare with analyses that used a different reference.
 
 ## Recombination and linear evolution
 
@@ -119,9 +111,9 @@ Where a conclusion depends on a threshold, repeating the analysis with an altern
 ## Summary
 
 - The amount of diversity in an analysis is usually decided by which isolates are included, and it determines how much sequence can be compared at all.
-- Correspondence between genomes becomes harder to establish as sequences diverge, and correspondence required across a whole genome fails sooner than correspondence required within short, independently compared stretches.
-- The compared set is an intersection, so adding a divergent sample reduces it for every pair and a reported distance can change although no sample changed.
-- Where a reference is used, a closely related and high-quality one maximises the proportion of each sample assessed and limits the shared false differences inherited from the reference itself.
+- The more two sequences differ, the harder it becomes to establish where they should overlap, in the same way that two dissimilar words are harder to line up than two similar ones.
+- In an independent comparison the difficulty is contained to the pair involved, whereas in a joint comparison one very different sample can reduce what is compared for every pair, so a reported distance can change although no sample changed.
+- A reference is treated no differently from a sample, so it too must not be so different that valid comparisons become hard to find, and its own errors are inherited by every sample as shared variation.
 - Vertically accumulated difference is approximately proportional to elapsed time; horizontally acquired difference arrives in steps, so a count that mixes the two is proportional to nothing.
 - Recombination is handled either by excluding and masking the affected sequence or by limiting how much any one event can contribute, and the two responses have different costs.
 - Reads retain the per-site evidence that assemblies discard, so read-based calling is generally more accurate and can decline to call where an assembly reports a base regardless.
