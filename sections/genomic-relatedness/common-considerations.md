@@ -21,7 +21,11 @@ In this context, diversity can be thought of as the relatedness of all of the sa
 
 Those differences are measured using the same features, and under the same constraints, as the distance calculation itself. The important ones may be observed at the level of individual nucleotides, or at the level of genome structure, where whole segments have been rearranged, gained or lost.
 
-Including too much diversity in a comparison can cause challenges. Comparing the words *pattern* and *patterns* is straightforward, since every letter but one lines up directly. Comparing *pattern* and *paternal* is considerably harder, because it is no longer obvious which letters correspond to which, and more than one arrangement is possible. Sequences behave the same way, in that the more two of them differ, the harder it becomes to establish where they should overlap.
+Including too much diversity in a comparison can cause challenges. Comparing the words *cat* and *rat* is straightforward, since every letter but one lines up directly. Add *crab* and it is no longer obvious which letters correspond to which, gaps have to be introduced to keep the shared letters together, and more than one arrangement is defensible. Sequences behave the same way, in that the more two of them differ, the harder it becomes to establish where they should overlap.
+
+![Four words lined up together, with only two of the five positions occupied by every word]({{ '/assets/images/diversity-alignment.svg' | relative_url }})
+
+What survives that process is also reduced. Holding all four words in a single arrangement leaves only two positions that every word occupies, and those two are all that a comparison across the whole set has to work with.
 
 ### The effect on independent and joint comparisons
 
@@ -30,6 +34,10 @@ This is a problem for both kinds of comparison described in [How We Measure Diff
 In an **independent** comparison, the difficulty is contained to the pair involved. Where one sample is too different to line up against another, that particular comparison fails or becomes unreliable, and the remaining pairs are generally unaffected.
 
 In a **joint** comparison, the difficulty spreads. This is particularly true of methods that keep only the features found in every sample, since a single very different sample then reduces what is available to all of them. The result is either a failure to compare all of the samples together, or a comparison that still runs but is biased, because every pair is now being compared over less content than it otherwise would have been.
+
+![The same four words compared pairwise, first independently and then jointly]({{ '/assets/images/diversity-impact.svg' | relative_url }})
+
+Compared independently, every pair of words is evaluated over three positions and the distances separate them. Compared jointly over the two positions every word occupies, *cat*, *rat* and *ant* become indistinguishable.
 
 > Two isolates compared within a narrow collection and then within a broader one are compared over different amounts of sequence. The distance between them can change although neither sample changed.
 {: .important}
@@ -40,11 +48,9 @@ The activity [How Much Genome Are You Actually Comparing?](../core-genome-divers
 
 ### The reference is treated no differently
 
-Where a comparison is made against a reference rather than among the samples themselves, the reference is simply another sequence that everything else has to be lined up against, and the difficulty described above applies to it in the same way. If the reference is too different from the samples, finding valid comparisons becomes harder and less of each sample can be assessed at all.
+Where a comparison is made against a reference, the reference is simply another sequence that everything has to be lined up against, so the same difficulty applies to it. A reference too different from the samples makes valid comparisons harder to find, and less of each sample can be assessed. Choosing a reference closely related to the samples is how diversity is controlled in a reference-based comparison [1].
 
-Selecting a reference closely related to the samples is therefore how diversity is controlled in a reference-based comparison. An evaluation of 209 variant-calling pipelines across ten bacterial species found reference selection to be a principal determinant of reliable calling in every one of them, with sensitivity and precision both falling as the distance between a sample and its reference grew [1].
-
-Reference quality matters separately from relatedness. Errors in a reference propagate into the calls of every sample, and because all samples differ from the reference at the same position, those errors generally present as shared variation rather than as random noise. Sequence missing from a draft reference also cannot be recovered from any sample compared against it [3]. A reference drawn from within the lineage of interest will generally maximise what can be compared, at the cost of making the results harder to compare with analyses that used a different reference.
+Reference quality matters separately. Errors in a reference are inherited by every sample at the same position, so they present as shared variation rather than as noise, and sequence missing from a draft reference cannot be recovered from any sample compared against it [3].
 
 ## Recombination and linear evolution
 
