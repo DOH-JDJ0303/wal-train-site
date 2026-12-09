@@ -101,7 +101,7 @@ Recombination breaks the assumption that the whole genome shares one tree:
 - **Genetic distances are distorted**, usually inflated, when a recombined segment is counted as many independent mutations.
 - For these reasons, many analyses **detect and mask recombination** before building trees or counting SNPs, using tools such as Gubbins [3] and ClonalFrameML [4]. These are covered later in the course.
 
-When recombination is frequent enough, evolution is better described as a **network** than a tree.
+When recombination is frequent enough, the history of a population is often better described as a **network** than as a single tree.
 
 <details class="hint" markdown="1">
 <summary>References for this section</summary>

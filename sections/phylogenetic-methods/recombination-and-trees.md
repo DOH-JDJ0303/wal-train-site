@@ -25,7 +25,7 @@ Two distinct effects follow:
 - **Branch lengths are inflated.** A recombinant tract contributes many differences from one event, which the model attributes to substitution along the branch [1].
 - **Topology shifts.** Isolates that have each received the same divergent tract from a common donor resemble close relatives, because the imported sequence is genuinely shared, though not inherited from a common ancestor within the tree.
 
-The second is the more consequential. An inflated branch length is an incorrect quantity; a shifted topology is an incorrect relationship.
+The second is often the more consequential, because an inflated branch length reports an incorrect quantity whereas a shifted topology reports an incorrect relationship between isolates.
 
 ## What the masking tools detect
 

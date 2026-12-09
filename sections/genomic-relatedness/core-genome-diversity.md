@@ -25,7 +25,7 @@ prerequisites:
 
 The core genome is the sequence present in every isolate being compared. It is an **intersection**, and therefore a property of the sample set rather than of the organism.
 
-In this activity you will build the core genome four times over the same starting isolates, adding progressively more divergent genomes at each step. Two isolates remain in the analysis throughout and neither assembly changes. Their reported SNP distance changes regardless.
+In this activity you will build the core genome four times over the same starting isolates, adding progressively more divergent genomes at each step. Two isolates remain in the analysis throughout and neither assembly changes, but the SNP distance reported between them will often change at each step.
 
 ## Set up the software
 
@@ -49,7 +49,7 @@ snp-dists -v
 
 ## Build the four accession lists
 
-Each tier adds diversity on top of the one before it. Tier 1 is three closely related *Escherichia coli* isolates, 10 to 18 SNPs apart — the same isolates used in the [MLST and Floc activity](../../classification-subtyping/ecoli-mlst-floc/).
+Each tier adds diversity on top of the one before it. Tier 1 is three closely related *Escherichia coli* isolates, 10 to 18 SNPs apart, which are the same isolates used in the [MLST and Floc activity](../../classification-subtyping/ecoli-mlst-floc/).
 
 ```bash
 cat > tier1.txt << 'EOF'
@@ -181,7 +181,7 @@ set     genomes core_bp
 
 ## Track one pair across all four sets
 
-Two isolates — `GCA_032856485.1` and `GCA_058079015.1` — are in every set, and neither of them changes. Extract the core SNP alignment from each run and compute their distance:
+Two isolates (`GCA_032856485.1` and `GCA_058079015.1`) are in every set, and neither of them changes. Extract the core SNP alignment from each run and compute their distance:
 
 ```bash
 for n in 1 2 3 4; do

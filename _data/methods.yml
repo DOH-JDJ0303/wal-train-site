@@ -136,8 +136,8 @@ allele:
     unit: The locus allele, a categorical identifier.
     standardized: >-
       The strongest form described here, because the scheme is fixed in advance and
-      independently of the collection. Adding a sample does not change the loci, which is what
-      makes values portable between laboratories and over time. Resolution is capped by the
+      independently of the collection. Adding a sample does not change the loci, so values
+      generally remain portable between laboratories and over time. Resolution is capped by the
       scheme and cannot be raised by better data.
     missing: >-
       Loci that fail to type, from low coverage, a contig break, a novel allele or an ambiguous

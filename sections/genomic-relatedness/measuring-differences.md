@@ -121,7 +121,7 @@ Whether uncalled positions or loci are excluded pairwise or scored as difference
 ## Summary
 
 - Every distance is a count of different features over a count of compared features; measures differ chiefly in the denominator, and values computed over different denominators are not comparable.
-- Hamming distance requires alignment and a position-by-position correspondence; the Jaccard distance requires neither, which is what makes set-based comparison fast.
+- Hamming distance requires alignment and a position-by-position correspondence; the Jaccard distance requires neither, and set-based comparison is generally faster for that reason.
 - Nucleotide, allele and gene-content units give different figures for the same isolate pair, and the figures do not convert between one another.
 - An unstandardized comparison gives each pair its own denominator; a standardized comparison imposes one, which costs features and buys a shared scale.
 - The comparison is pairwise either way; what differs is whether it was defined for one pair or for every sample.

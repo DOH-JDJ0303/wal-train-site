@@ -17,11 +17,11 @@ objectives:
 
 The first is the **substrate**: whether variants are called from aligned sequencing reads or from assembled contigs. The two have different error profiles. The second, for any method that requires a reference, is **which reference** to call against, which determines how much genome enters the comparison at all.
 
-Neither decision is a detail of implementation. Reference selection in particular is a principal determinant of whether a variant call is reliable, independently of which pipeline performs it [4]. Both should be stated explicitly in any analysis.
+Neither decision is a detail of implementation. Reference selection in particular is often a principal determinant of whether a variant call is reliable, independently of which pipeline performs it [4], and both decisions should therefore be stated explicitly in any analysis.
 
 ## What assembly optimises for
 
-An assembler must output a single contiguous consensus sequence. At each ambiguous position — a repeat boundary, a region of low coverage, a heterozygous or mixed site — it resolves the ambiguity in favour of one base.
+An assembler must output a single contiguous consensus sequence. At each ambiguous position (e.g., a repeat boundary, a region of low coverage, a heterozygous or mixed site), it resolves the ambiguity in favour of one base.
 
 The consequence is that the output retains no record of that uncertainty. A base supported by high, consistent coverage and a base selected between two equally supported alternatives are represented identically in the resulting FASTA file.
 
@@ -49,13 +49,13 @@ This allows a variant caller to apply explicit thresholds and to emit a no-call 
 - Assembly-derived SNV counts include a component of assembly artefact that does not represent evolutionary divergence.
 - This error is not randomly distributed. It is concentrated in repeats, mobile elements and low-coverage regions, which are frequently the same regions across samples. Artefacts can therefore appear as shared variants and generate apparent structure.
 - Assemblies discard within-sample allele fraction, so mixed infections, within-host variants and contamination are not detectable from the assembly alone. Read data represents them as intermediate allele fractions.
-- Combining substrates within a dataset — locally generated reads alongside publicly available assemblies — introduces differing error profiles that may present as batch structure.
+- Combining substrates within a dataset (e.g., locally generated reads alongside publicly available assemblies) introduces differing error profiles that may present as batch structure.
 
 ## Substrate and reference dependence are coupled
 
 These appear to be independent choices and in practice are not.
 
-Short reads are individually too small to be positioned by mutual comparison, so read-based variant calling requires a reference to provide a coordinate system. Assembled contigs are long enough to be aligned against one another, which is what makes reference-free comparison possible: all-against-all whole-genome alignment, pangenome graph construction, core-gene clustering and allele calling all operate on assemblies. Aligning to a single reference also cannot incorporate sequence absent from that reference, whereas de novo assembly permits non-reference sequence to be analysed [1].
+Short reads are individually too small to be positioned by mutual comparison, so read-based variant calling requires a reference to provide a coordinate system. Assembled contigs are long enough to be aligned against one another, and reference-free comparison is possible for that reason: all-against-all whole-genome alignment, pangenome graph construction, core-gene clustering and allele calling all operate on assemblies. Aligning to a single reference also cannot incorporate sequence absent from that reference, whereas de novo assembly permits non-reference sequence to be analysed [1].
 
 In most pipelines, therefore, read-level calling confidence and reference independence are alternatives rather than simultaneously available.
 
@@ -68,7 +68,7 @@ Partial exceptions exist, each with an associated cost:
 
 ## Reference selection
 
-For read-based methods, the objective is to maximise the proportion of each sample's genome that both maps and is callable, since only positions present and callable in all samples — or in a defined majority — enter the comparison.
+For read-based methods, the objective is to maximise the proportion of each sample's genome that both maps and is callable, since only positions present and callable in all samples, or in a defined majority of them, enter the comparison.
 
 The evaluation cited above examined 209 SNP-calling pipelines across ten clinically common bacterial species, and found reference genome selection to be a principal determinant of reliable calling in every one of them [4].
 

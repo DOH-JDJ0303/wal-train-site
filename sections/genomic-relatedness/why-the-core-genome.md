@@ -27,7 +27,7 @@ The accessory genome is largely the product of the second route. It consists pre
 
 The second reason is structural. Because every genome in the set carries every core position, the comparison produces a state for every sample at every position. This is the matrix that substitution models require, and therefore the precondition for maximum-likelihood inference, ancestral state reconstruction, dating and resampling-based support.
 
-The accessory genome cannot supply it. A position present in only some genomes has no state in the others, and the absence is not a character state comparable to a nucleotide.
+The accessory genome cannot supply it, since a position present in only some genomes has no base to call in the others, and that absence is not comparable to a nucleotide difference.
 
 ## The core is not free of recombination
 
@@ -94,12 +94,12 @@ Several properties act together:
 
 ### Consequence
 
-Viral analyses can treat the whole genome as the unit of comparison. Bacterial and fungal analyses substitute a defined partition — core sequence, core genes, or a fixed locus scheme — and accept the resulting exclusions. Structural and gene-content variation is then analysed separately rather than as columns in a single alignment.
+Viral analyses can treat the whole genome as the unit of comparison. Bacterial and fungal analyses substitute a defined partition (e.g., core sequence, core genes, or a fixed locus scheme) and accept the resulting exclusions. Structural and gene-content variation is then analysed separately rather than as positions in a single alignment.
 
 ## Summary
 
 - The core is favoured because it concentrates vertically inherited substitution and excludes the accessory fraction, which is largely horizontally acquired.
-- It also supplies a state for every sample at every position, which is the precondition for any method that models evolution.
+- It also supplies a base for every sample at every position, which is the precondition for any method that models evolution.
 - Recombination nonetheless acts within the core, so recombinant tracts must still be detected and masked.
 - The core is an intersection, so a pairwise distance depends on which other isolates were included, and thresholds require local calibration.
 - "Core genome" denotes either the callable fraction of a reference or a set of shared loci; the two differ in size, content and failure modes.

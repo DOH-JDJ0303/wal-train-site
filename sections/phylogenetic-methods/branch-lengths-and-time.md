@@ -14,7 +14,7 @@ objectives:
 
 ## What a branch length represents
 
-In a model-based tree, a branch length is the expected number of substitutions per site along that branch. It is neither a count of observed differences nor a duration. Converting it to either requires additional information.
+In a model-based tree, a branch length is the expected number of substitutions per site along that branch. It is neither a count of observed differences nor a duration, and converting it to either generally requires additional information.
 
 ## The omitted invariant sites
 
@@ -58,7 +58,7 @@ Branch lengths are the input to every quantitative downstream analysis:
 - Divergence time estimates, and therefore any claim about when lineages separated
 - Comparison of evolutionary rate between lineages
 
-An uncorrected tree can support a statement about which isolates group together. It cannot support any of the above.
+An uncorrected tree can generally support a statement about which isolates group together, but it does not support any of the uses listed above.
 
 ## From branch length to elapsed time
 
