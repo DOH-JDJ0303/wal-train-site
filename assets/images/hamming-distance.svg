@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="600" height="262" viewBox="0 0 600 262" role="img" aria-labelledby="t d" font-family="Futura, 'Century Gothic', 'Avenir Next', 'Segoe UI', system-ui, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="298" viewBox="0 0 600 298" role="img" aria-labelledby="t d" font-family="Futura, 'Century Gothic', 'Avenir Next', 'Segoe UI', system-ui, sans-serif">
   <title id="t">Hamming distance between two aligned sequences</title>
-  <desc id="d">Two twelve-position sequences from two isolates, aligned one above the other. Three positions differ and are marked. The denominator is the twelve positions compared, giving a Hamming distance of three, or 0.25 when normalised.</desc>
+  <desc id="d">Two twelve-position sequences from two isolates, aligned one above the other. Three positions differ and are marked. The denominator is the twelve positions compared, The Hamming distance is the absolute count of three differing positions. Dividing that count by the twelve positions compared gives the relative form, 0.25.</desc>
   <text x="62" y="79" font-size="12" fill="#6C6963" text-anchor="end" font-weight="400">Isolate 1</text>
   <rect x="72" y="56" width="38" height="34" fill="#FFFFFF" stroke="#E7E0CD" stroke-width="1"/>
   <text x="91.0" y="79" font-size="14" fill="#2E2B25" text-anchor="middle" font-weight="400">A</text>
@@ -53,7 +53,11 @@
   <text x="509.0" y="121" font-size="14" fill="#2E2B25" text-anchor="middle" font-weight="400">T</text>
   <path d="M72 160 L72 168 L528 168 L528 160" fill="none" stroke="#807E78" stroke-width="1"/>
   <text x="300.0" y="186" font-size="12" fill="#6C6963" text-anchor="middle" font-weight="400">12 positions compared</text>
-  <rect x="72" y="200" width="456" height="30" fill="#F4EFE2" stroke="#E7E0CD"/>
-  <text x="300.0" y="220" font-size="13" fill="#2E2B25" text-anchor="middle" font-weight="600">Hamming distance = 3 differing positions &#247; 12 compared = 0.25</text>
-  <text x="300" y="248" font-size="11" fill="#6C6963" text-anchor="middle" font-weight="400" font-style="italic">Needs equal length and a position-by-position correspondence.</text>
+  <rect x="72" y="200" width="456" height="30" fill="#F7EDDA" stroke="#E7E0CD"/>
+  <text x="86" y="220" font-size="10" fill="#8B651C" text-anchor="start" font-weight="600">ABSOLUTE</text>
+  <text x="310.0" y="220" font-size="13" fill="#2E2B25" text-anchor="middle" font-weight="600">Hamming distance = 3 differing positions</text>
+  <rect x="72" y="234" width="456" height="28" fill="#F4EFE2" stroke="#E7E0CD"/>
+  <text x="86" y="252" font-size="10" fill="#8B651C" text-anchor="start" font-weight="600">RELATIVE</text>
+  <text x="310.0" y="252" font-size="12" fill="#6C6963" text-anchor="middle" font-weight="400">3 differing &#247; 12 compared = 0.25</text>
+  <text x="300" y="282" font-size="11" fill="#6C6963" text-anchor="middle" font-weight="400" font-style="italic">The Hamming distance is the count. Dividing by the positions compared gives the relative form.</text>
 </svg>

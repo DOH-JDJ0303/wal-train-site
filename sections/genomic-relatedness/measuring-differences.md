@@ -3,7 +3,7 @@ layout: lecture
 section: genomic-relatedness
 order: 1
 title: How We Measure Differences
-description: "The common model behind every genetic distance, and the four decisions that determine what a given distance means: the unit counted, how the compared set was defined, how missing data is handled, and what is finally reported."
+description: "The common model behind every genetic distance, and the four decisions that determine what a given distance means: the unit counted, how the compared set was defined, how missing data is handled, and whether the difference is expressed as an absolute count or a relative value."
 duration: 35 min
 objectives:
   - Explain how Hamming distance and Jaccard distance differ in what they place in the denominator.
@@ -11,7 +11,7 @@ objectives:
   - Distinguish an unstandardized comparison from a standardized comparison, and explain why only the latter gives distances that share a scale.
   - Differentiate a genuinely absent feature from one that could not be called, and explain how conflating the two alters a distance.
   - State which downstream analyses require a per-position matrix.
-  - Distinguish a raw count from a proportion and from a model-corrected distance, and explain why the three are not interchangeable.
+  - Distinguish an absolute difference count from a relative value, and explain why neither can be interpreted without the size of the compared set.
 ---
 
 In this lecture, we will explore multiple ways to measure the genetic relatedness of two or more microbial samples. In each case, we will be calculating a genetic **distance** using some feature of the microbial genome (e.g., nucleotides, genes, alleles). While the underlying model is largely the same across these methods, there are important differences in how each one is implemented, and these differences will often determine how the results can be used and interpreted.
@@ -21,7 +21,7 @@ Critical questions that we must ask:
 1. **What is the genomic unit being compared?**
 2. **How was the set of compared features defined?**
 3. **How is missing data handled?**
-4. **What is reported, and has it been corrected?**
+4. **Is the difference expressed as an absolute or a relative value?**
 
 Each of these is a decision about how the common model below is filled in, which is why asking how a distance was computed will generally reduce to asking these four questions rather than being a separate question of its own. The importance of each, and how we can answer them, will be covered in more detail throughout this section.
 
@@ -35,7 +35,7 @@ Even more, we will see that the distinction between many of these measures of re
 
 ### Hamming distance
 
-The Hamming distance is the number of positions at which two equal-length series of values differ (e.g., two aligned sequences).
+The Hamming distance is the number of positions at which two equal-length series of values differ (e.g., two aligned sequences). It is a count, so no denominator is applied to it, although the compared set still has to be defined for the count to exist at all.
 
 ![Hamming distance]({{ '/assets/images/hamming-distance.svg' | relative_url }})
 
@@ -47,16 +47,16 @@ Where no alignment exists, samples can be represented as **sets** of features - 
 
 ![Jaccard index and distance]({{ '/assets/images/jaccard-distance.svg' | relative_url }})
 
-This method is often more efficient than the Hamming distance and is therefore preferred when speed is more important than accuracy.
+Because the union is part of the calculation, a Jaccard distance is always a relative value lying between zero and one, and there is no absolute form of it. This method is often more efficient than the Hamming distance and is therefore preferred when speed is more important than accuracy.
 
 ### Summary of measures
 
-| Measure | Input | Denominator | Symmetric | Typical use |
+| Measure | Input | Compared set | Expressed as | Typical use |
 | --- | --- | --- | --- | --- |
-| Hamming distance | Aligned sequences or equal-length profiles | Positions compared | Yes | Core-SNV distance, allele and gene profiles |
-| Jaccard distance | Feature sets | The union | Yes | Sketch comparison, gene content |
+| Hamming distance | Aligned sequences or equal-length profiles | Positions compared | An absolute count | Core-SNV distance, allele and gene profiles |
+| Jaccard distance | Feature sets | The union | A relative value, 0 to 1 | Sketch comparison, gene content |
 
-> Two dissimilarity values computed with different denominators are not comparable, even when both are expressed on a scale from zero to one.
+> Two values computed over different compared sets are not comparable. Expressing a difference relatively makes the scale explicit but does not make the values comparable, even though both then lie between zero and one.
 {: .important}
 
 ## Genomic units
@@ -119,31 +119,31 @@ This is particularly relevant given the different ways in which the core and acc
 
 Whether uncalled positions or loci are excluded pairwise or scored as differences affects every value in a distance matrix. Pairwise exclusion means that different pairs are compared over different denominators, which returns us to the question above: a standardized set of features does not by itself guarantee a standardized denominator.
 
-## What is reported
+## Absolute and relative differences
 
-The questions above determine the ratio. A further decision determines what is published, and the same comparison can be reported in three forms that are not interchangeable.
+A difference may be expressed in two ways, and the two measures above sit on either side of the distinction.
 
-A **raw count** is the numerator alone, such as 12 SNVs. It is the most common form in outbreak reporting and the least portable, because it carries no record of the denominator it was computed over, so a count can only be interpreted alongside the size of the compared set.
+An **absolute** value is the count itself, the number of features that differ, with no denominator applied. A distance of 12 SNVs is an absolute value. The Hamming distance is absolute by definition, since it is a count of differing positions.
 
-A **proportion** divides by the denominator and gives a value between zero and one. Proportions computed over different denominators are comparable in expectation but not in precision, since a proportion derived from a thousand compared features carries considerably wider uncertainty than one derived from a hundred thousand.
+A **relative** value divides that count by the number of features compared, giving a figure between zero and one. The Jaccard distance is relative by definition, since the union is part of the calculation.
 
-A **model-corrected distance** applies a substitution model to the proportion before reporting it. The correction accounts for positions that have changed more than once, which may now appear identical or appear to differ by a single event when several occurred, so a corrected value is generally larger than the observed proportion and is no longer a count of anything observed. The models involved, and the conditions under which the correction matters, are covered in [Phylogenetic Methods and Tree Building](../../phylogenetic-methods/).
+Absolute counts are the form most often reported in outbreak work, and they are also the least portable, because the size of the compared set travels separately from the number or not at all. Two isolates reported as 12 SNVs apart may have been compared over two megabases or over four, and the reported figure is the same either way.
 
-Transformations are also applied outside substitution models. Mash converts a Jaccard index into an estimated mutation rate under a model that assumes comparable content between the genomes [5], so the figure reported is an estimate derived from the ratio rather than the ratio itself.
+Expressing the difference relatively does not resolve that. It makes the scale explicit, but a proportion computed over a thousand features and one computed over a hundred thousand still describe different comparisons, and the second is estimated far more precisely than the first.
 
-> A count, a proportion and a corrected distance for the same isolate pair are three different numbers, and which one is being reported is often not stated. The difference between them is generally largest between the most divergent samples, which is where it is most likely to change an interpretation.
+> Whether a difference is absolute or relative, it can only be interpreted alongside the size of the compared set. How the difference is expressed changes what the number looks like, not what it depends on.
 {: .important}
 
 ## Summary
 
-- Every distance is a count of different features over a count of compared features; measures differ chiefly in the denominator, and values computed over different denominators are not comparable.
+- Every distance is built from two counts, the features that differ and the features compared. Measures differ in which features are compared, and in whether the two counts are divided at all.
 - Hamming distance requires alignment and a position-by-position correspondence; the Jaccard distance requires neither, and set-based comparison is generally faster for that reason.
 - Nucleotide, allele and gene-content units give different figures for the same isolate pair, and the figures do not convert between one another.
 - An unstandardized comparison gives each pair its own denominator; a standardized comparison imposes one, which costs features and buys a shared scale.
 - The comparison is pairwise either way; what differs is whether it was defined for one pair or for every sample.
 - An absent feature and an uncalled feature are not equivalent, and a method that does not distinguish them records as differences what should be recorded as unknown.
 - Only a standardized comparison yields a per-position matrix, and only that matrix supports substitution models, dating, ancestral reconstruction and resampling-based support.
-- The same comparison may be reported as a raw count, as a proportion, or as a model-corrected distance, and the three are not interchangeable.
+- The Hamming distance is an absolute count and the Jaccard distance is a relative value, and neither can be interpreted without the size of the compared set.
 
 <details class="hint" markdown="1">
 <summary>References for this section</summary>
@@ -152,5 +152,4 @@ Transformations are also applied outside substitution models. Mash converts a Ja
 2. Croucher NJ, Page AJ, Connor TR, *et al.* (2015). Rapid phylogenetic analysis of large samples of recombinant bacterial whole genome sequences using Gubbins. *Nucleic Acids Research* 43:e15. [doi:10.1093/nar/gku1196](https://doi.org/10.1093/nar/gku1196)
 3. Treangen TJ, Ondov BD, Koren S, Phillippy AM (2014). The Harvest suite for rapid core-genome alignment and visualization of thousands of intraspecific microbial genomes. *Genome Biology* 15:524. [doi:10.1186/s13059-014-0524-x](https://doi.org/10.1186/s13059-014-0524-x)
 4. Tonkin-Hill G, MacAlasdair N, Ruis C, *et al.* (2020). Producing polished prokaryotic pangenomes with the Panaroo pipeline. *Genome Biology* 21:180. [doi:10.1186/s13059-020-02090-4](https://doi.org/10.1186/s13059-020-02090-4)
-5. Ondov BD, Treangen TJ, Melsted P, *et al.* (2016). Mash: fast genome and metagenome distance estimation using MinHash. *Genome Biology* 17:132. [doi:10.1186/s13059-016-0997-x](https://doi.org/10.1186/s13059-016-0997-x)
 </details>

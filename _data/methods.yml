@@ -31,10 +31,9 @@ alignment:
       true absence. Positions above an ambiguity threshold are commonly masked, or samples
       above a genome-wide threshold excluded. Alignment gaps are separately ambiguous between
       a real deletion, an alignment artefact and missing data.
-    reported: >-
-      Usually a raw count of differing positions, and sometimes a proportion of the alignment.
-      Corrected distances are used where the alignment feeds a substitution model rather than a
-      threshold.
+    expressed: >-
+      Usually as an absolute count of differing positions. A relative form is available by
+      dividing by the length of the alignment.
     diversity: >-
       Highly sensitive. Correspondence has to hold across the whole genome at once, so a single
       rearrangement or a repeat expansion invalidates it over a long stretch, and the approach
@@ -65,9 +64,9 @@ alignment:
       A sample lacking the locus is absent from that alignment, which is a structural loss and
       visible as a smaller alignment. A sample carrying the locus but with ambiguous positions
       inside it behaves as in whole genome alignment.
-    reported: >-
-      Per locus, or summed across loci. A summed figure needs the number of loci contributing to
-      it, since that number will often vary between pairs.
+    expressed: >-
+      As an absolute count per locus, or summed across loci. A summed count needs the number of
+      loci behind it, since that number will often vary between pairs.
     diversity: >-
       Moderately sensitive. Each locus is aligned independently, so divergence that defeats one
       locus leaves the others intact, but alignment within a locus still degrades as the sequences
@@ -99,10 +98,9 @@ snv:
       Largely handled by the core definition itself. What remains is the threshold, since a
       strict core demands every sample and a soft core tolerates a stated fraction, and
       relaxing the threshold typically returns substantially more variant sites.
-    reported: >-
-      Conventionally a raw count, which is why the size of the core has to be reported alongside
-      it. Model-corrected distances are generally used for tree inference rather than for
-      thresholds.
+    expressed: >-
+      Conventionally as an absolute count, which is why the size of the core has to be reported
+      alongside it.
     diversity: >-
       Highly sensitive, in two ways at once. Reads from a sample distant from the reference map
       less efficiently, and the core itself shrinks as diversity increases, so added diversity
@@ -134,9 +132,9 @@ snv:
       Governed by the core threshold. The distinctive risk is that a gene may drop below the
       threshold for technical reasons rather than biological ones, since a fragmented assembly
       removes that gene from the core for every sample in the run.
-    reported: >-
-      As for core genome SNV. Because the alignment is assembled from genes, the count is
-      sometimes reported per gene as well as in total.
+    expressed: >-
+      As an absolute count, in total or per gene. A relative form requires the length of the
+      concatenated alignment.
     diversity: >-
       Sensitive, but less abruptly than whole genome alignment, since the comparison is assembled
       from independently aligned genes. The core gene set still contracts as diversity increases,
@@ -165,10 +163,9 @@ snv:
       own denominator and so undoes the standardization. Complete-case deletion restores a
       shared denominator but collapses the comparison back toward the core. Scoring absence as
       a difference inflates in proportion to the length and variability of the absent region.
-    reported: >-
-      A count over whichever occupancy threshold was applied, so the threshold is part of the
-      figure. Tools that emit core, majority and all-sites matrices from one run report three
-      different numbers for the same pair.
+    expressed: >-
+      As an absolute count over whichever occupancy threshold was applied, so the threshold is
+      part of the figure.
     diversity: >-
       Tolerant by design, since the site set is drawn from the whole collection rather than from
       its intersection. The cost is that occupancy falls as diversity increases, so a larger
@@ -201,9 +198,9 @@ allele:
       paralog. Conventionally ignored pairwise, with a maximum-missing-loci threshold applied
       per sample. Without that threshold, a sample with many untyped loci drifts away from
       everything it is compared with, and the drift belongs to the sample rather than to any pair.
-    reported: >-
-      A count of differing loci, reported with the number of loci compared. Proportions are
-      uncommon, since the scheme size is fixed and already known.
+    expressed: >-
+      As an absolute count of differing loci, reported with the number of loci compared. Relative
+      forms are uncommon, since the scheme size is fixed and already known.
     diversity: >-
       Tolerant. Each locus is called independently against a fixed scheme, so a locus that cannot
       be called drops out without affecting the others. Tolerance is bounded by the scheme, which
@@ -235,9 +232,9 @@ allele:
     missing: >-
       An untyped locus and an absent locus are both simply not in the profile, and the scheme
       has no slot for the difference between them.
-    reported: >-
-      A count of differing loci. Because the denominator varies between pairs, the number of loci
-      actually compared matters more here than it does for cgMLST.
+    expressed: >-
+      As an absolute count of differing loci. Because the number of loci compared varies between
+      pairs, that number matters more here than it does for cgMLST.
     diversity: >-
       Tolerant for the same reason as cgMLST, though occupancy falls faster, because accessory
       loci are present in fewer samples to begin with.

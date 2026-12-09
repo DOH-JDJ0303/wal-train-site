@@ -64,11 +64,11 @@ The practical costs are the mirror image of the benefits. A scheme requires subs
 
 Gene content methods record which genes a sample carries and compare those records directly.
 
-- **What is counted.** Genes present in one sample and absent in the other, over either every gene in the set or the union of genes the pair carries. That choice is the Hamming and Jaccard distinction, and it matters more here than elsewhere, because most genes are absent from most genomes. Dividing by the whole set makes the value depend on how many samples are in the collection; dividing by the union does not.
+- **What is counted.** Genes present in one sample and absent in the other, over either every gene in the set or the union of genes the pair carries. Dividing by the whole set and dividing by the union are the two relative forms available, and the choice matters more here than elsewhere, because most genes are absent from most genomes. Dividing by the whole set makes the value depend on how many samples are in the collection; dividing by the union does not.
 - **Genomic unit.** The gene cluster, recorded as present or absent. Cluster boundaries are set by the clustering identity threshold, so the unit itself is a parameter.
 - **Standardized.** Formally yes, since every sample is scored against the same gene set, but the set is derived from the collection rather than fixed in advance, so values are not portable between runs.
 - **Missing data.** Invisible, because absence is recorded as a value rather than as a gap. A gene genuinely not present and a gene missed through a contig break are both a zero, and nothing downstream can separate them.
-- **Reported as.** A count, or as a Jaccard or Hamming proportion. Which denominator was used should be stated, since the two give different values for the same pair.
+- **Expressed as.** An absolute count of differing genes, or relatively over either denominator. Which denominator was used should be stated, since the two give different values for the same pair.
 - **Sensitivity to diversity.** Tolerant of sequence divergence, since only presence is recorded rather than sequence, but the gene set itself grows as diversity increases, which changes the denominator between runs.
 - **Sensitivity to recombination.** Records its product rather than being confounded by it. Gain and loss is what the method measures, so the result reflects horizontal transfer directly and should be read as content rather than as ancestry.
 
@@ -107,17 +107,17 @@ Jaccard-based sketch distances behave differently from ANI, because unshared k-m
 
 Methods are rows so that the table extends as methods are added. The columns follow the questions from [How We Measure Differences](../measuring-differences/), with the compared-features question split into what is compared and whether that set is standardized.
 
-| Method | Unit | Compared over | Standardized | Missing data | Reported as |
+| Method | Unit | Compared over | Standardized | Missing data | Expressed as |
 |---|---|---|---|---|---|
-| Whole genome alignment | Nucleotide, any variant | Aligned positions | Yes, usually complete | Ambiguity codes, masked or thresholded | Count, or a proportion |
-| Whole gene alignment | Nucleotide in a locus | Aligned positions per locus | Within a locus only | Non-carriers absent from the alignment | Per locus, or summed |
-| Core genome SNV | Nucleotide, substitutions | Core positions | Yes, core set by the run | Excluded by the core definition | Raw count, conventionally |
-| Core gene SNV | Nucleotide, coding | Concatenated core genes | Yes, set by the run | Soft-core threshold sets tolerance | Count, total or per gene |
-| Pangenome SNV | Nucleotide | Sites compared | Site set yes, matrix no | The decisive choice | Count, threshold-dependent |
-| cgMLST | Locus allele | Loci compared | Yes, by external scheme | Untyped loci, per-sample threshold | Allele difference count |
-| wgMLST | Locus allele | Loci compared | Scheme fixed, occupancy varies | Untyped and absent conflated | Allele difference count |
-| Gene presence and absence | Gene, present or absent | All genes, or the union | Set derived from the run | Invisible | Count, or a proportion |
-| ANI or sketch | Whole genome | Alignable fraction, or k-mer sets | No | Excluded from the average | Percentage identity, or a rate estimate |
+| Whole genome alignment | Nucleotide, any variant | Aligned positions | Yes, usually complete | Ambiguity codes, masked or thresholded | Absolute count, or relative |
+| Whole gene alignment | Nucleotide in a locus | Aligned positions per locus | Within a locus only | Non-carriers absent from the alignment | Absolute, per locus or summed |
+| Core genome SNV | Nucleotide, substitutions | Core positions | Yes, core set by the run | Excluded by the core definition | Absolute count |
+| Core gene SNV | Nucleotide, coding | Concatenated core genes | Yes, set by the run | Soft-core threshold sets tolerance | Absolute count, total or per gene |
+| Pangenome SNV | Nucleotide | Sites compared | Site set yes, matrix no | The decisive choice | Absolute count, threshold-dependent |
+| cgMLST | Locus allele | Loci compared | Yes, by external scheme | Untyped loci, per-sample threshold | Absolute count of loci |
+| wgMLST | Locus allele | Loci compared | Scheme fixed, occupancy varies | Untyped and absent conflated | Absolute count of loci |
+| Gene presence and absence | Gene, present or absent | All genes, or the union | Set derived from the run | Invisible | Absolute count, or relative |
+| ANI or sketch | Whole genome | Alignable fraction, or k-mer sets | No | Excluded from the average | Relative only |
 
 ## Two senses of "core genome"
 

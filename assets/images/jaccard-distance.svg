@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="600" height="306" viewBox="0 0 600 306" role="img" aria-labelledby="t d" font-family="Futura, 'Century Gothic', 'Avenir Next', 'Segoe UI', system-ui, sans-serif">
   <title id="t">Jaccard index and Jaccard distance between two feature sets</title>
-  <desc id="d">Two overlapping sets of genomic features. Isolate 1 has eight features, isolate 2 has twelve, and six are shared, so the union is fourteen. The Jaccard index is six over fourteen, or 0.43, and the Jaccard distance is one minus that, 0.57.</desc>
+  <desc id="d">Two overlapping sets of genomic features. Isolate 1 has eight features, isolate 2 has twelve, and six are shared, so the union is fourteen. The Jaccard index is six over fourteen, or 0.43, and the Jaccard distance is one minus that, 0.57. The union is always the denominator, so the Jaccard distance is a relative value lying between 0 and 1, and there is no absolute form of it.</desc>
   <defs><clipPath id="cA"><circle cx="232" cy="118" r="76"/></clipPath></defs>
   <circle cx="232" cy="118" r="76" fill="#FFFFFF" stroke="#2E2B25" stroke-width="1.5"/>
   <circle cx="338" cy="118" r="76" fill="#F4EFE2" stroke="#807E78" stroke-width="1.5"/>
@@ -15,6 +15,7 @@
   <text x="156" y="28" font-size="12" fill="#2E2B25" text-anchor="middle" font-weight="600">Isolate 1: 8 features</text>
   <text x="414" y="28" font-size="12" fill="#2E2B25" text-anchor="middle" font-weight="600">Isolate 2: 12 features</text>
   <rect x="40" y="208" width="520" height="62" fill="#F4EFE2" stroke="#E7E0CD"/>
+  <text x="56" y="208" font-size="10" fill="#8B651C" text-anchor="start" font-weight="600">RELATIVE BY CONSTRUCTION</text>
   <text x="56" y="232" font-size="12" fill="#2E2B25" text-anchor="start" font-weight="600">Jaccard index</text>
   <text x="196" y="232" font-size="12" fill="#2E2B25" text-anchor="start" font-weight="400">6 shared &#247; 14 in the union</text>
   <text x="392" y="232" font-size="12" fill="#6C6963" text-anchor="start" font-weight="400">=</text>
@@ -23,5 +24,5 @@
   <text x="196" y="258" font-size="12" fill="#2E2B25" text-anchor="start" font-weight="400">1 &#8722; 0.43</text>
   <text x="392" y="258" font-size="12" fill="#6C6963" text-anchor="start" font-weight="400">=</text>
   <text x="420" y="258" font-size="13" fill="#8B651C" text-anchor="start" font-weight="600">0.57</text>
-  <text x="300" y="292" font-size="11" fill="#6C6963" text-anchor="middle" font-weight="400" font-style="italic">Features found in only one isolate still count toward the union.</text>
+  <text x="300" y="292" font-size="11" fill="#6C6963" text-anchor="middle" font-weight="400" font-style="italic">The union is always the denominator, so a Jaccard distance is relative and lies between 0 and 1.</text>
 </svg>
