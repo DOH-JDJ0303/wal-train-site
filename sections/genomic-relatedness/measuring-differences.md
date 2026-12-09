@@ -8,7 +8,7 @@ duration: 35 min
 objectives:
   - Explain how Hamming distance and Jaccard distance differ in what they place in the denominator.
   - Define the nucleotide-level, allele-level and gene-level units of difference and explain why they are not interconvertible.
-  - Distinguish an unstandardized comparison from a standardized comparison, and explain why only the latter gives distances that share a scale.
+  - Distinguish an independent comparison from a joint comparison, and explain why only the latter gives distances that share a scale.
   - Differentiate a genuinely absent feature from one that could not be called, and explain how conflating the two alters a distance.
   - State which downstream analyses require a per-position matrix.
   - Distinguish an absolute difference count from a relative value, and explain why neither can be interpreted without the size of the compared set.
@@ -85,18 +85,23 @@ Gene-by-gene schemes assign each locus a categorical allele identifier, so that 
 
 Because gene-level differences arise predominantly through horizontal processes, they behave differently from nucleotide differences in any distance calculation.
 
-## Standardized and unstandardized comparisons
+## Independent and joint comparisons
 
 When comparing two isolates, we are often only concerned with identifying what is different between the pair being examined. However, as we introduce more samples, we must consider if the distance method used is being applied uniformly across all comparisons. This ultimately comes down to understanding how the "compared features" portion of the distance calculation was defined.
 
-![Three isolates compared as unstandardized comparisons and as a standardized comparison]({{ '/assets/images/unstandardized-vs-standardized.svg' | relative_url }})
+![Independent and joint comparison of three isolates]({{ '/assets/images/independent-vs-joint.svg' | relative_url }})
 
-In an **unstandardized** comparison, each pair is evaluated independently. There is no guarantee that what is being compared between any two samples will remain the same but the content being compared is often maximized.
+In an **independent** comparison, each pair is evaluated on its own, and the compared features are whatever that particular pair happens to share. There is no guarantee that what is being compared between any two samples will remain the same, but the content being compared is often maximized, since nothing is set aside on account of a third sample.
 
-In a **standardized** comparison, the content being compared is fixed in advance and applied to every sample uniformly. This means that all comparisons performed for sample A and B were also performed for sample A and sample C. A core genome alignment is the common example: the core is established across every sample in the run before any pair is counted [3]. Because the content must be present in every sample, it is often considerably less than any individual pair shares, but the distances that result can be interpreted in reference to each other.
+In a **joint** comparison, the compared features are established across every sample before any pair is evaluated. This means that all comparisons performed for sample A and B were also performed for sample A and sample C. A core genome alignment is the common example: the core is established across every sample in the run before any pair is counted [3]. Because the content must be present in every sample, it is often considerably less than any individual pair shares, but the distances that result can be interpreted in reference to each other.
 
-> Note that the comparison itself is pairwise either way. Counting SNVs between two isolates in a core genome alignment is a pairwise comparison, and so is a Jaccard distance between two k-mer sketches. What differs is whether the comparison was defined for that pair alone or standardized across every sample in advance.
-{: .note}
+### A joint comparison is still examined pairwise
+
+A joint comparison does not produce one value for the whole collection. It produces the same pairwise distances that an independent comparison would, and those distances are still read one pair at a time. What the term describes is when the compared features were settled, not how many samples each distance involves.
+
+Counting SNVs between two isolates in a core genome alignment involves two samples, and so does a Jaccard distance between two k-mer sketches. The difference is that in the first case the positions being counted were fixed by every sample in the run, and in the second they were fixed by the pair alone.
+
+This is also why only a joint comparison allows values to be placed in reference to one another. Every pair has been measured over the same features, so the resulting values can be compared with each other, clustered, and assembled into a matrix in a way that independently defined values cannot.
 
 ## How missing data is handled
 
@@ -117,7 +122,7 @@ A related problem arises when differences attributable to missing data are treat
 
 This is particularly relevant given the different ways in which the core and accessory genome typically evolve, as covered in [Pangenome, Core, and Accessory](../../population-genomics/pangenome-core-accessory/). Differences within the core genome arise predominantly through substitution along a vertical line of descent, whereas differences in accessory content arise predominantly through gain and loss. A single distance that sums both is combining signals that carry different information about relatedness, and the result is often not informative in the way that a substitution count is assumed to be.
 
-Whether uncalled positions or loci are excluded pairwise or scored as differences affects every value in a distance matrix. Pairwise exclusion means that different pairs are compared over different denominators, which returns us to the question above: a standardized set of features does not by itself guarantee a standardized denominator.
+Whether uncalled positions or loci are excluded pairwise or scored as differences affects every value in a distance matrix. Pairwise exclusion means that different pairs are compared over different denominators, which returns us to the question above, since a jointly defined set of features does not by itself guarantee that every pair ends up compared over the same number of them.
 
 ## Absolute and relative differences
 
@@ -139,10 +144,10 @@ Expressing the difference relatively does not resolve that. It makes the scale e
 - Every distance is built from two counts, the features that differ and the features compared. Measures differ in which features are compared, and in whether the two counts are divided at all.
 - Hamming distance requires alignment and a position-by-position correspondence; the Jaccard distance requires neither, and set-based comparison is generally faster for that reason.
 - Nucleotide, allele and gene-content units give different figures for the same isolate pair, and the figures do not convert between one another.
-- An unstandardized comparison gives each pair its own denominator; a standardized comparison imposes one, which costs features and buys a shared scale.
-- The comparison is pairwise either way; what differs is whether it was defined for one pair or for every sample.
+- An independent comparison gives each pair its own denominator; a joint comparison imposes one, which costs features and buys a shared scale.
+- Both are examined one pair at a time; what differs is whether the compared features were settled by that pair or by every sample in the run.
 - An absent feature and an uncalled feature are not equivalent, and a method that does not distinguish them records as differences what should be recorded as unknown.
-- Only a standardized comparison yields a per-position matrix, and only that matrix supports substitution models, dating, ancestral reconstruction and resampling-based support.
+- Only a joint comparison yields a per-position matrix, and only that matrix supports substitution models, dating, ancestral reconstruction and resampling-based support.
 - The Hamming distance is an absolute count and the Jaccard distance is a relative value, and neither can be interpreted without the size of the compared set.
 
 <details class="hint" markdown="1">

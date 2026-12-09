@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="600" height="446" viewBox="0 0 600 446" role="img" aria-labelledby="t d" font-family="Futura, 'Century Gothic', 'Avenir Next', 'Segoe UI', system-ui, sans-serif">
-  <title id="t">Unstandardized and standardized comparison of three isolates</title>
-  <desc id="d">Above, unstandardized comparisons: each pair is compared over whatever sequence that pair happens to share, giving denominators of 2,400, 1,600 and 900 positions, so the three distances do not share a scale. Below, a standardized comparison: the same three isolates are compared over one common core of 800 positions, smaller than any pair shares, which gives every sample a state at every position. Both produce pairwise distances; what differs is whether the comparison was defined for one pair or for every sample.</desc>
-  <text x="30.0" y="26.0" font-size="11" fill="#8B651C" text-anchor="start" font-weight="600">UNSTANDARDIZED</text>
-  <path d="M140 22 L570 22" stroke="#E7E0CD" stroke-width="1"/>
+  <title id="t">Independent and joint comparison of three isolates</title>
+  <desc id="d">Above, independent comparisons: each pair is compared over whatever sequence that pair happens to share, giving denominators of 2,400, 1,600 and 900 positions, so the three distances do not share a scale. Below, a joint comparison: the compared positions are settled across all three isolates first, leaving a common core of 800 positions that is smaller than any pair shares and in which every sample has a base called at every position. Each pair is still compared on its own in both cases. What differs is whether the compared positions were settled by the pair or by every sample in the run.</desc>
+  <text x="30.0" y="26.0" font-size="11" fill="#8B651C" text-anchor="start" font-weight="600">INDEPENDENT</text>
+  <path d="M127 22 L570 22" stroke="#E7E0CD" stroke-width="1"/>
   <defs><clipPath id="p0"><circle cx="97" cy="84" r="30"/></clipPath></defs>
   <circle cx="97" cy="84" r="30" fill="#FFFFFF" stroke="#2E2B25" stroke-width="1.5"/>
   <circle cx="123" cy="84" r="30" fill="#FFFFFF" stroke="#807E78" stroke-width="1.5"/>
@@ -29,8 +29,8 @@
   <text x="470.0" y="152.0" font-size="11" fill="#8B651C" text-anchor="middle" font-weight="600">900 positions</text>
   <rect x="30" y="168" width="540" height="26" fill="#F7EDDA" stroke="#E7E0CD"/>
   <text x="300.0" y="186.0" font-size="11" fill="#8B651C" text-anchor="middle" font-weight="600">Each pair sets its own denominator. The values do not share a scale.</text>
-  <text x="30.0" y="234.0" font-size="11" fill="#8B651C" text-anchor="start" font-weight="600">STANDARDIZED</text>
-  <path d="M166 230 L570 230" stroke="#E7E0CD" stroke-width="1"/>
+  <text x="30.0" y="234.0" font-size="11" fill="#8B651C" text-anchor="start" font-weight="600">JOINT</text>
+  <path d="M83 230 L570 230" stroke="#E7E0CD" stroke-width="1"/>
   <circle cx="152.0" cy="283.7" r="52" fill="#FFFFFF" fill-opacity="0.6" stroke="#2E2B25" stroke-width="1.5"/>
   <circle cx="124.0" cy="332.2" r="52" fill="#FFFFFF" fill-opacity="0.6" stroke="#807E78" stroke-width="1.5"/>
   <circle cx="180.0" cy="332.2" r="52" fill="#FFFFFF" fill-opacity="0.6" stroke="#8B651C" stroke-width="1.5"/>
@@ -42,7 +42,7 @@
   <text x="152.0" y="321.0" font-size="14" fill="#8B651C" text-anchor="middle" font-weight="600">800</text>
   <text x="152.0" y="412.0" font-size="11" fill="#8B651C" text-anchor="middle" font-weight="600">common core: 800 positions</text>
   <text x="152.0" y="428.0" font-size="10" fill="#6C6963" text-anchor="middle" font-weight="400" font-style="italic">smaller than any pair shares</text>
-  <text x="292.0" y="256.0" font-size="11" fill="#6C6963" text-anchor="start" font-weight="400">every sample has a state at every position</text>
+  <text x="292.0" y="256.0" font-size="11" fill="#6C6963" text-anchor="start" font-weight="400">every sample has a base called at every position</text>
   <text x="284.0" y="284.0" font-size="11" fill="#6C6963" text-anchor="end" font-weight="400">1</text>
   <rect x="292" y="266" width="26" height="26" fill="#FFFFFF" stroke="#E7E0CD"/>
   <text x="305.0" y="284.0" font-size="12" fill="#2E2B25" text-anchor="middle" font-weight="400">A</text>
@@ -79,6 +79,6 @@
   <text x="292.0" y="360.0" font-size="10" fill="#6C6963" text-anchor="start" font-weight="400" font-style="italic">variable positions shaded; no sample is the reference</text>
   <rect x="282" y="372" width="288" height="26" fill="#F4EFE2" stroke="#E7E0CD"/>
   <text x="426.0" y="390.0" font-size="11" fill="#2E2B25" text-anchor="middle" font-weight="600">One denominator. The values share a scale.</text>
-  <text x="426.0" y="420.0" font-size="11" fill="#6C6963" text-anchor="middle" font-weight="400">A per-position matrix exists, so methods that</text>
-  <text x="426.0" y="436.0" font-size="11" fill="#6C6963" text-anchor="middle" font-weight="400">model evolution can be applied.</text>
+  <text x="426.0" y="420.0" font-size="11" fill="#6C6963" text-anchor="middle" font-weight="400">Each pair is still compared on its own, but all three</text>
+  <text x="426.0" y="436.0" font-size="11" fill="#6C6963" text-anchor="middle" font-weight="400">are now compared over the same 800 positions.</text>
 </svg>
