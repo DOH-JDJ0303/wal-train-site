@@ -1,7 +1,7 @@
 ---
 layout: lecture
 section: genomic-relatedness
-order: 3
+order: 2
 title: Methods for Measuring Relatedness
 description: The principal relatedness methods grouped by what they compare, each answered against the four questions, together with the organisms each is used for in public health surveillance.
 duration: 45 min

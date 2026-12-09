@@ -1,7 +1,7 @@
 ---
 layout: activity
 section: genomic-relatedness
-order: 6
+order: 4
 title: "How Much Genome Are You Actually Comparing?"
 nav_title: "Activity: Core Genome and Diversity"
 description: Build the core genome for progressively more diverse sets of isolates and watch it shrink, then watch a fixed pair of closely related isolates change its SNP distance without either isolate changing.
@@ -12,7 +12,7 @@ objectives:
   - Show that a pairwise SNP distance depends on which other isolates are in the analysis
   - Explain why a SNP threshold does not transfer between sample sets
 prerequisites:
-  - Completed the lecture [Why We Focus on the Core Genome](../why-the-core-genome/)
+  - Completed the lecture [Method Selection](../method-selection/)
   - A Linux, macOS, or WSL terminal with [micromamba](https://mamba.readthedocs.io/en/latest/installation/micromamba-installation.html) installed
 ---
 
