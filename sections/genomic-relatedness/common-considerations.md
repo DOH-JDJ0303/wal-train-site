@@ -51,39 +51,54 @@ Another important consideration when performing high-resolution genomic comparis
 
 ![Six positions seen first as stacked reads carrying depth and allele counts, then as a single assembled contig where every position looks equally called]({{ '/assets/images/reads-vs-assembly.svg' | relative_url }})
 
-### What an assembler has to do
+### Reads
 
-An assembler has to produce a single sequence with one base at every position. When it reaches a position it isn't sure about, such as a repeat boundary, a region with low coverage, or a site where the reads disagree, it picks one base and moves on without recording that a choice was made. In the example above, position 3 is a G in four reads and an A in two, but the assembly simply records a G. In the final file, a base backed by many reads in agreement looks exactly the same as a base chosen between two equally supported options.
+Sequencing reads are short, redundant, and error prone. Each read covers only a small piece of the genome, every position is usually covered by many reads, and any single read can contain errors. However, we can use this redundancy to our advantage. When many reads agree on a base, we can be confident that a difference is real, and when they disagree, we can see that too.
 
-This leads to a few common types of assembly errors:
+**Advantages**
 
-- Repeat copies that are collapsed together or expanded
-- Consensus errors in regions with low coverage
-- Misassemblies at repeat boundaries
-- Chimeric joins, where unrelated pieces of sequence are stitched together
-- Insertion and deletion (indel) errors in runs of a single base (homopolymers) and in tandem repeats
-
-Which of these errors you see, and how often, depends on the sequencing platform, the assembler, and how the assembly was polished. This means the errors differ between laboratories and change as sequencing chemistries and software are updated.
-
-### What read alignment keeps
-
-When you align reads instead, the evidence behind each position is kept. This includes how many reads cover it (depth), what fraction of reads support each base (allele fraction), how confident the sequencer and aligner were (base quality and mapping quality), and whether the base was seen on both strands (strand balance). With this information, a variant caller can apply clear thresholds and choose not to make a call (a "no-call") instead of making a wrong one. The result is a list of differences along with a record of where a call could be made at all.
+- **Evidence is kept for every position.** Aligning reads keeps how many reads cover each position (depth), what fraction of reads support each base (allele fraction), how confident the sequencer and aligner were (base quality and mapping quality), and whether the base was seen on both strands (strand balance).
+- **Low-quality calls can be identified.** With this evidence, a variant caller can apply clear thresholds and choose not to make a call (a "no-call") instead of making a wrong one. In the example above, position 3 is a G in four reads and an A in two, so we can see that this call is uncertain.
+- **Mixed samples can be detected.** Mixed infections, variation within a host, and contamination show up as positions where the reads disagree.
 
 > Because read-based calling records where calls could and couldn't be made, you can report how much of the genome was actually compared. An assembly makes every position look called, regardless of how much evidence supports it.
 {: .note}
+
+**Disadvantages**
+
+- **They take up much more disk space.** Because every position is covered many times over, read files are much larger than the genome they came from.
+- **They are more computationally intensive.** Reads must first be aligned before any differences can be called, and alignment is often the slowest part of an analysis.
+- **They usually require a reference.** Reads are too short to be lined up against each other directly, so calling differences from reads requires a reference to give them positions. This is why the reference concerns described above apply to most read-based methods.
+
+### Assemblies
+
+An assembly is what we get when an assembler combines reads into longer stretches of sequence (contigs). The computationally intensive part has already been done, and the result is much smaller than the reads it came from. However, this compression comes with a loss of data.
+
+**Advantages**
+
+- **They are small and quick to work with.** An assembly is roughly the size of the genome itself, so it takes less disk space and is easier to share.
+- **The heavy computing is already done.** There is no alignment step before comparisons can begin.
+- **They don't require a reference.** Contigs are long enough to be aligned to one another, so comparisons that don't use a reference usually start from assemblies.
+
+**Disadvantages**
+
+- **Data is lost.** An assembler has to produce a single sequence with one base at every position. Depth, allele fraction, and quality information are all discarded, so mixed infections and contamination usually can't be detected from an assembly alone.
+- **Low-quality calls look the same as high-quality calls.** When an assembler reaches a position it isn't sure about, such as a repeat boundary, a region with low coverage, or a site where the reads disagree, it picks one base and moves on without recording that a choice was made. In the example above, position 3 is simply recorded as a G, and positions 5 and 6, which rest on only two reads, look no different from position 1.
+- **Continuity is prioritized over accuracy.** This is particularly true for _de novo_ assemblers, which are generally designed to produce the longest contigs possible, even at the expense of accuracy. This leads to a few common types of assembly errors:
+  - Repeat copies that are collapsed together or expanded
+  - Consensus errors in regions with low coverage
+  - Misassemblies at repeat boundaries
+  - Chimeric joins, where unrelated pieces of sequence are stitched together
+  - Insertion and deletion (indel) errors in runs of a single base (homopolymers) and in tandem repeats
+- **Errors vary between laboratories.** Which of these errors you see, and how often, depends on the sequencing platform, the assembler, and how the assembly was polished, and changes as sequencing chemistries and software are updated.
 
 ### What this means for a reported distance
 
 - Distances calculated from assemblies include some assembly errors, which don't reflect real evolutionary differences.
 - These errors aren't random. They cluster in repeats, mobile elements, and low-coverage regions, which tend to be the same regions in every sample. As a result, errors can look like shared differences and create groupings that aren't real.
-- Assemblies don't keep allele fractions, so mixed infections, variation within a host, and contamination usually can't be detected from an assembly alone. In read data, these show up as positions where the reads disagree.
 - Mixing reads and assemblies in one dataset, such as your own reads alongside public assemblies, combines different error profiles. This can make samples appear to group by where the data came from rather than by biology.
 
-### Reads usually require a reference
-
-It might seem like choosing between reads and assemblies and choosing whether to use a reference are separate decisions, but in practice they're linked. Short reads are too short to be lined up against each other directly, so calling differences from reads requires a reference to give them positions. This is why the reference concerns described above apply to most read-based methods. Assembled contigs are long enough to be aligned to one another, so comparisons that don't use a reference usually start from assemblies.
-
-This means you usually have to choose between the confidence of read-based calls and independence from a reference. Which starting point each method uses, and what that means for it, is covered with each method in [Methods for Measuring Relatedness](../methods-for-relatedness/).
+In practice, this means you usually have to choose between the confidence of read-based calls and independence from a reference. Which starting point each method uses, and what that means for it, is covered with each method in [Methods for Measuring Relatedness](../methods-for-relatedness/).
 
 ## Minimum reporting
 
