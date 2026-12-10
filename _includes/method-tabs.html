@@ -33,7 +33,9 @@
         {%- assign unit_ids = v.units | join: "," %}
         {% include unit-pills.html units=unit_ids %}
         {%- endif %}
-        {{ v.unit | markdownify }}
+        {%- if v.unit_note %}
+        <div class="method-tab__note">{{ v.unit_note | markdownify }}</div>
+        {%- endif %}
       </dd>
       <dt>Compared features</dt>
       <dd>{{ v.compared | markdownify }}</dd>

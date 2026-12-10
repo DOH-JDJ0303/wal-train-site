@@ -12,7 +12,8 @@
 # group is rendered on.
 #
 # Fields: id, label (the tab), heading, units (ids from _data/units.yml, shown
-# as pills), lead, unit, compared, missing, expressed, diversity, starts,
+# as pills), lead, unit_note (optional context shown as small text under the
+# pills), compared, missing, expressed, diversity, starts,
 # organisms. All text fields accept markdown.
 
 alignment:
@@ -21,10 +22,9 @@ alignment:
     heading: Whole genome alignment
     units: [substitution, indel, complex]
     lead: Genomes are aligned end to end, and differences are counted position by position.
-    unit: >-
-      Nucleotides, including substitutions, insertions, deletions and complex variants. Whether
-      an indel counts once or once per base it spans changes the result a lot, and the tool
-      often makes that choice for you.
+    unit_note: >-
+      Whether an indel counts once or once per base it spans changes the result a lot, and the
+      tool often makes that choice for you.
     compared: >-
       Joint. The alignment is built across every sample at once, so every pair is compared over
       the same positions.
@@ -51,7 +51,8 @@ alignment:
     heading: Whole gene alignment
     units: [substitution, indel, complex]
     lead: Each gene is aligned separately across the samples that carry it.
-    unit: Nucleotides within a defined gene.
+    unit_note: >-
+      Counted within each gene separately.
     compared: >-
       Joint within each gene, since every sample carrying it is compared over the same positions.
       Across genes it is independent, because which genes a pair shares depends on that pair.
@@ -76,7 +77,9 @@ snv:
     heading: Core genome SNV
     units: [substitution]
     lead: Differences are counted across the part of the reference genome that can be called in every sample.
-    unit: Nucleotides, usually limited to substitutions.
+    unit_note: >-
+      Indels and complex variants are usually set aside, even though they're present in the
+      underlying alignment.
     compared: >-
       Joint. The core is set across every sample before any pair is compared, so adding a
       divergent sample shrinks the core and changes every value in the matrix.
@@ -105,8 +108,8 @@ snv:
     lead: >-
       Differences are counted across the genes shared by every sample. This is a subset of a whole
       genome alignment, keeping only the shared genes and counting only substitutions.
-    unit: >-
-      Nucleotides within coding sequence. Regions between genes are left out, which removes some
+    unit_note: >-
+      Only coding sequence is included. Regions between genes are left out, which removes some
       signal along with the regions hardest to align.
     compared: >-
       Joint. The gene set is defined across the collection, so it also depends on how genes were
@@ -131,7 +134,8 @@ snv:
     heading: Pangenome SNV
     units: [substitution]
     lead: Differences are counted across sites from the whole pangenome, not just the shared core.
-    unit: Nucleotides, including sites outside the core.
+    unit_note: >-
+      Includes sites outside the core, which the other SNV variations leave out.
     compared: >-
       The site set is joint, but no sample has a call at every site, so in practice each pair
       ends up compared over its own set of sites.
@@ -155,9 +159,8 @@ allele:
     heading: MLST and cgMLST
     units: [allele]
     lead: Differences are counted across a fixed scheme of loci, from seven housekeeping genes in MLST to hundreds or thousands in cgMLST.
-    unit: >-
-      The allele, a numbered label for each distinct sequence at a locus. Any difference within a
-      locus counts once, however many bases differ.
+    unit_note: >-
+      Any difference within a locus counts once, however many bases differ.
     compared: >-
       Joint, and the strongest example, because the scheme is fixed in advance. Adding samples
       doesn't change the loci, so results can be compared between laboratories and over time.
@@ -185,8 +188,8 @@ allele:
     heading: wgMLST
     units: [allele, gene]
     lead: The scheme is extended beyond the core to include accessory loci.
-    unit: >-
-      The allele. A locus difference may now reflect a gene being gained or lost rather than a
+    unit_note: >-
+      A difference at an accessory locus may reflect a gene being gained or lost rather than a
       sequence change, and the profile can't tell these apart.
     compared: >-
       Joint in design, but partly independent in practice. The scheme is fixed, but accessory
@@ -210,9 +213,9 @@ content:
     heading: Gene presence and absence
     units: [gene]
     lead: Each sample is recorded as carrying or not carrying each gene, and those records are compared.
-    unit: >-
-      The gene, recorded as present or absent. What counts as the same gene depends on the
-      clustering threshold, so the unit itself is a setting.
+    unit_note: >-
+      What counts as the same gene depends on the clustering threshold, so the unit itself is a
+      setting.
     compared: >-
       Joint, but the gene set comes from the collection, so results change between runs. The
       compared set can be every gene in the collection, or only the genes a pair carries between

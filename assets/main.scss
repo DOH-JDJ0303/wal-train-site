@@ -791,6 +791,14 @@ a.cell {
 
 .method-tab .unit-pills { margin: 0.3rem 0 0.4rem; }
 
+// Footnote-style context under a card field
+.method-tab__note {
+  color: $muted-text;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  p { margin: 0; }
+}
+
 // Printing must not lose what a closed tab is holding.
 @media print {
   .method-tabs__list { display: none; }
