@@ -26,13 +26,15 @@
     {%- if v.lead %}
     <p class="method-tab__lead">{{ v.lead | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
     {%- endif %}
-    {%- if v.units %}
-    {%- assign unit_ids = v.units | join: "," %}
-    {% include unit-pills.html units=unit_ids %}
-    {%- endif %}
     <dl class="method-tab__questions">
       <dt>Genomic unit</dt>
-      <dd>{{ v.unit | markdownify }}</dd>
+      <dd>
+        {%- if v.units %}
+        {%- assign unit_ids = v.units | join: "," %}
+        {% include unit-pills.html units=unit_ids %}
+        {%- endif %}
+        {{ v.unit | markdownify }}
+      </dd>
       <dt>Compared features</dt>
       <dd>{{ v.compared | markdownify }}</dd>
       <dt>Missing data</dt>

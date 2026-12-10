@@ -789,7 +789,7 @@ a.cell {
   &--gene       { background: $accent-red-tint;    color: $accent-red; }
 }
 
-.method-tab .unit-pills { margin: 0.2rem 0 0.3rem; }
+.method-tab .unit-pills { margin: 0.3rem 0 0.4rem; }
 
 // Printing must not lose what a closed tab is holding.
 @media print {
