@@ -21,21 +21,21 @@ How closely related samples in your analysis are to each other can greatly impac
 
 ![Four words added one at a time, the arrangement widening while the part every word occupies does not]({{ '/assets/images/diversity-alignment.svg' | relative_url }})
 
-The challenges that diversity presents when performing genomic comparisons can be observed even when comparing small words. In the example below, you can see that it is easy to align the words _cat_ and _rat_ because they follow a similar structure and character composition. However, as we add more disperate words, these comparisons become more challenging, in some cases creating the need to introduce breaks (gaps) in the alignment to account for structural changes, along with uncertainty due to multiple possible choices sharing equal likelihood. The same general ideas translate to genomic comparisons, where the inclusion of more diverse sequences can lead to greater uncertainty.
+The challenges that diversity presents when performing genomic comparisons can be observed even when comparing small words. In the example above, you can see that it is easy to align the words _cat_ and _rat_ because they follow a similar structure and character composition. However, as we add more disparate words, these comparisons become more challenging, in some cases creating the need to introduce breaks (gaps) in the alignment to account for structural changes, along with uncertainty due to multiple possible choices sharing equal likelihood. The same general ideas translate to genomic comparisons, where the inclusion of more diverse sequences can lead to greater uncertainty.
 
-<--! insert an SVG that shows genomic content rearranging via horizontal transfer and transposition to demonstrate that the movements can be large and therefore diffitcult to represent with a simple gap -->
+<!-- TODO: insert an SVG that shows genomic content rearranging via horizontal transfer and transposition to demonstrate that the movements can be large and therefore difficult to represent with a simple gap -->
 
-As shown in the example, structural differences often create the largest challenges when comparing across samples. In genomic comparison, these structural difference are often the result of recombination via horizontal gene transfer or transposition. Given that these changes can span tens to millions of bases, it is often not possible to represent them as simple gaps, as shown with the _crab_ example.
+As shown in the example, structural differences often create the largest challenges when comparing across samples. In genomic comparisons, these structural differences are often the result of recombination via horizontal gene transfer or transposition. Given that these changes can span tens to millions of bases, it is often not possible to represent them with a simple gap like the one used for _crab_.
 
 ![The same four words compared pairwise, first independently and then jointly]({{ '/assets/images/diversity-impact.svg' | relative_url }})
 
-It is also important to consider that including too much diversity in your analysis will have a much greater impact on genomic methods that us a joint comaprison approach, as the inclusion of even a single disperate sample will impact how comparisons are performed across all samples. This affect is lessend with independent comparisons because the impact of the disperate sample is isolated to only its pairwise comparisons.
+It is also important to consider that including too much diversity in your analysis will have a much greater impact on genomic methods that use a joint comparison approach, as the inclusion of even a single disparate sample will impact how comparisons are performed across all samples. This effect is lessened with independent comparisons because the impact of the disparate sample is isolated to only its own pairwise comparisons.
 
-### The reference is treated no differently
+## Reference Selection
 
-Where a comparison is made against a reference, the reference is simply another sequence that everything has to be lined up against, so the same difficulty applies to it. A reference too different from the samples makes valid comparisons harder to find, and less of each sample can be assessed. Choosing a reference closely related to the samples is how diversity is controlled in a reference-based comparison [1].
+The same concepts about diversity apply to the reference used in a reference-based comparison. The reference is just another sequence that every sample has to be aligned to, so a reference that is too different from your samples will reduce how much of each sample can be compared [1]. For this reason, the reference should be closely related to the samples in your analysis.
 
-Reference quality matters separately. Errors in a reference are inherited by every sample at the same position, so they present as shared variation rather than as noise, and sequence missing from a draft reference cannot be recovered from any sample compared against it [3].
+References should also be selected based on their completeness and accuracy. Errors in the reference are passed on to every sample compared against it, and any sequence missing from the reference can't be compared at all [3].
 
 ## Reads or assemblies
 
@@ -88,7 +88,7 @@ Where a conclusion depends on a threshold, repeating the analysis with an altern
 - The more two sequences differ, the harder it becomes to establish where they should overlap, in the same way that two dissimilar words are harder to line up than two similar ones.
 - Recombination is a large source of the diversity in a comparison, which is why isolates of one species, or of one closely related population, can still be hard to line up.
 - In an independent comparison the difficulty is contained to the pair involved, whereas in a joint comparison one very different sample can reduce what is compared for every pair, so a reported distance can change although no sample changed.
-- A reference is treated no differently from a sample, so it too must not be so different that valid comparisons become hard to find, and its own errors are inherited by every sample as shared variation.
+- The same diversity concepts apply to the reference, so it should be closely related to the samples. It should also be complete and accurate, since its errors are inherited by every sample as shared variation.
 - Reads retain the per-site evidence that assemblies discard, so read-based calling is generally more accurate and can decline to call where an assembly reports a base regardless.
 
 <details class="hint" markdown="1">
