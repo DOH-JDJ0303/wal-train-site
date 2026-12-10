@@ -17,13 +17,13 @@ objectives:
 
 ## Sample Diversity
 
-How closely related samples in your analysis are to each other can greatly impact your ability to compare these samples using high-resolution genomic methods. This is the rationale behind "pre-clustering" samples into subtypes, using approaches like those covered in [Subtyping Below the Species Level](../../classification-subtyping/subtyping/), prior to performing high-resolution comparisons. In this way, we decrease the likelihood that important genomic differences will be missed due to too much diversity being present in the samples being compared.
+The more closely related your samples are, the easier they are to compare with high-resolution genomic methods. This is the rationale behind "pre-clustering" samples into subtypes, using approaches like those covered in [Subtyping Below the Species Level](../../classification-subtyping/subtyping/). In this way, we decrease the likelihood that important genomic differences are missed due to too much diversity being present in the samples being compared.
 
 ### A toy example
 
 ![Four words added one at a time, the arrangement widening while the part every word occupies does not]({{ '/assets/images/diversity-alignment.svg' | relative_url }})
 
-The challenges that diversity presents when performing genomic comparisons can be observed even when comparing small words. In the example above, you can see that it is easy to align the words _cat_ and _rat_ because they follow a similar structure and character composition. However, as we add more disparate words, these comparisons become more challenging, in some cases creating the need to introduce breaks (gaps) in the alignment to account for structural changes, along with uncertainty due to multiple possible choices sharing equal likelihood. The same general ideas translate to genomic comparisons, where the inclusion of more diverse sequences can lead to greater uncertainty.
+The challenges that diversity presents when performing genomic comparisons can be observed even when comparing small words. In the example above, you can see that it is easy to align the words _cat_ and _rat_ because they follow a similar structure and character composition. However, as we introduce more complex differences, these comparisons become more challenging, in some cases creating the need to introduce breaks (gaps) in the alignment to account for structural changes, along with uncertainty due to multiple possible choices sharing equal likelihood. The same general ideas translate to genomic comparisons, where the inclusion of more diverse sequences can lead to greater uncertainty.
 
 ### Applying these concepts at the genome scale
 
@@ -35,19 +35,15 @@ As shown in the toy example, structural differences often create the largest cha
 
 ![The same four words compared pairwise, first independently and then jointly]({{ '/assets/images/diversity-impact.svg' | relative_url }})
 
-It is also important to consider that including too much diversity in your analysis will have a much greater impact on genomic methods that use a joint comparison approach (see [Independent and joint comparisons](../measuring-differences/#independent-and-joint-comparisons)), as the inclusion of even a single disparate sample will impact how comparisons are performed across all samples. This effect is lessened with independent comparisons because the impact of the disparate sample is isolated to only its own pairwise comparisons.
+How much diversity affects your results depends on whether your method uses an independent or joint comparison. As shown in the example above, adding a single divergent sample to a joint comparison changes how every pair of samples is compared, whereas in an independent comparison, the impact is limited to the comparisons that include the divergent sample.
 
 ### Impact on reference selection
 
-The same concepts about diversity apply to the reference used in a reference-based comparison. The reference is just another sequence that every sample has to be aligned to, so a reference that is too different from your samples will reduce how much of each sample can be compared [1]. For this reason, the reference should be closely related to the samples in your analysis. This is also why a correct species call matters, as noted in [Species Delineation and Bringing It Together](../../population-genomics/species-bringing-together/).
-
-When reads are aligned to a reference, differences between the sample and the reference tend to show up in a few predictable ways.
+These concepts also apply to reference genomes used in reference-based comparisons. Reference genomes that are too different from the samples will reduce how much of each sample can be compared [1] and may lead to the introduction of uncertainty and errors. The figure below shows common sources of error observed when using comparison samples by aligning reads to a common reference.
 
 ![Reads from content missing from the reference left unaligned, reads from two paralogous copies piling onto one, and reads from moved content clipped at its new boundaries]({{ '/assets/images/diversity-read-alignment.svg' | relative_url }})
 
-Content that is missing from the reference, such as genes carried on a plasmid or genomic island, has nowhere for its reads to align. That content is treated as missing, with the same consequences described in [How missing data is handled](../measuring-differences/#how-missing-data-is-handled). Paralogs, which are common among the repetitive, multi-copy mobile elements described in [Pangenome, Core, and Accessory](../../population-genomics/pangenome-core-accessory/#the-accessory-genome-and-mobile-genetic-elements), pile onto a single copy in the reference and can look like mixed positions. Content that has moved, like the moved region in the genome-scale example above, can still be found at its original location, but reads that cross its new boundaries are clipped or dropped. A closely related reference keeps all three of these to a minimum.
-
-References should also be selected based on their completeness and accuracy. Errors in the reference are passed on to every sample compared against it, and any sequence missing from the reference can't be compared at all [3].
+Content that is missing from the reference, such as genes carried on a plasmid or genomic island, have nowhere to align. That content is treated as missing, with the same consequences described in [How missing data is handled](../measuring-differences/#how-missing-data-is-handled). Paralogs, which are common among the repetitive, multi-copy mobile elements described in [Pangenome, Core, and Accessory](../../population-genomics/pangenome-core-accessory/#the-accessory-genome-and-mobile-genetic-elements), pile onto a single copy in the reference and can look like mixed positions. Content that has moved, like the moved region in the genome-scale example above, can still be found at its original location, but reads that cross its new boundaries are clipped or dropped. A closely related reference keeps all three of these to a minimum.
 
 ## Reads or assemblies
 
