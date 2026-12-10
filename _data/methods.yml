@@ -97,7 +97,9 @@ snv:
   - id: core-gene
     label: Core gene
     heading: Core gene SNV
-    lead: Differences are counted across the genes shared by every sample, aligned and joined end to end.
+    lead: >-
+      Differences are counted across the genes shared by every sample. This is a subset of a whole
+      genome alignment, keeping only the shared genes and counting only substitutions.
     unit: >-
       Nucleotides within coding sequence. Regions between genes are left out, which removes some
       signal along with the regions hardest to align.
@@ -117,7 +119,8 @@ snv:
     starts: Assemblies, with genes identified by annotation. No reference is required.
     organisms: >-
       Population structure within a species, and comparisons too diverse for a single reference.
-      Because each gene is aligned separately, indels and complex variants can be kept.
+      If indels and complex variants are needed, the same gene alignments can be used as a whole
+      gene alignment instead.
   - id: pangenome
     label: Pangenome
     heading: Pangenome SNV

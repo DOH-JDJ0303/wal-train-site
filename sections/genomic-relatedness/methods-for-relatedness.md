@@ -34,7 +34,9 @@ Whole genome alignment is mostly used for viruses, where genomes are small and l
 
 ![Core genome, core gene and pangenome SNV differ only in the denominator]({{ '/assets/images/snv-variations.svg' | relative_url }})
 
-SNV analysis counts single-nucleotide differences, usually substitutions only. The three variations below count differences in exactly the same way and differ only in which part of the genome is compared. This is why their counts can't be swapped for one another.
+A **single-nucleotide variant (SNV)** is any position where a single base differs between two sequences. You will often see the term **single-nucleotide polymorphism (SNP)** used for the same thing. In microbial genomics, the two terms are generally used interchangeably. In human genetics, SNP is usually reserved for variants that are common in a population (typically found in at least 1% of people), while SNV refers to any single-base difference, whether common or rare.
+
+SNV analysis counts these single-base differences and usually sets insertions, deletions and complex variants aside. In this way, an SNV analysis can be thought of as a filtered alignment: the other variant types are still there in the underlying alignment, but only substitutions are counted. The three variations below count differences in exactly the same way and differ only in which part of the genome is compared. This is why their counts can't be swapped for one another.
 
 Recombination is a particular problem here. A single recombination event can replace a region with a divergent copy carrying many differences, and an uncorrected count records each of them as a separate event [2]. Tools such as Gubbins [2] and ClonalFrameML [3] look for regions with unusually dense differences and mask them before counting. They can miss recombination between similar sequences, and masking changes the data used for the analysis, not the organism itself.
 
