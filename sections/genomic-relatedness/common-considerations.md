@@ -15,44 +15,21 @@ objectives:
 
 [How We Measure Differences](../measuring-differences/) set out four questions that determine what a distance means. The answers to those questions are not settled by arithmetic alone. Two further factors act on any comparison, and because they apply regardless of how the comparison is performed, they are considered here before the individual approaches are described.
 
-## Diversity
+## Sample Diversity
 
-In this context, diversity can be thought of as the relatedness of all of the samples in a comparison. A highly diverse comparison is one that contains one or more samples that are very different from the rest.
-
-Those differences are measured using the same features, and under the same constraints, as the distance calculation itself. The important ones may be observed at the level of individual nucleotides, or at the level of genome structure, where whole segments have been rearranged, gained or lost.
-
-Including too much diversity in a comparison can cause challenges. Comparing the words *cat* and *rat* is straightforward, since every letter but one lines up directly. Adding *ant*, and then *crab*, forces gaps to be opened so that the letters they do share stay together, and it stops being obvious which letters correspond to which. Sequences behave the same way, in that the more two of them differ, the harder it becomes to establish where they should overlap.
+How closely related samples in your analysis are to each other can greatly impact your ability to compare these samples using high-resolution genomic methods. This is the rationale behind "pre-clustering" samples into subtypes prior to performing high-resolution comparisons. In this way, we decrease the likelihood that important genomic differences will be missed due to too much diversity being present in the samples being compared.
 
 ![Four words added one at a time, the arrangement widening while the part every word occupies does not]({{ '/assets/images/diversity-alignment.svg' | relative_url }})
 
-What survives that process is also reduced. Each word that joins widens the arrangement without widening the part held in common, so by the time all four are in it only two positions are occupied by every word. Those two are all that a comparison across the whole set has to work with.
+The challenges that diversity presents when performing genomic comparisons can be observed even when comparing small words. In the example below, you can see that it is easy to align the words _cat_ and _rat_ because they follow a similar structure and character composition. However, as we add more disperate words, these comparisons become more challenging, in some cases creating the need to introduce breaks (gaps) in the alignment to account for structural changes, along with uncertainty due to multiple possible choices sharing equal likelihood. The same general ideas translate to genomic comparisons, where the inclusion of more diverse sequences can lead to greater uncertainty.
 
-### Recombination is a large part of where it comes from
+<--! insert an SVG that shows genomic content rearranging via horizontal transfer and transposition to demonstrate that the movements can be large and therefore diffitcult to represent with a simple gap -->
 
-Diversity is not only a matter of how distantly related the samples are. [Mutation, Recombination, and Horizontal Gene Transfer](../../population-genomics/mutation-recombination/) described two routes by which genomes come to differ. Substitutions accumulate gradually, passed from parent to daughter cell. Sequence also arrives horizontally, through homologous recombination and gene transfer, and a single event of that kind introduces many differences at once.
-
-This is why two isolates of the same species, or two members of an otherwise closely related population, can be far harder to line up than their ancestry would suggest. A recombined region came from somewhere else, so it has nothing to correspond to in the samples that did not receive it, and the arrangement has to make room for it in the same way it made room for *crab*.
-
-How much of a problem this is depends on the organism, since recombination rates vary widely among bacteria [2]. Where it matters, recombinant tracts can be found as regions of unusually dense difference and masked before counting, using Gubbins [4] or ClonalFrameML [5].
-
-### The effect on independent and joint comparisons
-
-This is a problem for both kinds of comparison described in [How We Measure Differences](../measuring-differences/), although it affects them differently.
-
-In an **independent** comparison, the difficulty is contained to the pair involved. Where one sample is too different to line up against another, that particular comparison fails or becomes unreliable, and the remaining pairs are generally unaffected.
-
-In a **joint** comparison, the difficulty spreads. This is particularly true of methods that keep only the features found in every sample, since a single very different sample then reduces what is available to all of them. The result is either a failure to compare all of the samples together, or a comparison that still runs but is biased, because every pair is now being compared over less content than it otherwise would have been.
+As shown in the example, structural differences often create the largest challenges when comparing across samples. In genomic comparison, these structural difference are often the result of recombination via horizontal gene transfer or transposition. Given that these changes can span tens to millions of bases, it is often not possible to represent them as simple gaps, as shown with the _crab_ example.
 
 ![The same four words compared pairwise, first independently and then jointly]({{ '/assets/images/diversity-impact.svg' | relative_url }})
 
-Compared independently, every pair of words is evaluated over three positions and the distances separate them. Compared jointly over the two positions every word occupies, *cat*, *rat* and *ant* become indistinguishable.
-
-> Two isolates compared within a narrow collection and then within a broader one are compared over different amounts of sequence. The distance between them can change although neither sample changed.
-{: .important}
-
-This is also why a threshold calibrated within one collection will often not transfer to another containing more background diversity, since the same cutoff is then applied to distances computed over less content.
-
-The activity [How Much Genome Are You Actually Comparing?](../core-genome-diversity/) measures this directly, holding one isolate pair fixed across four sample sets of increasing diversity.
+It is also important to consider that including too much diversity in your analysis will have a much greater impact on genomic methods that us a joint comaprison approach, as the inclusion of even a single disperate sample will impact how comparisons are performed across all samples. This affect is lessend with independent comparisons because the impact of the disperate sample is isolated to only its pairwise comparisons.
 
 ### The reference is treated no differently
 
