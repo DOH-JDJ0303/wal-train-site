@@ -39,7 +39,7 @@ How much diversity affects your results depends on whether your method uses an i
 
 ### Impact on reference selection
 
-These concepts also apply to reference genomes used in reference-based comparisons. Reference genomes that are too different from the samples will reduce how much of each sample can be compared [1] and may lead to the introduction of uncertainty and errors. The figure below shows common sources of error observed when using comparison samples by aligning reads to a common reference.
+These concepts also apply to reference genomes used in reference-based comparisons. Reference genomes that are too different from the samples will reduce how much of each sample can be compared [1] and may lead to the introduction of uncertainty and errors. The figure below shows common sources of error when comparing samples by aligning reads to a reference.
 
 ![Reads from content missing from the reference left unaligned, reads from two paralogous copies piling onto one, and reads from moved content clipped at its new boundaries]({{ '/assets/images/diversity-read-alignment.svg' | relative_url }})
 
@@ -47,7 +47,7 @@ Content that is missing from the reference, such as genes carried on a plasmid o
 
 ## Reads or assemblies
 
-The second factor is whether your analysis starts from sequencing reads or assembled contigs. Each has its own types of errors, and reads generally support more accurate calls.
+Another important consideration when performing high-resolution genomic comparisons is whether your analysis starts from sequencing reads or assembled contigs. As we will see below, each data source has its own advantages and disadvantages.
 
 ![Six positions seen first as stacked reads carrying depth and allele counts, then as a single assembled contig where every position looks equally called]({{ '/assets/images/reads-vs-assembly.svg' | relative_url }})
 
