@@ -1,0 +1,27 @@
+# Genomic units counted by the relatedness methods, shown as pills by
+# _includes/unit-pills.html. Levels match the "Genomic units" section of the
+# "How We Measure Differences" lecture and set the pill color.
+#
+# Fields: label (shown on the pill), level (nucleotide, allele or gene),
+# description (shown on hover and read by screen readers).
+
+substitution:
+  label: Substitutions
+  level: nucleotide
+  description: A single base replaced by another.
+indel:
+  label: Indels
+  level: nucleotide
+  description: Bases inserted or deleted.
+complex:
+  label: Complex variants
+  level: nucleotide
+  description: Clustered substitutions and indels best explained as one event.
+allele:
+  label: Alleles
+  level: allele
+  description: A numbered label for each distinct sequence at a locus.
+gene:
+  label: Genes
+  level: gene
+  description: Whether a gene is present or absent.

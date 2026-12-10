@@ -17,6 +17,9 @@ In [How We Measure Differences](../measuring-differences/), we learned four ques
 
 The methods are grouped by what they compare. Methods within a group work the same way and mostly differ in how much of the genome they cover, so once you understand the group, the variations are easy to follow. Each variation is summarized in a card that answers the four questions, describes how the two considerations apply, and lists the organisms it is commonly used for. How these results behave when used to build trees is covered in [Phylogenetic Methods and Tree Building](../../phylogenetic-methods/).
 
+> You may also come across average nucleotide identity (ANI) and sketch distances, such as those from Mash [7]. These reduce each comparison to a single number and are useful for species identification and screening, but they aren't high enough resolution for population-level investigations, so they aren't covered here. ANI is covered in [Genome-Based Species Identification](../../classification-subtyping/species-identification/).
+{: .note}
+
 ## Alignment-based comparison
 
 ![Whole genome and whole gene alignment compared position by position]({{ '/assets/images/alignment-comparison.svg' | relative_url }})
@@ -80,30 +83,20 @@ Several issues can make gene content misleading:
 
 Linked genes are the easiest to overlook. A single plasmid can add a hundred or more genes in one event, but a distance counts each of them as a separate difference. For this reason, gene content is best analyzed as a table of what each sample carries rather than reduced to a distance and read as a tree. A tree built from gene content often groups isolates that share a mobile element rather than an ancestor.
 
-## Whole-genome distance estimates
-
-Average nucleotide identity (ANI) and sketch distances reduce each comparison to a single number without keeping any position-by-position information. They are fast and don't need a reference, which makes them well suited to species assignment and screening, but not to relatedness within an outbreak.
-
-The two handle content differently. ANI only averages over the regions two genomes share, so two genomes can differ by a lot of accessory content and still have very high ANI. Sketch distances count unshared content against the pair, so accessory differences can be mistaken for sequence divergence.
-
-{% include method-tabs.html group="estimates" label="Distance estimate variations" %}
-
 ## Comparison
 
 The table below summarizes each method using the same questions as the cards above.
 
 | Method | Unit | Compared features | Missing data | Expressed as | Starts from |
 |---|---|---|---|---|---|
-| Whole genome alignment | Nucleotide, any variant | Aligned positions, joint | Ambiguous bases masked or thresholded | Absolute count, or relative | Assemblies or consensus |
-| Whole gene alignment | Nucleotide in a gene | Aligned positions per gene, joint within a gene | Samples without the gene left out | Absolute, per gene or summed | Assemblies |
-| Core genome SNV | Nucleotide, substitutions | Core positions, joint | Excluded by the core definition | Absolute count | Reads and a reference |
-| Core gene SNV | Nucleotide, coding | Shared genes, joint | Set by the core threshold | Absolute count | Assemblies |
-| Pangenome SNV | Nucleotide | Pangenome sites, joint but incomplete | The deciding choice | Absolute count | Assemblies |
-| cgMLST | Allele | Scheme loci, joint | Untyped loci, limited per sample | Absolute count of loci | Usually assemblies |
-| wgMLST | Allele | Scheme loci, partly independent | Untyped and absent look the same | Absolute count of loci | Usually assemblies |
-| Gene presence and absence | Gene, present or absent | All genes or the pair's genes, joint | Invisible | Absolute count, or relative | Assemblies |
-| ANI | Nucleotide | Shared regions, independent | Left out of the average | Relative | Assemblies |
-| Sketch distance | K-mer | Each pair's k-mers, independent | Counted as difference | Relative | Reads or assemblies |
+| Whole genome alignment | {% include unit-pills.html units="substitution,indel,complex" %} | Aligned positions, joint | Ambiguous bases masked or thresholded | Absolute count, or relative | Assemblies or consensus |
+| Whole gene alignment | {% include unit-pills.html units="substitution,indel,complex" %} | Aligned positions per gene, joint within a gene | Samples without the gene left out | Absolute, per gene or summed | Assemblies |
+| Core genome SNV | {% include unit-pills.html units="substitution" %} | Core positions, joint | Excluded by the core definition | Absolute count | Reads and a reference |
+| Core gene SNV | {% include unit-pills.html units="substitution" %} | Shared genes, joint | Set by the core threshold | Absolute count | Assemblies |
+| Pangenome SNV | {% include unit-pills.html units="substitution" %} | Pangenome sites, joint but incomplete | The deciding choice | Absolute count | Assemblies |
+| cgMLST | {% include unit-pills.html units="allele" %} | Scheme loci, joint | Untyped loci, limited per sample | Absolute count of loci | Usually assemblies |
+| wgMLST | {% include unit-pills.html units="allele,gene" %} | Scheme loci, partly independent | Untyped and absent look the same | Absolute count of loci | Usually assemblies |
+| Gene presence and absence | {% include unit-pills.html units="gene" %} | All genes or the pair's genes, joint | Invisible | Absolute count, or relative | Assemblies |
 
 ## Two meanings of "core genome"
 
@@ -123,11 +116,11 @@ The first is a stretch of sequence that includes the regions between genes, and 
 | Transmission or outbreak linkage | Core genome SNV from reads, with recombination masked | Depends on the reference; thresholds need local calibration |
 | Surveillance across laboratories | cgMLST | Resolution capped by the scheme |
 | Population structure within a species | Core gene alignment | Core threshold must be reported |
-| Comparison across a lot of diversity | Allele- or gene-based methods, or sketch distances for assignment | Gene order and the regions between genes aren't represented |
+| Comparison across a lot of diversity | Allele- or gene-based methods | Gene order and the regions between genes aren't represented |
 | Viral comparison | Whole genome alignment | Ambiguous bases must be treated as missing, not as differences |
 | Mobile element, plasmid or gene-flow analysis | Gene presence and absence, or a pangenome graph | Analyze as content rather than as a tree |
 
-These methods work best together. Many analyses use a core-based method to trace descent alongside a gene content analysis to describe what each isolate carries. The most common mistake is reading a tree built from accessory content or k-mers as an evolutionary tree, when it mostly reflects which mobile elements isolates share.
+These methods work best together. Many analyses use a core-based method to trace descent alongside a gene content analysis to describe what each isolate carries. The most common mistake is reading a tree built from accessory content as an evolutionary tree, when it mostly reflects which mobile elements isolates share.
 
 Choosing thresholds for an investigation, and weighing genomic against epidemiological evidence, are covered in [Interpreting Phylogenomic Evidence in Outbreak Investigations](../../phylogenomic-evidence/).
 
@@ -140,7 +133,6 @@ Choosing thresholds for an investigation, and weighing genomic against epidemiol
 - Allele numbers are labels, and the compression that limits resolution is the same thing that makes allele-based methods robust to recombination.
 - Surveillance networks use fixed allele schemes because they give results that can be compared between laboratories.
 - Gene content describes what an isolate carries rather than its ancestry, and is best analyzed as content rather than as a distance.
-- ANI and sketch distances are fast and reference-free, but are suited to assignment rather than outbreak relatedness.
 
 <details class="hint" markdown="1">
 <summary>References for this section</summary>

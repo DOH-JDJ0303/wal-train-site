@@ -63,6 +63,8 @@ Because the union is part of the calculation, a Jaccard distance is always a rel
 
 The distance metrics we just learned can be applied using multiple genomic units. As you would imagine, the genomic unit selected will greatly impact how the relationships are interpreted.
 
+Throughout this section, the units each method counts are shown as tags, colored by level: {% include unit-pills.html units="substitution,indel,complex,allele,gene" %}
+
 ![The same pair of isolates seen at three genomic units: individual positions at the nucleotide level, whole loci at the allele level, and only the missing gene at the gene-content level]({{ '/assets/images/genomic-units.svg' | relative_url }})
 
 ### Nucleotide-level units

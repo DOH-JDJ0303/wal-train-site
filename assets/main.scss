@@ -769,6 +769,28 @@ a.cell {
   text-transform: uppercase;
 }
 
+// ---- Genomic unit pills (_includes/unit-pills.html) --------
+.unit-pills {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.unit-pill {
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  padding: 0.05rem 0.6rem;
+  white-space: nowrap;
+
+  &--nucleotide { background: $accent-green-tint;  color: $accent-green; }
+  &--allele     { background: $accent-purple-tint; color: $accent-purple; }
+  &--gene       { background: $accent-red-tint;    color: $accent-red; }
+}
+
+.method-tab .unit-pills { margin: 0.2rem 0 0.3rem; }
+
 // Printing must not lose what a closed tab is holding.
 @media print {
   .method-tabs__list { display: none; }

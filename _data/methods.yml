@@ -11,13 +11,15 @@
 # surveillance. Citation markers refer to the reference list of the page the
 # group is rendered on.
 #
-# Fields: id, label (the tab), heading, lead, unit, compared, missing,
-# expressed, diversity, starts, organisms. All text fields accept markdown.
+# Fields: id, label (the tab), heading, units (ids from _data/units.yml, shown
+# as pills), lead, unit, compared, missing, expressed, diversity, starts,
+# organisms. All text fields accept markdown.
 
 alignment:
   - id: whole-genome
     label: Whole genome
     heading: Whole genome alignment
+    units: [substitution, indel, complex]
     lead: Genomes are aligned end to end, and differences are counted position by position.
     unit: >-
       Nucleotides, including substitutions, insertions, deletions and complex variants. Whether
@@ -47,6 +49,7 @@ alignment:
   - id: whole-gene
     label: Whole gene
     heading: Whole gene alignment
+    units: [substitution, indel, complex]
     lead: Each gene is aligned separately across the samples that carry it.
     unit: Nucleotides within a defined gene.
     compared: >-
@@ -71,6 +74,7 @@ snv:
   - id: core-genome
     label: Core genome
     heading: Core genome SNV
+    units: [substitution]
     lead: Differences are counted across the part of the reference genome that can be called in every sample.
     unit: Nucleotides, usually limited to substitutions.
     compared: >-
@@ -97,6 +101,7 @@ snv:
   - id: core-gene
     label: Core gene
     heading: Core gene SNV
+    units: [substitution]
     lead: >-
       Differences are counted across the genes shared by every sample. This is a subset of a whole
       genome alignment, keeping only the shared genes and counting only substitutions.
@@ -124,6 +129,7 @@ snv:
   - id: pangenome
     label: Pangenome
     heading: Pangenome SNV
+    units: [substitution]
     lead: Differences are counted across sites from the whole pangenome, not just the shared core.
     unit: Nucleotides, including sites outside the core.
     compared: >-
@@ -147,6 +153,7 @@ allele:
   - id: cgmlst
     label: cgMLST
     heading: MLST and cgMLST
+    units: [allele]
     lead: Differences are counted across a fixed scheme of loci, from seven housekeeping genes in MLST to hundreds or thousands in cgMLST.
     unit: >-
       The allele, a numbered label for each distinct sequence at a locus. Any difference within a
@@ -176,6 +183,7 @@ allele:
   - id: wgmlst
     label: wgMLST
     heading: wgMLST
+    units: [allele, gene]
     lead: The scheme is extended beyond the core to include accessory loci.
     unit: >-
       The allele. A locus difference may now reflect a gene being gained or lost rather than a
@@ -200,6 +208,7 @@ content:
   - id: presence-absence
     label: Presence and absence
     heading: Gene presence and absence
+    units: [gene]
     lead: Each sample is recorded as carrying or not carrying each gene, and those records are compared.
     unit: >-
       The gene, recorded as present or absent. What counts as the same gene depends on the
@@ -221,45 +230,3 @@ content:
       Most bacterial species, whenever the question is what an isolate carries, such as
       antimicrobial resistance, virulence or plasmid content, rather than who it is related to.
 
-estimates:
-  - id: ani
-    label: ANI
-    heading: Average nucleotide identity
-    lead: The percent identity across the regions two genomes share, reduced to a single number.
-    unit: Nucleotides within shared regions.
-    compared: >-
-      Independent. Each pair is compared over whatever it shares, and that shared fraction shrinks
-      as the genomes diverge.
-    missing: >-
-      Regions without a match are left out of the average rather than counted as differences, so
-      two genomes can differ by a lot of accessory content and still have very high ANI.
-    expressed: >-
-      A relative value. The fraction of each genome that was aligned is reported separately, is
-      often left out, and should always accompany ANI.
-    diversity: >-
-      Sensitive in a way that's easy to miss, since the average is taken over less sequence as
-      diversity grows. Recombined regions are not identified or corrected.
-    starts: Assemblies. No reference is required, although one genome serves as the comparator.
-    organisms: >-
-      Species assignment, covered in [Genome-Based Species Identification](../../classification-subtyping/species-identification/).
-      Not suited to relatedness within an outbreak.
-  - id: sketch
-    label: Sketch
-    heading: Sketch distances
-    lead: Each genome is reduced to a small sample of its k-mers, and the samples are compared as sets.
-    unit: K-mers, short fixed-length pieces of sequence.
-    compared: Independent. Each pair is compared over the union of its own k-mers.
-    missing: >-
-      Not distinguished from difference. A k-mer missing from one genome counts the same whether
-      it's absent or wasn't sequenced.
-    expressed: >-
-      A relative value based on the Jaccard distance. Mash converts it into an estimated mutation
-      rate, assuming both genomes carry similar content [7].
-    diversity: >-
-      Sensitive to gene content, because unshared k-mers count against the pair. Accessory
-      differences can therefore inflate the estimate and be mistaken for sequence divergence.
-      Recombination is not identified or corrected.
-    starts: Reads or assemblies. No reference is required.
-    organisms: >-
-      Fast species assignment, screening, and removing duplicate genomes. Not suited to relatedness
-      within an outbreak.
