@@ -3,27 +3,29 @@ layout: lecture
 section: genomic-relatedness
 order: 3
 title: Methods for Measuring Relatedness
-description: The principal relatedness methods grouped by what they compare, each answered against the four questions, together with the organisms each is used for in public health surveillance.
+description: The main relatedness methods grouped by what they compare, each described using the four questions and two considerations from earlier lessons, along with the organisms each is used for in public health surveillance.
 duration: 45 min
 objectives:
-  - Group the principal relatedness methods by what each one places in the denominator.
+  - Group the main relatedness methods by what each one compares.
   - Answer the four critical questions for each group of methods.
-  - State whether a given method is sensitive to diversity and to recombination, and why.
-  - Identify which methods are used for which organisms in surveillance, and the reasons a method is avoided for others.
-  - Explain why allele identifiers are nominal rather than ordinal, and why that compression confers robustness to recombination.
+  - Describe how sensitive each method is to diversity and recombination, and whether it starts from reads or assemblies.
+  - Identify which methods are used for which organisms in surveillance, and why a method is avoided for others.
+  - Explain why allele numbers are labels rather than measures of difference, and why that makes allele-based methods robust to recombination.
 ---
 
-The methods below are grouped by what they compare rather than listed individually. Methods within a group share a principle of comparison and differ mainly in scope, so a reader who understands the principle can usually work out the variations. Each group is then answered against the four questions raised in [How We Measure Differences](../measuring-differences/), rated against the considerations set out in [Common Considerations](../common-considerations/), and closed with the organisms it is commonly applied to in public health surveillance. The behaviour of these outputs once they are used to infer trees is addressed in [Phylogenetic Methods and Tree Building](../../phylogenetic-methods/).
+In [How We Measure Differences](../measuring-differences/), we learned four questions that determine what a distance means. In [Common Considerations](../common-considerations/), we saw how diversity and the choice between reads and assemblies affect every comparison. Here we apply both to the methods most commonly used in public health.
+
+The methods are grouped by what they compare. Methods within a group work the same way and mostly differ in how much of the genome they cover, so once you understand the group, the variations are easy to follow. Each variation is summarized in a card that answers the four questions, describes how the two considerations apply, and lists the organisms it is commonly used for. How these results behave when used to build trees is covered in [Phylogenetic Methods and Tree Building](../../phylogenetic-methods/).
 
 ## Alignment-based comparison
 
 ![Whole genome and whole gene alignment compared position by position]({{ '/assets/images/alignment-comparison.svg' | relative_url }})
 
-Alignment-based methods line sequences up and compare them position by position. Because the alignment itself carries the correspondence between samples, every class of variant is available to count: substitutions, insertions, deletions and complex variants alike.
+Alignment-based methods line sequences up and compare them position by position. Because the alignment shows exactly which positions correspond, every type of variant can be counted, including substitutions, insertions, deletions and complex variants.
 
-Whole genome alignment is used primarily for viral comparisons, where genomes are small, largely colinear, and effectively all core, so there is no accessory content to exclude before comparing. The practical constraint is rarely alignment and almost always missing data, since consensus genomes assembled from amplicon schemes frequently carry long runs of ambiguity where amplicons failed.
+Whole genome alignment is mostly used for viruses, where genomes are small and line up end to end. The main challenge is usually missing data rather than alignment, since consensus genomes built from amplicon sequencing often have long runs of ambiguous bases where amplicons failed.
 
-> An ambiguous base is a statement about the data, not about the genome, and should not be counted as a difference. This is the distinction drawn in [How We Measure Differences](../measuring-differences/), and viral consensus sequences are where it most often decides the answer.
+> An ambiguous base tells you about the data, not the genome, so it should never be counted as a difference. This is the distinction between absent and missing features from [How We Measure Differences](../measuring-differences/#how-missing-data-is-handled), and viral consensus sequences are where it matters most.
 {: .important}
 
 {% include method-tabs.html group="alignment" label="Alignment variations" %}
@@ -32,13 +34,11 @@ Whole genome alignment is used primarily for viral comparisons, where genomes ar
 
 ![Core genome, core gene and pangenome SNV differ only in the denominator]({{ '/assets/images/snv-variations.svg' | relative_url }})
 
-SNV analysis counts nucleotide differences, conventionally substitutions alone. The three variations below share the arithmetic entirely and differ in which part of the genome forms the denominator, which is why their counts are not interchangeable.
+SNV analysis counts single-nucleotide differences, usually substitutions only. The three variations below count differences in exactly the same way and differ only in which part of the genome is compared. This is why their counts can't be swapped for one another.
 
-Core-SNV analysis is generally reference-mapped, so the core is the jointly callable fraction of the reference and depends on reference selection and coverage [1]. Reference-free alignment tools such as Parsnp [4,5] and PanGraph [6] instead retain a per-position matrix without one, so reference independence does not by itself imply reduced resolution.
+Recombination is a particular problem here. A single recombination event can replace a region with a divergent copy carrying many differences, and an uncorrected count records each of them as a separate event [2]. Tools such as Gubbins [2] and ClonalFrameML [3] look for regions with unusually dense differences and mask them before counting. They can miss recombination between similar sequences, and masking changes the data used for the analysis, not the organism itself.
 
-**Recombinant tracts inflate the count.** A single recombination event may replace a segment with a divergent homologue carrying many differences, which an uncorrected count records as many independent events [2]. Pipelines therefore detect and mask recombinant regions using Gubbins [2] or ClonalFrameML [3] before counting. These methods identify regions of elevated SNV density and exclude them; they do not remove the effects of recombination from the organism, and they have limited power where donor and recipient sequences are similar.
-
-> Masking alters both the distances and any tree inferred from them. The effect on topology is addressed in [Recombination and Tree Inference](../../phylogenetic-methods/recombination-and-trees/).
+> Masking changes both the distances and any tree built from them. The effect on trees is covered in [Recombination and Tree Inference](../../phylogenetic-methods/recombination-and-trees/).
 {: .note}
 
 {% include method-tabs.html group="snv" label="SNV variations" %}
@@ -47,113 +47,98 @@ Core-SNV analysis is generally reference-mapped, so the core is the jointly call
 
 ![Allele typing compresses any within-locus difference to a single count]({{ '/assets/images/allele-typing.svg' | relative_url }})
 
-Allele-based methods divide the genome into defined loci, assign each distinct sequence at a locus its own identifier, and compare the resulting profiles. An allele is a distinct sequence variant, so a single nucleotide difference anywhere within a locus defines a new allele [9].
+Allele-based methods divide the genome into defined loci, give each distinct sequence at a locus its own number, and compare the resulting profiles. A single base difference anywhere in a locus creates a new allele [9].
 
-> Allele identifiers are nominal rather than ordinal. Identifiers 7 and 412 convey no information about the divergence between them; numbering reflects order of discovery.
+> Allele numbers are labels, not measures. Alleles 7 and 412 are not more different than alleles 7 and 8. The numbers only reflect the order in which alleles were discovered.
 {: .important}
 
-**Compression is both the limitation and the advantage.** One difference and fifty differences within a locus are both recorded as a single allele difference, so the measure is non-linear in divergence and saturates. A recombination event replacing an entire locus is likewise recorded as one difference, which is the basis of the method's relative robustness to recombination.
+Like an assembly, an allele is a compressed version of the underlying sequence, and that compression is both the weakness and the strength of the method. One difference and fifty differences within a locus both count as a single allele difference, so the method loses resolution as samples diverge. For the same reason, a recombination event that replaces a whole locus also counts as just one difference, which is why allele-based methods hold up well against recombination.
 
 {% include method-tabs.html group="allele" label="Allele scheme variations" %}
 
-The practical costs are the mirror image of the benefits. A scheme requires substantial effort to define and curate, is considered stable only once sufficient diversity has been analysed [9], caps resolution at the loci it contains, and requires shared infrastructure so that allele definitions mean the same thing in every laboratory [10].
+These benefits come at a cost. A scheme takes a lot of effort to build and maintain, is only stable once enough diversity has been included [9], can never resolve beyond the loci it contains, and depends on shared infrastructure so that allele numbers mean the same thing in every laboratory [10].
 
 ## Gene content
 
 ![Gene presence and absence, and the two denominators available]({{ '/assets/images/gene-content.svg' | relative_url }})
 
-Gene content methods record which genes a sample carries and compare those records directly.
+Gene content methods record which genes each sample carries and compare those records directly. Rather than measuring how sequences have changed, they measure which genes have been gained or lost, so they tell you about horizontal transfer rather than descent.
 
-- **What is counted.** Genes present in one sample and absent in the other, over either every gene in the set or the union of genes the pair carries. Dividing by the whole set and dividing by the union are the two relative forms available, and the choice matters more here than elsewhere, because most genes are absent from most genomes. Dividing by the whole set makes the value depend on how many samples are in the collection; dividing by the union does not.
-- **Genomic unit.** The gene cluster, recorded as present or absent. Cluster boundaries are set by the clustering identity threshold, so the unit itself is a parameter.
-- **Independent or joint.** Joint, since every sample is scored against the same gene set, but the set is derived from the collection rather than fixed in advance, so values are not portable between runs.
-- **Missing data.** Invisible, because absence is recorded as a value rather than as a gap. A gene genuinely not present and a gene missed through a contig break are both a zero, and nothing downstream can separate them.
-- **Expressed as.** An absolute count of differing genes, or relatively over either denominator. Which denominator was used should be stated, since the two give different values for the same pair.
-- **Sensitivity to diversity.** Tolerant of sequence divergence, since only presence is recorded rather than sequence, but the gene set itself grows as diversity increases, which changes the denominator between runs.
-- **Sensitivity to recombination.** Records its product rather than being confounded by it. Gain and loss is what the method measures, so the result reflects horizontal transfer directly and should be read as content rather than as ancestry.
+{% include method-tabs.html group="content" label="Gene content" %}
 
-This is not a measure of evolutionary divergence. There is no time dimension and no substitution process.
+Several issues can make gene content misleading:
 
-| Failure mode | Effect |
-|--------------|--------|
-| **Paralogy** | Gene families merge or split according to clustering parameters |
-| **Assembly completeness** | A locus missed through a coverage gap or contig break is scored identically to a deletion |
-| **Annotation dependence** | Results shift with the gene caller and the clustering identity threshold [8] |
-| **Non-independence** | A single acquisition event introduces many correlated locus differences |
-| **Recurrent gain and loss** | The same element is present in lineages not sharing recent ancestry |
+| Issue | Effect |
+|-------|--------|
+| **Paralogs** | Gene families are merged or split depending on clustering settings |
+| **Assembly completeness** | A gene missed because of a coverage gap or contig break looks the same as a real deletion |
+| **Annotation** | Results change with the gene caller and clustering threshold [8] |
+| **Linked genes** | A single acquisition event adds many genes at once |
+| **Repeated gain and loss** | The same element can appear in lineages that aren't closely related |
 
-Non-independence is the most consequential and the most often overlooked. Counting loci rather than events overstates divergence, since a single plasmid acquisition may contribute on the order of a hundred locus differences, which a distance treats as a hundred independent observations.
-
-### Where this is used
-
-Gene content is used to characterise what an isolate carries rather than who it is related to: antimicrobial resistance determinants, virulence factors, plasmid and mobile element content. It is informative across essentially all bacterial species, and it is the appropriate method whenever the question is about capability rather than ancestry.
-
-It should be analysed as a matrix in its own right rather than reduced to a distance and read as a phylogeny. A dendrogram derived from gene content describes the distribution of that content, which in species with substantial mobile element traffic may group isolates that share an element rather than an ancestor.
+Linked genes are the easiest to overlook. A single plasmid can add a hundred or more genes in one event, but a distance counts each of them as a separate difference. For this reason, gene content is best analyzed as a table of what each sample carries rather than reduced to a distance and read as a tree. A tree built from gene content often groups isolates that share a mobile element rather than an ancestor.
 
 ## Whole-genome distance estimates
 
-Average nucleotide identity and sketch distances reduce a comparison to a single number without retaining per-position information. They are reference-free, fast, and suited to assignment and dereplication rather than to relatedness within an outbreak.
+Average nucleotide identity (ANI) and sketch distances reduce each comparison to a single number without keeping any position-by-position information. They are fast and don't need a reference, which makes them well suited to species assignment and screening, but not to relatedness within an outbreak.
 
-ANI is used primarily for species-level assignment, addressed in [Genome-Based Species Identification](../../classification-subtyping/species-identification/). It is computed over the alignable fraction only, so query fragments with no homologue in the reference are excluded from the average rather than scored as differences. Two genomes may therefore differ by a substantial quantity of accessory sequence while retaining very high ANI.
+The two handle content differently. ANI only averages over the regions two genomes share, so two genomes can differ by a lot of accessory content and still have very high ANI. Sketch distances count unshared content against the pair, so accessory differences can be mistaken for sequence divergence.
 
-> ANI measures sequence divergence within shared regions and does not describe gene content. Content is reflected in the alignment fraction, which is reported separately and frequently omitted. Both values should be reported together.
-{: .important}
-
-Both are sensitive to diversity in a way that is easy to miss, since ANI is averaged over the alignable fraction and that fraction contracts as divergence increases, so the average is taken over progressively less sequence. Neither separates recombined sequence from vertically inherited sequence, and neither offers a correction for it.
-
-Jaccard-based sketch distances behave differently from ANI, because unshared k-mers enter the denominator and gene content therefore affects the distance. Mash converts the Jaccard index to an estimated mutation rate under a model that assumes comparable content [7], so accessory variation inflates the estimate and may be read as divergence.
+{% include method-tabs.html group="estimates" label="Distance estimate variations" %}
 
 ## Comparison
 
-Methods are rows so that the table extends as methods are added. The columns follow the questions from [How We Measure Differences](../measuring-differences/), with the compared-features question split into what is compared and whether that set was defined independently or jointly.
+The table below summarizes each method using the same questions as the cards above.
 
-| Method | Unit | Compared over | Independent or joint | Missing data | Expressed as |
+| Method | Unit | Compared features | Missing data | Expressed as | Starts from |
 |---|---|---|---|---|---|
-| Whole genome alignment | Nucleotide, any variant | Aligned positions | Joint, usually complete | Ambiguity codes, masked or thresholded | Absolute count, or relative |
-| Whole gene alignment | Nucleotide in a locus | Aligned positions per locus | Joint within a locus | Non-carriers absent from the alignment | Absolute, per locus or summed |
-| Core genome SNV | Nucleotide, substitutions | Core positions | Joint, core set by the run | Excluded by the core definition | Absolute count |
-| Core gene SNV | Nucleotide, coding | Concatenated core genes | Joint, set by the run | Soft-core threshold sets tolerance | Absolute count, total or per gene |
-| Pangenome SNV | Nucleotide | Sites compared | Joint site set, incomplete matrix | The decisive choice | Absolute count, threshold-dependent |
-| cgMLST | Locus allele | Loci compared | Joint, by external scheme | Untyped loci, per-sample threshold | Absolute count of loci |
-| wgMLST | Locus allele | Loci compared | Scheme fixed, occupancy varies | Untyped and absent conflated | Absolute count of loci |
-| Gene presence and absence | Gene, present or absent | All genes, or the union | Joint, set derived from the run | Invisible | Absolute count, or relative |
-| ANI or sketch | Whole genome | Alignable fraction, or k-mer sets | Independent | Excluded from the average | Relative only |
+| Whole genome alignment | Nucleotide, any variant | Aligned positions, joint | Ambiguous bases masked or thresholded | Absolute count, or relative | Assemblies or consensus |
+| Whole gene alignment | Nucleotide in a gene | Aligned positions per gene, joint within a gene | Samples without the gene left out | Absolute, per gene or summed | Assemblies |
+| Core genome SNV | Nucleotide, substitutions | Core positions, joint | Excluded by the core definition | Absolute count | Reads and a reference |
+| Core gene SNV | Nucleotide, coding | Shared genes, joint | Set by the core threshold | Absolute count | Assemblies |
+| Pangenome SNV | Nucleotide | Pangenome sites, joint but incomplete | The deciding choice | Absolute count | Assemblies |
+| cgMLST | Allele | Scheme loci, joint | Untyped loci, limited per sample | Absolute count of loci | Usually assemblies |
+| wgMLST | Allele | Scheme loci, partly independent | Untyped and absent look the same | Absolute count of loci | Usually assemblies |
+| Gene presence and absence | Gene, present or absent | All genes or the pair's genes, joint | Invisible | Absolute count, or relative | Assemblies |
+| ANI | Nucleotide | Shared regions, independent | Left out of the average | Relative | Assemblies |
+| Sketch distance | K-mer | Each pair's k-mers, independent | Counted as difference | Relative | Reads or assemblies |
 
-## Two senses of "core genome"
+## Two meanings of "core genome"
 
-The term denotes two different objects in published work, and they are not interchangeable.
+The term "core genome" is used for two different things, and they can't be compared directly. They line up with the choice between reads and assemblies.
 
-| Paradigm | Referent | Determined by |
-|----------|----------|---------------|
-| Reference-mapped | The jointly callable fraction of one reference genome | Reference selection, coverage, mapping quality |
-| Pangenome or scheme | The set of loci shared across assemblies above a threshold | Annotation, clustering identity, assembly completeness |
+| Meaning | What it is | Depends on |
+|---------|-----------|------------|
+| Reference-based, from reads | The part of one reference genome that can be called in every sample | Reference selection, coverage, mapping quality |
+| Gene-based, from assemblies | The set of genes or loci shared across samples above a threshold | Annotation, clustering, assembly completeness |
 
-The first is a length of sequence and includes intergenic regions; the second is a set of loci and generally does not. A comparison between a core-SNV analysis and a core-gene analysis is therefore not a comparison of like quantities, and published work frequently does not state which sense is intended.
+The first is a stretch of sequence that includes the regions between genes, and the second is a set of genes that usually doesn't. Published work often doesn't say which one is meant, so check before comparing results.
 
 ## Choosing among them
 
-| Question | Method | Limitation to state |
-|----------|--------|---------------------|
-| Transmission or outbreak linkage | Core-genome SNV from reads, recombination masked | Reference-dependent; threshold requires local calibration |
-| Cross-laboratory surveillance | cgMLST | Resolution capped by the scheme |
-| Population structure within a species | Core-gene alignment | Core threshold must be reported |
-| Comparison across substantial diversity | Locus-based methods, or sketch distances for assignment | Synteny and intergenic signal are not represented |
-| Viral comparison | Whole-genome alignment | Ambiguous positions must be treated as missing rather than as differences |
-| Mobile element, plasmid or gene-flux analysis | Presence and absence matrix, or a pangenome graph | Analyse as content rather than as a tree |
+| Question | Method | Limitation to report |
+|----------|--------|----------------------|
+| Transmission or outbreak linkage | Core genome SNV from reads, with recombination masked | Depends on the reference; thresholds need local calibration |
+| Surveillance across laboratories | cgMLST | Resolution capped by the scheme |
+| Population structure within a species | Core gene alignment | Core threshold must be reported |
+| Comparison across a lot of diversity | Allele- or gene-based methods, or sketch distances for assignment | Gene order and the regions between genes aren't represented |
+| Viral comparison | Whole genome alignment | Ambiguous bases must be treated as missing, not as differences |
+| Mobile element, plasmid or gene-flow analysis | Gene presence and absence, or a pangenome graph | Analyze as content rather than as a tree |
 
-These methods are complementary rather than mutually exclusive, and many analyses apply a core-based method to recover the vertical signal alongside a pangenome analysis to characterise content. The principal interpretive error is treating an accessory-based or k-mer-based dendrogram as an evolutionary tree when it principally reflects the distribution of mobile elements.
+These methods work best together. Many analyses use a core-based method to trace descent alongside a gene content analysis to describe what each isolate carries. The most common mistake is reading a tree built from accessory content or k-mers as an evolutionary tree, when it mostly reflects which mobile elements isolates share.
 
-Threshold selection for an investigation, and the weighting of genomic against epidemiological evidence, are addressed in [Interpreting Phylogenomic Evidence in Outbreak Investigations](../../phylogenomic-evidence/).
+Choosing thresholds for an investigation, and weighing genomic against epidemiological evidence, are covered in [Interpreting Phylogenomic Evidence in Outbreak Investigations](../../phylogenomic-evidence/).
 
 ## Summary
 
-- Methods group by what they place in the denominator, and within a group the variations differ in scope rather than in principle.
-- Alignment-based comparison counts every class of variant and suits viral genomes, where the limiting factor is ambiguity from incomplete coverage rather than alignment.
-- The three SNV variations share their arithmetic entirely and differ only in the denominator, so their counts do not convert between one another.
-- Recombinant tracts inflate SNV counts and are masked before counting; masking does not remove recombination from the organism.
-- Allele identifiers are categorical, and the compression that removes linearity is the same property that confers robustness to recombination.
-- Surveillance networks adopt allele-based schemes because a fixed scheme makes values portable between laboratories, which resolution alone does not.
-- Gene content describes what an isolate carries rather than its ancestry, and should be analysed as content rather than reduced to a distance.
+- Methods are grouped by what they compare, and the variations within a group mostly differ in how much of the genome they cover.
+- Alignment counts every type of variant and suits viral genomes, where ambiguous bases are a bigger problem than alignment itself.
+- The three SNV variations count differences the same way and differ only in what is compared, so their counts can't be swapped for one another.
+- Recombination inflates SNV counts, so recombined regions are usually masked before counting.
+- Allele numbers are labels, and the compression that limits resolution is the same thing that makes allele-based methods robust to recombination.
+- Surveillance networks use fixed allele schemes because they give results that can be compared between laboratories.
+- Gene content describes what an isolate carries rather than its ancestry, and is best analyzed as content rather than as a distance.
+- ANI and sketch distances are fast and reference-free, but are suited to assignment rather than outbreak relatedness.
 
 <details class="hint" markdown="1">
 <summary>References for this section</summary>

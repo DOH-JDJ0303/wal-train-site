@@ -4,9 +4,10 @@
     {% include method-tabs.html group="snv" %}
 
   Content comes from _data/methods.yml, where each group is a list of
-  variations carrying the four critical questions from that lecture, the
-  considerations from Common Considerations, and the organisms the variation
-  is commonly used for.
+  variations carrying the four critical questions from How We Measure
+  Differences, the two factors from Common Considerations (diversity, and
+  whether the method starts from reads or assemblies), and the organisms the
+  variation is commonly used for.
 
   Without JavaScript the variations render as a plain stacked sequence,
   each under its own heading. course.js upgrades the sequence into an
@@ -26,20 +27,18 @@
     <p class="method-tab__lead">{{ v.lead | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
     {%- endif %}
     <dl class="method-tab__questions">
-      <dt>What is counted</dt>
-      <dd>{{ v.computed | markdownify }}</dd>
       <dt>Genomic unit</dt>
       <dd>{{ v.unit | markdownify }}</dd>
-      <dt>Independent or joint</dt>
-      <dd>{{ v.scope | markdownify }}</dd>
+      <dt>Compared features</dt>
+      <dd>{{ v.compared | markdownify }}</dd>
       <dt>Missing data</dt>
       <dd>{{ v.missing | markdownify }}</dd>
       <dt>Expressed as</dt>
       <dd>{{ v.expressed | markdownify }}</dd>
-      <dt>Sensitivity to diversity</dt>
+      <dt>Diversity and recombination</dt>
       <dd>{{ v.diversity | markdownify }}</dd>
-      <dt>Sensitivity to recombination</dt>
-      <dd>{{ v.recombination | markdownify }}</dd>
+      <dt>Starts from</dt>
+      <dd>{{ v.starts | markdownify }}</dd>
     </dl>
     {%- if v.organisms %}
     <p class="method-tab__organisms"><span class="method-tab__organisms-label">Commonly used for</span> {{ v.organisms | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
