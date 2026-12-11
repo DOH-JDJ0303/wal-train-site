@@ -15,6 +15,7 @@
 #   expressed       absolute and/or relative
 #   organisms       viruses, bacteria and/or fungi
 #   missing         how missing data is handled (text)
+#   missing_short   a few words for the comparison table
 # Tag fields hold option ids from _data/tags.yml and can each have a
 # matching *_note (compared_note, unit_note, ...) shown underneath.
 #
@@ -52,6 +53,7 @@
     Mostly ambiguous bases from low or absent coverage. Positions or samples with too much
     ambiguity are usually masked or removed. A gap in the alignment could be a real deletion,
     an alignment error, or missing data.
+  missing_short: Ambiguous bases masked or thresholded
   expressed: [absolute, relative]
   expressed_note: >-
     Usually a count of differing positions. Dividing by the alignment length gives a relative
@@ -91,6 +93,7 @@
   missing: >-
     A sample without the gene is simply left out of that gene's alignment. Ambiguous bases
     inside a gene are handled as in whole genome alignment.
+  missing_short: Samples without the gene left out
   expressed: [absolute]
   expressed_note: >-
     Per gene, or summed across genes. A summed count needs the number of genes behind it.
@@ -128,6 +131,7 @@
     Mostly handled by the core itself, since positions missing from too many samples are
     excluded. A strict core requires every sample, and a soft core allows a stated fraction to
     be missing. Relaxing the threshold usually adds many more variant sites.
+  missing_short: Excluded by the core definition
   expressed: [absolute]
   expressed_note: Always report the size of the core alongside it.
   organisms: [bacteria, fungi]
@@ -208,6 +212,7 @@
   missing: >-
     Set by the core threshold. A gene can fall out of the core for technical reasons, such as a
     fragmented assembly, which removes it for every sample.
+  missing_short: Set by the core threshold
   expressed: [absolute]
   expressed_note: In total or per gene.
   organisms: [bacteria]
@@ -243,6 +248,7 @@
     The choice that decides what the result means. Comparing each pair over the sites it
     shares gives each pair its own denominator. Counting missing sites as differences instead
     inflates the distance.
+  missing_short: Each pair compared over its shared sites
   expressed: [absolute]
   expressed_note: Report the number of sites each pair was compared over.
   organisms: [bacteria]
@@ -293,6 +299,7 @@
     Loci that fail to type because of low coverage, a contig break, a new allele or a paralog.
     These are usually ignored pair by pair, with a limit on how many can be missing per sample.
     Without that limit, a sample with many untyped loci drifts away from everything else.
+  missing_short: Untyped loci, limited per sample
   expressed: [absolute]
   expressed_note: Reported with the number of loci compared.
   organisms: [bacteria]
@@ -332,6 +339,7 @@
     A difference at an accessory locus may reflect a gene being gained or lost rather than a
     sequence change, and the profile can't tell these apart.
   missing: An untyped locus and an absent locus look the same in the profile.
+  missing_short: Untyped and absent look the same
   expressed: [absolute]
   expressed_note: The number of loci compared varies between pairs, so report it.
   organisms: [bacteria]
@@ -370,6 +378,7 @@
   missing: >-
     Invisible. A gene that is truly absent and a gene missed because of a contig break are both
     recorded as absent.
+  missing_short: Invisible
   expressed: [absolute, relative]
   expressed_note: State which compared set was used.
   organisms: [bacteria]

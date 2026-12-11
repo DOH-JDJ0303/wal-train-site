@@ -21,6 +21,12 @@ Hover over a box, or tap it, to trace every route through it. Each method also s
 
 {% include method-flow.html %}
 
+## Methods side by side
+
+The table below summarizes each method using the same icons as the method cards. Select a method's name to jump to its card.
+
+{% include method-table.html %}
+
 > You may also come across average nucleotide identity (ANI) and sketch distances, such as those from Mash [7]. These reduce each comparison to a single number and are useful for species identification and screening, but they aren't high enough resolution for population-level investigations, so they aren't covered here. ANI is covered in [Genome-Based Species Identification](../../classification-subtyping/species-identification/).
 {: .note}
 

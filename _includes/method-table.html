@@ -1,0 +1,58 @@
+{%- comment -%}
+  Comparison table of the relatedness methods, from _data/methods.yml, with
+  tags shown as icons (named by the legend drawn above it).
+
+    {% include method-table.html %}
+
+  "Starts from" combines the inputs of every route to a method, in the order
+  they are listed in _data/tags.yml. Each method name links to its card.
+{%- endcomment -%}
+{%- assign tag_data = site.data.tags -%}
+{% include tag-legend.html categories="unit,expressed,starts,organisms" %}
+<div class="method-table-wrap">
+<table class="method-table">
+  <thead>
+    <tr>
+      <th scope="col">Method</th>
+      <th scope="col">{{ tag_data.unit.short }}</th>
+      <th scope="col">{{ tag_data.compared.short }}</th>
+      <th scope="col">Missing data</th>
+      <th scope="col">{{ tag_data.expressed.short }}</th>
+      <th scope="col">{{ tag_data.diversity.short }}</th>
+      <th scope="col">{{ tag_data.starts.short }}</th>
+      <th scope="col">{{ tag_data.organisms.short }}</th>
+    </tr>
+  </thead>
+  <tbody>
+  {%- for m in site.data.methods %}
+    {%- assign seen_starts = "|" -%}
+    {%- for r in m.routes -%}{%- for st in r.starts -%}
+      {%- assign st_marked = "|" | append: st | append: "|" -%}
+      {%- unless seen_starts contains st_marked -%}{%- assign seen_starts = seen_starts | append: st | append: "|" -%}{%- endunless -%}
+    {%- endfor -%}{%- endfor -%}
+    {%- assign start_ids = "" -%}
+    {%- for opt in tag_data.starts.options -%}
+      {%- assign opt_marked = "|" | append: opt[0] | append: "|" -%}
+      {%- if seen_starts contains opt_marked -%}
+        {%- if start_ids == "" -%}{%- assign start_ids = opt[0] -%}{%- else -%}{%- assign start_ids = start_ids | append: "," | append: opt[0] -%}{%- endif -%}
+      {%- endif -%}
+    {%- endfor %}
+    <tr>
+      <th scope="row"><a href="#{{ m.id }}">{{ m.name }}</a></th>
+      {%- assign ids = m.units | join: "," %}
+      <td>{% include tags.html category="unit" ids=ids icon_only=true %}</td>
+      {%- assign ids = m.compared | join: "," %}
+      <td>{% include tags.html category="compared" ids=ids icon_only=true %}</td>
+      <td class="method-table__text">{{ m.missing_short }}</td>
+      {%- assign ids = m.expressed | join: "," %}
+      <td>{% include tags.html category="expressed" ids=ids icon_only=true %}</td>
+      {%- assign ids = m.diversity | join: "," %}
+      <td>{% include tags.html category="diversity" ids=ids icon_only=true %}</td>
+      <td>{% include tags.html category="starts" ids=start_ids icon_only=true %}</td>
+      {%- assign ids = m.organisms | join: "," %}
+      <td>{% include tags.html category="organisms" ids=ids icon_only=true %}</td>
+    </tr>
+  {%- endfor %}
+  </tbody>
+</table>
+</div>

@@ -836,6 +836,34 @@ a.cell {
   dd { margin: 0.2rem 0 0; }
 }
 
+// ---- Method comparison table (_includes/method-table.html) ---
+.method-table-wrap {
+  margin: 0 0 1.6rem;
+  overflow-x: auto;
+}
+
+.lesson-body .method-table {
+  margin: 0;
+
+  th, td { padding: 0.5rem 0.45rem; }
+  td { vertical-align: middle; }
+  thead th { font-size: 0.7rem; line-height: 1.3; vertical-align: bottom; }
+  .tags--icon-only { flex-wrap: nowrap; }
+
+  // Row headers are method names, not column labels.
+  tbody th {
+    border-bottom: 1px solid $hairline;
+    font-size: 0.93rem;
+    letter-spacing: normal;
+    min-width: 7rem;
+    text-transform: none;
+    vertical-align: middle;
+  }
+  tbody tr:nth-child(even) th { background: $surface; }
+}
+
+.method-table__text { color: $muted-text; font-size: 0.82rem; line-height: 1.4; min-width: 6.5rem; }
+
 // ---- Method flowchart (_includes/method-flow.html) ----------
 //  Inline SVG drawn from _data/flow.yml and _data/methods.yml.
 //  course.js adds .has-highlight to the chart and .is-lit to the
