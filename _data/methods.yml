@@ -65,27 +65,20 @@
     segmented viruses such as influenza, where reassortment gives each segment its own history
     [14].
   routes:
-    - id: reads-reference
-      label: Reads, mapped to a reference
-      steps: [reads, reference, whole-genome, all-variants]
-      summary: >-
-        Reads from each sample are mapped to a reference to build a consensus genome, and the
-        consensus genomes are then aligned. This is the usual route for viruses.
-      starts: [reads, reference]
-      missing: >-
-        With amplicon sequencing, failed amplicons leave long runs of ambiguous bases in the
-        consensus. Mask them rather than count them as differences.
-      tools: [ivar, mafft, nextclade]
-      tools_note: iVar builds the consensus genomes, and MAFFT or Nextclade aligns them.
     - id: assemblies-between
       label: Assemblies, aligned to each other
       steps: [assemblies, between, whole-genome, all-variants]
       summary: >-
-        Assembled genomes are lined up end to end across every sample, without mapping to a
-        reference first.
+        Assembled genomes are lined up end to end across every sample. For viruses, these are
+        usually consensus genomes built by mapping reads to a reference, which is assembly by
+        another name.
       starts: [assemblies]
       starts_note: A reference is sometimes used to anchor the alignment, but it isn't required.
-      tools: [mafft]
+      missing: >-
+        With amplicon sequencing, failed amplicons leave long runs of ambiguous bases in the
+        consensus. Mask them rather than count them as differences.
+      tools: [mafft, nextclade]
+      tools_note: Viral consensus genomes are usually built first with a tool such as iVar.
 
 - id: whole-gene-alignment
   name: Whole gene alignment

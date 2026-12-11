@@ -58,10 +58,6 @@ snp-sites:
   name: SNP-sites
   url: https://github.com/sanger-pathogens/snp-sites
   description: Extracts the variable sites from an alignment.
-ivar:
-  name: iVar
-  url: https://github.com/andersen-lab/ivar
-  description: Trims primers and builds consensus genomes from amplicon reads mapped to a reference.
 mafft:
   name: MAFFT
   url: https://mafft.cbrc.jp/alignment/software/
