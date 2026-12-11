@@ -433,7 +433,8 @@
   function initMethodTabs() {
     $$("[data-method-tabs]").forEach(function (group) {
       var panels = $$(".method-tab", group).filter(function (p) { return p.parentNode === group; });
-      if (panels.length < 2) return;
+      // A single route still gets its tab, so every method card looks the same.
+      if (!panels.length) return;
 
       var list = document.createElement("div");
       list.className = "method-tabs__list";
