@@ -349,6 +349,7 @@
 
     var pinned = [];
     var pinnedNode = null;
+    var clearBtn = root.querySelector("[data-method-flow-clear]");
 
     function clear() {
       chart.classList.remove("has-highlight");
@@ -374,7 +375,24 @@
       return routes.filter(function (r) { return r.path.indexOf(id) > -1; });
     }
 
-    function restore() { light(pinned); }
+    function restore() {
+      light(pinned);
+      if (clearBtn) clearBtn.hidden = !pinned.length;
+    }
+
+    // Clears any selection, and drops a route or method address so a reload
+    // doesn't bring it back.
+    function clearSelection() {
+      pinned = [];
+      pinnedNode = null;
+      markSelected(null);
+      var id = (location.hash || "").replace(/^#/, "");
+      if ((byId[id] || nodes[id]) && history.replaceState) {
+        history.replaceState(null, "", location.pathname + location.search);
+      }
+      restore();
+    }
+    if (clearBtn) clearBtn.addEventListener("click", clearSelection);
 
     function markSelected(methodId) {
       $$(".method-flow__method.is-selected", root).forEach(function (a) { a.classList.remove("is-selected"); });

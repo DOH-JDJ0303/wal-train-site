@@ -7,8 +7,9 @@
   Every route is drawn as a chain of curves from input to method. Each
   method box links to its card (_includes/method-cards.html) and shows its
   usual comparison and its sensitivity to diversity.
-  course.js adds route highlighting on hover, focus and tap, and keeps the
-  highlight in step with the route tab open in each card. Without
+  course.js adds route highlighting on hover, focus and tap, keeps the
+  highlight in step with the route tab open in each card, and shows a
+  Clear selection button whenever something is selected. Without
   JavaScript the chart and its links still work.
 {%- endcomment -%}
 {%- assign flow = site.data.flow -%}
@@ -17,6 +18,9 @@
 {%- assign chart_h = flow_methods.size | times: mcol.pitch | plus: mcol.top | plus: 4 -%}
 {%- assign half_m = mcol.height | divided_by: 2 -%}
 <div class="method-flow" data-method-flow>
+<div class="method-flow__toolbar">
+  <button type="button" class="method-flow__clear" data-method-flow-clear hidden>Clear selection</button>
+</div>
 <div class="method-flow__scroll">
 <svg class="method-flow__chart" viewBox="0 0 680 {{ chart_h }}" role="group" aria-labelledby="method-flow-title">
   <title id="method-flow-title">Routes from input, through comparison, scope and genomic unit, to each method</title>

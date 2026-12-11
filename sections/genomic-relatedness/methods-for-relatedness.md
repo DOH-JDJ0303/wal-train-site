@@ -13,9 +13,12 @@ objectives:
   - Identify which methods are used for which organisms in surveillance.
 ---
 
-The chart below shows how each of the most common relatedness methods is built. Read it from left to right: every method starts from reads or assemblies, compares samples by alignment or by k-mers, looks at either the whole genome or only the coding regions, and counts a particular genomic unit. Many methods can be reached by more than one route.
+So far in this section, we've looked at how differences are measured in [How We Measure Differences](../measuring-differences/), and at how diversity and the choice between reads and assemblies affect every comparison in [Common Considerations](../common-considerations/). Use the flowchart and table below to explore the different methods with those concepts in mind. For each method, think about what it counts, whether its comparisons are joint or independent, how it handles missing data, and how well it holds up as samples become more diverse.
 
-Hover over a box, or tap it, to trace every route through it. Each method also shows whether it is usually a joint or an independent comparison, and how sensitive it is to diversity, including diversity introduced by recombination. Select a method to jump to its details below, where each route has its own tab.
+## How each method is built
+
+Read the chart from left to right: every method starts from reads or assemblies, compares samples by alignment or by k-mers, looks at either the whole genome or only the coding regions, and counts a particular genomic unit. Hover over a box, or tap it, to trace every route through it. Select a method to jump to its details below, and use **Clear selection** to start over.
+{: .section-subtext}
 
 {% include tag-legend.html categories="compared,diversity" %}
 
@@ -23,7 +26,8 @@ Hover over a box, or tap it, to trace every route through it. Each method also s
 
 ## Methods side by side
 
-The table below summarizes each method using the same icons as the method cards. Select a method's name to jump to its card.
+Each row summarizes one method using the same icons as the method cards, so you can compare methods at a glance. Select a method's name to jump to its card.
+{: .section-subtext}
 
 {% include method-table.html %}
 
