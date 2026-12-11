@@ -1,0 +1,111 @@
+{%- comment -%}
+  Flowchart of the relatedness methods, drawn from _data/flow.yml (columns)
+  and _data/methods.yml (methods and their routes).
+
+    {% include method-flow.html %}
+
+  Every route is drawn as a chain of curves from input to method. Each
+  method box links to its card (_includes/method-cards.html) and shows its
+  usual comparison and its sensitivity to diversity and to recombination.
+  course.js adds route highlighting on hover, focus and tap, and keeps the
+  highlight in step with the route tab open in each card. Without
+  JavaScript the chart and its links still work.
+{%- endcomment -%}
+{%- assign flow = site.data.flow -%}
+{%- assign mcol = flow.methods -%}
+{%- assign flow_methods = site.data.methods -%}
+{%- assign chart_h = flow_methods.size | times: mcol.pitch | plus: mcol.top | plus: 4 -%}
+{%- assign half_m = mcol.height | divided_by: 2 -%}
+<div class="method-flow" data-method-flow>
+<div class="method-flow__scroll">
+<svg class="method-flow__chart" viewBox="0 0 680 {{ chart_h }}" role="group" aria-labelledby="method-flow-title">
+  <title id="method-flow-title">Routes from input, through comparison, scope and genomic unit, to each method</title>
+  {%- for col in flow.columns %}
+  {%- assign cx = col.width | divided_by: 2 | plus: col.x %}
+  <text class="method-flow__col" x="{{ cx }}" y="18" text-anchor="middle">{{ col.title }}</text>
+  {%- endfor %}
+  {%- assign cx = mcol.width | divided_by: 2 | plus: mcol.x %}
+  <text class="method-flow__col" x="{{ cx }}" y="18" text-anchor="middle">{{ mcol.title }}</text>
+  <g class="method-flow__edges">
+  {%- assign seen = "|" -%}
+  {%- for m in flow_methods -%}
+    {%- assign my = forloop.index0 | times: mcol.pitch | plus: mcol.top | plus: half_m -%}
+    {%- for r in m.routes -%}
+      {%- assign path = r.steps | push: m.id -%}
+      {%- for from_id in r.steps -%}
+        {%- assign k = forloop.index0 -%}
+        {%- assign k1 = forloop.index -%}
+        {%- assign to_id = path[k1] -%}
+        {%- assign key = from_id | append: ":" | append: to_id -%}
+        {%- assign key_marked = "|" | append: key | append: "|" -%}
+        {%- unless seen contains key_marked -%}
+          {%- assign seen = seen | append: key | append: "|" -%}
+          {%- for col in flow.columns -%}{%- for nd in col.nodes -%}
+            {%- if nd.id == from_id -%}{%- assign ax = col.x | plus: col.width -%}{%- assign ay = nd.y -%}{%- endif -%}
+            {%- if nd.id == to_id -%}{%- assign bx = col.x -%}{%- assign by = nd.y -%}{%- endif -%}
+          {%- endfor -%}{%- endfor -%}
+          {%- if k == 3 -%}{%- assign bx = mcol.x -%}{%- assign by = my -%}{%- endif -%}
+          {%- assign mx = ax | plus: bx | divided_by: 2 %}
+    <path class="method-flow__edge" data-edge="{{ key }}" d="M{{ ax }} {{ ay }}C{{ mx }} {{ ay }} {{ mx }} {{ by }} {{ bx }} {{ by }}"/>
+        {%- endunless -%}
+      {%- endfor -%}
+    {%- endfor -%}
+  {%- endfor %}
+  </g>
+  <g class="method-flow__nodes">
+  {%- for col in flow.columns -%}
+    {%- for nd in col.nodes -%}
+      {%- if nd.sub -%}{%- assign nh = 44 -%}{%- else -%}{%- assign nh = 36 -%}{%- endif -%}
+      {%- assign nh_half = nh | divided_by: 2 -%}
+      {%- assign ny = nd.y | minus: nh_half -%}
+      {%- assign nx = col.width | divided_by: 2 | plus: col.x %}
+    <g class="method-flow__node" data-node="{{ nd.id }}">
+      <rect x="{{ col.x }}" y="{{ ny }}" width="{{ col.width }}" height="{{ nh }}" rx="6"/>
+      {%- if nd.sub %}
+      {%- assign ty = nd.y | minus: 7 %}
+      {%- assign sy = nd.y | plus: 10 %}
+      <text class="method-flow__label" x="{{ nx }}" y="{{ ty }}" text-anchor="middle" dominant-baseline="central">{{ nd.label }}</text>
+      <text class="method-flow__sub" x="{{ nx }}" y="{{ sy }}" text-anchor="middle" dominant-baseline="central">{{ nd.sub }}</text>
+      {%- else %}
+      <text class="method-flow__label" x="{{ nx }}" y="{{ nd.y }}" text-anchor="middle" dominant-baseline="central">{{ nd.label }}</text>
+      {%- endif %}
+    </g>
+    {%- endfor -%}
+  {%- endfor %}
+  {%- for m in flow_methods -%}
+    {%- assign y0 = forloop.index0 | times: mcol.pitch | plus: mcol.top -%}
+    {%- assign tx = mcol.x | plus: 10 -%}
+    {%- assign ty = y0 | plus: 13 -%}
+    {%- assign iy = y0 | plus: 21 -%}
+    {%- assign c_key = m.compared | first -%}
+    {%- assign d_key = m.diversity | first -%}
+    {%- assign r_key = m.recombination | first -%}
+    {%- assign c_tag = site.data.tags.compared.options[c_key] -%}
+    {%- assign d_tag = site.data.tags.diversity.options[d_key] -%}
+    {%- assign r_tag = site.data.tags.recombination.options[r_key] -%}
+    {%- assign c_icon = c_tag.icon -%}
+    {%- assign d_icon = d_tag.icon -%}
+    {%- assign r_icon = r_tag.icon -%}
+    {%- capture m_desc -%}{{ m.name }}: usually {{ c_tag.label | downcase }}; {{ d_tag.label | downcase }} sensitivity to diversity; {{ r_tag.label | downcase }} sensitivity to recombination{%- endcapture %}
+    <a class="method-flow__method" href="#{{ m.id }}" data-node="{{ m.id }}" aria-label="{{ m_desc | escape }}">
+      <title>{{ m_desc | escape }}</title>
+      <rect x="{{ mcol.x }}" y="{{ y0 }}" width="{{ mcol.width }}" height="{{ mcol.height }}" rx="6"/>
+      <text class="method-flow__name" x="{{ tx }}" y="{{ ty }}" dominant-baseline="central">{{ m.name }}</text>
+      <g class="method-flow__icons" transform="translate({{ tx }} {{ iy }})">
+        <g>{% include icon.html name=c_icon %}</g>
+        <g transform="translate(24 0)">{% include icon.html name=d_icon %}</g>
+        <g transform="translate(48 0)">{% include icon.html name=r_icon %}</g>
+      </g>
+    </a>
+  {%- endfor %}
+  </g>
+</svg>
+</div>
+<script type="application/json" data-method-flow-routes>[
+{%- assign route_started = false -%}
+{%- for m in flow_methods -%}{%- for r in m.routes -%}
+{%- if route_started %},{% endif -%}{%- assign route_started = true -%}
+{"id":"{{ m.id }}--{{ r.id }}","method":"{{ m.id }}","steps":{{ r.steps | jsonify }}}
+{%- endfor -%}{%- endfor -%}
+]</script>
+</div>

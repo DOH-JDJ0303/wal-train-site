@@ -1,0 +1,75 @@
+{%- comment -%}
+  One card per relatedness method, from _data/methods.yml.
+
+    {% include method-cards.html %}
+
+  Each card opens with what is true of the method whichever route is taken
+  (its usual comparison and its sensitivity to diversity and recombination),
+  then one tab per route showing how that route works, then the remaining
+  details. A method with a single route shows it without tabs.
+
+  Route tabs use the same markup as other tabbed content: course.js turns
+  the sections into an ARIA tablist, gives each tab its own address
+  (#method--route) and highlights the open route in the flowchart drawn by
+  _includes/method-flow.html. Without JavaScript the routes are stacked.
+{%- endcomment -%}
+{%- assign flow = site.data.flow -%}
+{%- for m in site.data.methods %}
+<section class="method-card" id="{{ m.id }}">
+  <h3 class="method-card__name">{{ m.name }}</h3>
+  {%- if m.lead %}
+  <p class="method-card__lead">{{ m.lead | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
+  {%- endif %}
+  <dl class="method-card__indicators">
+    {%- assign ids = m.compared | join: "," %}
+    <div><dt>Comparison</dt><dd>{% include tags.html category="compared" ids=ids %}</dd></div>
+    {%- assign ids = m.diversity | join: "," %}
+    <div><dt>Diversity</dt><dd>{% include tags.html category="diversity" ids=ids %}</dd></div>
+    {%- assign ids = m.recombination | join: "," %}
+    <div><dt>Recombination</dt><dd>{% include tags.html category="recombination" ids=ids %}</dd></div>
+  </dl>
+  {%- capture tabs_label %}Routes to {{ m.name }}{% endcapture %}
+  <div class="method-tabs method-routes" data-method-tabs="{{ m.id }}" data-tabs-label="{{ tabs_label | escape }}">
+    {%- for r in m.routes %}
+    <section class="method-tab method-route" id="{{ m.id }}--{{ r.id }}" data-tab-label="{{ r.label | escape }}" data-route="{{ m.id }}--{{ r.id }}">
+      <h4 class="method-tab__heading">{{ r.label }}</h4>
+      <ol class="method-route__steps" aria-label="Route">
+        {%- for step in r.steps -%}
+          {%- for col in flow.columns -%}{%- for nd in col.nodes -%}{%- if nd.id == step %}
+        <li>{% if nd.step %}{{ nd.step }}{% else %}{{ nd.label }}{% if nd.sub %} {{ nd.sub }}{% endif %}{% endif %}</li>
+          {%- endif -%}{%- endfor -%}{%- endfor -%}
+        {%- endfor %}
+        <li class="method-route__end">{{ m.name }}</li>
+      </ol>
+      <div class="method-route__summary">{{ r.summary | markdownify }}</div>
+      <dl class="method-tab__questions">
+        {%- include method-field.html category="starts" ids=r.starts note=r.starts_note %}
+        {%- if r.missing %}
+        <dt>Missing data on this route</dt>
+        <dd>{{ r.missing | markdownify }}</dd>
+        {%- endif %}
+      </dl>
+    </section>
+    {%- endfor %}
+  </div>
+  <dl class="method-tab__questions method-card__details">
+    {%- include method-field.html category="unit" ids=m.units note=m.unit_note %}
+    {%- include method-field.html category="compared" note=m.compared_note %}
+    <dt>Missing data</dt>
+    <dd>{{ m.missing | markdownify }}</dd>
+    {%- include method-field.html category="expressed" ids=m.expressed note=m.expressed_note %}
+    {%- include method-field.html category="diversity" note=m.diversity_note %}
+    {%- include method-field.html category="recombination" note=m.recombination_note %}
+  </dl>
+  {%- if m.organisms %}
+  {%- assign org_ids = m.organisms | join: "," %}
+  <div class="method-tab__organisms">
+    <span class="method-tab__organisms-label">{{ site.data.tags.organisms.title }}</span>
+    {% include tags.html category="organisms" ids=org_ids %}
+    {%- if m.organisms_note %}
+    <div class="method-tab__note">{{ m.organisms_note | markdownify }}</div>
+    {%- endif %}
+  </div>
+  {%- endif %}
+</section>
+{%- endfor %}

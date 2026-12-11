@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="302" viewBox="0 0 600 302" role="img" aria-labelledby="t d" font-family="Futura, 'Century Gothic', 'Avenir Next', 'Segoe UI', system-ui, sans-serif">
+  <title id="t">The same pair of isolates seen at three genomic units</title>
+  <desc id="d">Two isolates shown as five genes. Isolate 2 carries changes in genes A, B and C and is missing gene D. Below, the same pair seen at three units: at the nucleotide level the individual changed positions are marked; at the allele level whole loci are marked as carrying a different allele; at the gene content level only the missing gene registers.</desc>
+  <text x="172.4" y="24.0" font-size="10" fill="#6C6963" text-anchor="middle" font-weight="400">gene A</text>
+  <text x="261.2" y="24.0" font-size="10" fill="#6C6963" text-anchor="middle" font-weight="400">gene B</text>
+  <text x="350.0" y="24.0" font-size="10" fill="#6C6963" text-anchor="middle" font-weight="400">gene C</text>
+  <text x="438.8" y="24.0" font-size="10" fill="#6C6963" text-anchor="middle" font-weight="400">gene D</text>
+  <text x="527.6" y="24.0" font-size="10" fill="#6C6963" text-anchor="middle" font-weight="400">gene E</text>
+  <text x="118.0" y="50.0" font-size="11" fill="#6C6963" text-anchor="end" font-weight="400">Isolate 1</text>
+  <rect x="128.0" y="32" width="88.8" height="26" fill="#F4EFE2" stroke="#E7E0CD"/>
+  <rect x="216.8" y="32" width="88.8" height="26" fill="#F4EFE2" stroke="#E7E0CD"/>
+  <rect x="305.6" y="32" width="88.8" height="26" fill="#F4EFE2" stroke="#E7E0CD"/>
+  <rect x="394.4" y="32" width="88.8" height="26" fill="#F4EFE2" stroke="#E7E0CD"/>
+  <rect x="483.2" y="32" width="88.8" height="26" fill="#F4EFE2" stroke="#E7E0CD"/>
+  <text x="118.0" y="82.0" font-size="11" fill="#6C6963" text-anchor="end" font-weight="400">Isolate 2</text>
+  <rect x="128.0" y="64" width="88.8" height="26" fill="#F4EFE2" stroke="#E7E0CD"/>
+  <rect x="216.8" y="64" width="88.8" height="26" fill="#F4EFE2" stroke="#E7E0CD"/>
+  <rect x="305.6" y="64" width="88.8" height="26" fill="#F4EFE2" stroke="#E7E0CD"/>
+  <rect x="394.4" y="64" width="88.8" height="26" fill="none" stroke="#807E78" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="438.8" y="82.0" font-size="9" fill="#807E78" text-anchor="middle" font-weight="400" font-style="italic">absent</text>
+  <rect x="483.2" y="64" width="88.8" height="26" fill="#F4EFE2" stroke="#E7E0CD"/>
+  <rect x="165.5" y="64" width="5" height="26" fill="#8B651C" fill-opacity="0.8"/>
+  <rect x="240.9" y="64" width="5" height="26" fill="#8B651C" fill-opacity="0.8"/>
+  <rect x="273.0" y="64" width="12" height="26" fill="#8B651C" fill-opacity="0.8"/>
+  <rect x="342.0" y="64" width="16" height="26" fill="#8B651C" fill-opacity="0.8"/>
+  <path d="M40 108 L560 108" stroke="#E7E0CD" stroke-width="1"/>
+  <text x="40.0" y="128.0" font-size="12" fill="#2E2B25" text-anchor="start" font-weight="600">The same two isolates, seen at three levels:</text>
+  <text x="118.0" y="164.0" font-size="11" fill="#2E2B25" text-anchor="end" font-weight="600">nucleotide</text>
+  <text x="118.0" y="178.0" font-size="9" fill="#6C6963" text-anchor="end" font-weight="400">individual positions</text>
+  <rect x="128.0" y="148" width="88.8" height="22" fill="#FFFFFF" stroke="#E7E0CD"/>
+  <rect x="216.8" y="148" width="88.8" height="22" fill="#FFFFFF" stroke="#E7E0CD"/>
+  <rect x="305.6" y="148" width="88.8" height="22" fill="#FFFFFF" stroke="#E7E0CD"/>
+  <rect x="394.4" y="148" width="88.8" height="22" fill="#FFFFFF" stroke="#E7E0CD"/>
+  <rect x="483.2" y="148" width="88.8" height="22" fill="#FFFFFF" stroke="#E7E0CD"/>
+  <rect x="165.5" y="148" width="5" height="22" fill="#8B651C" fill-opacity="0.8"/>
+  <rect x="240.9" y="148" width="5" height="22" fill="#8B651C" fill-opacity="0.8"/>
+  <rect x="273.0" y="148" width="12" height="22" fill="#8B651C" fill-opacity="0.8"/>
+  <rect x="342.0" y="148" width="16" height="22" fill="#8B651C" fill-opacity="0.8"/>
+  <text x="118.0" y="206.0" font-size="11" fill="#2E2B25" text-anchor="end" font-weight="600">allele</text>
+  <text x="118.0" y="220.0" font-size="9" fill="#6C6963" text-anchor="end" font-weight="400">whole loci, changed or not</text>
+  <rect x="128.0" y="190" width="88.8" height="22" fill="#FFFFFF" stroke="#E7E0CD"/>
+  <rect x="216.8" y="190" width="88.8" height="22" fill="#FFFFFF" stroke="#E7E0CD"/>
+  <rect x="305.6" y="190" width="88.8" height="22" fill="#FFFFFF" stroke="#E7E0CD"/>
+  <rect x="394.4" y="190" width="88.8" height="22" fill="#FFFFFF" stroke="#E7E0CD"/>
+  <rect x="483.2" y="190" width="88.8" height="22" fill="#FFFFFF" stroke="#E7E0CD"/>
+  <rect x="128.0" y="190" width="88.8" height="22" fill="#F7EDDA" stroke="#8B651C" stroke-width="1.2"/>
+  <text x="172.4" y="205.0" font-size="8" fill="#8B651C" text-anchor="middle" font-weight="600">different allele</text>
+  <rect x="216.8" y="190" width="88.8" height="22" fill="#F7EDDA" stroke="#8B651C" stroke-width="1.2"/>
+  <text x="261.2" y="205.0" font-size="8" fill="#8B651C" text-anchor="middle" font-weight="600">different allele</text>
+  <rect x="305.6" y="190" width="88.8" height="22" fill="#F7EDDA" stroke="#8B651C" stroke-width="1.2"/>
+  <text x="350.0" y="205.0" font-size="8" fill="#8B651C" text-anchor="middle" font-weight="600">different allele</text>
+  <text x="118.0" y="248.0" font-size="11" fill="#2E2B25" text-anchor="end" font-weight="600">gene content</text>
+  <text x="118.0" y="262.0" font-size="9" fill="#6C6963" text-anchor="end" font-weight="400">present or absent</text>
+  <rect x="128.0" y="232" width="88.8" height="22" fill="#FFFFFF" stroke="#E7E0CD"/>
+  <rect x="216.8" y="232" width="88.8" height="22" fill="#FFFFFF" stroke="#E7E0CD"/>
+  <rect x="305.6" y="232" width="88.8" height="22" fill="#FFFFFF" stroke="#E7E0CD"/>
+  <rect x="394.4" y="232" width="88.8" height="22" fill="#FFFFFF" stroke="#E7E0CD"/>
+  <rect x="483.2" y="232" width="88.8" height="22" fill="#FFFFFF" stroke="#E7E0CD"/>
+  <rect x="394.4" y="232" width="88.8" height="22" fill="#F7EDDA" stroke="#8B651C" stroke-width="1.2"/>
+  <text x="438.8" y="247.0" font-size="8" fill="#8B651C" text-anchor="middle" font-weight="600">absent</text>
+  <text x="300.0" y="288.0" font-size="11" fill="#6C6963" text-anchor="middle" font-weight="400" font-style="italic">A difference visible at one level may not register at another.</text>
+</svg>

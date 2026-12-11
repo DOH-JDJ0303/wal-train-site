@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="322" viewBox="0 0 600 322" role="img" aria-labelledby="t d" font-family="Futura, 'Century Gothic', 'Avenir Next', 'Segoe UI', system-ui, sans-serif">
+  <title id="t">Hamming distance between two aligned sequences</title>
+  <desc id="d">Two twelve-position sequences from two isolates, aligned one above the other. Three positions differ and are marked. The denominator is the twelve positions compared, The Hamming distance is the absolute count of three differing positions, written in the same form as the general absolute formula. The twelve positions compared are not divided by, but still have to be known for the count to mean anything.</desc>
+  <text x="62" y="79" font-size="12" fill="#6C6963" text-anchor="end" font-weight="400">Isolate 1</text>
+  <rect x="72" y="56" width="38" height="34" fill="#FFFFFF" stroke="#E7E0CD" stroke-width="1"/>
+  <text x="91.0" y="79" font-size="14" fill="#2E2B25" text-anchor="middle" font-weight="400">A</text>
+  <rect x="110" y="56" width="38" height="34" fill="#FFFFFF" stroke="#E7E0CD" stroke-width="1"/>
+  <text x="129.0" y="79" font-size="14" fill="#2E2B25" text-anchor="middle" font-weight="400">C</text>
+  <rect x="148" y="56" width="38" height="34" fill="#F7EDDA" stroke="#8B651C" stroke-width="1.5"/>
+  <text x="167.0" y="79" font-size="14" fill="#8B651C" text-anchor="middle" font-weight="600">G</text>
+  <rect x="186" y="56" width="38" height="34" fill="#FFFFFF" stroke="#E7E0CD" stroke-width="1"/>
+  <text x="205.0" y="79" font-size="14" fill="#2E2B25" text-anchor="middle" font-weight="400">T</text>
+  <rect x="224" y="56" width="38" height="34" fill="#FFFFFF" stroke="#E7E0CD" stroke-width="1"/>
+  <text x="243.0" y="79" font-size="14" fill="#2E2B25" text-anchor="middle" font-weight="400">A</text>
+  <rect x="262" y="56" width="38" height="34" fill="#FFFFFF" stroke="#E7E0CD" stroke-width="1"/>
+  <text x="281.0" y="79" font-size="14" fill="#2E2B25" text-anchor="middle" font-weight="400">C</text>
+  <rect x="300" y="56" width="38" height="34" fill="#F7EDDA" stroke="#8B651C" stroke-width="1.5"/>
+  <text x="319.0" y="79" font-size="14" fill="#8B651C" text-anchor="middle" font-weight="600">G</text>
+  <rect x="338" y="56" width="38" height="34" fill="#FFFFFF" stroke="#E7E0CD" stroke-width="1"/>
+  <text x="357.0" y="79" font-size="14" fill="#2E2B25" text-anchor="middle" font-weight="400">T</text>
+  <rect x="376" y="56" width="38" height="34" fill="#FFFFFF" stroke="#E7E0CD" stroke-width="1"/>
+  <text x="395.0" y="79" font-size="14" fill="#2E2B25" text-anchor="middle" font-weight="400">A</text>
+  <rect x="414" y="56" width="38" height="34" fill="#F7EDDA" stroke="#8B651C" stroke-width="1.5"/>
+  <text x="433.0" y="79" font-size="14" fill="#8B651C" text-anchor="middle" font-weight="600">C</text>
+  <rect x="452" y="56" width="38" height="34" fill="#FFFFFF" stroke="#E7E0CD" stroke-width="1"/>
+  <text x="471.0" y="79" font-size="14" fill="#2E2B25" text-anchor="middle" font-weight="400">G</text>
+  <rect x="490" y="56" width="38" height="34" fill="#FFFFFF" stroke="#E7E0CD" stroke-width="1"/>
+  <text x="509.0" y="79" font-size="14" fill="#2E2B25" text-anchor="middle" font-weight="400">T</text>
+  <text x="62" y="121" font-size="12" fill="#6C6963" text-anchor="end" font-weight="400">Isolate 2</text>
+  <rect x="72" y="98" width="38" height="34" fill="#FFFFFF" stroke="#E7E0CD" stroke-width="1"/>
+  <text x="91.0" y="121" font-size="14" fill="#2E2B25" text-anchor="middle" font-weight="400">A</text>
+  <rect x="110" y="98" width="38" height="34" fill="#FFFFFF" stroke="#E7E0CD" stroke-width="1"/>
+  <text x="129.0" y="121" font-size="14" fill="#2E2B25" text-anchor="middle" font-weight="400">C</text>
+  <rect x="148" y="98" width="38" height="34" fill="#F7EDDA" stroke="#8B651C" stroke-width="1.5"/>
+  <text x="167.0" y="121" font-size="14" fill="#8B651C" text-anchor="middle" font-weight="600">A</text>
+  <rect x="186" y="98" width="38" height="34" fill="#FFFFFF" stroke="#E7E0CD" stroke-width="1"/>
+  <text x="205.0" y="121" font-size="14" fill="#2E2B25" text-anchor="middle" font-weight="400">T</text>
+  <rect x="224" y="98" width="38" height="34" fill="#FFFFFF" stroke="#E7E0CD" stroke-width="1"/>
+  <text x="243.0" y="121" font-size="14" fill="#2E2B25" text-anchor="middle" font-weight="400">A</text>
+  <rect x="262" y="98" width="38" height="34" fill="#FFFFFF" stroke="#E7E0CD" stroke-width="1"/>
+  <text x="281.0" y="121" font-size="14" fill="#2E2B25" text-anchor="middle" font-weight="400">C</text>
+  <rect x="300" y="98" width="38" height="34" fill="#F7EDDA" stroke="#8B651C" stroke-width="1.5"/>
+  <text x="319.0" y="121" font-size="14" fill="#8B651C" text-anchor="middle" font-weight="600">C</text>
+  <rect x="338" y="98" width="38" height="34" fill="#FFFFFF" stroke="#E7E0CD" stroke-width="1"/>
+  <text x="357.0" y="121" font-size="14" fill="#2E2B25" text-anchor="middle" font-weight="400">T</text>
+  <rect x="376" y="98" width="38" height="34" fill="#FFFFFF" stroke="#E7E0CD" stroke-width="1"/>
+  <text x="395.0" y="121" font-size="14" fill="#2E2B25" text-anchor="middle" font-weight="400">A</text>
+  <rect x="414" y="98" width="38" height="34" fill="#F7EDDA" stroke="#8B651C" stroke-width="1.5"/>
+  <text x="433.0" y="121" font-size="14" fill="#8B651C" text-anchor="middle" font-weight="600">A</text>
+  <rect x="452" y="98" width="38" height="34" fill="#FFFFFF" stroke="#E7E0CD" stroke-width="1"/>
+  <text x="471.0" y="121" font-size="14" fill="#2E2B25" text-anchor="middle" font-weight="400">G</text>
+  <rect x="490" y="98" width="38" height="34" fill="#FFFFFF" stroke="#E7E0CD" stroke-width="1"/>
+  <text x="509.0" y="121" font-size="14" fill="#2E2B25" text-anchor="middle" font-weight="400">T</text>
+  <path d="M72 160 L72 168 L528 168 L528 160" fill="none" stroke="#807E78" stroke-width="1"/>
+  <text x="300.0" y="186" font-size="12" fill="#6C6963" text-anchor="middle" font-weight="400">12 positions compared</text>
+  <rect x="36" y="200" width="528" height="62" rx="4" fill="#F4EFE2" stroke="#E7E0CD"/>
+  <text x="272" y="238" font-size="19" fill="#2E2B25" text-anchor="end" font-weight="600">Hamming distance  =</text>
+  <text x="418" y="238" font-size="19" fill="#2E2B25" text-anchor="middle" font-weight="600">3 differing positions</text>
+  <text x="300" y="288" font-size="11" fill="#6C6963" text-anchor="middle" font-style="italic">The Hamming distance is the count itself.</text>
+  <text x="300" y="304" font-size="11" fill="#6C6963" text-anchor="middle" font-style="italic">The 12 positions compared are not divided by, but still have to be known.</text>
+</svg>

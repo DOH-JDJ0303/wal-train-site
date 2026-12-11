@@ -330,6 +330,106 @@
   // sections, each under its own heading. Upgrade each group into an ARIA
   // tablist. Without this the sections stay readable in order, which is also
   // what the print stylesheet falls back to.
+  // ---- Method flowchart (_includes/method-flow.html) ----------
+  //  Highlights every route through a box on hover, focus or tap, and keeps
+  //  the route of the open tab in each method card highlighted otherwise.
+  function initMethodFlow() {
+    var root = document.querySelector("[data-method-flow]");
+    if (!root) return;
+    var data = root.querySelector("[data-method-flow-routes]");
+    var routes;
+    try { routes = JSON.parse(data.textContent); } catch (e) { return; }
+    var chart = root.querySelector(".method-flow__chart");
+    var edges = {};
+    $$(".method-flow__edge", root).forEach(function (e) { edges[e.getAttribute("data-edge")] = e; });
+    var nodes = {};
+    $$("[data-node]", root).forEach(function (n) { nodes[n.getAttribute("data-node")] = n; });
+    var byId = {};
+    routes.forEach(function (r) { r.path = r.steps.concat([r.method]); byId[r.id] = r; });
+
+    var pinned = [];
+    var pinnedNode = null;
+
+    function clear() {
+      chart.classList.remove("has-highlight");
+      $$(".is-lit", root).forEach(function (el) { el.classList.remove("is-lit"); });
+    }
+
+    function light(list) {
+      clear();
+      if (!list.length) return;
+      chart.classList.add("has-highlight");
+      list.forEach(function (r) {
+        r.path.forEach(function (id, i) {
+          if (nodes[id]) nodes[id].classList.add("is-lit");
+          if (i > 0) {
+            var e = edges[r.path[i - 1] + ":" + id];
+            if (e) e.classList.add("is-lit");
+          }
+        });
+      });
+    }
+
+    function through(id) {
+      return routes.filter(function (r) { return r.path.indexOf(id) > -1; });
+    }
+
+    function restore() { light(pinned); }
+
+    function markSelected(methodId) {
+      $$(".method-flow__method.is-selected", root).forEach(function (a) { a.classList.remove("is-selected"); });
+      if (methodId && nodes[methodId]) nodes[methodId].classList.add("is-selected");
+    }
+
+    // Pin the route open in a method card, or every route of the method
+    // when the card has only one.
+    function pinMethod(methodId, routeId) {
+      pinnedNode = null;
+      if (!routeId) {
+        var card = document.getElementById(methodId);
+        var open = card && card.querySelector(".method-route:not([hidden])");
+        routeId = open ? open.getAttribute("data-route") : null;
+      }
+      pinned = routeId && byId[routeId] ? [byId[routeId]] : through(methodId);
+      markSelected(methodId);
+      restore();
+    }
+
+    function fromHash() {
+      var id = (location.hash || "").replace(/^#/, "");
+      if (byId[id]) pinMethod(byId[id].method, id);
+      else if (nodes[id]) pinMethod(id);
+    }
+
+    Object.keys(nodes).forEach(function (id) {
+      var n = nodes[id];
+      n.addEventListener("mouseenter", function () { light(through(id)); });
+      n.addEventListener("mouseleave", restore);
+      n.addEventListener("focus", function () { light(through(id)); });
+      n.addEventListener("blur", restore);
+      // Taps on the earlier columns pin their routes, since touch has no hover.
+      if (!n.classList.contains("method-flow__method")) {
+        n.addEventListener("click", function () {
+          if (pinnedNode === id) { pinnedNode = null; pinned = []; markSelected(null); }
+          else { pinnedNode = id; pinned = through(id); markSelected(null); }
+          restore();
+        });
+      }
+    });
+
+    // Selecting a route tab in a card highlights that route.
+    document.addEventListener("click", function (e) {
+      var tab = e.target.closest && e.target.closest(".method-routes .method-tabs__tab");
+      if (!tab) return;
+      var panel = document.getElementById(tab.getAttribute("aria-controls"));
+      var routeId = panel && panel.getAttribute("data-route");
+      if (routeId && byId[routeId]) pinMethod(byId[routeId].method, routeId);
+    });
+
+    window.addEventListener("hashchange", fromHash);
+    fromHash();
+  }
+
   function initMethodTabs() {
     $$("[data-method-tabs]").forEach(function (group) {
       var panels = $$(".method-tab", group).filter(function (p) { return p.parentNode === group; });
@@ -421,6 +521,7 @@
     initSteps();
     initQuestions();
     initMethodTabs();
+    initMethodFlow();
     initLecture();
     initResume();
     paintCompletion();

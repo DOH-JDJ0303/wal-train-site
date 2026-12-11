@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1"><!-- Begin Jekyll SEO tag v2.9.0 -->
+<title>How Much Genome Are You Actually Comparing? | Microbial Population Genomics and Phylogenetics</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="How Much Genome Are You Actually Comparing?" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Build the core genome for progressively more diverse sets of isolates and watch it shrink, then watch a fixed pair of closely related isolates change its SNP distance without either isolate changing." />
+<meta name="twitter:description" property="og:description" content="Build the core genome for progressively more diverse sets of isolates and watch it shrink, then watch a fixed pair of closely related isolates change its SNP distance without either isolate changing." />
+<link rel="canonical" href="http://localhost:4000/wal-train-site/sections/genomic-relatedness/core-genome-diversity/" />
+<meta property="og:url" content="http://localhost:4000/wal-train-site/sections/genomic-relatedness/core-genome-diversity/" />
+<meta property="og:site_name" content="Microbial Population Genomics and Phylogenetics" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="How Much Genome Are You Actually Comparing?" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"Build the core genome for progressively more diverse sets of isolates and watch it shrink, then watch a fixed pair of closely related isolates change its SNP distance without either isolate changing.","headline":"How Much Genome Are You Actually Comparing?","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"http://localhost:4000/wal-train-site/assets/images/logo.png"}},"url":"http://localhost:4000/wal-train-site/sections/genomic-relatedness/core-genome-diversity/"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/wal-train-site/assets/main.css?v=1796948107">
+  <link rel="icon" type="image/png" href="/wal-train-site/assets/images/favicon-48.png">
+  <link rel="apple-touch-icon" href="/wal-train-site/assets/images/logo-192.png">
+  <script>
+    window.COURSE = { baseurl: "/wal-train-site", page: "/wal-train-site/sections/genomic-relatedness/core-genome-diversity/" };
+  </script>
+  <script src="/wal-train-site/assets/js/course.js?v=1796948107" defer></script>
+</head>
+<body class="layout-activity">
+    <a class="skip-link" href="#main-content">Skip to content</a><header class="site-header" role="banner">
+  <div class="wrapper header-inner">
+    <a class="site-title" rel="author" href="/wal-train-site/"><img class="site-logo" src="/wal-train-site/assets/images/logo-192.png" alt=""><span>Microbial Population Genomics and Phylogenetics</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Main">
+      <input type="checkbox" id="nav-trigger" class="nav-trigger">
+      <label for="nav-trigger" class="menu-icon" aria-label="Toggle menu">
+        <svg viewBox="0 0 18 15" width="18" height="15" aria-hidden="true"><path fill="currentColor" d="M18 1.48c0 .82-.66 1.48-1.48 1.48H1.48a1.48 1.48 0 0 1 0-2.96h15.04c.82 0 1.48.66 1.48 1.48zm0 6.02c0 .82-.66 1.48-1.48 1.48H1.48a1.48 1.48 0 0 1 0-2.96h15.04c.82 0 1.48.66 1.48 1.48zm0 6.02c0 .82-.66 1.48-1.48 1.48H1.48a1.48 1.48 0 0 1 0-2.96h15.04c.82 0 1.48.66 1.48 1.48z"/></svg>
+      </label>
+      <div class="trigger"><a class="page-link current" href="/wal-train-site/course/" aria-current="page">Course</a><a class="page-link" href="/wal-train-site/resources/">Resources</a><a class="page-link" href="/wal-train-site/about/">About</a></div>
+    </nav>
+  </div>
+</header>
+<div class="wrapper course-shell"><aside class="course-sidebar" id="course-sidebar">
+  <button class="sidebar-toggle" type="button" aria-expanded="false" aria-controls="course-nav">
+    <svg class="icon icon-section" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 4h12M4 10h12M4 16h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg> Course contents
+  </button>
+
+  <nav class="course-nav" id="course-nav" aria-label="Course contents">
+    <a class="course-nav-home" href="/wal-train-site/course/">Course overview</a>
+
+    <div class="course-progress-mini" data-course-progress hidden>
+      <div class="progress-track"><div class="progress-fill"></div></div>
+      <span class="progress-label"></span>
+    </div>
+
+    <ol class="nav-sections"><li class="nav-section">
+        <details>
+          <summary>
+            <span class="nav-num">01</span>
+            <span class="nav-section-title">Foundations of Microbial Population Genomics</span>
+          </summary>
+          <ul class="nav-items"><li class="nav-item nav-item--overview">
+              <a href="/wal-train-site/sections/population-genomics/">Section overview</a>
+            </li><li class="nav-item nav-item--lecture" data-lesson="/wal-train-site/sections/population-genomics/why-evolution-matters/">
+              <a href="/wal-train-site/sections/population-genomics/why-evolution-matters/">
+                <svg class="icon icon-lecture" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2" y="3" width="16" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 14v3M6.5 17h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 6.5v4l3.5-2z" fill="currentColor"/></svg>
+                <span class="nav-item-title">Why Evolution Matters</span>
+                <span class="nav-done" title="Completed"><svg class="icon icon-check" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </a>
+            </li><li class="nav-item nav-item--lecture" data-lesson="/wal-train-site/sections/population-genomics/mutation-recombination/">
+              <a href="/wal-train-site/sections/population-genomics/mutation-recombination/">
+                <svg class="icon icon-lecture" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2" y="3" width="16" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 14v3M6.5 17h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 6.5v4l3.5-2z" fill="currentColor"/></svg>
+                <span class="nav-item-title">Mutation, Recombination, and Horizontal Gene Transfer</span>
+                <span class="nav-done" title="Completed"><svg class="icon icon-check" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </a>
+            </li><li class="nav-item nav-item--lecture" data-lesson="/wal-train-site/sections/population-genomics/pangenome-core-accessory/">
+              <a href="/wal-train-site/sections/population-genomics/pangenome-core-accessory/">
+                <svg class="icon icon-lecture" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2" y="3" width="16" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 14v3M6.5 17h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 6.5v4l3.5-2z" fill="currentColor"/></svg>
+                <span class="nav-item-title">Pangenome, Core, and Accessory</span>
+                <span class="nav-done" title="Completed"><svg class="icon icon-check" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </a>
+            </li><li class="nav-item nav-item--lecture" data-lesson="/wal-train-site/sections/population-genomics/diversity-population-structure/">
+              <a href="/wal-train-site/sections/population-genomics/diversity-population-structure/">
+                <svg class="icon icon-lecture" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2" y="3" width="16" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 14v3M6.5 17h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 6.5v4l3.5-2z" fill="currentColor"/></svg>
+                <span class="nav-item-title">Genetic Diversity and Population Structure</span>
+                <span class="nav-done" title="Completed"><svg class="icon icon-check" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </a>
+            </li><li class="nav-item nav-item--lecture" data-lesson="/wal-train-site/sections/population-genomics/species-bringing-together/">
+              <a href="/wal-train-site/sections/population-genomics/species-bringing-together/">
+                <svg class="icon icon-lecture" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2" y="3" width="16" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 14v3M6.5 17h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 6.5v4l3.5-2z" fill="currentColor"/></svg>
+                <span class="nav-item-title">Species Delineation and Bringing It Together</span>
+                <span class="nav-done" title="Completed"><svg class="icon icon-check" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </a>
+            </li></ul>
+        </details>
+      </li><li class="nav-section">
+        <details>
+          <summary>
+            <span class="nav-num">02</span>
+            <span class="nav-section-title">Taxonomic Classification and Genomic Subtyping</span>
+          </summary>
+          <ul class="nav-items"><li class="nav-item nav-item--overview">
+              <a href="/wal-train-site/sections/classification-subtyping/">Section overview</a>
+            </li><li class="nav-item nav-item--lecture" data-lesson="/wal-train-site/sections/classification-subtyping/species-concept/">
+              <a href="/wal-train-site/sections/classification-subtyping/species-concept/">
+                <svg class="icon icon-lecture" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2" y="3" width="16" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 14v3M6.5 17h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 6.5v4l3.5-2z" fill="currentColor"/></svg>
+                <span class="nav-item-title">What Is a Species?</span>
+                <span class="nav-done" title="Completed"><svg class="icon icon-check" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </a>
+            </li><li class="nav-item nav-item--lecture" data-lesson="/wal-train-site/sections/classification-subtyping/species-identification/">
+              <a href="/wal-train-site/sections/classification-subtyping/species-identification/">
+                <svg class="icon icon-lecture" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2" y="3" width="16" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 14v3M6.5 17h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 6.5v4l3.5-2z" fill="currentColor"/></svg>
+                <span class="nav-item-title">Genome-Based Species Identification</span>
+                <span class="nav-done" title="Completed"><svg class="icon icon-check" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </a>
+            </li><li class="nav-item nav-item--activity" data-lesson="/wal-train-site/sections/classification-subtyping/ecoli-shigella/">
+              <a href="/wal-train-site/sections/classification-subtyping/ecoli-shigella/">
+                <svg class="icon icon-activity" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.5 8l2.5 2-2.5 2M10 12.5h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span class="nav-item-title">Activity: E. coli vs. Shigella</span>
+                <span class="nav-done" title="Completed"><svg class="icon icon-check" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </a>
+            </li><li class="nav-item nav-item--lecture" data-lesson="/wal-train-site/sections/classification-subtyping/subtyping/">
+              <a href="/wal-train-site/sections/classification-subtyping/subtyping/">
+                <svg class="icon icon-lecture" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2" y="3" width="16" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 14v3M6.5 17h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 6.5v4l3.5-2z" fill="currentColor"/></svg>
+                <span class="nav-item-title">Subtyping Below the Species Level</span>
+                <span class="nav-done" title="Completed"><svg class="icon icon-check" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </a>
+            </li><li class="nav-item nav-item--activity" data-lesson="/wal-train-site/sections/classification-subtyping/ecoli-mlst-floc/">
+              <a href="/wal-train-site/sections/classification-subtyping/ecoli-mlst-floc/">
+                <svg class="icon icon-activity" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.5 8l2.5 2-2.5 2M10 12.5h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span class="nav-item-title">Activity: MLST vs. Floc</span>
+                <span class="nav-done" title="Completed"><svg class="icon icon-check" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </a>
+            </li><li class="nav-item nav-item--activity" data-lesson="/wal-train-site/sections/classification-subtyping/influenza-subtypes/">
+              <a href="/wal-train-site/sections/classification-subtyping/influenza-subtypes/">
+                <svg class="icon icon-activity" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.5 8l2.5 2-2.5 2M10 12.5h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span class="nav-item-title">Optional activity: Influenza A</span>
+                <span class="nav-done" title="Completed"><svg class="icon icon-check" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </a>
+            </li></ul>
+        </details>
+      </li><li class="nav-section">
+        <details open>
+          <summary>
+            <span class="nav-num">03</span>
+            <span class="nav-section-title">High-Resolution Genomic Relatedness</span>
+          </summary>
+          <ul class="nav-items"><li class="nav-item nav-item--overview">
+              <a href="/wal-train-site/sections/genomic-relatedness/">Section overview</a>
+            </li><li class="nav-item nav-item--lecture" data-lesson="/wal-train-site/sections/genomic-relatedness/measuring-differences/">
+              <a href="/wal-train-site/sections/genomic-relatedness/measuring-differences/">
+                <svg class="icon icon-lecture" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2" y="3" width="16" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 14v3M6.5 17h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 6.5v4l3.5-2z" fill="currentColor"/></svg>
+                <span class="nav-item-title">How We Measure Differences</span>
+                <span class="nav-done" title="Completed"><svg class="icon icon-check" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </a>
+            </li><li class="nav-item nav-item--lecture" data-lesson="/wal-train-site/sections/genomic-relatedness/common-considerations/">
+              <a href="/wal-train-site/sections/genomic-relatedness/common-considerations/">
+                <svg class="icon icon-lecture" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2" y="3" width="16" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 14v3M6.5 17h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 6.5v4l3.5-2z" fill="currentColor"/></svg>
+                <span class="nav-item-title">Common Considerations</span>
+                <span class="nav-done" title="Completed"><svg class="icon icon-check" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </a>
+            </li><li class="nav-item nav-item--lecture" data-lesson="/wal-train-site/sections/genomic-relatedness/methods-for-relatedness/">
+              <a href="/wal-train-site/sections/genomic-relatedness/methods-for-relatedness/">
+                <svg class="icon icon-lecture" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2" y="3" width="16" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 14v3M6.5 17h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 6.5v4l3.5-2z" fill="currentColor"/></svg>
+                <span class="nav-item-title">Methods for Measuring Relatedness</span>
+                <span class="nav-done" title="Completed"><svg class="icon icon-check" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </a>
+            </li><li class="nav-item nav-item--activity current" data-lesson="/wal-train-site/sections/genomic-relatedness/core-genome-diversity/">
+              <a href="/wal-train-site/sections/genomic-relatedness/core-genome-diversity/" aria-current="page">
+                <svg class="icon icon-activity" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.5 8l2.5 2-2.5 2M10 12.5h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span class="nav-item-title">Activity: Core Genome and Diversity</span>
+                <span class="nav-done" title="Completed"><svg class="icon icon-check" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </a>
+            </li></ul>
+        </details>
+      </li><li class="nav-section">
+        <details>
+          <summary>
+            <span class="nav-num">04</span>
+            <span class="nav-section-title">Phylogenetic Methods and Tree Building</span>
+          </summary>
+          <ul class="nav-items"><li class="nav-item nav-item--overview">
+              <a href="/wal-train-site/sections/phylogenetic-methods/">Section overview</a>
+            </li><li class="nav-item nav-item--lecture" data-lesson="/wal-train-site/sections/phylogenetic-methods/trees-from-distances/">
+              <a href="/wal-train-site/sections/phylogenetic-methods/trees-from-distances/">
+                <svg class="icon icon-lecture" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2" y="3" width="16" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 14v3M6.5 17h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 6.5v4l3.5-2z" fill="currentColor"/></svg>
+                <span class="nav-item-title">Trees from Distances and Trees from Characters</span>
+                <span class="nav-done" title="Completed"><svg class="icon icon-check" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </a>
+            </li><li class="nav-item nav-item--lecture" data-lesson="/wal-train-site/sections/phylogenetic-methods/branch-lengths-and-time/">
+              <a href="/wal-train-site/sections/phylogenetic-methods/branch-lengths-and-time/">
+                <svg class="icon icon-lecture" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2" y="3" width="16" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 14v3M6.5 17h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 6.5v4l3.5-2z" fill="currentColor"/></svg>
+                <span class="nav-item-title">Branch Lengths, Invariant Sites, and Time</span>
+                <span class="nav-done" title="Completed"><svg class="icon icon-check" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </a>
+            </li><li class="nav-item nav-item--lecture" data-lesson="/wal-train-site/sections/phylogenetic-methods/recombination-and-trees/">
+              <a href="/wal-train-site/sections/phylogenetic-methods/recombination-and-trees/">
+                <svg class="icon icon-lecture" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2" y="3" width="16" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 14v3M6.5 17h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 6.5v4l3.5-2z" fill="currentColor"/></svg>
+                <span class="nav-item-title">Recombination and Tree Inference</span>
+                <span class="nav-done" title="Completed"><svg class="icon icon-check" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </a>
+            </li></ul>
+        </details>
+      </li><li class="nav-section">
+        <details>
+          <summary>
+            <span class="nav-num">05</span>
+            <span class="nav-section-title">Interpreting Phylogenomic Evidence in Outbreak Investigations</span>
+          </summary>
+          <ul class="nav-items"><li class="nav-item nav-item--overview">
+              <a href="/wal-train-site/sections/phylogenomic-evidence/">Section overview</a>
+            </li></ul>
+        </details>
+      </li><li class="nav-section">
+        <details>
+          <summary>
+            <span class="nav-num">06</span>
+            <span class="nav-section-title">Integrated Genomic Epidemiology Case Studies</span>
+          </summary>
+          <ul class="nav-items"><li class="nav-item nav-item--overview">
+              <a href="/wal-train-site/sections/case-studies/">Section overview</a>
+            </li></ul>
+        </details>
+      </li></ol>
+  </nav>
+</aside>
+<main class="page-content course-main" id="main-content" aria-label="Content">
+        <article class="lesson lesson--activity" data-lesson-id="/wal-train-site/sections/genomic-relatedness/core-genome-diversity/">
+  <header class="lesson-header"><p class="lesson-eyebrow">
+    <a href="/wal-train-site/sections/genomic-relatedness/">Section 3 · High-Resolution Genomic Relatedness</a>
+  </p><h1 class="lesson-title">How Much Genome Are You Actually Comparing?</h1>
+  <div class="lesson-meta">
+    <span class="type-badge type-badge--activity"><svg class="icon icon-activity" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.5 8l2.5 2-2.5 2M10 12.5h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg> Activity</span><span class="meta-item"><svg class="icon icon-clock" viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 5.5V10l3 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg> 30 min</span></div><p class="lesson-lede">Build the core genome for progressively more diverse sets of isolates and watch it shrink, then watch a fixed pair of closely related isolates change its SNP distance without either isolate changing.</p></header><div class="lesson-brief"><div class="brief-block">
+    <h2 class="brief-heading">In this activity you will</h2>
+    <ul><li>Compute a reference-free core genome alignment with Parsnp</li><li>Measure how core genome size responds to added diversity</li><li>Show that a pairwise SNP distance depends on which other isolates are in the analysis</li><li>Explain why a SNP threshold does not transfer between sample sets</li></ul>
+  </div><div class="brief-block">
+    <h2 class="brief-heading">Before you start</h2>
+    <ul><li>Completed the lecture <a href="../common-considerations/">Common Considerations</a></li><li>A Linux, macOS, or WSL terminal with <a href="https://mamba.readthedocs.io/en/latest/installation/micromamba-installation.html">micromamba</a> installed</li></ul>
+  </div></div>
+
+  <div class="activity-progress" data-activity-progress hidden>
+    <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Activity progress">
+      <div class="progress-fill"></div>
+    </div>
+    <span class="progress-label">0 of 0 steps</span>
+    <button type="button" class="progress-reset" data-reset-steps>Reset</button>
+  </div>
+
+  <div class="lesson-body activity-body" data-steps>
+    <!-- TODO (instructor): two things to finish before running this with a class.
+     1. Choose the tier 2, 3, and 4 accessions (criteria are in the hint in step 2)
+        and paste them into the accession files.
+     2. Run scripts/test-core-genome-diversity.sh and paste the real numbers into
+        the blocks marked TODO. The teaching point does not depend on the exact
+        values, but learners should see the same numbers you do. -->
+
+<p>The core genome is the sequence present in every isolate being compared. It is an <strong>intersection</strong>, and therefore a property of the sample set rather than of the organism.</p>
+
+<p>In this activity you will build the core genome four times over the same starting isolates, adding progressively more divergent genomes at each step. Two isolates remain in the analysis throughout and neither assembly changes, but the SNP distance reported between them will often change at each step.</p>
+
+<h2 id="set-up-the-software">Set up the software</h2>
+
+<p>Create an environment with the NCBI <code class="language-plaintext highlighter-rouge">datasets</code> tool, Parsnp, and <code class="language-plaintext highlighter-rouge">snp-dists</code>:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>micromamba create <span class="nt">-y</span> <span class="nt">-n</span> relatedness <span class="nt">-c</span> conda-forge <span class="nt">-c</span> bioconda <span class="se">\</span>
+  <span class="nv">python</span><span class="o">=</span>3.11 ncbi-datasets-cli parsnp harvesttools snp-dists
+
+micromamba activate relatedness
+<span class="nb">mkdir</span> <span class="nt">-p</span> ~/course/core-diversity <span class="o">&amp;&amp;</span> <span class="nb">cd</span> ~/course/core-diversity
+</code></pre></div></div>
+
+<p>Check that each tool runs:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>datasets <span class="nt">--version</span>
+parsnp <span class="nt">--version</span>
+snp-dists <span class="nt">-v</span>
+</code></pre></div></div>
+
+<h2 id="build-the-four-accession-lists">Build the four accession lists</h2>
+
+<p>Each tier adds diversity on top of the one before it. Tier 1 is three closely related <em>Escherichia coli</em> isolates, 10 to 18 SNPs apart, which are the same isolates used in the <a href="../../classification-subtyping/ecoli-mlst-floc/">MLST and Floc activity</a>.</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">cat</span> <span class="o">&gt;</span> tier1.txt <span class="o">&lt;&lt;</span> <span class="sh">'</span><span class="no">EOF</span><span class="sh">'
+GCA_032856485.1
+GCA_040936765.1
+GCA_058079015.1
+</span><span class="no">EOF
+</span></code></pre></div></div>
+
+<details class="hint">
+  <summary>Instructor: how to choose the remaining tiers</summary>
+
+  <p>Each tier should add a clear step up in divergence. Five genomes per tier is plenty.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Tier</th>
+        <th>What to add</th>
+        <th>Rough divergence from tier 1</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>2</td>
+        <td>Same sequence type, unrelated epidemiologically</td>
+        <td>Hundreds to a few thousand SNPs</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>Same species, different phylogroup</td>
+        <td>Tens of thousands of SNPs</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td>One genome from a closely related species (<em>Shigella</em> works well, and ties back to the species-concept lecture)</td>
+        <td>Below the species boundary</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>Pick closed or high-quality assemblies so that assembly fragmentation is not a second
+variable. Verify each accession downloads before the class.</p>
+</details>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># TODO: paste five accessions per tier</span>
+<span class="nb">cat</span> <span class="o">&gt;</span> tier2.txt <span class="o">&lt;&lt;</span> <span class="sh">'</span><span class="no">EOF</span><span class="sh">'
+</span><span class="no">EOF
+
+</span><span class="nb">cat</span> <span class="o">&gt;</span> tier3.txt <span class="o">&lt;&lt;</span> <span class="sh">'</span><span class="no">EOF</span><span class="sh">'
+</span><span class="no">EOF
+
+</span><span class="nb">cat</span> <span class="o">&gt;</span> tier4.txt <span class="o">&lt;&lt;</span> <span class="sh">'</span><span class="no">EOF</span><span class="sh">'
+</span><span class="no">EOF
+
+</span><span class="c"># Each tier is cumulative</span>
+<span class="nb">cat </span>tier1.txt               <span class="o">&gt;</span> set1.txt
+<span class="nb">cat </span>tier1.txt tier2.txt     <span class="o">&gt;</span> set2.txt
+<span class="nb">cat </span>set2.txt tier3.txt      <span class="o">&gt;</span> set3.txt
+<span class="nb">cat </span>set3.txt tier4.txt      <span class="o">&gt;</span> set4.txt
+<span class="nb">wc</span> <span class="nt">-l</span> <span class="nb">set</span><span class="k">*</span>.txt
+</code></pre></div></div>
+
+<blockquote class="checkpoint">
+  <p>You should have four files of increasing length, each containing the one before it.</p>
+</blockquote>
+
+<h2 id="download-the-assemblies">Download the assemblies</h2>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>datasets download genome accession <span class="nt">--inputfile</span> set4.txt <span class="se">\</span>
+  <span class="nt">--include</span> genome <span class="nt">--filename</span> all.zip
+unzip <span class="nt">-o</span> <span class="nt">-q</span> all.zip
+
+<span class="nb">mkdir</span> <span class="nt">-p</span> assemblies
+<span class="k">for </span>d <span class="k">in </span>ncbi_dataset/data/GC<span class="k">*</span>/<span class="p">;</span> <span class="k">do
+  </span><span class="nv">acc</span><span class="o">=</span><span class="si">$(</span><span class="nb">basename</span> <span class="s2">"</span><span class="nv">$d</span><span class="s2">"</span><span class="si">)</span>
+  <span class="nb">cp</span> <span class="s2">"</span><span class="nv">$d</span><span class="s2">"</span>/<span class="k">*</span>_genomic.fna assemblies/<span class="s2">"</span><span class="nv">$acc</span><span class="s2">"</span>.fna
+<span class="k">done
+</span><span class="nb">ls </span>assemblies | <span class="nb">wc</span> <span class="nt">-l</span>
+</code></pre></div></div>
+
+<p>Now make one folder per set, using symbolic links so the assemblies are stored only once:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">for </span>n <span class="k">in </span>1 2 3 4<span class="p">;</span> <span class="k">do
+  </span><span class="nb">mkdir</span> <span class="nt">-p</span> <span class="nb">set</span><span class="s2">"</span><span class="nv">$n</span><span class="s2">"</span>
+  <span class="k">while </span><span class="nb">read</span> <span class="nt">-r</span> acc<span class="p">;</span> <span class="k">do</span>
+    <span class="o">[</span> <span class="nt">-n</span> <span class="s2">"</span><span class="nv">$acc</span><span class="s2">"</span> <span class="o">]</span> <span class="o">&amp;&amp;</span> <span class="nb">ln</span> <span class="nt">-sf</span> <span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/assemblies/</span><span class="nv">$acc</span><span class="s2">.fna"</span> <span class="nb">set</span><span class="s2">"</span><span class="nv">$n</span><span class="s2">"</span>/
+  <span class="k">done</span> &lt; <span class="nb">set</span><span class="s2">"</span><span class="nv">$n</span><span class="s2">"</span>.txt
+<span class="k">done
+</span><span class="nb">ls </span>set1 set4
+</code></pre></div></div>
+
+<div class="question question--choice" data-question="choice" id="q-core-diversity-predict" data-correct="3">
+  <p class="question-label">Question</p>
+  <div class="question-text"><p>You are about to build the core genome for four sets of isolates. Each set contains the one before it, plus more diverse genomes. What do you expect to happen to the size of the core genome?</p>
+</div><fieldset class="question-options">
+    <legend class="visually-hidden">Choose one answer</legend><label class="question-option">
+      <input type="radio" name="q-core-diversity-predict" value="1" />
+      <span>It grows, because there is more sequence in the analysis</span>
+    </label><label class="question-option">
+      <input type="radio" name="q-core-diversity-predict" value="2" />
+      <span>It stays the same, because the original isolates have not changed</span>
+    </label><label class="question-option">
+      <input type="radio" name="q-core-diversity-predict" value="3" />
+      <span>It shrinks, because fewer positions are shared by every genome</span>
+    </label></fieldset><div class="question-actions"><button type="button" class="btn-link btn-primary btn-small" data-q-check="">Check</button>
+    <button type="button" class="btn-link btn-quiet btn-small" data-q-reveal="">Show answer</button>
+    <button type="button" class="btn-link btn-text btn-small" data-q-reset="">Reset</button></div>
+
+  <div class="question-feedback" role="status" aria-live="polite"></div>
+
+  <div class="question-explanation" hidden=""><p class="question-answer"><strong>Answer:</strong> It shrinks, because fewer positions are shared by every genome</p><div class="question-why"><p>The core is an intersection: a position only counts if every genome in the set has it. Adding sequence to the analysis cannot add positions to the intersection, and any position the new genomes lack is removed.</p>
+</div></div>
+</div>
+
+<h2 id="build-the-core-genome-for-each-set">Build the core genome for each set</h2>
+
+<p>Parsnp [3] aligns the genomes to one another and reports the <strong>core genome</strong>: the positions present in every genome in the set. The <code class="language-plaintext highlighter-rouge">-r !</code> flag lets Parsnp pick a reference from the set itself, and <code class="language-plaintext highlighter-rouge">-c</code> forces it to keep every genome rather than discarding divergent ones.</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">for </span>n <span class="k">in </span>1 2 3 4<span class="p">;</span> <span class="k">do
+  </span>parsnp <span class="nt">-d</span> <span class="nb">set</span><span class="s2">"</span><span class="nv">$n</span><span class="s2">"</span> <span class="nt">-r</span> <span class="o">!</span> <span class="nt">-c</span> <span class="nt">-p</span> 4 <span class="nt">-o</span> out<span class="s2">"</span><span class="nv">$n</span><span class="s2">"</span>
+<span class="k">done</span>
+</code></pre></div></div>
+
+<blockquote class="note">
+  <p>Parsnp takes a few minutes per set. The last set is the slowest.</p>
+</blockquote>
+
+<p>Pull the core genome size out of each run:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">for </span>n <span class="k">in </span>1 2 3 4<span class="p">;</span> <span class="k">do
+  </span><span class="nv">size</span><span class="o">=</span><span class="si">$(</span><span class="nb">grep</span> <span class="nt">-i</span> <span class="s2">"core genome"</span> out<span class="s2">"</span><span class="nv">$n</span><span class="s2">"</span>/parsnpAligner.log | <span class="nb">head</span> <span class="nt">-1</span><span class="si">)</span>
+  <span class="nb">printf</span> <span class="s2">"set%s</span><span class="se">\t</span><span class="s2">%s</span><span class="se">\n</span><span class="s2">"</span> <span class="s2">"</span><span class="nv">$n</span><span class="s2">"</span> <span class="s2">"</span><span class="nv">$size</span><span class="s2">"</span>
+<span class="k">done</span>
+</code></pre></div></div>
+
+<!-- TODO: paste the expected output here -->
+<div class="language-text output highlighter-rouge"><div class="highlight"><pre class="highlight"><code>set1    ...
+set2    ...
+set3    ...
+set4    ...
+</code></pre></div></div>
+
+<p>Put the numbers in one table so the trend is visible:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">printf</span> <span class="s2">"set</span><span class="se">\t</span><span class="s2">genomes</span><span class="se">\t</span><span class="s2">core_bp</span><span class="se">\n</span><span class="s2">"</span>
+<span class="k">for </span>n <span class="k">in </span>1 2 3 4<span class="p">;</span> <span class="k">do
+  </span><span class="nv">g</span><span class="o">=</span><span class="si">$(</span><span class="nb">grep</span> <span class="nt">-c</span> <span class="nb">.</span> <span class="nb">set</span><span class="s2">"</span><span class="nv">$n</span><span class="s2">"</span>.txt<span class="si">)</span>
+  <span class="nv">bp</span><span class="o">=</span><span class="si">$(</span><span class="nb">grep</span> <span class="nt">-oiP</span> <span class="s1">'core genome\D*\K[0-9]+'</span> out<span class="s2">"</span><span class="nv">$n</span><span class="s2">"</span>/parsnpAligner.log | <span class="nb">head</span> <span class="nt">-1</span><span class="si">)</span>
+  <span class="nb">printf</span> <span class="s2">"%s</span><span class="se">\t</span><span class="s2">%s</span><span class="se">\t</span><span class="s2">%s</span><span class="se">\n</span><span class="s2">"</span> <span class="s2">"</span><span class="nv">$n</span><span class="s2">"</span> <span class="s2">"</span><span class="nv">$g</span><span class="s2">"</span> <span class="s2">"</span><span class="nv">$bp</span><span class="s2">"</span>
+<span class="k">done</span>
+</code></pre></div></div>
+
+<!-- TODO: paste the expected output here -->
+<div class="language-text output highlighter-rouge"><div class="highlight"><pre class="highlight"><code>set     genomes core_bp
+1       3       ...
+2       8       ...
+3       13      ...
+4       14      ...
+</code></pre></div></div>
+
+<div class="question question--open" data-question="open" id="q-core-diversity-shrink">
+  <p class="question-label">Question</p>
+  <div class="question-text"><p>Between which two sets did the core genome drop the most, and what was added at that step?</p>
+</div><label class="visually-hidden" for="q-core-diversity-shrink-input">Your notes</label>
+  <textarea class="question-input question-notes" id="q-core-diversity-shrink-input" rows="3" placeholder="Jot down your answer. It stays in this browser only."></textarea><div class="question-actions"><button type="button" class="btn-link btn-primary btn-small" data-q-reveal="">Show sample answer</button></div>
+
+  <div class="question-feedback" role="status" aria-live="polite"></div>
+
+  <div class="question-explanation" hidden=""><div class="question-sample"><strong>Sample answer:</strong> <p>The largest drop comes with the step that crosses a major divergence boundary, usually the addition of the other species in tier 4, and often the phylogroup step in tier 3. A genome that shares less sequence with the rest of the set removes more from the intersection, so the size of the drop tracks how divergent the added genomes are rather than how many were added.</p>
+</div></div>
+</div>
+
+<h2 id="track-one-pair-across-all-four-sets">Track one pair across all four sets</h2>
+
+<p>Two isolates (<code class="language-plaintext highlighter-rouge">GCA_032856485.1</code> and <code class="language-plaintext highlighter-rouge">GCA_058079015.1</code>) are in every set, and neither of them changes. Extract the core SNP alignment from each run and compute their distance:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">for </span>n <span class="k">in </span>1 2 3 4<span class="p">;</span> <span class="k">do
+  </span>harvesttools <span class="nt">-i</span> out<span class="s2">"</span><span class="nv">$n</span><span class="s2">"</span>/parsnp.ggr <span class="nt">-S</span> out<span class="s2">"</span><span class="nv">$n</span><span class="s2">"</span>/core_snps.fa
+<span class="k">done
+
+</span><span class="nb">printf</span> <span class="s2">"set</span><span class="se">\t</span><span class="s2">snps_between_the_fixed_pair</span><span class="se">\n</span><span class="s2">"</span>
+<span class="k">for </span>n <span class="k">in </span>1 2 3 4<span class="p">;</span> <span class="k">do
+  </span><span class="nv">d</span><span class="o">=</span><span class="si">$(</span>snp-dists <span class="nt">-q</span> out<span class="s2">"</span><span class="nv">$n</span><span class="s2">"</span>/core_snps.fa <span class="se">\</span>
+      | <span class="nb">awk</span> <span class="nt">-F</span><span class="s1">'\t'</span> <span class="s1">'NR==1{for(i=2;i&lt;=NF;i++) if($i ~ /032856485/) c=i} \
+                    $1 ~ /058079015/ {print $c}'</span><span class="si">)</span>
+  <span class="nb">printf</span> <span class="s2">"set%s</span><span class="se">\t</span><span class="s2">%s</span><span class="se">\n</span><span class="s2">"</span> <span class="s2">"</span><span class="nv">$n</span><span class="s2">"</span> <span class="s2">"</span><span class="nv">$d</span><span class="s2">"</span>
+<span class="k">done</span>
+</code></pre></div></div>
+
+<!-- TODO: paste the expected output here -->
+<div class="language-text output highlighter-rouge"><div class="highlight"><pre class="highlight"><code>set     snps_between_the_fixed_pair
+set1    ...
+set2    ...
+set3    ...
+set4    ...
+</code></pre></div></div>
+
+<div class="question question--choice" data-question="choice" id="q-core-diversity-pair" data-correct="2">
+  <p class="question-label">Question</p>
+  <div class="question-text"><p>The same two isolates are in all four sets, and neither assembly changed. Their SNP distance still differs between sets. Why?</p>
+</div><fieldset class="question-options">
+    <legend class="visually-hidden">Choose one answer</legend><label class="question-option">
+      <input type="radio" name="q-core-diversity-pair" value="1" />
+      <span>The isolates became more closely related as the analysis grew</span>
+    </label><label class="question-option">
+      <input type="radio" name="q-core-diversity-pair" value="2" />
+      <span>They are being compared over a smaller core, so some of the positions where they differed were dropped</span>
+    </label><label class="question-option">
+      <input type="radio" name="q-core-diversity-pair" value="3" />
+      <span>Parsnp calls variants less accurately in larger sets</span>
+    </label></fieldset><div class="question-actions"><button type="button" class="btn-link btn-primary btn-small" data-q-check="">Check</button>
+    <button type="button" class="btn-link btn-quiet btn-small" data-q-reveal="">Show answer</button>
+    <button type="button" class="btn-link btn-text btn-small" data-q-reset="">Reset</button></div>
+
+  <div class="question-feedback" role="status" aria-live="polite"></div>
+
+  <div class="question-explanation" hidden=""><p class="question-answer"><strong>Answer:</strong> They are being compared over a smaller core, so some of the positions where they differed were dropped</p><div class="question-why"><p>Nothing about the pair changed. The set of positions at which they are compared changed. Positions not shared by every genome in the set are removed from the core, including positions where this pair happened to differ, so the count falls. The pair did not get closer; the measurement got smaller.</p>
+</div></div>
+</div>
+
+<details class="solution">
+  <summary>Why the distance moved</summary>
+
+  <p>Neither isolate changed. What changed is the set of positions at which they are compared.
+Each added genome removes from the core any position it does not share, and those
+positions are removed for every pair in the analysis, including the pair that was already
+closely related.</p>
+
+  <p>The pair is therefore compared over a shorter stretch of sequence. Some of the positions
+at which they differed have been removed along with everything else the added genomes do
+not share, and the count falls accordingly.</p>
+
+  <p>The isolates did not become more similar. The quantity being measured became smaller.</p>
+</details>
+
+<div class="question question--choice" data-question="choice" id="q-core-diversity-threshold" data-correct="2">
+  <p class="question-label">Question</p>
+  <div class="question-text"><p>A published study reports that isolates within 10 SNPs are epidemiologically linked. You apply that cutoff to your own analysis, which includes a set of diverse background isolates the study did not have. What is the risk?</p>
+</div><fieldset class="question-options">
+    <legend class="visually-hidden">Choose one answer</legend><label class="question-option">
+      <input type="radio" name="q-core-diversity-threshold" value="1" />
+      <span>None, a SNP is a SNP</span>
+    </label><label class="question-option">
+      <input type="radio" name="q-core-diversity-threshold" value="2" />
+      <span>Your core is smaller, so distances are systematically lower and unrelated isolates may fall under the cutoff</span>
+    </label><label class="question-option">
+      <input type="radio" name="q-core-diversity-threshold" value="3" />
+      <span>Your core is larger, so distances are systematically higher and real links will be missed</span>
+    </label></fieldset><div class="question-actions"><button type="button" class="btn-link btn-primary btn-small" data-q-check="">Check</button>
+    <button type="button" class="btn-link btn-quiet btn-small" data-q-reveal="">Show answer</button>
+    <button type="button" class="btn-link btn-text btn-small" data-q-reset="">Reset</button></div>
+
+  <div class="question-feedback" role="status" aria-live="polite"></div>
+
+  <div class="question-explanation" hidden=""><p class="question-answer"><strong>Answer:</strong> Your core is smaller, so distances are systematically lower and unrelated isolates may fall under the cutoff</p><div class="question-why"><p>Added background diversity shrinks the core, so fewer positions contribute to each pairwise count and every distance is computed over less sequence. The threshold was calibrated against a larger denominator, so applying it unchanged makes isolates look closer than the original calibration intended.</p>
+</div></div>
+</div>
+
+<h2 id="optional-the-other-kind-of-core-genome">Optional: the other kind of core genome</h2>
+
+<p>The core you just measured is a <strong>nucleotide</strong> core: alignable positions. A core defined over <strong>genes</strong> is a different object, and the lecture noted that the two are not comparable. If time allows, annotate the assemblies with Prokka [4] and build a gene-level pangenome:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>micromamba create <span class="nt">-y</span> <span class="nt">-n</span> pangenome <span class="nt">-c</span> conda-forge <span class="nt">-c</span> bioconda prokka panaroo
+micromamba activate pangenome
+
+<span class="nb">mkdir</span> <span class="nt">-p</span> gff
+<span class="k">for </span>f <span class="k">in </span>set4/<span class="k">*</span>.fna<span class="p">;</span> <span class="k">do
+  </span><span class="nv">acc</span><span class="o">=</span><span class="si">$(</span><span class="nb">basename</span> <span class="s2">"</span><span class="nv">$f</span><span class="s2">"</span> .fna<span class="si">)</span>
+  prokka <span class="nt">--outdir</span> <span class="s2">"prokka/</span><span class="nv">$acc</span><span class="s2">"</span> <span class="nt">--prefix</span> <span class="s2">"</span><span class="nv">$acc</span><span class="s2">"</span> <span class="nt">--cpus</span> 4 <span class="nt">--quiet</span> <span class="s2">"</span><span class="nv">$f</span><span class="s2">"</span>
+  <span class="nb">cp</span> <span class="s2">"prokka/</span><span class="nv">$acc</span><span class="s2">/</span><span class="nv">$acc</span><span class="s2">.gff"</span> gff/
+<span class="k">done
+
+</span>panaroo <span class="nt">-i</span> gff/<span class="k">*</span>.gff <span class="nt">-o</span> panaroo_out <span class="nt">--clean-mode</span> strict <span class="nt">-t</span> 4
+<span class="nb">grep</span> <span class="nt">-c</span> <span class="s2">""</span> panaroo_out/core_gene_alignment.aln 2&gt;/dev/null
+<span class="nb">head</span> <span class="nt">-3</span> panaroo_out/summary_statistics.txt
+</code></pre></div></div>
+
+<blockquote class="warning">
+  <p>Prokka takes a few minutes per genome, so this step is much slower than the rest of the activity. Run it as a demonstration rather than a timed exercise.</p>
+</blockquote>
+
+<p><code class="language-plaintext highlighter-rouge">summary_statistics.txt</code> reports the number of core genes. Compare it with the nucleotide core in base pairs. The two numbers describe the same isolates and are not interchangeable: one is a count of loci shared across annotations, the other a length of alignable sequence.</p>
+
+<div class="question question--open" data-question="open" id="q-core-diversity-two-cores">
+  <p class="question-label">Question</p>
+  <div class="question-text"><p>You now have a core measured in base pairs and a core measured in genes, for the same isolates. Why can these two numbers not be compared, and what would you need to state in a methods section to make your result interpretable?</p>
+</div><label class="visually-hidden" for="q-core-diversity-two-cores-input">Your notes</label>
+  <textarea class="question-input question-notes" id="q-core-diversity-two-cores-input" rows="3" placeholder="Jot down your answer. It stays in this browser only."></textarea><div class="question-actions"><button type="button" class="btn-link btn-primary btn-small" data-q-reveal="">Show sample answer</button></div>
+
+  <div class="question-feedback" role="status" aria-live="polite"></div>
+
+  <div class="question-explanation" hidden=""><div class="question-sample"><strong>Sample answer:</strong> <p>One is a length of alignable nucleotide sequence, including intergenic regions, and depends on alignment and coverage. The other is a count of loci shared across annotations, excludes intergenic sequence, and depends on the gene caller and the clustering identity threshold. They describe different objects. A methods section needs to say which definition was used, the tool and version, the core threshold, the resulting core size, and which isolates were in the analysis, because the distances reported depend on all of these.</p>
+</div></div>
+</div>
+
+<h2 class="no-step" id="what-this-shows">What this shows</h2>
+
+<p><strong>The core genome is a property of the sample set rather than of the organism.</strong> It is the
+intersection of all genomes in the analysis. One divergent genome removes sequence from
+the comparison for every pair, including pairs that were already closely related.</p>
+
+<p><strong>A pairwise SNP distance depends on which other isolates are in the analysis.</strong> A value
+reported for two isolates is not a measurement of those isolates alone; it is a
+measurement taken over whichever core the full set produced. Repeating the analysis with a
+different set of isolates included yields a different value.</p>
+
+<p><strong>A SNP threshold therefore does not transfer between analyses.</strong> A threshold calibrated
+on a narrow set of outbreak isolates was calibrated over a large core. Applied to an
+analysis containing background diversity, it is applied to distances computed over a
+smaller core, which systematically produces lower counts, and isolates appear more closely
+related than the calibration intended. This effect compounds with the decline in
+variant-calling accuracy that accompanies increasing diversity within a collection [1].</p>
+
+<p><strong>Report the denominator.</strong> Whenever you report a SNP distance, report the core size in
+base pairs alongside it, and which isolates were in the analysis. A count without its
+denominator cannot be compared with anything.</p>
+
+<p>How to choose a threshold in the first place, and how to weigh it against background
+diversity and epidemiological evidence, is covered in
+<a href="../../phylogenomic-evidence/">Interpreting Phylogenomic Evidence in Outbreak Investigations</a>.</p>
+
+<p><strong>Two things are both called the core genome.</strong> The nucleotide core is a length of
+alignable sequence; the gene core is a count of shared loci. Published analyses use both
+and rarely say which, so a core-SNP paper and a core-gene paper are not reporting on the
+same object.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th> </th>
+      <th>Nucleotide core (Parsnp, snippy-core)</th>
+      <th>Gene core (Panaroo, cgMLST)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Unit</td>
+      <td>Base pairs of alignable sequence</td>
+      <td>Count of shared loci</td>
+    </tr>
+    <tr>
+      <td>Depends on</td>
+      <td>Alignment, reference, coverage</td>
+      <td>Annotation, clustering threshold</td>
+    </tr>
+    <tr>
+      <td>Includes intergenic regions</td>
+      <td>Yes</td>
+      <td>No</td>
+    </tr>
+    <tr>
+      <td>Decreases with added diversity</td>
+      <td>Yes</td>
+      <td>Yes, and also with annotation quality [2]</td>
+    </tr>
+  </tbody>
+</table>
+
+<details class="hint">
+  <summary>References for this activity</summary>
+
+  <ol>
+    <li>Bush SJ, Foster D, Eyre DW, <em>et al.</em> (2020). Genomic diversity affects the accuracy of bacterial single-nucleotide polymorphism-calling pipelines. <em>GigaScience</em> 9:giaa007. <a href="https://doi.org/10.1093/gigascience/giaa007">doi:10.1093/gigascience/giaa007</a></li>
+    <li>Tonkin-Hill G, MacAlasdair N, Ruis C, <em>et al.</em> (2020). Producing polished prokaryotic pangenomes with the Panaroo pipeline. <em>Genome Biology</em> 21:180. <a href="https://doi.org/10.1186/s13059-020-02090-4">doi:10.1186/s13059-020-02090-4</a></li>
+    <li>Treangen TJ, Ondov BD, Koren S, Phillippy AM (2014). The Harvest suite for rapid core-genome alignment and visualization of thousands of intraspecific microbial genomes. <em>Genome Biology</em> 15:524. <a href="https://doi.org/10.1186/s13059-014-0524-x">doi:10.1186/s13059-014-0524-x</a></li>
+    <li>Seemann T (2014). Prokka: rapid prokaryotic genome annotation. <em>Bioinformatics</em> 30:2068–2069. <a href="https://doi.org/10.1093/bioinformatics/btu153">doi:10.1093/bioinformatics/btu153</a></li>
+  </ol>
+</details>
+
+  </div>
+
+  <div class="activity-done" data-activity-done hidden>
+    <p class="activity-done-title"><svg class="icon icon-check" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Activity complete</p>
+    <p>Nice work! Every step is checked off. Continue to the next item when you're ready.</p>
+  </div>
+
+  <nav class="lesson-pager" aria-label="Previous and next"><a class="pager-link pager-prev" href="/wal-train-site/sections/genomic-relatedness/methods-for-relatedness/">
+    <span class="pager-dir">‹ Previous lecture</span>
+    <span class="pager-title">Methods for Measuring Relatedness</span>
+  </a><a class="pager-link pager-next" href="/wal-train-site/sections/phylogenetic-methods/trees-from-distances/">
+    <span class="pager-dir">Next lecture ›</span>
+    <span class="pager-title">Trees from Distances and Trees from Characters</span><span class="pager-note">Starts section 4: Phylogenetic Methods and Tree Building</span></a></nav>
+
+</article>
+
+      </main>
+    </div><footer class="site-footer">
+  <div class="wrapper footer-inner"><p class="footer-name">Western Region AMD Leads</p><p class="footer-disclaimer">Course materials are provided for training purposes only.</p><p class="footer-funding">This work is supported by [Funding Source] under award number [Grant/Cooperative Agreement Number].</p><p class="footer-links"><a href="https://github.com/DOH-JDJ0303/wal-train-site">Course source on GitHub</a></p>
+    <p class="footer-copy">&copy; 2026 Microbial Population Genomics and Phylogenetics. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>

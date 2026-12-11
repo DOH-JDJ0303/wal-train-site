@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1"><!-- Begin Jekyll SEO tag v2.9.0 -->
+<title>Branch Lengths, Invariant Sites, and Time | Microbial Population Genomics and Phylogenetics</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Branch Lengths, Invariant Sites, and Time" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Why a tree inferred from a SNP alignment has overestimated branch lengths unless the model accounts for the omitted positions, and what a dataset requires before molecular dating is justified." />
+<meta name="twitter:description" property="og:description" content="Why a tree inferred from a SNP alignment has overestimated branch lengths unless the model accounts for the omitted positions, and what a dataset requires before molecular dating is justified." />
+<link rel="canonical" href="http://localhost:4000/wal-train-site/sections/phylogenetic-methods/branch-lengths-and-time/" />
+<meta property="og:url" content="http://localhost:4000/wal-train-site/sections/phylogenetic-methods/branch-lengths-and-time/" />
+<meta property="og:site_name" content="Microbial Population Genomics and Phylogenetics" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Branch Lengths, Invariant Sites, and Time" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"Why a tree inferred from a SNP alignment has overestimated branch lengths unless the model accounts for the omitted positions, and what a dataset requires before molecular dating is justified.","headline":"Branch Lengths, Invariant Sites, and Time","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"http://localhost:4000/wal-train-site/assets/images/logo.png"}},"url":"http://localhost:4000/wal-train-site/sections/phylogenetic-methods/branch-lengths-and-time/"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/wal-train-site/assets/main.css?v=1796948107">
+  <link rel="icon" type="image/png" href="/wal-train-site/assets/images/favicon-48.png">
+  <link rel="apple-touch-icon" href="/wal-train-site/assets/images/logo-192.png">
+  <script>
+    window.COURSE = { baseurl: "/wal-train-site", page: "/wal-train-site/sections/phylogenetic-methods/branch-lengths-and-time/" };
+  </script>
+  <script src="/wal-train-site/assets/js/course.js?v=1796948107" defer></script>
+</head>
+<body class="layout-lecture">
+    <a class="skip-link" href="#main-content">Skip to content</a><header class="site-header" role="banner">
+  <div class="wrapper header-inner">
+    <a class="site-title" rel="author" href="/wal-train-site/"><img class="site-logo" src="/wal-train-site/assets/images/logo-192.png" alt=""><span>Microbial Population Genomics and Phylogenetics</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Main">
+      <input type="checkbox" id="nav-trigger" class="nav-trigger">
+      <label for="nav-trigger" class="menu-icon" aria-label="Toggle menu">
+        <svg viewBox="0 0 18 15" width="18" height="15" aria-hidden="true"><path fill="currentColor" d="M18 1.48c0 .82-.66 1.48-1.48 1.48H1.48a1.48 1.48 0 0 1 0-2.96h15.04c.82 0 1.48.66 1.48 1.48zm0 6.02c0 .82-.66 1.48-1.48 1.48H1.48a1.48 1.48 0 0 1 0-2.96h15.04c.82 0 1.48.66 1.48 1.48zm0 6.02c0 .82-.66 1.48-1.48 1.48H1.48a1.48 1.48 0 0 1 0-2.96h15.04c.82 0 1.48.66 1.48 1.48z"/></svg>
+      </label>
+      <div class="trigger"><a class="page-link current" href="/wal-train-site/course/" aria-current="page">Course</a><a class="page-link" href="/wal-train-site/resources/">Resources</a><a class="page-link" href="/wal-train-site/about/">About</a></div>
+    </nav>
+  </div>
+</header>
+<div class="wrapper course-shell"><aside class="course-sidebar" id="course-sidebar">
+  <button class="sidebar-toggle" type="button" aria-expanded="false" aria-controls="course-nav">
+    <svg class="icon icon-section" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 4h12M4 10h12M4 16h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg> Course contents
+  </button>
+
+  <nav class="course-nav" id="course-nav" aria-label="Course contents">
+    <a class="course-nav-home" href="/wal-train-site/course/">Course overview</a>
+
+    <div class="course-progress-mini" data-course-progress hidden>
+      <div class="progress-track"><div class="progress-fill"></div></div>
+      <span class="progress-label"></span>
+    </div>
+
+    <ol class="nav-sections"><li class="nav-section">
+        <details>
+          <summary>
+            <span class="nav-num">01</span>
+            <span class="nav-section-title">Foundations of Microbial Population Genomics</span>
+          </summary>
+          <ul class="nav-items"><li class="nav-item nav-item--overview">
+              <a href="/wal-train-site/sections/population-genomics/">Section overview</a>
+            </li><li class="nav-item nav-item--lecture" data-lesson="/wal-train-site/sections/population-genomics/why-evolution-matters/">
+              <a href="/wal-train-site/sections/population-genomics/why-evolution-matters/">
+                <svg class="icon icon-lecture" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2" y="3" width="16" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 14v3M6.5 17h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 6.5v4l3.5-2z" fill="currentColor"/></svg>
+                <span class="nav-item-title">Why Evolution Matters</span>
+                <span class="nav-done" title="Completed"><svg class="icon icon-check" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </a>
+            </li><li class="nav-item nav-item--lecture" data-lesson="/wal-train-site/sections/population-genomics/mutation-recombination/">
+              <a href="/wal-train-site/sections/population-genomics/mutation-recombination/">
+                <svg class="icon icon-lecture" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2" y="3" width="16" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 14v3M6.5 17h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 6.5v4l3.5-2z" fill="currentColor"/></svg>
+                <span class="nav-item-title">Mutation, Recombination, and Horizontal Gene Transfer</span>
+                <span class="nav-done" title="Completed"><svg class="icon icon-check" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </a>
+            </li><li class="nav-item nav-item--lecture" data-lesson="/wal-train-site/sections/population-genomics/pangenome-core-accessory/">
+              <a href="/wal-train-site/sections/population-genomics/pangenome-core-accessory/">
+                <svg class="icon icon-lecture" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2" y="3" width="16" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 14v3M6.5 17h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 6.5v4l3.5-2z" fill="currentColor"/></svg>
+                <span class="nav-item-title">Pangenome, Core, and Accessory</span>
+                <span class="nav-done" title="Completed"><svg class="icon icon-check" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </a>
+            </li><li class="nav-item nav-item--lecture" data-lesson="/wal-train-site/sections/population-genomics/diversity-population-structure/">
+              <a href="/wal-train-site/sections/population-genomics/diversity-population-structure/">
+                <svg class="icon icon-lecture" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2" y="3" width="16" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 14v3M6.5 17h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 6.5v4l3.5-2z" fill="currentColor"/></svg>
+                <span class="nav-item-title">Genetic Diversity and Population Structure</span>
+                <span class="nav-done" title="Completed"><svg class="icon icon-check" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </a>
+            </li><li class="nav-item nav-item--lecture" data-lesson="/wal-train-site/sections/population-genomics/species-bringing-together/">
+              <a href="/wal-train-site/sections/population-genomics/species-bringing-together/">
+                <svg class="icon icon-lecture" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2" y="3" width="16" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 14v3M6.5 17h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 6.5v4l3.5-2z" fill="currentColor"/></svg>
+                <span class="nav-item-title">Species Delineation and Bringing It Together</span>
+                <span class="nav-done" title="Completed"><svg class="icon icon-check" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </a>
+            </li></ul>
+        </details>
+      </li><li class="nav-section">
+        <details>
+          <summary>
+            <span class="nav-num">02</span>
+            <span class="nav-section-title">Taxonomic Classification and Genomic Subtyping</span>
+          </summary>
+          <ul class="nav-items"><li class="nav-item nav-item--overview">
+              <a href="/wal-train-site/sections/classification-subtyping/">Section overview</a>
+            </li><li class="nav-item nav-item--lecture" data-lesson="/wal-train-site/sections/classification-subtyping/species-concept/">
+              <a href="/wal-train-site/sections/classification-subtyping/species-concept/">
+                <svg class="icon icon-lecture" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2" y="3" width="16" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 14v3M6.5 17h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 6.5v4l3.5-2z" fill="currentColor"/></svg>
+                <span class="nav-item-title">What Is a Species?</span>
+                <span class="nav-done" title="Completed"><svg class="icon icon-check" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </a>
+            </li><li class="nav-item nav-item--lecture" data-lesson="/wal-train-site/sections/classification-subtyping/species-identification/">
+              <a href="/wal-train-site/sections/classification-subtyping/species-identification/">
+                <svg class="icon icon-lecture" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2" y="3" width="16" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 14v3M6.5 17h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 6.5v4l3.5-2z" fill="currentColor"/></svg>
+                <span class="nav-item-title">Genome-Based Species Identification</span>
+                <span class="nav-done" title="Completed"><svg class="icon icon-check" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </a>
+            </li><li class="nav-item nav-item--activity" data-lesson="/wal-train-site/sections/classification-subtyping/ecoli-shigella/">
+              <a href="/wal-train-site/sections/classification-subtyping/ecoli-shigella/">
+                <svg class="icon icon-activity" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.5 8l2.5 2-2.5 2M10 12.5h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span class="nav-item-title">Activity: E. coli vs. Shigella</span>
+                <span class="nav-done" title="Completed"><svg class="icon icon-check" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </a>
+            </li><li class="nav-item nav-item--lecture" data-lesson="/wal-train-site/sections/classification-subtyping/subtyping/">
+              <a href="/wal-train-site/sections/classification-subtyping/subtyping/">
+                <svg class="icon icon-lecture" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2" y="3" width="16" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 14v3M6.5 17h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 6.5v4l3.5-2z" fill="currentColor"/></svg>
+                <span class="nav-item-title">Subtyping Below the Species Level</span>
+                <span class="nav-done" title="Completed"><svg class="icon icon-check" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </a>
+            </li><li class="nav-item nav-item--activity" data-lesson="/wal-train-site/sections/classification-subtyping/ecoli-mlst-floc/">
+              <a href="/wal-train-site/sections/classification-subtyping/ecoli-mlst-floc/">
+                <svg class="icon icon-activity" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.5 8l2.5 2-2.5 2M10 12.5h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span class="nav-item-title">Activity: MLST vs. Floc</span>
+                <span class="nav-done" title="Completed"><svg class="icon icon-check" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </a>
+            </li><li class="nav-item nav-item--activity" data-lesson="/wal-train-site/sections/classification-subtyping/influenza-subtypes/">
+              <a href="/wal-train-site/sections/classification-subtyping/influenza-subtypes/">
+                <svg class="icon icon-activity" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.5 8l2.5 2-2.5 2M10 12.5h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span class="nav-item-title">Optional activity: Influenza A</span>
+                <span class="nav-done" title="Completed"><svg class="icon icon-check" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </a>
+            </li></ul>
+        </details>
+      </li><li class="nav-section">
+        <details>
+          <summary>
+            <span class="nav-num">03</span>
+            <span class="nav-section-title">High-Resolution Genomic Relatedness</span>
+          </summary>
+          <ul class="nav-items"><li class="nav-item nav-item--overview">
+              <a href="/wal-train-site/sections/genomic-relatedness/">Section overview</a>
+            </li><li class="nav-item nav-item--lecture" data-lesson="/wal-train-site/sections/genomic-relatedness/measuring-differences/">
+              <a href="/wal-train-site/sections/genomic-relatedness/measuring-differences/">
+                <svg class="icon icon-lecture" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2" y="3" width="16" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 14v3M6.5 17h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 6.5v4l3.5-2z" fill="currentColor"/></svg>
+                <span class="nav-item-title">How We Measure Differences</span>
+                <span class="nav-done" title="Completed"><svg class="icon icon-check" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </a>
+            </li><li class="nav-item nav-item--lecture" data-lesson="/wal-train-site/sections/genomic-relatedness/common-considerations/">
+              <a href="/wal-train-site/sections/genomic-relatedness/common-considerations/">
+                <svg class="icon icon-lecture" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2" y="3" width="16" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 14v3M6.5 17h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 6.5v4l3.5-2z" fill="currentColor"/></svg>
+                <span class="nav-item-title">Common Considerations</span>
+                <span class="nav-done" title="Completed"><svg class="icon icon-check" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </a>
+            </li><li class="nav-item nav-item--lecture" data-lesson="/wal-train-site/sections/genomic-relatedness/methods-for-relatedness/">
+              <a href="/wal-train-site/sections/genomic-relatedness/methods-for-relatedness/">
+                <svg class="icon icon-lecture" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2" y="3" width="16" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 14v3M6.5 17h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 6.5v4l3.5-2z" fill="currentColor"/></svg>
+                <span class="nav-item-title">Methods for Measuring Relatedness</span>
+                <span class="nav-done" title="Completed"><svg class="icon icon-check" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </a>
+            </li><li class="nav-item nav-item--activity" data-lesson="/wal-train-site/sections/genomic-relatedness/core-genome-diversity/">
+              <a href="/wal-train-site/sections/genomic-relatedness/core-genome-diversity/">
+                <svg class="icon icon-activity" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.5 8l2.5 2-2.5 2M10 12.5h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span class="nav-item-title">Activity: Core Genome and Diversity</span>
+                <span class="nav-done" title="Completed"><svg class="icon icon-check" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </a>
+            </li></ul>
+        </details>
+      </li><li class="nav-section">
+        <details open>
+          <summary>
+            <span class="nav-num">04</span>
+            <span class="nav-section-title">Phylogenetic Methods and Tree Building</span>
+          </summary>
+          <ul class="nav-items"><li class="nav-item nav-item--overview">
+              <a href="/wal-train-site/sections/phylogenetic-methods/">Section overview</a>
+            </li><li class="nav-item nav-item--lecture" data-lesson="/wal-train-site/sections/phylogenetic-methods/trees-from-distances/">
+              <a href="/wal-train-site/sections/phylogenetic-methods/trees-from-distances/">
+                <svg class="icon icon-lecture" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2" y="3" width="16" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 14v3M6.5 17h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 6.5v4l3.5-2z" fill="currentColor"/></svg>
+                <span class="nav-item-title">Trees from Distances and Trees from Characters</span>
+                <span class="nav-done" title="Completed"><svg class="icon icon-check" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </a>
+            </li><li class="nav-item nav-item--lecture current" data-lesson="/wal-train-site/sections/phylogenetic-methods/branch-lengths-and-time/">
+              <a href="/wal-train-site/sections/phylogenetic-methods/branch-lengths-and-time/" aria-current="page">
+                <svg class="icon icon-lecture" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2" y="3" width="16" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 14v3M6.5 17h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 6.5v4l3.5-2z" fill="currentColor"/></svg>
+                <span class="nav-item-title">Branch Lengths, Invariant Sites, and Time</span>
+                <span class="nav-done" title="Completed"><svg class="icon icon-check" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </a>
+            </li><li class="nav-item nav-item--lecture" data-lesson="/wal-train-site/sections/phylogenetic-methods/recombination-and-trees/">
+              <a href="/wal-train-site/sections/phylogenetic-methods/recombination-and-trees/">
+                <svg class="icon icon-lecture" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2" y="3" width="16" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 14v3M6.5 17h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 6.5v4l3.5-2z" fill="currentColor"/></svg>
+                <span class="nav-item-title">Recombination and Tree Inference</span>
+                <span class="nav-done" title="Completed"><svg class="icon icon-check" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </a>
+            </li></ul>
+        </details>
+      </li><li class="nav-section">
+        <details>
+          <summary>
+            <span class="nav-num">05</span>
+            <span class="nav-section-title">Interpreting Phylogenomic Evidence in Outbreak Investigations</span>
+          </summary>
+          <ul class="nav-items"><li class="nav-item nav-item--overview">
+              <a href="/wal-train-site/sections/phylogenomic-evidence/">Section overview</a>
+            </li></ul>
+        </details>
+      </li><li class="nav-section">
+        <details>
+          <summary>
+            <span class="nav-num">06</span>
+            <span class="nav-section-title">Integrated Genomic Epidemiology Case Studies</span>
+          </summary>
+          <ul class="nav-items"><li class="nav-item nav-item--overview">
+              <a href="/wal-train-site/sections/case-studies/">Section overview</a>
+            </li></ul>
+        </details>
+      </li></ol>
+  </nav>
+</aside>
+<main class="page-content course-main" id="main-content" aria-label="Content">
+        <article class="lesson lesson--lecture" data-lesson-id="/wal-train-site/sections/phylogenetic-methods/branch-lengths-and-time/">
+  <header class="lesson-header"><p class="lesson-eyebrow">
+    <a href="/wal-train-site/sections/phylogenetic-methods/">Section 4 · Phylogenetic Methods and Tree Building</a>
+  </p><h1 class="lesson-title">Branch Lengths, Invariant Sites, and Time</h1>
+  <div class="lesson-meta">
+    <span class="type-badge type-badge--lecture"><svg class="icon icon-lecture" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2" y="3" width="16" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 14v3M6.5 17h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 6.5v4l3.5-2z" fill="currentColor"/></svg> Lecture</span><span class="meta-item"><svg class="icon icon-clock" viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 5.5V10l3 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg> 30 min</span></div><p class="lesson-lede">Why a tree inferred from a SNP alignment has overestimated branch lengths unless the model accounts for the omitted positions, and what a dataset requires before molecular dating is justified.</p></header><div class="lesson-brief"><div class="brief-block">
+    <h2 class="brief-heading">Learning objectives</h2>
+    <ul><li>Explain why a SNP-only alignment produces overestimated branch lengths.</li><li>Apply an ascertainment-bias correction or supply constant-site counts.</li><li>Distinguish genetic distance, branch length, and elapsed time.</li><li>State what a dataset requires before molecular dating is justified.</li></ul>
+  </div></div><div class="lesson-body">
+    <h2 id="what-a-branch-length-represents">What a branch length represents</h2>
+
+<p>In a model-based tree, a branch length is the expected number of substitutions per site along that branch. It is neither a count of observed differences nor a duration, and converting it to either generally requires additional information.</p>
+
+<h2 id="the-omitted-invariant-sites">The omitted invariant sites</h2>
+
+<p>Bacterial pipelines generally do not submit whole genomes to tree inference. They submit a <strong>SNP alignment</strong>: the positions found to vary across the collection, concatenated. A 4.6 Mb genome may reduce to a few thousand columns.</p>
+
+<p>Substitution models estimate rates from the proportion of positions that have changed. Removing every unchanged position drives that proportion to unity, and the model compensates by extending branch lengths.</p>
+
+<p>This is <strong>ascertainment bias</strong>, also termed acquisition bias: the consequence of non-random character sampling, specifically the omission of invariant sites from the matrix. Analysing only variable characters without correction leads to overestimation of branch lengths and to bias in phylogenetic inference [1].</p>
+
+<blockquote class="important">
+  <p>A tree inferred from an uncorrected SNP alignment has branch lengths that are too long. Topology is often approximately correct; quantities derived from the lengths are not.</p>
+</blockquote>
+
+<h3 id="two-corrections">Two corrections</h3>
+
+<p><strong>Ascertainment-bias correction.</strong> The model is conditioned on the fact that only variable positions were retained. In IQ-TREE [3] this is the <code class="language-plaintext highlighter-rouge">+ASC</code> model suffix:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>iqtree2 <span class="nt">-s</span> core.aln <span class="nt">-m</span> GTR+G+ASC
+</code></pre></div></div>
+
+<p><strong>Supplying the constant-site counts.</strong> This is preferable where the base composition of the invariant fraction is known, because it specifies both how many unchanged positions were omitted and which bases they comprised:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># counts of constant A, C, G, T in the core outside the SNP alignment</span>
+iqtree2 <span class="nt">-s</span> core.aln <span class="nt">-m</span> GTR+G <span class="nt">-fconst</span> 1046000,1256000,1259000,1043000
+</code></pre></div></div>
+
+<p>These counts derive from the full core alignment produced by the variant-calling pipeline rather than from the SNP alignment. Most pipelines can emit the full core alignment alongside the reduced one.</p>
+
+<p>Branch-length accuracy differs between correction methods, and under simulation the bias in both increases with the proportion of missing data [1], so neither correction removes the problem entirely where callable fractions are low.</p>
+
+<blockquote class="warning">
+  <p>Where <code class="language-plaintext highlighter-rouge">+ASC</code> fails with an error regarding uninformative sites, the alignment still contains constant or near-constant columns. These must be removed before the correction can be applied. Some pipelines retain them.</p>
+</blockquote>
+
+<h3 id="why-this-matters-in-practice">Why this matters in practice</h3>
+
+<p>Branch lengths are the input to every quantitative downstream analysis:</p>
+
+<ul>
+  <li>Substitutions per site per year, and therefore any rate estimate</li>
+  <li>Root-to-tip regression used to assess temporal signal</li>
+  <li>Divergence time estimates, and therefore any claim about when lineages separated</li>
+  <li>Comparison of evolutionary rate between lineages</li>
+</ul>
+
+<p>An uncorrected tree can generally support a statement about which isolates group together, but it does not support any of the uses listed above.</p>
+
+<h2 id="from-branch-length-to-elapsed-time">From branch length to elapsed time</h2>
+
+<p>Three quantities are commonly conflated.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Quantity</th>
+      <th>Definition</th>
+      <th>Requires</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Genetic distance</strong></td>
+      <td>Observed differences between two sequences</td>
+      <td>The alignment and the masking applied</td>
+    </tr>
+    <tr>
+      <td><strong>Branch length</strong></td>
+      <td>Inferred substitutions per site on a branch</td>
+      <td>A correctly specified substitution model</td>
+    </tr>
+    <tr>
+      <td><strong>Time</strong></td>
+      <td>Elapsed interval</td>
+      <td>A rate, or dated tips and a clock model</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><a href="../../population-genomics/mutation-recombination/">Mutation, Recombination, and Horizontal Gene Transfer</a> addressed the variation in substitution rate among organisms and lineages. The consequence for tree building is that a rate taken from the literature carries that variation as error, while a rate estimated from the data requires that the data be capable of supporting the estimate.</p>
+
+<h3 id="temporal-signal-should-be-assessed-before-dating">Temporal signal should be assessed before dating</h3>
+
+<p>Dating methods return an estimate irrespective of whether the data support one. Congruence between methods is contingent on the presence of clock-like behaviour, which is conventionally verified using a date-randomisation test [2]. The usual assessments are:</p>
+
+<ul>
+  <li><strong>Root-to-tip regression</strong> against sampling date, which should show a positive slope with acceptable scatter.</li>
+  <li><strong>A date-randomisation test</strong>: sampling dates are permuted, the analysis is repeated, and the estimate from the real data is required to fall outside the distribution obtained from the randomised replicates. Maximum-likelihood implementations make this tractable for collections of many isolates [2].</li>
+</ul>
+
+<p>A collection sampled over a short interval, or one in which isolates differ by few variants, will frequently carry no detectable temporal signal. A molecular clock analysis applied to such a collection returns credible intervals that are not interpretable.</p>
+
+<h2 id="summary">Summary</h2>
+
+<ul>
+  <li>A branch length is expected substitutions per site, not a difference count and not a duration.</li>
+  <li>SNP-only alignments omit the invariant sites that substitution models require, which overestimates branch lengths.</li>
+  <li>Correction is applied with <code class="language-plaintext highlighter-rouge">+ASC</code>, or preferably by supplying constant-site counts taken from the full core alignment.</li>
+  <li>Topology is comparatively robust to the error; rates, regressions and dates derived from the lengths are not.</li>
+  <li>Temporal signal should be assessed before dating, since dating software does not require it.</li>
+</ul>
+
+<details class="hint">
+  <summary>References for this section</summary>
+
+  <ol>
+    <li>Leaché AD, Banbury BL, Felsenstein J, Nieto-Montes de Oca A, Stamatakis A (2015). Short tree, long tree, right tree, wrong tree: new acquisition bias corrections for inferring SNP phylogenies. <em>Systematic Biology</em> 64:1032–1047. <a href="https://doi.org/10.1093/sysbio/syv053">doi:10.1093/sysbio/syv053</a></li>
+    <li>Duchêne S, Duchêne DA, Geoghegan JL, Dyson ZA, Hawkey J, Holt KE (2018). Inferring demographic parameters in bacterial genomic data using Bayesian and hybrid phylogenetic methods. <em>BMC Evolutionary Biology</em> 18:95. <a href="https://doi.org/10.1186/s12862-018-1210-5">doi:10.1186/s12862-018-1210-5</a></li>
+    <li>Minh BQ, Schmidt HA, Chernomor O, <em>et al.</em> (2020). IQ-TREE 2: new models and efficient methods for phylogenetic inference in the genomic era. <em>Molecular Biology and Evolution</em> 37:1530–1534. <a href="https://doi.org/10.1093/molbev/msaa015">doi:10.1093/molbev/msaa015</a></li>
+  </ol>
+</details>
+
+  </div>
+
+  <div class="lesson-complete">
+    <button type="button" class="btn-link btn-primary" data-mark-complete>
+      <svg class="icon icon-check" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> <span>Mark lecture complete</span>
+    </button>
+  </div>
+
+  <nav class="lesson-pager" aria-label="Previous and next"><a class="pager-link pager-prev" href="/wal-train-site/sections/phylogenetic-methods/trees-from-distances/">
+    <span class="pager-dir">‹ Previous lecture</span>
+    <span class="pager-title">Trees from Distances and Trees from Characters</span>
+  </a><a class="pager-link pager-next" href="/wal-train-site/sections/phylogenetic-methods/recombination-and-trees/">
+    <span class="pager-dir">Next lecture ›</span>
+    <span class="pager-title">Recombination and Tree Inference</span></a></nav>
+
+</article>
+
+      </main>
+    </div><footer class="site-footer">
+  <div class="wrapper footer-inner"><p class="footer-name">Western Region AMD Leads</p><p class="footer-disclaimer">Course materials are provided for training purposes only.</p><p class="footer-funding">This work is supported by [Funding Source] under award number [Grant/Cooperative Agreement Number].</p><p class="footer-links"><a href="https://github.com/DOH-JDJ0303/wal-train-site">Course source on GitHub</a></p>
+    <p class="footer-copy">&copy; 2026 Microbial Population Genomics and Phylogenetics. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>

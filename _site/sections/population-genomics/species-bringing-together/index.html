@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1"><!-- Begin Jekyll SEO tag v2.9.0 -->
+<title>Species Delineation and Bringing It Together | Microbial Population Genomics and Phylogenetics</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Species Delineation and Bringing It Together" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="How genomic species boundaries are drawn and where they fail, and how evolutionary context shapes the interpretation of a SNP distance." />
+<meta name="twitter:description" property="og:description" content="How genomic species boundaries are drawn and where they fail, and how evolutionary context shapes the interpretation of a SNP distance." />
+<link rel="canonical" href="http://localhost:4000/wal-train-site/sections/population-genomics/species-bringing-together/" />
+<meta property="og:url" content="http://localhost:4000/wal-train-site/sections/population-genomics/species-bringing-together/" />
+<meta property="og:site_name" content="Microbial Population Genomics and Phylogenetics" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Species Delineation and Bringing It Together" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"How genomic species boundaries are drawn and where they fail, and how evolutionary context shapes the interpretation of a SNP distance.","headline":"Species Delineation and Bringing It Together","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"http://localhost:4000/wal-train-site/assets/images/logo.png"}},"url":"http://localhost:4000/wal-train-site/sections/population-genomics/species-bringing-together/"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/wal-train-site/assets/main.css?v=1796948107">
+  <link rel="icon" type="image/png" href="/wal-train-site/assets/images/favicon-48.png">
+  <link rel="apple-touch-icon" href="/wal-train-site/assets/images/logo-192.png">
+  <script>
+    window.COURSE = { baseurl: "/wal-train-site", page: "/wal-train-site/sections/population-genomics/species-bringing-together/" };
+  </script>
+  <script src="/wal-train-site/assets/js/course.js?v=1796948107" defer></script>
+</head>
+<body class="layout-lecture">
+    <a class="skip-link" href="#main-content">Skip to content</a><header class="site-header" role="banner">
+  <div class="wrapper header-inner">
+    <a class="site-title" rel="author" href="/wal-train-site/"><img class="site-logo" src="/wal-train-site/assets/images/logo-192.png" alt=""><span>Microbial Population Genomics and Phylogenetics</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Main">
+      <input type="checkbox" id="nav-trigger" class="nav-trigger">
+      <label for="nav-trigger" class="menu-icon" aria-label="Toggle menu">
+        <svg viewBox="0 0 18 15" width="18" height="15" aria-hidden="true"><path fill="currentColor" d="M18 1.48c0 .82-.66 1.48-1.48 1.48H1.48a1.48 1.48 0 0 1 0-2.96h15.04c.82 0 1.48.66 1.48 1.48zm0 6.02c0 .82-.66 1.48-1.48 1.48H1.48a1.48 1.48 0 0 1 0-2.96h15.04c.82 0 1.48.66 1.48 1.48zm0 6.02c0 .82-.66 1.48-1.48 1.48H1.48a1.48 1.48 0 0 1 0-2.96h15.04c.82 0 1.48.66 1.48 1.48z"/></svg>
+      </label>
+      <div class="trigger"><a class="page-link current" href="/wal-train-site/course/" aria-current="page">Course</a><a class="page-link" href="/wal-train-site/resources/">Resources</a><a class="page-link" href="/wal-train-site/about/">About</a></div>
+    </nav>
+  </div>
+</header>
+<div class="wrapper course-shell"><aside class="course-sidebar" id="course-sidebar">
+  <button class="sidebar-toggle" type="button" aria-expanded="false" aria-controls="course-nav">
+    <svg class="icon icon-section" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 4h12M4 10h12M4 16h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg> Course contents
+  </button>
+
+  <nav class="course-nav" id="course-nav" aria-label="Course contents">
+    <a class="course-nav-home" href="/wal-train-site/course/">Course overview</a>
+
+    <div class="course-progress-mini" data-course-progress hidden>
+      <div class="progress-track"><div class="progress-fill"></div></div>
+      <span class="progress-label"></span>
+    </div>
+
+    <ol class="nav-sections"><li class="nav-section">
+        <details open>
+          <summary>
+            <span class="nav-num">01</span>
+            <span class="nav-section-title">Foundations of Microbial Population Genomics</span>
+          </summary>
+          <ul class="nav-items"><li class="nav-item nav-item--overview">
+              <a href="/wal-train-site/sections/population-genomics/">Section overview</a>
+            </li><li class="nav-item nav-item--lecture" data-lesson="/wal-train-site/sections/population-genomics/why-evolution-matters/">
+              <a href="/wal-train-site/sections/population-genomics/why-evolution-matters/">
+                <svg class="icon icon-lecture" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2" y="3" width="16" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 14v3M6.5 17h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 6.5v4l3.5-2z" fill="currentColor"/></svg>
+                <span class="nav-item-title">Why Evolution Matters</span>
+                <span class="nav-done" title="Completed"><svg class="icon icon-check" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </a>
+            </li><li class="nav-item nav-item--lecture" data-lesson="/wal-train-site/sections/population-genomics/mutation-recombination/">
+              <a href="/wal-train-site/sections/population-genomics/mutation-recombination/">
+                <svg class="icon icon-lecture" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2" y="3" width="16" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 14v3M6.5 17h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 6.5v4l3.5-2z" fill="currentColor"/></svg>
+                <span class="nav-item-title">Mutation, Recombination, and Horizontal Gene Transfer</span>
+                <span class="nav-done" title="Completed"><svg class="icon icon-check" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </a>
+            </li><li class="nav-item nav-item--lecture" data-lesson="/wal-train-site/sections/population-genomics/pangenome-core-accessory/">
+              <a href="/wal-train-site/sections/population-genomics/pangenome-core-accessory/">
+                <svg class="icon icon-lecture" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2" y="3" width="16" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 14v3M6.5 17h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 6.5v4l3.5-2z" fill="currentColor"/></svg>
+                <span class="nav-item-title">Pangenome, Core, and Accessory</span>
+                <span class="nav-done" title="Completed"><svg class="icon icon-check" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </a>
+            </li><li class="nav-item nav-item--lecture" data-lesson="/wal-train-site/sections/population-genomics/diversity-population-structure/">
+              <a href="/wal-train-site/sections/population-genomics/diversity-population-structure/">
+                <svg class="icon icon-lecture" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2" y="3" width="16" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 14v3M6.5 17h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 6.5v4l3.5-2z" fill="currentColor"/></svg>
+                <span class="nav-item-title">Genetic Diversity and Population Structure</span>
+                <span class="nav-done" title="Completed"><svg class="icon icon-check" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </a>
+            </li><li class="nav-item nav-item--lecture current" data-lesson="/wal-train-site/sections/population-genomics/species-bringing-together/">
+              <a href="/wal-train-site/sections/population-genomics/species-bringing-together/" aria-current="page">
+                <svg class="icon icon-lecture" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2" y="3" width="16" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 14v3M6.5 17h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 6.5v4l3.5-2z" fill="currentColor"/></svg>
+                <span class="nav-item-title">Species Delineation and Bringing It Together</span>
+                <span class="nav-done" title="Completed"><svg class="icon icon-check" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </a>
+            </li></ul>
+        </details>
+      </li><li class="nav-section">
+        <details>
+          <summary>
+            <span class="nav-num">02</span>
+            <span class="nav-section-title">Taxonomic Classification and Genomic Subtyping</span>
+          </summary>
+          <ul class="nav-items"><li class="nav-item nav-item--overview">
+              <a href="/wal-train-site/sections/classification-subtyping/">Section overview</a>
+            </li><li class="nav-item nav-item--lecture" data-lesson="/wal-train-site/sections/classification-subtyping/species-concept/">
+              <a href="/wal-train-site/sections/classification-subtyping/species-concept/">
+                <svg class="icon icon-lecture" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2" y="3" width="16" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 14v3M6.5 17h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 6.5v4l3.5-2z" fill="currentColor"/></svg>
+                <span class="nav-item-title">What Is a Species?</span>
+                <span class="nav-done" title="Completed"><svg class="icon icon-check" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </a>
+            </li><li class="nav-item nav-item--lecture" data-lesson="/wal-train-site/sections/classification-subtyping/species-identification/">
+              <a href="/wal-train-site/sections/classification-subtyping/species-identification/">
+                <svg class="icon icon-lecture" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2" y="3" width="16" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 14v3M6.5 17h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 6.5v4l3.5-2z" fill="currentColor"/></svg>
+                <span class="nav-item-title">Genome-Based Species Identification</span>
+                <span class="nav-done" title="Completed"><svg class="icon icon-check" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </a>
+            </li><li class="nav-item nav-item--activity" data-lesson="/wal-train-site/sections/classification-subtyping/ecoli-shigella/">
+              <a href="/wal-train-site/sections/classification-subtyping/ecoli-shigella/">
+                <svg class="icon icon-activity" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.5 8l2.5 2-2.5 2M10 12.5h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span class="nav-item-title">Activity: E. coli vs. Shigella</span>
+                <span class="nav-done" title="Completed"><svg class="icon icon-check" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </a>
+            </li><li class="nav-item nav-item--lecture" data-lesson="/wal-train-site/sections/classification-subtyping/subtyping/">
+              <a href="/wal-train-site/sections/classification-subtyping/subtyping/">
+                <svg class="icon icon-lecture" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2" y="3" width="16" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 14v3M6.5 17h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 6.5v4l3.5-2z" fill="currentColor"/></svg>
+                <span class="nav-item-title">Subtyping Below the Species Level</span>
+                <span class="nav-done" title="Completed"><svg class="icon icon-check" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </a>
+            </li><li class="nav-item nav-item--activity" data-lesson="/wal-train-site/sections/classification-subtyping/ecoli-mlst-floc/">
+              <a href="/wal-train-site/sections/classification-subtyping/ecoli-mlst-floc/">
+                <svg class="icon icon-activity" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.5 8l2.5 2-2.5 2M10 12.5h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span class="nav-item-title">Activity: MLST vs. Floc</span>
+                <span class="nav-done" title="Completed"><svg class="icon icon-check" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </a>
+            </li><li class="nav-item nav-item--activity" data-lesson="/wal-train-site/sections/classification-subtyping/influenza-subtypes/">
+              <a href="/wal-train-site/sections/classification-subtyping/influenza-subtypes/">
+                <svg class="icon icon-activity" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.5 8l2.5 2-2.5 2M10 12.5h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span class="nav-item-title">Optional activity: Influenza A</span>
+                <span class="nav-done" title="Completed"><svg class="icon icon-check" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </a>
+            </li></ul>
+        </details>
+      </li><li class="nav-section">
+        <details>
+          <summary>
+            <span class="nav-num">03</span>
+            <span class="nav-section-title">High-Resolution Genomic Relatedness</span>
+          </summary>
+          <ul class="nav-items"><li class="nav-item nav-item--overview">
+              <a href="/wal-train-site/sections/genomic-relatedness/">Section overview</a>
+            </li><li class="nav-item nav-item--lecture" data-lesson="/wal-train-site/sections/genomic-relatedness/measuring-differences/">
+              <a href="/wal-train-site/sections/genomic-relatedness/measuring-differences/">
+                <svg class="icon icon-lecture" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2" y="3" width="16" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 14v3M6.5 17h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 6.5v4l3.5-2z" fill="currentColor"/></svg>
+                <span class="nav-item-title">How We Measure Differences</span>
+                <span class="nav-done" title="Completed"><svg class="icon icon-check" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </a>
+            </li><li class="nav-item nav-item--lecture" data-lesson="/wal-train-site/sections/genomic-relatedness/common-considerations/">
+              <a href="/wal-train-site/sections/genomic-relatedness/common-considerations/">
+                <svg class="icon icon-lecture" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2" y="3" width="16" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 14v3M6.5 17h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 6.5v4l3.5-2z" fill="currentColor"/></svg>
+                <span class="nav-item-title">Common Considerations</span>
+                <span class="nav-done" title="Completed"><svg class="icon icon-check" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </a>
+            </li><li class="nav-item nav-item--lecture" data-lesson="/wal-train-site/sections/genomic-relatedness/methods-for-relatedness/">
+              <a href="/wal-train-site/sections/genomic-relatedness/methods-for-relatedness/">
+                <svg class="icon icon-lecture" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2" y="3" width="16" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 14v3M6.5 17h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 6.5v4l3.5-2z" fill="currentColor"/></svg>
+                <span class="nav-item-title">Methods for Measuring Relatedness</span>
+                <span class="nav-done" title="Completed"><svg class="icon icon-check" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </a>
+            </li><li class="nav-item nav-item--activity" data-lesson="/wal-train-site/sections/genomic-relatedness/core-genome-diversity/">
+              <a href="/wal-train-site/sections/genomic-relatedness/core-genome-diversity/">
+                <svg class="icon icon-activity" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.5 8l2.5 2-2.5 2M10 12.5h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span class="nav-item-title">Activity: Core Genome and Diversity</span>
+                <span class="nav-done" title="Completed"><svg class="icon icon-check" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </a>
+            </li></ul>
+        </details>
+      </li><li class="nav-section">
+        <details>
+          <summary>
+            <span class="nav-num">04</span>
+            <span class="nav-section-title">Phylogenetic Methods and Tree Building</span>
+          </summary>
+          <ul class="nav-items"><li class="nav-item nav-item--overview">
+              <a href="/wal-train-site/sections/phylogenetic-methods/">Section overview</a>
+            </li><li class="nav-item nav-item--lecture" data-lesson="/wal-train-site/sections/phylogenetic-methods/trees-from-distances/">
+              <a href="/wal-train-site/sections/phylogenetic-methods/trees-from-distances/">
+                <svg class="icon icon-lecture" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2" y="3" width="16" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 14v3M6.5 17h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 6.5v4l3.5-2z" fill="currentColor"/></svg>
+                <span class="nav-item-title">Trees from Distances and Trees from Characters</span>
+                <span class="nav-done" title="Completed"><svg class="icon icon-check" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </a>
+            </li><li class="nav-item nav-item--lecture" data-lesson="/wal-train-site/sections/phylogenetic-methods/branch-lengths-and-time/">
+              <a href="/wal-train-site/sections/phylogenetic-methods/branch-lengths-and-time/">
+                <svg class="icon icon-lecture" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2" y="3" width="16" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 14v3M6.5 17h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 6.5v4l3.5-2z" fill="currentColor"/></svg>
+                <span class="nav-item-title">Branch Lengths, Invariant Sites, and Time</span>
+                <span class="nav-done" title="Completed"><svg class="icon icon-check" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </a>
+            </li><li class="nav-item nav-item--lecture" data-lesson="/wal-train-site/sections/phylogenetic-methods/recombination-and-trees/">
+              <a href="/wal-train-site/sections/phylogenetic-methods/recombination-and-trees/">
+                <svg class="icon icon-lecture" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2" y="3" width="16" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 14v3M6.5 17h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 6.5v4l3.5-2z" fill="currentColor"/></svg>
+                <span class="nav-item-title">Recombination and Tree Inference</span>
+                <span class="nav-done" title="Completed"><svg class="icon icon-check" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </a>
+            </li></ul>
+        </details>
+      </li><li class="nav-section">
+        <details>
+          <summary>
+            <span class="nav-num">05</span>
+            <span class="nav-section-title">Interpreting Phylogenomic Evidence in Outbreak Investigations</span>
+          </summary>
+          <ul class="nav-items"><li class="nav-item nav-item--overview">
+              <a href="/wal-train-site/sections/phylogenomic-evidence/">Section overview</a>
+            </li></ul>
+        </details>
+      </li><li class="nav-section">
+        <details>
+          <summary>
+            <span class="nav-num">06</span>
+            <span class="nav-section-title">Integrated Genomic Epidemiology Case Studies</span>
+          </summary>
+          <ul class="nav-items"><li class="nav-item nav-item--overview">
+              <a href="/wal-train-site/sections/case-studies/">Section overview</a>
+            </li></ul>
+        </details>
+      </li></ol>
+  </nav>
+</aside>
+<main class="page-content course-main" id="main-content" aria-label="Content">
+        <article class="lesson lesson--lecture" data-lesson-id="/wal-train-site/sections/population-genomics/species-bringing-together/">
+  <header class="lesson-header"><p class="lesson-eyebrow">
+    <a href="/wal-train-site/sections/population-genomics/">Section 1 · Foundations of Microbial Population Genomics</a>
+  </p><h1 class="lesson-title">Species Delineation and Bringing It Together</h1>
+  <div class="lesson-meta">
+    <span class="type-badge type-badge--lecture"><svg class="icon icon-lecture" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2" y="3" width="16" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 14v3M6.5 17h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 6.5v4l3.5-2z" fill="currentColor"/></svg> Lecture</span></div><p class="lesson-lede">How genomic species boundaries are drawn and where they fail, and how evolutionary context shapes the interpretation of a SNP distance.</p></header><div class="lesson-brief"><div class="brief-block">
+    <h2 class="brief-heading">Learning objectives</h2>
+    <ul><li>Describe the biological and computational challenges of delineating microbial species.</li><li>Recognize the evolutionary assumptions and limitations of genomic epidemiology methods.</li><li>Connect each evolutionary concept in this section to the analytical methods that use it.</li></ul>
+  </div></div><div class="lesson-body">
+    <h2 id="what-is-a-microbial-species">What is a microbial species?</h2>
+
+<p>The traditional <strong>biological species concept</strong> defines species as groups that interbreed with each other and not with others. It fits microorganisms poorly: bacteria reproduce asexually, yet exchange genes across species boundaries through horizontal gene transfer.</p>
+
+<p>Instead, several definitions are used, each emphasizing something different:</p>
+
+<ul>
+  <li><strong>Phenotypic</strong>: shared observable traits such as morphology and biochemistry.</li>
+  <li><strong>Phylogenetic</strong>: membership in a distinct branch of the tree of life.</li>
+  <li><strong>Ecological</strong>: occupation of a distinct niche.</li>
+  <li><strong>Genome-based</strong>: overall genomic similarity above a threshold.</li>
+</ul>
+
+<h2 id="evolutionary-boundaries">Evolutionary boundaries</h2>
+
+<p>Species boundaries reflect a balance between genetic divergence, ecological differentiation, selection, and gene exchange. Frequent recombination within a group tends to hold it together, while reduced recombination lets groups drift apart [1]. In some groups, boundaries are clear-cut; in others, they are poorly defined, and closely related groups grade into one another.</p>
+
+<h2 id="genomic-approaches">Genomic approaches</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Method</th>
+      <th>Common interpretive framework</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>16S rRNA gene similarity</strong></td>
+      <td>About 98.65% as a screening guideline [2]</td>
+    </tr>
+    <tr>
+      <td><strong>Average nucleotide identity (ANI)</strong></td>
+      <td>About 95–96% for many prokaryotic species [3]</td>
+    </tr>
+    <tr>
+      <td><strong>Digital DNA–DNA hybridization (dDDH)</strong></td>
+      <td>About 70%, matching the traditional wet-lab DDH cutoff [4]</td>
+    </tr>
+    <tr>
+      <td><strong>Core genome phylogeny</strong></td>
+      <td>Placement on the tree, and whether the group forms a single branch (is monophyletic)</td>
+    </tr>
+    <tr>
+      <td><strong>Alignment fraction</strong></td>
+      <td>How much of the genomes was actually included in the comparison</td>
+    </tr>
+  </tbody>
+</table>
+
+<blockquote class="note">
+  <p><strong>These thresholds are empirical conventions, not universal biological laws.</strong> They work for many species and fail for some.</p>
+</blockquote>
+
+<p>Species definitions, and how they differ for bacteria, viruses, and fungi, are covered in more depth in <a href="../../classification-subtyping/species-concept/">What Is a Species?</a>, and the methods for identifying species from genomes in <a href="../../classification-subtyping/species-identification/">Genome-Based Species Identification</a>.</p>
+
+<h2 id="species-complexes-and-taxonomic-ambiguity">Species complexes and taxonomic ambiguity</h2>
+
+<p>In several groups, nomenclature, clinical identification, and evolutionary relationships don’t line up:</p>
+
+<ul>
+  <li><strong><em>Escherichia coli</em> and <em>Shigella</em></strong>: separate genera by name, but one species by genome-wide similarity.</li>
+  <li><strong>The <em>Bacillus cereus</em> group</strong>, including <em>B. anthracis</em>: named as separate species based on disease and virulence plasmids, but very similar genome-wide.</li>
+  <li><strong>The <em>Klebsiella pneumoniae</em> species complex</strong>: several distinct species that are often reported as <em>K. pneumoniae</em>.</li>
+  <li><strong>The <em>Enterobacter cloacae</em> complex</strong>: multiple species and lineages that are hard to separate with routine methods.</li>
+</ul>
+
+<p>On a phylogenetic tree, these groups show up as named “species” that either sit inside one another or split into several deep branches.</p>
+
+<h2 id="why-species-matter-for-genomic-epidemiology">Why species matter for genomic epidemiology</h2>
+
+<ul>
+  <li><strong>An incorrect species call leads to the wrong reference genome</strong>, which affects read mapping and SNP calling.</li>
+  <li><strong>MLST and cgMLST schemes are species-specific.</strong> Applying a scheme to the wrong species, or to a complex it wasn’t designed for, gives misleading results.</li>
+  <li><strong>Genes cross species boundaries.</strong> Resistance genes and plasmids can move between species, so the epidemiology of a gene may not follow the epidemiology of any one species.</li>
+  <li><strong>Databases change.</strong> Taxonomic databases vary in quality and are updated over time, and clinical nomenclature can differ from evolutionary nomenclature. Record which database version was used.</li>
+</ul>
+
+<blockquote class="important">
+  <p><strong>Accurate taxonomic assignment is foundational to meaningful genomic comparisons.</strong></p>
+</blockquote>
+
+<details class="hint">
+  <summary>References for this section</summary>
+
+  <ol>
+    <li>Fraser C, Hanage WP, Spratt BG (2007). Recombination and the nature of bacterial speciation. <em>Science</em> 315:476–480. <a href="https://doi.org/10.1126/science.1127573">doi:10.1126/science.1127573</a></li>
+    <li>Kim M, Oh HS, Park SC, Chun J (2014). Towards a taxonomic coherence between average nucleotide identity and 16S rRNA gene sequence similarity for species demarcation of prokaryotes. <em>International Journal of Systematic and Evolutionary Microbiology</em> 64:346–351. <a href="https://doi.org/10.1099/ijs.0.059774-0">doi:10.1099/ijs.0.059774-0</a></li>
+    <li>Jain C, Rodriguez-R LM, Phillippy AM, Konstantinidis KT, Aluru S (2018). High throughput ANI analysis of 90K prokaryotic genomes reveals clear species boundaries. <em>Nature Communications</em> 9:5114. <a href="https://doi.org/10.1038/s41467-018-07641-9">doi:10.1038/s41467-018-07641-9</a></li>
+    <li>Meier-Kolthoff JP, Auch AF, Klenk HP, Göker M (2013). Genome sequence-based species delimitation with confidence intervals and improved distance functions. <em>BMC Bioinformatics</em> 14:60. <a href="https://doi.org/10.1186/1471-2105-14-60">doi:10.1186/1471-2105-14-60</a></li>
+  </ol>
+</details>
+
+<h2 id="back-to-five-snps">Back to five SNPs</h2>
+
+<p>Return to the opening question: two isolates from different patients are separated by five SNPs. Each concept in this section adds a question to ask before drawing a conclusion.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Evolutionary consideration</th>
+      <th>What to ask</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Mutation rate</strong></td>
+      <td>How quickly would five differences be expected to arise in this organism?</td>
+    </tr>
+    <tr>
+      <td><strong>Recombination</strong></td>
+      <td>Do the differences reflect separate mutations, or a single recombination event?</td>
+    </tr>
+    <tr>
+      <td><strong>Selection</strong></td>
+      <td>Could similar mutations have arisen independently in unrelated isolates?</td>
+    </tr>
+    <tr>
+      <td><strong>Genetic diversity</strong></td>
+      <td>How unusual is this level of similarity in the background population?</td>
+    </tr>
+    <tr>
+      <td><strong>Population structure</strong></td>
+      <td>Do both isolates belong to a widespread lineage?</td>
+    </tr>
+    <tr>
+      <td><strong>Species delineation</strong></td>
+      <td>Are we comparing biologically appropriate genomes, against an appropriate reference?</td>
+    </tr>
+    <tr>
+      <td><strong>Within-host diversity</strong></td>
+      <td>Does each sequenced isolate represent the population infecting the patient?</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="three-principles-to-carry-forward">Three principles to carry forward</h3>
+
+<ol>
+  <li><strong>Genetic relatedness is not the same as epidemiological relatedness.</strong></li>
+  <li><strong>Genomic distance must be interpreted in the evolutionary and population context of the organism.</strong></li>
+  <li><strong>No single analytical method captures every dimension of microbial evolution.</strong></li>
+</ol>
+
+<h2 id="where-these-concepts-come-up-next">Where these concepts come up next</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Concept</th>
+      <th>Methods later in the course</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Mutation</td>
+      <td>Reference-based mapping, variant calling, SNP analysis</td>
+    </tr>
+    <tr>
+      <td>Recombination</td>
+      <td>Gubbins, ClonalFrameML, recombination masking</td>
+    </tr>
+    <tr>
+      <td>Genetic diversity</td>
+      <td>MLST, cgMLST, wgMLST, pangenome analysis</td>
+    </tr>
+    <tr>
+      <td>Population structure</td>
+      <td>Phylogenetics, hierarchical clustering, lineage assignment</td>
+    </tr>
+    <tr>
+      <td>Species delineation</td>
+      <td>ANI, k-mer classification, genome-based taxonomy</td>
+    </tr>
+    <tr>
+      <td>Evolutionary rates</td>
+      <td>Molecular clocks, temporal phylogenetics</td>
+    </tr>
+    <tr>
+      <td>Horizontal gene transfer</td>
+      <td>Plasmid analysis, mobile genetic element characterization</td>
+    </tr>
+    <tr>
+      <td>Transmission and population dynamics</td>
+      <td>Genomic cluster detection, outbreak investigation, phylodynamics</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="recommended-reading">Recommended reading</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Publication</th>
+      <th>Relevance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Didelot X, Bowden R, Wilson DJ, Peto TEA, Crook DW (2012). Transforming clinical microbiology with bacterial genome sequencing. <em>Nature Reviews Genetics</em> 13:601–612. <a href="https://doi.org/10.1038/nrg3226">doi:10.1038/nrg3226</a></td>
+      <td>Foundations of genomic epidemiology</td>
+    </tr>
+    <tr>
+      <td>Didelot X, Walker AS, Peto TE, Crook DW, Wilson DJ (2016). Within-host evolution of bacterial pathogens. <em>Nature Reviews Microbiology</em> 14:150–162. <a href="https://doi.org/10.1038/nrmicro.2015.13">doi:10.1038/nrmicro.2015.13</a></td>
+      <td>Within-host diversity and transmission</td>
+    </tr>
+    <tr>
+      <td>Fraser C, Hanage WP, Spratt BG (2007). Recombination and the nature of bacterial speciation. <em>Science</em> 315:476–480. <a href="https://doi.org/10.1126/science.1127573">doi:10.1126/science.1127573</a></td>
+      <td>Recombination and species boundaries</td>
+    </tr>
+    <tr>
+      <td>Vos M, Didelot X (2009). A comparison of homologous recombination rates in bacteria and archaea. <em>The ISME Journal</em> 3:199–208. <a href="https://doi.org/10.1038/ismej.2008.93">doi:10.1038/ismej.2008.93</a></td>
+      <td>Variation in recombination rates</td>
+    </tr>
+    <tr>
+      <td>Maiden MCJ, <em>et al.</em> (1998). Multilocus sequence typing: a portable approach to the identification of clones within populations of pathogenic microorganisms. <em>PNAS</em> 95:3140–3145. <a href="https://doi.org/10.1073/pnas.95.6.3140">doi:10.1073/pnas.95.6.3140</a></td>
+      <td>Population structure and molecular typing</td>
+    </tr>
+    <tr>
+      <td>Tettelin H, <em>et al.</em> (2005). Genome analysis of multiple pathogenic isolates of <em>Streptococcus agalactiae</em>: implications for the microbial “pan-genome”. <em>PNAS</em> 102:13950–13955. <a href="https://doi.org/10.1073/pnas.0506758102">doi:10.1073/pnas.0506758102</a></td>
+      <td>Pangenome theory</td>
+    </tr>
+    <tr>
+      <td>Jain C, Rodriguez-R LM, Phillippy AM, Konstantinidis KT, Aluru S (2018). High throughput ANI analysis of 90K prokaryotic genomes reveals clear species boundaries. <em>Nature Communications</em> 9:5114. <a href="https://doi.org/10.1038/s41467-018-07641-9">doi:10.1038/s41467-018-07641-9</a></td>
+      <td>Genome-based species delineation</td>
+    </tr>
+    <tr>
+      <td>Croucher NJ, Didelot X (2015). The application of genomics to tracing bacterial pathogen transmission. <em>Current Opinion in Microbiology</em> 23:62–67. <a href="https://doi.org/10.1016/j.mib.2014.11.004">doi:10.1016/j.mib.2014.11.004</a></td>
+      <td>Applying evolutionary principles to epidemiology</td>
+    </tr>
+  </tbody>
+</table>
+
+  </div>
+
+  <div class="lesson-complete">
+    <button type="button" class="btn-link btn-primary" data-mark-complete>
+      <svg class="icon icon-check" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> <span>Mark lecture complete</span>
+    </button>
+  </div>
+
+  <nav class="lesson-pager" aria-label="Previous and next"><a class="pager-link pager-prev" href="/wal-train-site/sections/population-genomics/diversity-population-structure/">
+    <span class="pager-dir">‹ Previous lecture</span>
+    <span class="pager-title">Genetic Diversity and Population Structure</span>
+  </a><a class="pager-link pager-next" href="/wal-train-site/sections/classification-subtyping/species-concept/">
+    <span class="pager-dir">Next lecture ›</span>
+    <span class="pager-title">What Is a Species?</span><span class="pager-note">Starts section 2: Taxonomic Classification and Genomic Subtyping</span></a></nav>
+
+</article>
+
+      </main>
+    </div><footer class="site-footer">
+  <div class="wrapper footer-inner"><p class="footer-name">Western Region AMD Leads</p><p class="footer-disclaimer">Course materials are provided for training purposes only.</p><p class="footer-funding">This work is supported by [Funding Source] under award number [Grant/Cooperative Agreement Number].</p><p class="footer-links"><a href="https://github.com/DOH-JDJ0303/wal-train-site">Course source on GitHub</a></p>
+    <p class="footer-copy">&copy; 2026 Microbial Population Genomics and Phylogenetics. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>

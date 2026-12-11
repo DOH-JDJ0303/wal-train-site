@@ -2317,4 +2317,247 @@ a.cell .cell-desc {
   color: #6C6963;
 }
 
+.method-tabs {
+  margin: 1.6rem 0;
+}
+
+.method-tabs__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem;
+  border-bottom: 2px solid #E7E0CD;
+}
+
+.method-tabs__tab {
+  appearance: none;
+  background: transparent;
+  border: 1px solid transparent;
+  border-bottom: none;
+  border-radius: 4px 4px 0 0;
+  color: #6C6963;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: -2px;
+  padding: 0.5rem 0.95rem;
+}
+.method-tabs__tab:hover {
+  background: #F7EDDA;
+  color: #725217;
+}
+.method-tabs__tab.is-active {
+  background: #F7EDDA;
+  border-color: #E7E0CD;
+  border-bottom: 2px solid #F7EDDA;
+  color: #8B651C;
+}
+
+.method-tabs.is-enhanced .method-tab {
+  background: #F7EDDA;
+  border: 1px solid #E7E0CD;
+  border-top: none;
+  border-radius: 0 0 4px 4px;
+  padding: 1.1rem 1.25rem 1rem;
+}
+
+.method-tabs:not(.is-enhanced) .method-tab + .method-tab {
+  margin-top: 1.6rem;
+}
+
+.method-tab__heading {
+  font-size: 1.05rem;
+  margin: 0 0 0.35rem;
+}
+
+.method-tab__lead {
+  color: #6C6963;
+  margin: 0 0 0.3rem;
+}
+
+.method-tab__questions {
+  margin: 0.9rem 0 0;
+}
+.method-tab__questions dt {
+  color: #8B651C;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  margin-top: 0.85rem;
+  text-transform: uppercase;
+}
+.method-tab__questions dd {
+  margin: 0.2rem 0 0;
+}
+.method-tab__questions dd p {
+  margin: 0 0 0.35rem;
+}
+
+.method-tab__organisms {
+  border-top: 1px solid #E7E0CD;
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+}
+
+.method-tab__organisms-label {
+  color: #8B651C;
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.tags {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  vertical-align: middle;
+}
+
+.tag {
+  align-items: center;
+  background: #FFFFFF;
+  border: 1px solid #807E78;
+  border-radius: 999px;
+  color: #2E2B25;
+  display: inline-flex;
+  font-size: 0.78rem;
+  gap: 0.3rem;
+  line-height: 1.5;
+  padding: 0.05rem 0.6rem 0.05rem 0.45rem;
+  white-space: nowrap;
+}
+.tag .icon {
+  color: #8B651C;
+}
+.tag--nucleotide {
+  background: #EDEEE5;
+  border-color: #577342;
+  color: #577342;
+}
+.tag--nucleotide .icon {
+  color: #577342;
+}
+.tag--allele {
+  background: #EFEAEA;
+  border-color: #6B4A7C;
+  color: #6B4A7C;
+}
+.tag--allele .icon {
+  color: #6B4A7C;
+}
+.tag--gene {
+  background: #F5EAE4;
+  border-color: #B04A38;
+  color: #B04A38;
+}
+.tag--gene .icon {
+  color: #B04A38;
+}
+
+.tags--icon-only {
+  gap: 0.45rem;
+}
+.tags--icon-only .tag {
+  background: none;
+  border: none;
+  padding: 0;
+}
+.tags--icon-only .icon {
+  height: 20px;
+  width: 20px;
+}
+
+.method-tab .tags {
+  margin: 0.3rem 0 0.4rem;
+}
+
+.tag-legend {
+  background: #F7EDDA;
+  border: 1px solid #E7E0CD;
+  border-radius: 4px;
+  display: grid;
+  gap: 0.5rem 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  margin: 1.2rem 0 0.8rem;
+  padding: 0.9rem 1.1rem;
+}
+.tag-legend dt {
+  color: #8B651C;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.tag-legend dd {
+  margin: 0.2rem 0 0;
+}
+
+.method-table-wrap {
+  margin: 0 0 1.6rem;
+  overflow-x: auto;
+}
+
+.lesson-body .method-table {
+  margin: 0;
+}
+.lesson-body .method-table td {
+  vertical-align: middle;
+}
+.lesson-body .method-table thead th {
+  font-size: 0.7rem;
+  line-height: 1.3;
+  vertical-align: bottom;
+}
+.lesson-body .method-table .tags--icon-only {
+  flex-wrap: nowrap;
+}
+.lesson-body .method-table th, .lesson-body .method-table td {
+  padding: 0.5rem 0.45rem;
+}
+.lesson-body .method-table tbody th {
+  border-bottom: 1px solid #E7E0CD;
+  font-size: 0.93rem;
+  letter-spacing: normal;
+  min-width: 7rem;
+  text-transform: none;
+  vertical-align: middle;
+}
+.lesson-body .method-table tbody tr:nth-child(even) th {
+  background: #F4EFE2;
+}
+
+.method-table__text {
+  color: #6C6963;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  min-width: 6.5rem;
+}
+
+.method-tab__note {
+  color: #6C6963;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+.method-tab__note p {
+  margin: 0;
+}
+
+@media print {
+  .method-tabs__list {
+    display: none;
+  }
+  .method-tabs .method-tab[hidden] {
+    display: block !important;
+  }
+  .method-tabs.is-enhanced .method-tab {
+    border-radius: 4px;
+    border-top: 1px solid #E7E0CD;
+  }
+  .method-tabs.is-enhanced .method-tab + .method-tab {
+    margin-top: 1rem;
+  }
+}
+
 /*# sourceMappingURL=main.css.map */

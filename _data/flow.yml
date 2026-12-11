@@ -1,0 +1,53 @@
+# Layout of the method flowchart drawn by _includes/method-flow.html.
+#
+# Each column is one choice made when building a method, read left to
+# right. Node ids are the step ids used in the routes in _data/methods.yml.
+# Positions are in the chart's own units (it is 680 wide): x and width set
+# the column, and y is the vertical centre of each node. A node with a sub
+# label is drawn two lines tall. The method cards list each route's steps
+# using step when it is set, and otherwise the label followed by the sub label.
+#
+# The last column lists the methods themselves. They are stacked in the
+# order they appear in _data/methods.yml, starting at methods.top and
+# spaced methods.pitch apart.
+
+columns:
+  - id: input
+    title: Input
+    x: 6
+    width: 84
+    nodes:
+      - { id: reads, label: Reads, y: 160 }
+      - { id: assemblies, label: Assemblies, y: 300 }
+  - id: comparison
+    title: Comparison
+    x: 106
+    width: 106
+    nodes:
+      - { id: reference, label: Alignment, sub: to a reference, y: 110 }
+      - { id: between, label: Alignment, sub: between samples, y: 220 }
+      - { id: kmers, label: K-mers, sub: split k-mers, step: Split k-mers, y: 330 }
+  - id: scope
+    title: Scope
+    x: 228
+    width: 100
+    nodes:
+      - { id: whole-genome, label: Whole genome, y: 120 }
+      - { id: coding, label: Coding regions, y: 290 }
+  - id: unit
+    title: Genomic unit
+    x: 344
+    width: 100
+    nodes:
+      - { id: all-variants, label: All variants, y: 83 }
+      - { id: substitutions, label: Substitutions, y: 198 }
+      - { id: alleles, label: Alleles, y: 313 }
+      - { id: genes, label: Genes, y: 382 }
+
+methods:
+  title: Method
+  x: 462
+  width: 212
+  top: 40
+  pitch: 46
+  height: 40

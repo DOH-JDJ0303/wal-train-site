@@ -681,9 +681,9 @@ a.cell {
 .post-meta { color: $muted-text; }
 
 // ============================================================
-//  Method variation tabs
-//  _includes/method-tabs.html + _data/methods.yml.
-//  Without JavaScript the variations stack under their own
+//  Tabbed content (method routes)
+//  _includes/method-cards.html + _data/methods.yml.
+//  Without JavaScript the tabs stack under their own
 //  headings; course.js adds .is-enhanced and the tablist.
 // ============================================================
 .method-tabs { margin: 1.6rem 0; }
@@ -836,34 +836,144 @@ a.cell {
   dd { margin: 0.2rem 0 0; }
 }
 
-// ---- Method comparison table (_includes/method-table.html) ---
-.method-table-wrap {
-  margin: 0 0 1.6rem;
-  overflow-x: auto;
+// ---- Method flowchart (_includes/method-flow.html) ----------
+//  Inline SVG drawn from _data/flow.yml and _data/methods.yml.
+//  course.js adds .has-highlight to the chart and .is-lit to the
+//  boxes and curves of the routes being traced.
+.method-flow { margin: 1.2rem 0 1.6rem; }
+
+.method-flow__scroll { overflow-x: auto; }
+
+.method-flow__chart {
+  display: block;
+  height: auto;
+  min-width: 640px;
+  width: 100%;
 }
 
-.lesson-body .method-table {
+.method-flow__col {
+  fill: $muted-text;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.method-flow__edge {
+  fill: none;
+  stroke: $hairline;
+  stroke-width: 1.5;
+  transition: opacity 0.15s, stroke 0.15s;
+}
+
+.method-flow__node,
+.method-flow__method {
+  cursor: pointer;
+  transition: opacity 0.15s;
+
+  rect {
+    fill: $white;
+    stroke: $border-strong;
+    stroke-width: 0.8;
+    transition: stroke 0.15s;
+  }
+}
+
+.method-flow__label { fill: $ink; font-size: 12px; font-weight: 600; }
+.method-flow__sub   { fill: $muted-text; font-size: 11px; }
+
+.method-flow__method {
+  rect { fill: $surface; }
+  .icon { color: $mustard-deep; }
+
+  &:focus { outline: none; }
+  &:focus-visible rect { stroke: $mustard-deep; stroke-width: 2.5; }
+  &.is-selected rect { stroke: $mustard-deep; stroke-width: 2; }
+}
+
+.method-flow__name { fill: $ink; font-size: 13px; font-weight: 600; }
+
+.method-flow__chart.has-highlight {
+  .method-flow__edge,
+  .method-flow__node,
+  .method-flow__method { opacity: 0.25; }
+
+  .is-lit { opacity: 1; }
+  .method-flow__edge.is-lit { stroke: $mustard; stroke-width: 2.5; }
+  .method-flow__node.is-lit rect,
+  .method-flow__method.is-lit rect { stroke: $mustard-deep; stroke-width: 1.6; }
+}
+
+// ---- Method cards (_includes/method-cards.html) -------------
+.method-card {
+  border-top: 2px solid $hairline;
+  margin: 2.2rem 0 0;
+  padding-top: 1.2rem;
+  scroll-margin-top: 1rem;
+}
+
+.method-card__name { font-size: 1.3rem; margin: 0 0 0.3rem; }
+.method-card__lead { color: $muted-text; margin: 0 0 0.6rem; }
+
+.method-card__indicators {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.4rem;
   margin: 0;
 
-  td { vertical-align: middle; }
-  thead th { font-size: 0.7rem; line-height: 1.3; vertical-align: bottom; }
-  .tags--icon-only { flex-wrap: nowrap; }
+  div { align-items: center; display: flex; gap: 0.45rem; }
 
-  th, td { padding: 0.5rem 0.45rem; }
-
-  // Row headers are method names, not column labels.
-  tbody th {
-    border-bottom: 1px solid $hairline;
-    font-size: 0.93rem;
-    letter-spacing: normal;
-    min-width: 7rem;
-    text-transform: none;
-    vertical-align: middle;
+  dt {
+    color: $mustard-deep;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
   }
-  tbody tr:nth-child(even) th { background: $surface; }
+
+  dd { margin: 0; }
 }
 
-.method-table__text { color: $muted-text; font-size: 0.82rem; line-height: 1.4; min-width: 6.5rem; }
+.method-routes { margin: 1.1rem 0 0.4rem; }
+
+.method-route { scroll-margin-top: 1rem; }
+
+// The open tab already names the route, so its heading is only needed
+// when the routes are stacked (no JavaScript, or printing).
+.method-routes.is-enhanced .method-tab__heading { display: none; }
+
+// The route as a row of steps, ending at the method itself.
+.method-route__steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0;
+  list-style: none;
+  margin: 0 0 0.7rem;
+  padding: 0;
+
+  li {
+    background: $white;
+    border: 1px solid $hairline;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    padding: 0.05rem 0.6rem;
+  }
+
+  li + li { margin-left: 1.3rem; position: relative; }
+
+  li + li::before {
+    color: $muted-text;
+    content: "\2192";
+    left: -1.05rem;
+    position: absolute;
+  }
+
+  .method-route__end { border-color: $mustard; font-weight: 600; }
+}
+
+.method-route__summary p { margin: 0; }
+
+.method-card__details { margin-top: 0.4rem; }
 
 // Footnote-style context under a card field
 .method-tab__note {
@@ -882,4 +992,6 @@ a.cell {
     border-top: 1px solid $hairline;
     & + .method-tab { margin-top: 1rem; }
   }
+  .method-routes.is-enhanced .method-tab__heading { display: block; }
+  .method-flow__scroll { overflow: visible; }
 }

@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="638" viewBox="0 0 600 638" role="img" aria-labelledby="t d" font-family="Futura, 'Century Gothic', 'Avenir Next', 'Segoe UI', system-ui, sans-serif">
+  <title id="t">Large structural changes from horizontal gene transfer and transposition cannot be represented as simple gaps</title>
+  <desc id="d">Three pairs of genomes, each drawn as blocks A to D. First, a small insertion of a few bases in sample 2 is accounted for by one short gap in sample 1, and everything else lines up. Second, sample 2 has acquired a whole region from another organism by horizontal gene transfer, often thousands to tens of thousands of bases; the gap needed in sample 1 is longer than the genes around it, and nothing inside the region can be compared. Third, region B has moved by transposition, so it sits after C in sample 2 rather than before it. Lined up using gaps only, B is left unmatched in both samples, even though neither genome has lost anything. Recombination moves content in blocks that can span tens to millions of bases, which is what makes diverse genomes hard to line up.</desc>
+  <text x="24.0" y="30.0" font-size="11" fill="#2E2B25" text-anchor="start" font-weight="600">WHEN WHOLE REGIONS MOVE</text>
+  <path d="M196.0 26.0 L580.0 26.0" stroke="#E7E0CD" stroke-width="1" fill="none"/>
+  <text x="24.0" y="48.0" font-size="10" fill="#6C6963" text-anchor="start" font-weight="400">A gap can stand in for a few missing bases. It cannot stand in for large or relocated content.</text>
+  <text x="24.0" y="76.0" font-size="10" fill="#8B651C" text-anchor="start" font-weight="600">a small insertion</text>
+  <text x="76.0" y="101.0" font-size="10" fill="#6C6963" text-anchor="end" font-weight="400">sample 1</text>
+  <rect x="86.0" y="84.0" width="116.5" height="26.0" fill="#F4EFE2" stroke="#807E78" stroke-width="1"/>
+  <text x="144.2" y="101.0" font-size="12" fill="#2E2B25" text-anchor="middle" font-weight="400">A</text>
+  <rect x="202.5" y="84.0" width="116.5" height="26.0" fill="#F4EFE2" stroke="#807E78" stroke-width="1"/>
+  <text x="260.8" y="101.0" font-size="12" fill="#2E2B25" text-anchor="middle" font-weight="400">B</text>
+  <rect x="320.0" y="85.0" width="12.0" height="24.0" fill="none" stroke="#807E78" stroke-width="1" stroke-dasharray="3 3"/>
+  <rect x="333.0" y="84.0" width="116.5" height="26.0" fill="#F4EFE2" stroke="#807E78" stroke-width="1"/>
+  <text x="391.2" y="101.0" font-size="12" fill="#2E2B25" text-anchor="middle" font-weight="400">C</text>
+  <rect x="449.5" y="84.0" width="116.5" height="26.0" fill="#F4EFE2" stroke="#807E78" stroke-width="1"/>
+  <text x="507.8" y="101.0" font-size="12" fill="#2E2B25" text-anchor="middle" font-weight="400">D</text>
+  <text x="76.0" y="133.0" font-size="10" fill="#6C6963" text-anchor="end" font-weight="400">sample 2</text>
+  <rect x="86.0" y="116.0" width="116.5" height="26.0" fill="#F4EFE2" stroke="#807E78" stroke-width="1"/>
+  <text x="144.2" y="133.0" font-size="12" fill="#2E2B25" text-anchor="middle" font-weight="400">A</text>
+  <rect x="202.5" y="116.0" width="116.5" height="26.0" fill="#F4EFE2" stroke="#807E78" stroke-width="1"/>
+  <text x="260.8" y="133.0" font-size="12" fill="#2E2B25" text-anchor="middle" font-weight="400">B</text>
+  <rect x="319.0" y="116.0" width="14.0" height="26.0" fill="#DCAB4F" stroke="#8B651C" stroke-width="1"/>
+  <rect x="333.0" y="116.0" width="116.5" height="26.0" fill="#F4EFE2" stroke="#807E78" stroke-width="1"/>
+  <text x="391.2" y="133.0" font-size="12" fill="#2E2B25" text-anchor="middle" font-weight="400">C</text>
+  <rect x="449.5" y="116.0" width="116.5" height="26.0" fill="#F4EFE2" stroke="#807E78" stroke-width="1"/>
+  <text x="507.8" y="133.0" font-size="12" fill="#2E2B25" text-anchor="middle" font-weight="400">D</text>
+  <text x="24.0" y="166.0" font-size="10" fill="#6C6963" text-anchor="start" font-weight="400">A few bases are present in sample 2 only. One short gap in sample 1 accounts for them, and everything</text>
+  <text x="24.0" y="180.0" font-size="10" fill="#6C6963" text-anchor="start" font-weight="400">either side still lines up.</text>
+  <text x="24.0" y="206.0" font-size="10" fill="#8B651C" text-anchor="start" font-weight="600">horizontal gene transfer</text>
+  <text x="76.0" y="231.0" font-size="10" fill="#6C6963" text-anchor="end" font-weight="400">sample 1</text>
+  <rect x="86.0" y="214.0" width="76.0" height="26.0" fill="#F4EFE2" stroke="#807E78" stroke-width="1"/>
+  <text x="124.0" y="231.0" font-size="12" fill="#2E2B25" text-anchor="middle" font-weight="400">A</text>
+  <rect x="162.0" y="214.0" width="76.0" height="26.0" fill="#F4EFE2" stroke="#807E78" stroke-width="1"/>
+  <text x="200.0" y="231.0" font-size="12" fill="#2E2B25" text-anchor="middle" font-weight="400">B</text>
+  <rect x="239.0" y="215.0" width="174.0" height="24.0" fill="none" stroke="#807E78" stroke-width="1" stroke-dasharray="3 3"/>
+  <rect x="414.0" y="214.0" width="76.0" height="26.0" fill="#F4EFE2" stroke="#807E78" stroke-width="1"/>
+  <text x="452.0" y="231.0" font-size="12" fill="#2E2B25" text-anchor="middle" font-weight="400">C</text>
+  <rect x="490.0" y="214.0" width="76.0" height="26.0" fill="#F4EFE2" stroke="#807E78" stroke-width="1"/>
+  <text x="528.0" y="231.0" font-size="12" fill="#2E2B25" text-anchor="middle" font-weight="400">D</text>
+  <text x="76.0" y="263.0" font-size="10" fill="#6C6963" text-anchor="end" font-weight="400">sample 2</text>
+  <rect x="86.0" y="246.0" width="76.0" height="26.0" fill="#F4EFE2" stroke="#807E78" stroke-width="1"/>
+  <text x="124.0" y="263.0" font-size="12" fill="#2E2B25" text-anchor="middle" font-weight="400">A</text>
+  <rect x="162.0" y="246.0" width="76.0" height="26.0" fill="#F4EFE2" stroke="#807E78" stroke-width="1"/>
+  <text x="200.0" y="263.0" font-size="12" fill="#2E2B25" text-anchor="middle" font-weight="400">B</text>
+  <rect x="238.0" y="246.0" width="176.0" height="26.0" fill="#DCAB4F" stroke="#8B651C" stroke-width="1"/>
+  <text x="326.0" y="263.0" font-size="12" fill="#2E2B25" text-anchor="middle" font-weight="400">acquired region</text>
+  <rect x="414.0" y="246.0" width="76.0" height="26.0" fill="#F4EFE2" stroke="#807E78" stroke-width="1"/>
+  <text x="452.0" y="263.0" font-size="12" fill="#2E2B25" text-anchor="middle" font-weight="400">C</text>
+  <rect x="490.0" y="246.0" width="76.0" height="26.0" fill="#F4EFE2" stroke="#807E78" stroke-width="1"/>
+  <text x="528.0" y="263.0" font-size="12" fill="#2E2B25" text-anchor="middle" font-weight="400">D</text>
+  <path d="M238.0 278.0 L238.0 283.0 L414.0 283.0 L414.0 278.0" stroke="#8B651C" stroke-width="1" fill="none"/>
+  <text x="326.0" y="295.0" font-size="9" fill="#8B651C" text-anchor="middle" font-weight="400">often thousands to tens of thousands of bases</text>
+  <text x="24.0" y="324.0" font-size="10" fill="#6C6963" text-anchor="start" font-weight="400">Sample 2 has taken up a whole region from another organism. The gap needed in sample 1 is longer than</text>
+  <text x="24.0" y="338.0" font-size="10" fill="#6C6963" text-anchor="start" font-weight="400">the genes around it, and nothing inside the region can be compared.</text>
+  <text x="24.0" y="364.0" font-size="10" fill="#8B651C" text-anchor="start" font-weight="600">transposition</text>
+  <text x="76.0" y="389.0" font-size="10" fill="#6C6963" text-anchor="end" font-weight="400">sample 1</text>
+  <rect x="86.0" y="372.0" width="120.0" height="26.0" fill="#F4EFE2" stroke="#807E78" stroke-width="1"/>
+  <text x="146.0" y="389.0" font-size="12" fill="#2E2B25" text-anchor="middle" font-weight="400">A</text>
+  <rect x="206.0" y="372.0" width="120.0" height="26.0" fill="#DCAB4F" stroke="#8B651C" stroke-width="1"/>
+  <text x="266.0" y="389.0" font-size="12" fill="#2E2B25" text-anchor="middle" font-weight="400">B</text>
+  <rect x="326.0" y="372.0" width="120.0" height="26.0" fill="#F4EFE2" stroke="#807E78" stroke-width="1"/>
+  <text x="386.0" y="389.0" font-size="12" fill="#2E2B25" text-anchor="middle" font-weight="400">C</text>
+  <rect x="446.0" y="372.0" width="120.0" height="26.0" fill="#F4EFE2" stroke="#807E78" stroke-width="1"/>
+  <text x="506.0" y="389.0" font-size="12" fill="#2E2B25" text-anchor="middle" font-weight="400">D</text>
+  <text x="76.0" y="443.0" font-size="10" fill="#6C6963" text-anchor="end" font-weight="400">sample 2</text>
+  <rect x="86.0" y="426.0" width="120.0" height="26.0" fill="#F4EFE2" stroke="#807E78" stroke-width="1"/>
+  <text x="146.0" y="443.0" font-size="12" fill="#2E2B25" text-anchor="middle" font-weight="400">A</text>
+  <rect x="206.0" y="426.0" width="120.0" height="26.0" fill="#F4EFE2" stroke="#807E78" stroke-width="1"/>
+  <text x="266.0" y="443.0" font-size="12" fill="#2E2B25" text-anchor="middle" font-weight="400">C</text>
+  <rect x="326.0" y="426.0" width="120.0" height="26.0" fill="#DCAB4F" stroke="#8B651C" stroke-width="1"/>
+  <text x="386.0" y="443.0" font-size="12" fill="#2E2B25" text-anchor="middle" font-weight="400">B</text>
+  <rect x="446.0" y="426.0" width="120.0" height="26.0" fill="#F4EFE2" stroke="#807E78" stroke-width="1"/>
+  <text x="506.0" y="443.0" font-size="12" fill="#2E2B25" text-anchor="middle" font-weight="400">D</text>
+  <path d="M146.0 398.0 C146.0 412.0 146.0 412.0 146.0 426.0" stroke="#807E78" stroke-width="1" fill="none"/>
+  <path d="M386.0 398.0 C386.0 412.0 266.0 412.0 266.0 426.0" stroke="#807E78" stroke-width="1" fill="none"/>
+  <path d="M506.0 398.0 C506.0 412.0 506.0 412.0 506.0 426.0" stroke="#807E78" stroke-width="1" fill="none"/>
+  <path d="M266.0 398.0 C266.0 412.0 386.0 412.0 386.0 426.0" stroke="#8B651C" stroke-width="1.5" fill="none"/>
+  <text x="24.0" y="474.0" font-size="9" fill="#6C6963" text-anchor="start" font-weight="400">lined up using gaps only</text>
+  <text x="76.0" y="499.0" font-size="10" fill="#6C6963" text-anchor="end" font-weight="400">sample 1</text>
+  <rect x="86.0" y="482.0" width="96.0" height="26.0" fill="#F4EFE2" stroke="#807E78" stroke-width="1"/>
+  <text x="134.0" y="499.0" font-size="12" fill="#2E2B25" text-anchor="middle" font-weight="400">A</text>
+  <rect x="182.0" y="482.0" width="96.0" height="26.0" fill="#DCAB4F" stroke="#8B651C" stroke-width="1"/>
+  <text x="230.0" y="499.0" font-size="12" fill="#2E2B25" text-anchor="middle" font-weight="400">B</text>
+  <rect x="278.0" y="482.0" width="96.0" height="26.0" fill="#F4EFE2" stroke="#807E78" stroke-width="1"/>
+  <text x="326.0" y="499.0" font-size="12" fill="#2E2B25" text-anchor="middle" font-weight="400">C</text>
+  <rect x="375.0" y="483.0" width="94.0" height="24.0" fill="none" stroke="#8B651C" stroke-width="1" stroke-dasharray="3 3"/>
+  <rect x="470.0" y="482.0" width="96.0" height="26.0" fill="#F4EFE2" stroke="#807E78" stroke-width="1"/>
+  <text x="518.0" y="499.0" font-size="12" fill="#2E2B25" text-anchor="middle" font-weight="400">D</text>
+  <text x="76.0" y="531.0" font-size="10" fill="#6C6963" text-anchor="end" font-weight="400">sample 2</text>
+  <rect x="86.0" y="514.0" width="96.0" height="26.0" fill="#F4EFE2" stroke="#807E78" stroke-width="1"/>
+  <text x="134.0" y="531.0" font-size="12" fill="#2E2B25" text-anchor="middle" font-weight="400">A</text>
+  <rect x="183.0" y="515.0" width="94.0" height="24.0" fill="none" stroke="#8B651C" stroke-width="1" stroke-dasharray="3 3"/>
+  <rect x="278.0" y="514.0" width="96.0" height="26.0" fill="#F4EFE2" stroke="#807E78" stroke-width="1"/>
+  <text x="326.0" y="531.0" font-size="12" fill="#2E2B25" text-anchor="middle" font-weight="400">C</text>
+  <rect x="374.0" y="514.0" width="96.0" height="26.0" fill="#DCAB4F" stroke="#8B651C" stroke-width="1"/>
+  <text x="422.0" y="531.0" font-size="12" fill="#2E2B25" text-anchor="middle" font-weight="400">B</text>
+  <rect x="470.0" y="514.0" width="96.0" height="26.0" fill="#F4EFE2" stroke="#807E78" stroke-width="1"/>
+  <text x="518.0" y="531.0" font-size="12" fill="#2E2B25" text-anchor="middle" font-weight="400">D</text>
+  <text x="24.0" y="562.0" font-size="10" fill="#6C6963" text-anchor="start" font-weight="400">The same region B sits in a different place in each sample. Gaps can only open space, not move content, so</text>
+  <text x="24.0" y="576.0" font-size="10" fill="#6C6963" text-anchor="start" font-weight="400">B ends up unmatched in both samples, even though neither genome has lost anything.</text>
+  <path d="M24.0 592.0 L580.0 592.0" stroke="#E7E0CD" stroke-width="1" fill="none"/>
+  <text x="24.0" y="610.0" font-size="10" fill="#6C6963" text-anchor="start" font-weight="400">Recombination by horizontal gene transfer and transposition moves content in blocks that can span tens to</text>
+  <text x="24.0" y="624.0" font-size="10" fill="#6C6963" text-anchor="start" font-weight="400">millions of bases. Changes on that scale are what make diverse genomes hard to line up.</text>
+</svg>

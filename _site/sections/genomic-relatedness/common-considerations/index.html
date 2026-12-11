@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1"><!-- Begin Jekyll SEO tag v2.9.0 -->
+<title>Common Considerations | Microbial Population Genomics and Phylogenetics</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Common Considerations" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Two factors that act on any genomic comparison: how much diversity it contains, including the part contributed by recombination, and whether it begins from reads or from assemblies." />
+<meta name="twitter:description" property="og:description" content="Two factors that act on any genomic comparison: how much diversity it contains, including the part contributed by recombination, and whether it begins from reads or from assemblies." />
+<link rel="canonical" href="http://localhost:4000/wal-train-site/sections/genomic-relatedness/common-considerations/" />
+<meta property="og:url" content="http://localhost:4000/wal-train-site/sections/genomic-relatedness/common-considerations/" />
+<meta property="og:site_name" content="Microbial Population Genomics and Phylogenetics" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Common Considerations" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"Two factors that act on any genomic comparison: how much diversity it contains, including the part contributed by recombination, and whether it begins from reads or from assemblies.","headline":"Common Considerations","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"http://localhost:4000/wal-train-site/assets/images/logo.png"}},"url":"http://localhost:4000/wal-train-site/sections/genomic-relatedness/common-considerations/"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/wal-train-site/assets/main.css?v=1796948107">
+  <link rel="icon" type="image/png" href="/wal-train-site/assets/images/favicon-48.png">
+  <link rel="apple-touch-icon" href="/wal-train-site/assets/images/logo-192.png">
+  <script>
+    window.COURSE = { baseurl: "/wal-train-site", page: "/wal-train-site/sections/genomic-relatedness/common-considerations/" };
+  </script>
+  <script src="/wal-train-site/assets/js/course.js?v=1796948107" defer></script>
+</head>
+<body class="layout-lecture">
+    <a class="skip-link" href="#main-content">Skip to content</a><header class="site-header" role="banner">
+  <div class="wrapper header-inner">
+    <a class="site-title" rel="author" href="/wal-train-site/"><img class="site-logo" src="/wal-train-site/assets/images/logo-192.png" alt=""><span>Microbial Population Genomics and Phylogenetics</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Main">
+      <input type="checkbox" id="nav-trigger" class="nav-trigger">
+      <label for="nav-trigger" class="menu-icon" aria-label="Toggle menu">
+        <svg viewBox="0 0 18 15" width="18" height="15" aria-hidden="true"><path fill="currentColor" d="M18 1.48c0 .82-.66 1.48-1.48 1.48H1.48a1.48 1.48 0 0 1 0-2.96h15.04c.82 0 1.48.66 1.48 1.48zm0 6.02c0 .82-.66 1.48-1.48 1.48H1.48a1.48 1.48 0 0 1 0-2.96h15.04c.82 0 1.48.66 1.48 1.48zm0 6.02c0 .82-.66 1.48-1.48 1.48H1.48a1.48 1.48 0 0 1 0-2.96h15.04c.82 0 1.48.66 1.48 1.48z"/></svg>
+      </label>
+      <div class="trigger"><a class="page-link current" href="/wal-train-site/course/" aria-current="page">Course</a><a class="page-link" href="/wal-train-site/resources/">Resources</a><a class="page-link" href="/wal-train-site/about/">About</a></div>
+    </nav>
+  </div>
+</header>
+<div class="wrapper course-shell"><aside class="course-sidebar" id="course-sidebar">
+  <button class="sidebar-toggle" type="button" aria-expanded="false" aria-controls="course-nav">
+    <svg class="icon icon-section" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 4h12M4 10h12M4 16h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg> Course contents
+  </button>
+
+  <nav class="course-nav" id="course-nav" aria-label="Course contents">
+    <a class="course-nav-home" href="/wal-train-site/course/">Course overview</a>
+
+    <div class="course-progress-mini" data-course-progress hidden>
+      <div class="progress-track"><div class="progress-fill"></div></div>
+      <span class="progress-label"></span>
+    </div>
+
+    <ol class="nav-sections"><li class="nav-section">
+        <details>
+          <summary>
+            <span class="nav-num">01</span>
+            <span class="nav-section-title">Foundations of Microbial Population Genomics</span>
+          </summary>
+          <ul class="nav-items"><li class="nav-item nav-item--overview">
+              <a href="/wal-train-site/sections/population-genomics/">Section overview</a>
+            </li><li class="nav-item nav-item--lecture" data-lesson="/wal-train-site/sections/population-genomics/why-evolution-matters/">
+              <a href="/wal-train-site/sections/population-genomics/why-evolution-matters/">
+                <svg class="icon icon-lecture" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2" y="3" width="16" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 14v3M6.5 17h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 6.5v4l3.5-2z" fill="currentColor"/></svg>
+                <span class="nav-item-title">Why Evolution Matters</span>
+                <span class="nav-done" title="Completed"><svg class="icon icon-check" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </a>
+            </li><li class="nav-item nav-item--lecture" data-lesson="/wal-train-site/sections/population-genomics/mutation-recombination/">
+              <a href="/wal-train-site/sections/population-genomics/mutation-recombination/">
+                <svg class="icon icon-lecture" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2" y="3" width="16" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 14v3M6.5 17h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 6.5v4l3.5-2z" fill="currentColor"/></svg>
+                <span class="nav-item-title">Mutation, Recombination, and Horizontal Gene Transfer</span>
+                <span class="nav-done" title="Completed"><svg class="icon icon-check" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </a>
+            </li><li class="nav-item nav-item--lecture" data-lesson="/wal-train-site/sections/population-genomics/pangenome-core-accessory/">
+              <a href="/wal-train-site/sections/population-genomics/pangenome-core-accessory/">
+                <svg class="icon icon-lecture" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2" y="3" width="16" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 14v3M6.5 17h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 6.5v4l3.5-2z" fill="currentColor"/></svg>
+                <span class="nav-item-title">Pangenome, Core, and Accessory</span>
+                <span class="nav-done" title="Completed"><svg class="icon icon-check" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </a>
+            </li><li class="nav-item nav-item--lecture" data-lesson="/wal-train-site/sections/population-genomics/diversity-population-structure/">
+              <a href="/wal-train-site/sections/population-genomics/diversity-population-structure/">
+                <svg class="icon icon-lecture" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2" y="3" width="16" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 14v3M6.5 17h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 6.5v4l3.5-2z" fill="currentColor"/></svg>
+                <span class="nav-item-title">Genetic Diversity and Population Structure</span>
+                <span class="nav-done" title="Completed"><svg class="icon icon-check" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </a>
+            </li><li class="nav-item nav-item--lecture" data-lesson="/wal-train-site/sections/population-genomics/species-bringing-together/">
+              <a href="/wal-train-site/sections/population-genomics/species-bringing-together/">
+                <svg class="icon icon-lecture" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2" y="3" width="16" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 14v3M6.5 17h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 6.5v4l3.5-2z" fill="currentColor"/></svg>
+                <span class="nav-item-title">Species Delineation and Bringing It Together</span>
+                <span class="nav-done" title="Completed"><svg class="icon icon-check" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </a>
+            </li></ul>
+        </details>
+      </li><li class="nav-section">
+        <details>
+          <summary>
+            <span class="nav-num">02</span>
+            <span class="nav-section-title">Taxonomic Classification and Genomic Subtyping</span>
+          </summary>
+          <ul class="nav-items"><li class="nav-item nav-item--overview">
+              <a href="/wal-train-site/sections/classification-subtyping/">Section overview</a>
+            </li><li class="nav-item nav-item--lecture" data-lesson="/wal-train-site/sections/classification-subtyping/species-concept/">
+              <a href="/wal-train-site/sections/classification-subtyping/species-concept/">
+                <svg class="icon icon-lecture" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2" y="3" width="16" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 14v3M6.5 17h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 6.5v4l3.5-2z" fill="currentColor"/></svg>
+                <span class="nav-item-title">What Is a Species?</span>
+                <span class="nav-done" title="Completed"><svg class="icon icon-check" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </a>
+            </li><li class="nav-item nav-item--lecture" data-lesson="/wal-train-site/sections/classification-subtyping/species-identification/">
+              <a href="/wal-train-site/sections/classification-subtyping/species-identification/">
+                <svg class="icon icon-lecture" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2" y="3" width="16" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 14v3M6.5 17h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 6.5v4l3.5-2z" fill="currentColor"/></svg>
+                <span class="nav-item-title">Genome-Based Species Identification</span>
+                <span class="nav-done" title="Completed"><svg class="icon icon-check" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </a>
+            </li><li class="nav-item nav-item--activity" data-lesson="/wal-train-site/sections/classification-subtyping/ecoli-shigella/">
+              <a href="/wal-train-site/sections/classification-subtyping/ecoli-shigella/">
+                <svg class="icon icon-activity" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.5 8l2.5 2-2.5 2M10 12.5h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span class="nav-item-title">Activity: E. coli vs. Shigella</span>
+                <span class="nav-done" title="Completed"><svg class="icon icon-check" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </a>
+            </li><li class="nav-item nav-item--lecture" data-lesson="/wal-train-site/sections/classification-subtyping/subtyping/">
+              <a href="/wal-train-site/sections/classification-subtyping/subtyping/">
+                <svg class="icon icon-lecture" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2" y="3" width="16" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 14v3M6.5 17h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 6.5v4l3.5-2z" fill="currentColor"/></svg>
+                <span class="nav-item-title">Subtyping Below the Species Level</span>
+                <span class="nav-done" title="Completed"><svg class="icon icon-check" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </a>
+            </li><li class="nav-item nav-item--activity" data-lesson="/wal-train-site/sections/classification-subtyping/ecoli-mlst-floc/">
+              <a href="/wal-train-site/sections/classification-subtyping/ecoli-mlst-floc/">
+                <svg class="icon icon-activity" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.5 8l2.5 2-2.5 2M10 12.5h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span class="nav-item-title">Activity: MLST vs. Floc</span>
+                <span class="nav-done" title="Completed"><svg class="icon icon-check" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </a>
+            </li><li class="nav-item nav-item--activity" data-lesson="/wal-train-site/sections/classification-subtyping/influenza-subtypes/">
+              <a href="/wal-train-site/sections/classification-subtyping/influenza-subtypes/">
+                <svg class="icon icon-activity" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.5 8l2.5 2-2.5 2M10 12.5h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span class="nav-item-title">Optional activity: Influenza A</span>
+                <span class="nav-done" title="Completed"><svg class="icon icon-check" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </a>
+            </li></ul>
+        </details>
+      </li><li class="nav-section">
+        <details open>
+          <summary>
+            <span class="nav-num">03</span>
+            <span class="nav-section-title">High-Resolution Genomic Relatedness</span>
+          </summary>
+          <ul class="nav-items"><li class="nav-item nav-item--overview">
+              <a href="/wal-train-site/sections/genomic-relatedness/">Section overview</a>
+            </li><li class="nav-item nav-item--lecture" data-lesson="/wal-train-site/sections/genomic-relatedness/measuring-differences/">
+              <a href="/wal-train-site/sections/genomic-relatedness/measuring-differences/">
+                <svg class="icon icon-lecture" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2" y="3" width="16" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 14v3M6.5 17h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 6.5v4l3.5-2z" fill="currentColor"/></svg>
+                <span class="nav-item-title">How We Measure Differences</span>
+                <span class="nav-done" title="Completed"><svg class="icon icon-check" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </a>
+            </li><li class="nav-item nav-item--lecture current" data-lesson="/wal-train-site/sections/genomic-relatedness/common-considerations/">
+              <a href="/wal-train-site/sections/genomic-relatedness/common-considerations/" aria-current="page">
+                <svg class="icon icon-lecture" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2" y="3" width="16" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 14v3M6.5 17h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 6.5v4l3.5-2z" fill="currentColor"/></svg>
+                <span class="nav-item-title">Common Considerations</span>
+                <span class="nav-done" title="Completed"><svg class="icon icon-check" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </a>
+            </li><li class="nav-item nav-item--lecture" data-lesson="/wal-train-site/sections/genomic-relatedness/methods-for-relatedness/">
+              <a href="/wal-train-site/sections/genomic-relatedness/methods-for-relatedness/">
+                <svg class="icon icon-lecture" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2" y="3" width="16" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 14v3M6.5 17h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 6.5v4l3.5-2z" fill="currentColor"/></svg>
+                <span class="nav-item-title">Methods for Measuring Relatedness</span>
+                <span class="nav-done" title="Completed"><svg class="icon icon-check" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </a>
+            </li><li class="nav-item nav-item--activity" data-lesson="/wal-train-site/sections/genomic-relatedness/core-genome-diversity/">
+              <a href="/wal-train-site/sections/genomic-relatedness/core-genome-diversity/">
+                <svg class="icon icon-activity" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.5 8l2.5 2-2.5 2M10 12.5h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span class="nav-item-title">Activity: Core Genome and Diversity</span>
+                <span class="nav-done" title="Completed"><svg class="icon icon-check" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </a>
+            </li></ul>
+        </details>
+      </li><li class="nav-section">
+        <details>
+          <summary>
+            <span class="nav-num">04</span>
+            <span class="nav-section-title">Phylogenetic Methods and Tree Building</span>
+          </summary>
+          <ul class="nav-items"><li class="nav-item nav-item--overview">
+              <a href="/wal-train-site/sections/phylogenetic-methods/">Section overview</a>
+            </li><li class="nav-item nav-item--lecture" data-lesson="/wal-train-site/sections/phylogenetic-methods/trees-from-distances/">
+              <a href="/wal-train-site/sections/phylogenetic-methods/trees-from-distances/">
+                <svg class="icon icon-lecture" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2" y="3" width="16" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 14v3M6.5 17h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 6.5v4l3.5-2z" fill="currentColor"/></svg>
+                <span class="nav-item-title">Trees from Distances and Trees from Characters</span>
+                <span class="nav-done" title="Completed"><svg class="icon icon-check" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </a>
+            </li><li class="nav-item nav-item--lecture" data-lesson="/wal-train-site/sections/phylogenetic-methods/branch-lengths-and-time/">
+              <a href="/wal-train-site/sections/phylogenetic-methods/branch-lengths-and-time/">
+                <svg class="icon icon-lecture" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2" y="3" width="16" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 14v3M6.5 17h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 6.5v4l3.5-2z" fill="currentColor"/></svg>
+                <span class="nav-item-title">Branch Lengths, Invariant Sites, and Time</span>
+                <span class="nav-done" title="Completed"><svg class="icon icon-check" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </a>
+            </li><li class="nav-item nav-item--lecture" data-lesson="/wal-train-site/sections/phylogenetic-methods/recombination-and-trees/">
+              <a href="/wal-train-site/sections/phylogenetic-methods/recombination-and-trees/">
+                <svg class="icon icon-lecture" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2" y="3" width="16" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 14v3M6.5 17h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 6.5v4l3.5-2z" fill="currentColor"/></svg>
+                <span class="nav-item-title">Recombination and Tree Inference</span>
+                <span class="nav-done" title="Completed"><svg class="icon icon-check" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </a>
+            </li></ul>
+        </details>
+      </li><li class="nav-section">
+        <details>
+          <summary>
+            <span class="nav-num">05</span>
+            <span class="nav-section-title">Interpreting Phylogenomic Evidence in Outbreak Investigations</span>
+          </summary>
+          <ul class="nav-items"><li class="nav-item nav-item--overview">
+              <a href="/wal-train-site/sections/phylogenomic-evidence/">Section overview</a>
+            </li></ul>
+        </details>
+      </li><li class="nav-section">
+        <details>
+          <summary>
+            <span class="nav-num">06</span>
+            <span class="nav-section-title">Integrated Genomic Epidemiology Case Studies</span>
+          </summary>
+          <ul class="nav-items"><li class="nav-item nav-item--overview">
+              <a href="/wal-train-site/sections/case-studies/">Section overview</a>
+            </li></ul>
+        </details>
+      </li></ol>
+  </nav>
+</aside>
+<main class="page-content course-main" id="main-content" aria-label="Content">
+        <article class="lesson lesson--lecture" data-lesson-id="/wal-train-site/sections/genomic-relatedness/common-considerations/">
+  <header class="lesson-header"><p class="lesson-eyebrow">
+    <a href="/wal-train-site/sections/genomic-relatedness/">Section 3 · High-Resolution Genomic Relatedness</a>
+  </p><h1 class="lesson-title">Common Considerations</h1>
+  <div class="lesson-meta">
+    <span class="type-badge type-badge--lecture"><svg class="icon icon-lecture" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><rect x="2" y="3" width="16" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 14v3M6.5 17h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 6.5v4l3.5-2z" fill="currentColor"/></svg> Lecture</span><span class="meta-item"><svg class="icon icon-clock" viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 5.5V10l3 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg> 40 min</span></div><p class="lesson-lede">Two factors that act on any genomic comparison: how much diversity it contains, including the part contributed by recombination, and whether it begins from reads or from assemblies.</p></header><div class="lesson-brief"><div class="brief-block">
+    <h2 class="brief-heading">Learning objectives</h2>
+    <ul><li>Explain how increasing diversity reduces the sequence available for comparison, and why a reported distance can change without any biological change.</li><li>Describe how diversity affects an independent comparison differently from a joint one.</li><li>Explain why a closely related, high-quality reference maximises the proportion of each sample that can be compared.</li><li>Explain why recombination contributes diversity that can make even closely related sequences difficult to line up.</li><li>Describe what an assembler discards and what read alignment retains, and explain why reads generally support more accurate calling.</li></ul>
+  </div></div><div class="lesson-body">
+    <p><a href="../measuring-differences/">How We Measure Differences</a> set out four questions that determine what a distance means. The answers to those questions are not settled by arithmetic alone. Two further factors act on any comparison, and because they apply regardless of how the comparison is performed, they are considered here before the individual approaches are described.</p>
+
+<h2 id="sample-diversity">Sample Diversity</h2>
+
+<p>The more closely related your samples are, the easier they are to compare with high-resolution genomic methods. This is the rationale behind “pre-clustering” samples into subtypes, using approaches like those covered in <a href="../../classification-subtyping/subtyping/">Subtyping Below the Species Level</a>. In this way, we decrease the likelihood that important genomic differences are missed due to too much diversity being present in the samples being compared.</p>
+
+<h3 id="a-toy-example">A toy example</h3>
+
+<p><img src="/wal-train-site/assets/images/diversity-alignment.svg" alt="Four words added one at a time, the arrangement widening while the part every word occupies does not" /></p>
+
+<p>The challenges that diversity presents when performing genomic comparisons can be observed even when comparing small words. In the example above, you can see that it is easy to align the words <em>cat</em> and <em>rat</em> because they follow a similar structure and character composition. However, as we introduce more complex differences, these comparisons become more challenging, in some cases creating the need to introduce breaks (gaps) in the alignment to account for structural changes, along with uncertainty due to multiple possible choices sharing equal likelihood. The same general ideas translate to genomic comparisons, where the inclusion of more diverse sequences can lead to greater uncertainty.</p>
+
+<h3 id="applying-these-concepts-at-the-genome-scale">Applying these concepts at the genome scale</h3>
+
+<p><img src="/wal-train-site/assets/images/diversity-rearrangement.svg" alt="A short insertion covered by one gap, then a large acquired region and a moved region that gaps cannot represent" /></p>
+
+<p>As shown in the toy example, structural differences often create the largest challenges when comparing across samples. In genomic comparisons, these structural differences are often the result of recombination via horizontal gene transfer or transposition, which were introduced in <a href="../../population-genomics/mutation-recombination/#vertical-and-horizontal-inheritance">Mutation, Recombination, and Horizontal Gene Transfer</a> and <a href="../../population-genomics/pangenome-core-accessory/#the-accessory-genome-and-mobile-genetic-elements">Pangenome, Core, and Accessory</a>. Given that these changes can span tens to millions of bases, it is often not possible to represent them with a simple gap like the one used for <em>crab</em>.</p>
+
+<h3 id="impact-on-independent-vs-joint-comparisons">Impact on independent vs. joint comparisons</h3>
+
+<p><img src="/wal-train-site/assets/images/diversity-impact.svg" alt="The same four words compared pairwise, first independently and then jointly" /></p>
+
+<p>How much diversity affects your results depends on whether your method uses an independent or joint comparison. As shown in the example above, adding a single divergent sample to a joint comparison changes how every pair of samples is compared, whereas in an independent comparison, the impact is limited to the comparisons that include the divergent sample.</p>
+
+<h3 id="impact-on-reference-selection">Impact on reference selection</h3>
+
+<p>These concepts also apply to reference genomes used in reference-based comparisons. Reference genomes that are too different from the samples will reduce how much of each sample can be compared [1] and may lead to the introduction of uncertainty and errors. The figure below shows common sources of error when comparing samples by aligning reads to a reference.</p>
+
+<p><img src="/wal-train-site/assets/images/diversity-read-alignment.svg" alt="Reads from content missing from the reference left unaligned, reads from two paralogous copies piling onto one, and reads from moved content clipped at its new boundaries" /></p>
+
+<p>Content that is missing from the reference, such as genes carried on a plasmid or genomic island, have nowhere to align. That content is treated as missing, with the same consequences described in <a href="../measuring-differences/#how-missing-data-is-handled">How missing data is handled</a>. Paralogs, which are common among the repetitive, multi-copy mobile elements described in <a href="../../population-genomics/pangenome-core-accessory/#the-accessory-genome-and-mobile-genetic-elements">Pangenome, Core, and Accessory</a>, pile onto a single copy in the reference and can look like mixed positions. Content that has moved, like the moved region in the genome-scale example above, can still be found at its original location, but reads that cross its new boundaries are clipped or dropped. A closely related reference keeps all three of these to a minimum.</p>
+
+<h2 id="reads-or-assemblies">Reads or assemblies</h2>
+
+<p>Another important consideration when performing high-resolution genomic comparisons is whether your analysis starts from sequencing reads or assembled contigs. An assembly is essentially a compressed version of the reads it was built from. The assembler takes many short, redundant, and error-prone reads and condenses them into a single sequence with one base at every position. Nearly every advantage and disadvantage of each data source comes back to this compression.</p>
+
+<p><img src="/wal-train-site/assets/images/reads-vs-assembly.svg" alt="Six positions seen first as stacked reads carrying depth and allele counts, then as a single assembled contig where every position looks equally called" /></p>
+
+<p>In the example above, position 3 is a G in four reads and an A in two, but the assembly simply records a G. Positions 5 and 6 rest on only two reads, yet look no different from position 1. Once reads are compressed into an assembly, there is no way to tell these low-quality calls apart from high-quality ones.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th> </th>
+      <th>Reads</th>
+      <th>Assemblies</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>File size</strong></td>
+      <td>Large, since every position is covered many times</td>
+      <td>Small, roughly the size of the genome</td>
+    </tr>
+    <tr>
+      <td><strong>Computing</strong></td>
+      <td>Intensive, since reads must be aligned before differences can be called</td>
+      <td>The heavy computing has already been done</td>
+    </tr>
+    <tr>
+      <td><strong>Evidence at each position</strong></td>
+      <td>Kept: depth, allele fraction, and base and mapping quality</td>
+      <td>Discarded, leaving one base per position</td>
+    </tr>
+    <tr>
+      <td><strong>Low-quality calls</strong></td>
+      <td>Can be identified and left uncalled</td>
+      <td>Look the same as high-quality calls</td>
+    </tr>
+    <tr>
+      <td><strong>Mixed samples</strong></td>
+      <td>Visible as positions where reads disagree</td>
+      <td>Usually hidden</td>
+    </tr>
+    <tr>
+      <td><strong>Reference</strong></td>
+      <td>Usually required, since reads are too short to align to each other</td>
+      <td>Not required, since contigs can be aligned to one another</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Assembly errors also aren’t random. <em>De novo</em> assemblers are generally designed to prioritize continuity over accuracy, so errors tend to build up in repeats, mobile elements, and low-coverage regions. These are often the same regions in every sample, so errors can look like shared differences. Mixing your own reads with assemblies from other sources can also make samples group by where the data came from rather than by biology.</p>
+
+<p>In practice, you usually have to choose between the confidence of read-based calls and independence from a reference. Which starting point each method uses is covered in <a href="../methods-for-relatedness/">Methods for Measuring Relatedness</a>.</p>
+
+<h2 id="summary">Summary</h2>
+
+<ul>
+  <li>The amount of diversity in an analysis is usually decided by which isolates are included, and it determines how much sequence can be compared at all.</li>
+  <li>The more two sequences differ, the harder it becomes to establish where they should overlap, in the same way that two dissimilar words are harder to line up than two similar ones.</li>
+  <li>Recombination is a large source of the diversity in a comparison, which is why isolates of one species, or of one closely related population, can still be hard to line up.</li>
+  <li>In an independent comparison the difficulty is contained to the pair involved, whereas in a joint comparison one very different sample can reduce what is compared for every pair, so a reported distance can change although no sample changed.</li>
+  <li>The same diversity concepts apply to the reference, so it should be closely related to the samples. It should also be complete and accurate, since its errors are inherited by every sample as shared variation.</li>
+  <li>Reads retain the per-site evidence that assemblies discard, so read-based calling is generally more accurate and can decline to call where an assembly reports a base regardless.</li>
+</ul>
+
+<details class="hint">
+  <summary>References for this section</summary>
+
+  <ol>
+    <li>Bush SJ, Foster D, Eyre DW, <em>et al.</em> (2020). Genomic diversity affects the accuracy of bacterial single-nucleotide polymorphism-calling pipelines. <em>GigaScience</em> 9:giaa007. <a href="https://doi.org/10.1093/gigascience/giaa007">doi:10.1093/gigascience/giaa007</a></li>
+    <li>Vos M, Didelot X (2009). A comparison of homologous recombination rates in bacteria and archaea. <em>The ISME Journal</em> 3:199–208. <a href="https://doi.org/10.1038/ismej.2008.93">doi:10.1038/ismej.2008.93</a></li>
+    <li>Page AJ, Cummins CA, Hunt M, <em>et al.</em> (2015). Roary: rapid large-scale prokaryote pan genome analysis. <em>Bioinformatics</em> 31:3691–3693. <a href="https://doi.org/10.1093/bioinformatics/btv421">doi:10.1093/bioinformatics/btv421</a></li>
+    <li>Croucher NJ, Page AJ, Connor TR, <em>et al.</em> (2015). Rapid phylogenetic analysis of large samples of recombinant bacterial whole genome sequences using Gubbins. <em>Nucleic Acids Research</em> 43:e15. <a href="https://doi.org/10.1093/nar/gku1196">doi:10.1093/nar/gku1196</a></li>
+    <li>Didelot X, Wilson DJ (2015). ClonalFrameML: efficient inference of recombination in whole bacterial genomes. <em>PLoS Computational Biology</em> 11:e1004041. <a href="https://doi.org/10.1371/journal.pcbi.1004041">doi:10.1371/journal.pcbi.1004041</a></li>
+  </ol>
+</details>
+
+  </div>
+
+  <div class="lesson-complete">
+    <button type="button" class="btn-link btn-primary" data-mark-complete>
+      <svg class="icon icon-check" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg> <span>Mark lecture complete</span>
+    </button>
+  </div>
+
+  <nav class="lesson-pager" aria-label="Previous and next"><a class="pager-link pager-prev" href="/wal-train-site/sections/genomic-relatedness/measuring-differences/">
+    <span class="pager-dir">‹ Previous lecture</span>
+    <span class="pager-title">How We Measure Differences</span>
+  </a><a class="pager-link pager-next" href="/wal-train-site/sections/genomic-relatedness/methods-for-relatedness/">
+    <span class="pager-dir">Next lecture ›</span>
+    <span class="pager-title">Methods for Measuring Relatedness</span></a></nav>
+
+</article>
+
+      </main>
+    </div><footer class="site-footer">
+  <div class="wrapper footer-inner"><p class="footer-name">Western Region AMD Leads</p><p class="footer-disclaimer">Course materials are provided for training purposes only.</p><p class="footer-funding">This work is supported by [Funding Source] under award number [Grant/Cooperative Agreement Number].</p><p class="footer-links"><a href="https://github.com/DOH-JDJ0303/wal-train-site">Course source on GitHub</a></p>
+    <p class="footer-copy">&copy; 2026 Microbial Population Genomics and Phylogenetics. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,11 +1,16 @@
 {%- comment -%}
-  Legend naming every tag icon in _data/tags.yml, one row per category.
+  Legend naming tag icons in _data/tags.yml, one row per category.
 
     {% include tag-legend.html %}
+    {% include tag-legend.html categories="compared,diversity,recombination" %}
+
+  categories  optional comma-separated list; all categories when omitted
 {%- endcomment -%}
+{%- assign legend_only = include.categories | split: "," -%}
 <dl class="tag-legend">
 {%- for cat in site.data.tags %}
   {%- assign legend_key = cat[0] -%}
+  {%- if include.categories -%}{%- unless legend_only contains legend_key -%}{%- continue -%}{%- endunless -%}{%- endif -%}
   {%- assign legend_ids = "" -%}
   {%- for opt in cat[1].options -%}
     {%- if forloop.first -%}{%- assign legend_ids = opt[0] -%}{%- else -%}{%- assign legend_ids = legend_ids | append: "," | append: opt[0] -%}{%- endif -%}
