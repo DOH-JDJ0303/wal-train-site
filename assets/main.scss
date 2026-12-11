@@ -871,7 +871,8 @@ a.cell {
   cursor: pointer;
   transition: opacity 0.15s;
 
-  rect {
+  // Only the box itself: icons inside method boxes are drawn with rects too.
+  > rect {
     fill: $white;
     stroke: $border-strong;
     stroke-width: 0.8;
@@ -883,12 +884,12 @@ a.cell {
 .method-flow__sub   { fill: $muted-text; font-size: 11px; }
 
 .method-flow__method {
-  rect { fill: $surface; }
+  > rect { fill: $surface; }
   .icon { color: $mustard-deep; }
 
   &:focus { outline: none; }
-  &:focus-visible rect { stroke: $mustard-deep; stroke-width: 2.5; }
-  &.is-selected rect { stroke: $mustard-deep; stroke-width: 2; }
+  &:focus-visible > rect { stroke: $mustard-deep; stroke-width: 2.5; }
+  &.is-selected > rect { stroke: $mustard-deep; stroke-width: 2; }
 }
 
 .method-flow__name { fill: $ink; font-size: 13px; font-weight: 600; }
@@ -900,8 +901,8 @@ a.cell {
 
   .is-lit { opacity: 1; }
   .method-flow__edge.is-lit { stroke: $mustard; stroke-width: 2.5; }
-  .method-flow__node.is-lit rect,
-  .method-flow__method.is-lit rect { stroke: $mustard-deep; stroke-width: 1.6; }
+  .method-flow__node.is-lit > rect,
+  .method-flow__method.is-lit > rect { stroke: $mustard-deep; stroke-width: 1.6; }
 }
 
 // ---- Method cards (_includes/method-cards.html) -------------

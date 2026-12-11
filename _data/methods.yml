@@ -169,8 +169,9 @@
       label: Reads, split k-mers
       steps: [reads, kmers, whole-genome, substitutions]
       summary: >-
-        Split k-mers are matched across samples with no alignment step, and their middle bases
-        are compared. Split k-mers found in every sample form the core [15].
+        Split k-mers, short stretches of sequence with the middle base set aside, are matched
+        across samples with no alignment step, and their middle bases are compared. Split k-mers
+        found in every sample form the core [15].
       starts: [reads]
       starts_note: >-
         Differences closer together than the k-mer length break the match, so this route works
@@ -267,8 +268,9 @@
     MLST to hundreds or thousands in cgMLST.
   compared: [joint]
   compared_note: >-
-    The scheme is fixed in advance, so results can be compared between laboratories and over
-    time. Resolution is capped by the scheme.
+    The scheme is fixed in advance, and allele numbers are shared between laboratories [10], so
+    results can be compared between laboratories and over time. Resolution is capped by the
+    scheme.
   diversity: [low]
   diversity_note: >-
     A locus that fails simply drops out, but schemes only work within the species they were
