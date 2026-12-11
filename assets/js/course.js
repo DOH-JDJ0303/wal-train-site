@@ -405,7 +405,12 @@
       select(start > -1 ? start : 0);
       window.addEventListener("hashchange", function () {
         var i = fromHash();
-        if (i > -1) select(i);
+        if (i > -1) {
+          select(i);
+          // The browser could not scroll to a panel that was hidden when the
+          // link was followed, so scroll to the tab list once it is open.
+          list.scrollIntoView({ block: "start" });
+        }
       });
     });
   }

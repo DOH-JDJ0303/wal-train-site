@@ -769,27 +769,101 @@ a.cell {
   text-transform: uppercase;
 }
 
-// ---- Genomic unit pills (_includes/unit-pills.html) --------
-.unit-pills {
+// ---- Tags with icons (_includes/tags.html) ------------------
+//  Most tags are neutral so the icon does the work. Genomic units keep
+//  a color for their level, matching How We Measure Differences.
+.tags {
   display: inline-flex;
   flex-wrap: wrap;
   gap: 0.3rem;
+  vertical-align: middle;
 }
 
-.unit-pill {
-  border: 1px solid currentColor;
+.tag {
+  align-items: center;
+  background: $white;
+  border: 1px solid $border-strong;
   border-radius: 999px;
+  color: $ink;
+  display: inline-flex;
   font-size: 0.78rem;
+  gap: 0.3rem;
   line-height: 1.5;
-  padding: 0.05rem 0.6rem;
+  padding: 0.05rem 0.6rem 0.05rem 0.45rem;
   white-space: nowrap;
 
-  &--nucleotide { background: $accent-green-tint;  color: $accent-green; }
-  &--allele     { background: $accent-purple-tint; color: $accent-purple; }
-  &--gene       { background: $accent-red-tint;    color: $accent-red; }
+  .icon { color: $mustard-deep; }
+
+  &--nucleotide { background: $accent-green-tint;  border-color: $accent-green;  color: $accent-green;  .icon { color: $accent-green; } }
+  &--allele     { background: $accent-purple-tint; border-color: $accent-purple; color: $accent-purple; .icon { color: $accent-purple; } }
+  &--gene       { background: $accent-red-tint;    border-color: $accent-red;    color: $accent-red;    .icon { color: $accent-red; } }
 }
 
-.method-tab .unit-pills { margin: 0.3rem 0 0.4rem; }
+// Icon-only tags: no pill, just the icon, for compact tables.
+.tags--icon-only {
+  gap: 0.45rem;
+
+  .tag {
+    background: none;
+    border: none;
+    padding: 0;
+  }
+
+  .icon { height: 20px; width: 20px; }
+}
+
+.method-tab .tags { margin: 0.3rem 0 0.4rem; }
+
+// ---- Tag legend (_includes/tag-legend.html) ------------------
+.tag-legend {
+  background: $mustard-tint;
+  border: 1px solid $hairline;
+  border-radius: $radius;
+  display: grid;
+  gap: 0.5rem 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  margin: 1.2rem 0 0.8rem;
+  padding: 0.9rem 1.1rem;
+
+  dt {
+    color: $mustard-deep;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  dd { margin: 0.2rem 0 0; }
+}
+
+// ---- Method comparison table (_includes/method-table.html) ---
+.method-table-wrap {
+  margin: 0 0 1.6rem;
+  overflow-x: auto;
+}
+
+.lesson-body .method-table {
+  margin: 0;
+
+  td { vertical-align: middle; }
+  thead th { font-size: 0.7rem; line-height: 1.3; vertical-align: bottom; }
+  .tags--icon-only { flex-wrap: nowrap; }
+
+  th, td { padding: 0.5rem 0.45rem; }
+
+  // Row headers are method names, not column labels.
+  tbody th {
+    border-bottom: 1px solid $hairline;
+    font-size: 0.93rem;
+    letter-spacing: normal;
+    min-width: 7rem;
+    text-transform: none;
+    vertical-align: middle;
+  }
+  tbody tr:nth-child(even) th { background: $surface; }
+}
+
+.method-table__text { color: $muted-text; font-size: 0.82rem; line-height: 1.4; min-width: 6.5rem; }
 
 // Footnote-style context under a card field
 .method-tab__note {

@@ -1,0 +1,49 @@
+{%- comment -%}
+  Comparison table built from _data/methods.yml, with tags shown as icons.
+
+    {% include method-table.html groups="alignment,snv,allele,content" %}
+
+  Each method name links to its card. A legend naming every icon is drawn
+  above the table by _includes/tag-legend.html.
+{%- endcomment -%}
+{%- assign table_groups = include.groups | split: "," -%}
+{% include tag-legend.html %}
+<div class="method-table-wrap">
+<table class="method-table">
+  <thead>
+    <tr>
+      <th scope="col">Method</th>
+      <th scope="col">{{ site.data.tags.unit.short }}</th>
+      <th scope="col">{{ site.data.tags.compared.short }}</th>
+      <th scope="col">Missing data</th>
+      <th scope="col">{{ site.data.tags.expressed.short }}</th>
+      <th scope="col">{{ site.data.tags.diversity.short }}</th>
+      <th scope="col">{{ site.data.tags.starts.short }}</th>
+      <th scope="col">{{ site.data.tags.organisms.short }}</th>
+    </tr>
+  </thead>
+  <tbody>
+  {%- for g in table_groups -%}
+  {%- assign group_key = g | strip -%}
+  {%- for v in site.data.methods[group_key] %}
+    <tr>
+      <th scope="row"><a href="#{{ group_key }}--{{ v.id }}">{{ v.heading | default: v.label }}</a></th>
+      {%- assign ids = v.units | join: "," %}
+      <td>{% include tags.html category="unit" ids=ids icon_only=true %}</td>
+      {%- assign ids = v.compared | join: "," %}
+      <td>{% include tags.html category="compared" ids=ids icon_only=true %}</td>
+      <td class="method-table__text">{{ v.missing_short }}</td>
+      {%- assign ids = v.expressed | join: "," %}
+      <td>{% include tags.html category="expressed" ids=ids icon_only=true %}</td>
+      {%- assign ids = v.diversity | join: "," %}
+      <td>{% include tags.html category="diversity" ids=ids icon_only=true %}</td>
+      {%- assign ids = v.starts | join: "," %}
+      <td>{% include tags.html category="starts" ids=ids icon_only=true %}</td>
+      {%- assign ids = v.organisms | join: "," %}
+      <td>{% include tags.html category="organisms" ids=ids icon_only=true %}</td>
+    </tr>
+  {%- endfor -%}
+  {%- endfor %}
+  </tbody>
+</table>
+</div>

@@ -85,18 +85,9 @@ Linked genes are the easiest to overlook. A single plasmid can add a hundred or 
 
 ## Comparison
 
-The table below summarizes each method using the same questions as the cards above.
+The table below summarizes each method using the same icons as the cards above, so you can see at a glance which methods have things in common. Select a method's name to jump to its card.
 
-| Method | Unit | Compared features | Missing data | Expressed as | Starts from |
-|---|---|---|---|---|---|
-| Whole genome alignment | {% include unit-pills.html units="substitution,indel,complex" %} | Aligned positions, joint | Ambiguous bases masked or thresholded | Absolute count, or relative | Assemblies or consensus |
-| Whole gene alignment | {% include unit-pills.html units="substitution,indel,complex" %} | Aligned positions per gene, joint within a gene | Samples without the gene left out | Absolute, per gene or summed | Assemblies |
-| Core genome SNV | {% include unit-pills.html units="substitution" %} | Core positions, joint | Excluded by the core definition | Absolute count | Reads and a reference |
-| Core gene SNV | {% include unit-pills.html units="substitution" %} | Shared genes, joint | Set by the core threshold | Absolute count | Assemblies |
-| Pangenome SNV | {% include unit-pills.html units="substitution" %} | Pangenome sites, joint but incomplete | The deciding choice | Absolute count | Assemblies |
-| cgMLST | {% include unit-pills.html units="allele" %} | Scheme loci, joint | Untyped loci, limited per sample | Absolute count of loci | Usually assemblies |
-| wgMLST | {% include unit-pills.html units="allele,gene" %} | Scheme loci, partly independent | Untyped and absent look the same | Absolute count of loci | Usually assemblies |
-| Gene presence and absence | {% include unit-pills.html units="gene" %} | All genes or the pair's genes, joint | Invisible | Absolute count, or relative | Assemblies |
+{% include method-table.html groups="alignment,snv,allele,content" %}
 
 ## Two meanings of "core genome"
 

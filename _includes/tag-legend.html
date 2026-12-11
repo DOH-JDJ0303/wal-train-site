@@ -1,0 +1,17 @@
+{%- comment -%}
+  Legend naming every tag icon in _data/tags.yml, one row per category.
+
+    {% include tag-legend.html %}
+{%- endcomment -%}
+<dl class="tag-legend">
+{%- for cat in site.data.tags %}
+  {%- assign legend_ids = "" -%}
+  {%- for opt in cat[1].options -%}
+    {%- if forloop.first -%}{%- assign legend_ids = opt[0] -%}{%- else -%}{%- assign legend_ids = legend_ids | append: "," | append: opt[0] -%}{%- endif -%}
+  {%- endfor %}
+  <div class="tag-legend__row">
+    <dt>{{ cat[1].title }}</dt>
+    <dd>{% include tags.html category=cat[0] ids=legend_ids %}</dd>
+  </div>
+{%- endfor %}
+</dl>

@@ -1,0 +1,22 @@
+{%- comment -%}
+  Tags with icons, from _data/tags.yml.
+
+    {% include tags.html category="compared" ids="joint,independent" %}
+    {% include tags.html category="starts" ids="reads,reference" icon_only=true %}
+
+  category  a top-level key in _data/tags.yml
+  ids       comma-separated option ids
+  icon_only show the icon alone; the label is kept for screen readers and
+            shown on hover
+{%- endcomment -%}
+{%- assign tag_cat = site.data.tags[include.category] -%}
+{%- assign tag_ids = include.ids | split: "," -%}
+<span class="tags{% if include.icon_only %} tags--icon-only{% endif %}">
+{%- for tag_id in tag_ids -%}
+{%- assign tag_key = tag_id | strip -%}
+{%- assign tag = tag_cat.options[tag_key] -%}
+{%- if tag -%}
+<span class="tag tag--{{ include.category }}-{{ tag_key }}{% if tag.level %} tag--{{ tag.level }}{% endif %}" title="{{ tag.label | escape }}: {{ tag.description | escape }}">{% include icon.html name=tag.icon %}<span class="{% if include.icon_only %}visually-hidden{% else %}tag__label{% endif %}">{{ tag.label }}</span></span>
+{%- endif -%}
+{%- endfor -%}
+</span>

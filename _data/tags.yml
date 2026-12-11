@@ -1,0 +1,122 @@
+# Tags shown on the method cards and comparison table, rendered by
+# _includes/tags.html with icons from _includes/icon.html.
+#
+# Each category has a title (card label), a short title (table header) and its
+# options in display order. Every option has:
+#   label        shown next to the icon on cards and in the legend
+#   icon         a name in _includes/icon.html
+#   description  shown on hover and read by screen readers
+# Genomic unit values also have a level (nucleotide, allele or gene), which
+# sets their color and matches the "Genomic units" section of
+# "How We Measure Differences".
+
+unit:
+  title: Genomic unit
+  short: Unit
+  options:
+    substitution:
+      label: Substitutions
+      icon: substitution
+      level: nucleotide
+      description: A single base replaced by another.
+    indel:
+      label: Indels
+      icon: indel
+      level: nucleotide
+      description: Bases inserted or deleted.
+    complex:
+      label: Complex variants
+      icon: complex
+      level: nucleotide
+      description: Clustered substitutions and indels best explained as one event.
+    allele:
+      label: Alleles
+      icon: allele
+      level: allele
+      description: A numbered label for each distinct sequence at a locus.
+    gene:
+      label: Genes
+      icon: gene
+      level: gene
+      description: Whether a gene is present or absent.
+
+compared:
+  title: Compared features
+  short: Compared
+  options:
+    joint:
+      label: Joint
+      icon: joint
+      description: The compared features are set across every sample before any pair is compared.
+    independent:
+      label: Independent
+      icon: independent
+      description: Each pair is compared over whatever that pair shares.
+
+expressed:
+  title: Expressed as
+  short: Expressed
+  options:
+    absolute:
+      label: Absolute
+      icon: absolute
+      description: A count of differences.
+    relative:
+      label: Relative
+      icon: relative
+      description: Differences divided by the number of features compared.
+
+diversity:
+  title: Sensitivity to diversity
+  short: Diversity
+  options:
+    low:
+      label: Low
+      icon: diversity-low
+      description: Holds up well as samples become more diverse.
+    medium:
+      label: Medium
+      icon: diversity-medium
+      description: Degrades gradually as samples become more diverse.
+    high:
+      label: High
+      icon: diversity-high
+      description: Breaks down quickly as samples become more diverse.
+
+starts:
+  title: Starts from
+  short: Starts from
+  options:
+    reads:
+      label: Reads
+      icon: reads
+      description: Sequencing reads, aligned before differences are called.
+    assemblies:
+      label: Assemblies
+      icon: assemblies
+      description: Assembled contigs or consensus genomes.
+    reference:
+      label: Reference
+      icon: reference
+      description: A reference genome is needed to give sequences positions.
+    scheme:
+      label: Scheme
+      icon: scheme
+      description: A predefined set of loci takes the place of a reference.
+
+organisms:
+  title: Commonly used for
+  short: Organisms
+  options:
+    viruses:
+      label: Viruses
+      icon: viruses
+      description: Viruses.
+    bacteria:
+      label: Bacteria
+      icon: bacteria
+      description: Bacteria.
+    fungi:
+      label: Fungi
+      icon: fungi
+      description: Fungi.

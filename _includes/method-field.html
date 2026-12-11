@@ -1,0 +1,15 @@
+{%- comment -%}
+  One field of a method card: tags with icons, then an optional note.
+
+    {% include method-field.html category="compared" ids=v.compared note=v.compared_note %}
+{%- endcomment -%}
+{%- assign field_ids = include.ids | join: "," -%}
+      <dt>{{ site.data.tags[include.category].title }}</dt>
+      <dd>
+        {%- if field_ids != "" %}
+        {% include tags.html category=include.category ids=field_ids %}
+        {%- endif %}
+        {%- if include.note %}
+        <div class="method-tab__note">{{ include.note | markdownify }}</div>
+        {%- endif %}
+      </dd>

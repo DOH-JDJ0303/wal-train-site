@@ -1,73 +1,83 @@
 # Variations of each relatedness method, rendered as tabs by
-# _includes/method-tabs.html:
+# _includes/method-tabs.html and summarized in the comparison table by
+# _includes/method-table.html:
 #
 #     {% include method-tabs.html group="snv" %}
 #
 # Each variation answers the four critical questions from the
-# "How We Measure Differences" lecture (unit, compared features, missing data,
-# expressed as), then the two factors from "Common Considerations" (diversity,
-# including recombination, and whether it starts from reads or assemblies),
-# then names the organisms it is commonly applied to in public health
-# surveillance. Citation markers refer to the reference list of the page the
-# group is rendered on.
+# "How We Measure Differences" lecture, then the two factors from
+# "Common Considerations", then the organisms it is commonly applied to in
+# public health surveillance.
 #
-# Fields: id, label (the tab), heading, units (ids from _data/units.yml, shown
-# as pills), lead, unit_note (optional context shown as small text under the
-# pills), compared, missing, expressed, diversity, starts,
-# organisms. All text fields accept markdown.
+# Tag fields hold option ids from _data/tags.yml and are shown with icons:
+#   units, compared, expressed, diversity, starts, organisms
+# Each tag field can have a matching *_note (unit_note, compared_note, ...)
+# shown as small text underneath. Notes are optional.
+# Text fields: lead, missing (card), missing_short (comparison table).
+# All text fields accept markdown. Citation markers refer to the reference
+# list of the page the group is rendered on.
 
 alignment:
   - id: whole-genome
     label: Whole genome
     heading: Whole genome alignment
+    lead: >-
+      Genomes are aligned end to end, and differences are counted position by position.
     units: [substitution, indel, complex]
-    lead: Genomes are aligned end to end, and differences are counted position by position.
     unit_note: >-
       Whether an indel counts once or once per base it spans changes the result a lot, and the
       tool often makes that choice for you.
-    compared: >-
-      Joint. The alignment is built across every sample at once, so every pair is compared over
-      the same positions.
+    compared: [joint]
+    compared_note: >-
+      The alignment is built across every sample at once, so every pair is compared over the
+      same positions.
     missing: >-
       Mostly ambiguous bases from low or absent coverage. Positions or samples with too much
       ambiguity are usually masked or removed. A gap in the alignment could be a real deletion,
       an alignment error, or missing data.
-    expressed: >-
-      Usually an absolute count of differing positions. Dividing by the alignment length gives a
-      relative value.
-    diversity: >-
-      Highly sensitive. The whole genome has to line up at once, so a single large rearrangement
-      can break the alignment over a long stretch. Recombination is usually not corrected for,
-      so every difference in a recombined region is counted.
-    starts: >-
-      Usually assemblies or consensus sequences. No reference is required, although one is often
-      used to anchor the alignment.
-    organisms: >-
-      Viruses, where genomes are small, line up end to end, and are effectively all core.
-      Less suited to segmented viruses such as influenza, where reassortment gives each segment
-      its own history [14].
+    missing_short: Ambiguous bases masked or thresholded
+    expressed: [absolute, relative]
+    expressed_note: >-
+      Usually a count of differing positions. Dividing by the alignment length gives a relative
+      value.
+    diversity: [high]
+    diversity_note: >-
+      The whole genome has to line up at once, so a single large rearrangement can break the
+      alignment over a long stretch. Recombination is usually not corrected for.
+    starts: [assemblies]
+    starts_note: >-
+      Usually consensus genomes. A reference is often used to anchor the alignment but isn't
+      required.
+    organisms: [viruses]
+    organisms_note: >-
+      Small genomes that line up end to end and are effectively all core. Less suited to
+      segmented viruses such as influenza, where reassortment gives each segment its own history
+      [14].
   - id: whole-gene
     label: Whole gene
     heading: Whole gene alignment
-    units: [substitution, indel, complex]
     lead: Each gene is aligned separately across the samples that carry it.
-    unit_note: >-
-      Counted within each gene separately.
-    compared: >-
-      Joint within each gene, since every sample carrying it is compared over the same positions.
-      Across genes it is independent, because which genes a pair shares depends on that pair.
+    units: [substitution, indel, complex]
+    unit_note: Counted within each gene separately.
+    compared: [joint, independent]
+    compared_note: >-
+      Joint within each gene, but independent across genes, because which genes a pair shares
+      depends on that pair.
     missing: >-
       A sample without the gene is simply left out of that gene's alignment. Ambiguous bases
       inside a gene are handled as in whole genome alignment.
-    expressed: >-
-      An absolute count per gene, or summed across genes. A summed count needs the number of
-      genes behind it, since that number can differ between pairs.
-    diversity: >-
-      Moderately sensitive. A gene that won't align drops out without affecting the others, but
-      alignment within a gene still gets harder as samples diverge. A recombined gene contributes
-      every difference it carries, but the effect stays within that gene.
-    starts: Assemblies, with genes identified by annotation. No reference is required.
-    organisms: >-
+    missing_short: Samples without the gene left out
+    expressed: [absolute]
+    expressed_note: >-
+      Per gene, or summed across genes. A summed count needs the number of genes behind it.
+    diversity: [medium]
+    diversity_note: >-
+      A gene that won't align drops out without affecting the others. A recombined gene
+      contributes every difference it carries, but the effect stays within that gene.
+    starts: [assemblies]
+    starts_note: Genes are identified by annotation.
+    organisms: [bacteria, viruses]
+    organisms_note: >-
       Gene-level comparisons within bacterial species, and individual viral genes where whole
       genome alignment isn't appropriate.
 
@@ -75,135 +85,158 @@ snv:
   - id: core-genome
     label: Core genome
     heading: Core genome SNV
+    lead: >-
+      Differences are counted across the part of the reference genome that can be called in
+      every sample.
     units: [substitution]
-    lead: Differences are counted across the part of the reference genome that can be called in every sample.
     unit_note: >-
       Indels and complex variants are usually set aside, even though they're present in the
       underlying alignment.
-    compared: >-
-      Joint. The core is set across every sample before any pair is compared, so adding a
-      divergent sample shrinks the core and changes every value in the matrix.
+    compared: [joint]
+    compared_note: >-
+      Adding a divergent sample shrinks the core and changes every value in the matrix.
     missing: >-
       Mostly handled by the core itself, since positions missing from too many samples are
       excluded. A strict core requires every sample, and a soft core allows a stated fraction to
       be missing. Relaxing the threshold usually adds many more variant sites.
-    expressed: An absolute count, which is why the size of the core should always be reported with it.
-    diversity: >-
-      Highly sensitive in two ways. Reads from samples far from the reference align poorly, and
-      the core shrinks as diversity grows. Recombined regions are usually detected and masked
-      before counting.
-    starts: >-
-      Usually reads aligned to a reference, so the reference concerns from Common Considerations
-      all apply [1]. Reference-free tools such as Parsnp [4,5] and PanGraph [6] can produce a core
-      alignment from assemblies instead.
-    organisms: >-
+    missing_short: Excluded by the core definition
+    expressed: [absolute]
+    expressed_note: Always report the size of the core alongside it.
+    diversity: [high]
+    diversity_note: >-
+      Reads from samples far from the reference align poorly, and the core shrinks as diversity
+      grows. Recombined regions are usually masked before counting.
+    starts: [reads, reference]
+    starts_note: >-
+      The reference concerns from Common Considerations all apply [1]. Reference-free tools such
+      as Parsnp [4,5] and PanGraph [6] can build a core alignment from assemblies instead.
+    organisms: [bacteria, fungi]
+    organisms_note: >-
       The highest-resolution option, used for transmission and outbreak linkage. In foodborne
-      surveillance it is a second step to resolve clusters already found by an allele-based
-      scheme [11], and it is the more discriminatory routine option for *Mycobacterium
-      tuberculosis* complex [12].
+      surveillance it resolves clusters already found by an allele-based scheme [11], and it is
+      the more discriminatory routine option for *Mycobacterium tuberculosis* complex [12]. Also
+      used within *Candida auris* clades, against a reference from the same clade.
   - id: core-gene
     label: Core gene
     heading: Core gene SNV
-    units: [substitution]
     lead: >-
-      Differences are counted across the genes shared by every sample. This is a subset of a whole
-      genome alignment, keeping only the shared genes and counting only substitutions.
+      Differences are counted across the genes shared by every sample. This is a subset of a
+      whole genome alignment, keeping only the shared genes and counting only substitutions.
+    units: [substitution]
     unit_note: >-
       Only coding sequence is included. Regions between genes are left out, which removes some
       signal along with the regions hardest to align.
-    compared: >-
-      Joint. The gene set is defined across the collection, so it also depends on how genes were
-      annotated and grouped.
+    compared: [joint]
+    compared_note: >-
+      The gene set also depends on how genes were annotated and grouped.
     missing: >-
       Set by the core threshold. A gene can fall out of the core for technical reasons, such as
       a fragmented assembly, which removes it for every sample.
-    expressed: >-
-      An absolute count, in total or per gene. A relative value needs the length of the combined
-      alignment.
-    diversity: >-
-      Sensitive, but less abruptly than whole genome alignment, since each gene is aligned on its
-      own. The core still shrinks as diversity grows. Recombined genes contribute all of their
-      differences, and masking is applied less consistently than in reference-based analyses.
-    starts: Assemblies, with genes identified by annotation. No reference is required.
-    organisms: >-
+    missing_short: Set by the core threshold
+    expressed: [absolute]
+    expressed_note: In total or per gene.
+    diversity: [medium]
+    diversity_note: >-
+      Each gene is aligned on its own, but the core still shrinks as diversity grows. Masking of
+      recombined genes is applied less consistently than in reference-based analyses.
+    starts: [assemblies]
+    starts_note: Genes are identified by annotation.
+    organisms: [bacteria]
+    organisms_note: >-
       Population structure within a species, and comparisons too diverse for a single reference.
       If indels and complex variants are needed, the same gene alignments can be used as a whole
       gene alignment instead.
   - id: pangenome
     label: Pangenome
     heading: Pangenome SNV
+    lead: >-
+      Differences are counted across sites from the whole pangenome, not just the shared core.
     units: [substitution]
-    lead: Differences are counted across sites from the whole pangenome, not just the shared core.
     unit_note: >-
       Includes sites outside the core, which the other SNV variations leave out.
-    compared: >-
-      The site set is joint, but no sample has a call at every site, so in practice each pair
-      ends up compared over its own set of sites.
+    compared: [joint, independent]
+    compared_note: >-
+      The site set is joint, but no sample has a call at every site, so in practice each pair is
+      compared over its own set of sites.
     missing: >-
-      The choice that decides what the result means. Ignoring missing sites pair by pair gives each
-      pair its own denominator. Keeping only sites called in every sample shrinks the comparison
-      back toward the core. Counting missing sites as differences inflates the distance.
-    expressed: An absolute count, which depends on the threshold used to include sites.
-    diversity: >-
-      Tolerant by design, since sites come from the whole collection. The cost is more missing
-      data as diversity grows. Recombined and recently acquired regions are deliberately included,
-      so they contribute fully.
-    starts: Assemblies, usually through a pangenome graph or k-mers. No reference is required.
-    organisms: >-
-      Mostly a research method. Useful when the signal sits outside the core, and least useful when
-      a stable, portable number is needed.
+      The choice that decides what the result means. Ignoring missing sites pair by pair gives
+      each pair its own denominator. Keeping only sites called in every sample shrinks the
+      comparison back toward the core. Counting missing sites as differences inflates the
+      distance.
+    missing_short: The deciding choice
+    expressed: [absolute]
+    expressed_note: Depends on the threshold used to include sites.
+    diversity: [low]
+    diversity_note: >-
+      Sites come from the whole collection, at the cost of more missing data as diversity grows.
+      Recombined and recently acquired regions are deliberately included.
+    starts: [assemblies]
+    starts_note: Usually through a pangenome graph or k-mers.
+    organisms: [bacteria]
+    organisms_note: >-
+      Mostly a research method. Useful when the signal sits outside the core, and least useful
+      when a stable, portable number is needed.
 
 allele:
   - id: cgmlst
     label: cgMLST
     heading: MLST and cgMLST
+    lead: >-
+      Differences are counted across a fixed scheme of loci, from seven housekeeping genes in
+      MLST to hundreds or thousands in cgMLST.
     units: [allele]
-    lead: Differences are counted across a fixed scheme of loci, from seven housekeeping genes in MLST to hundreds or thousands in cgMLST.
     unit_note: >-
       Any difference within a locus counts once, however many bases differ.
-    compared: >-
-      Joint, and the strongest example, because the scheme is fixed in advance. Adding samples
-      doesn't change the loci, so results can be compared between laboratories and over time.
-      Resolution is capped by the scheme.
+    compared: [joint]
+    compared_note: >-
+      The scheme is fixed in advance, so results can be compared between laboratories and over
+      time. Resolution is capped by the scheme.
     missing: >-
       Loci that fail to type because of low coverage, a contig break, a new allele or a paralog.
-      These are usually ignored pair by pair, with a limit on how many can be missing per sample.
-      Without that limit, a sample with many untyped loci drifts away from everything else.
-    expressed: An absolute count of differing loci, reported with the number of loci compared.
-    diversity: >-
-      Tolerant, since each locus is called on its own and a locus that fails simply drops out.
-      Schemes only work within the species range they were built for. A recombined locus counts
-      as one difference, which limits the effect of recombination without having to detect it.
-    starts: >-
-      Usually assemblies, although some tools call alleles from reads. The scheme takes the place
-      of a reference.
-    organisms: >-
-      Foodborne pathogens in PulseNet International, including *Salmonella*, Shiga toxin-producing
-      *Escherichia coli*, *Listeria monocytogenes*, *Campylobacter*, *Shigella* and *Vibrio
-      cholerae* [11]. Also *Mycobacterium tuberculosis* complex [12], and *Neisseria
-      gonorrhoeae*, where 1,668 core loci resolve stable groups despite frequent
-      recombination [13].
+      These are usually ignored pair by pair, with a limit on how many can be missing per
+      sample. Without that limit, a sample with many untyped loci drifts away from everything
+      else.
+    missing_short: Untyped loci, limited per sample
+    expressed: [absolute]
+    expressed_note: Reported with the number of loci compared.
+    diversity: [low]
+    diversity_note: >-
+      A locus that fails simply drops out, but schemes only work within the species they were
+      built for. A recombined locus counts as one difference, which limits the effect of
+      recombination.
+    starts: [assemblies, scheme]
+    starts_note: Some tools call alleles directly from reads.
+    organisms: [bacteria]
+    organisms_note: >-
+      Foodborne pathogens in PulseNet International, including *Salmonella*, Shiga
+      toxin-producing *Escherichia coli*, *Listeria monocytogenes*, *Campylobacter*, *Shigella*
+      and *Vibrio cholerae* [11]. Also *Mycobacterium tuberculosis* complex [12], and *Neisseria
+      gonorrhoeae*, where 1,668 core loci resolve stable groups despite frequent recombination
+      [13].
   - id: wgmlst
     label: wgMLST
     heading: wgMLST
-    units: [allele, gene]
     lead: The scheme is extended beyond the core to include accessory loci.
+    units: [allele, gene]
     unit_note: >-
       A difference at an accessory locus may reflect a gene being gained or lost rather than a
       sequence change, and the profile can't tell these apart.
-    compared: >-
-      Joint in design, but partly independent in practice. The scheme is fixed, but accessory
-      loci are only present in some samples, so the loci a pair shares depend on that pair.
+    compared: [joint, independent]
+    compared_note: >-
+      The scheme is fixed, but accessory loci are only present in some samples, so the loci a
+      pair shares depend on that pair.
     missing: An untyped locus and an absent locus look the same in the profile.
-    expressed: >-
-      An absolute count of differing loci. The number of loci compared varies between pairs, so
-      it matters more here than for cgMLST.
-    diversity: >-
+    missing_short: Untyped and absent look the same
+    expressed: [absolute]
+    expressed_note: >-
+      The number of loci compared varies between pairs, so report it.
+    diversity: [low]
+    diversity_note: >-
       Tolerant for the same reasons as cgMLST, although missing data grows faster. Gained and
-      lost accessory loci count directly as differences, so horizontal transfer adds to the
-      distance.
-    starts: Usually assemblies. The scheme takes the place of a reference.
-    organisms: >-
+      lost accessory loci count directly as differences.
+    starts: [assemblies, scheme]
+    organisms: [bacteria]
+    organisms_note: >-
       PulseNet International's standard subtyping approach for foodborne pathogens [11], and for
       resolving clusters beyond what a core scheme can separate.
 
@@ -211,25 +244,30 @@ content:
   - id: presence-absence
     label: Presence and absence
     heading: Gene presence and absence
+    lead: >-
+      Each sample is recorded as carrying or not carrying each gene, and those records are
+      compared.
     units: [gene]
-    lead: Each sample is recorded as carrying or not carrying each gene, and those records are compared.
     unit_note: >-
       What counts as the same gene depends on the clustering threshold, so the unit itself is a
       setting.
-    compared: >-
-      Joint, but the gene set comes from the collection, so results change between runs. The
-      compared set can be every gene in the collection, or only the genes a pair carries between
-      them. The first depends on how many samples are included, and the second doesn't.
+    compared: [joint]
+    compared_note: >-
+      The gene set comes from the collection, so results change between runs. It can include
+      every gene in the collection, or only the genes a pair carries between them.
     missing: >-
       Invisible. A gene that is truly absent and a gene missed because of a contig break are
       both recorded as absent.
-    expressed: An absolute count of differing genes, or a relative value. State which compared set was used.
-    diversity: >-
-      Tolerant of sequence differences, since only presence is recorded, but the gene set grows
-      with diversity. Gene gain and loss is what this method measures, so it records the
-      effects of horizontal transfer directly.
-    starts: Assemblies, with genes identified by annotation [8]. No reference is required.
-    organisms: >-
-      Most bacterial species, whenever the question is what an isolate carries, such as
-      antimicrobial resistance, virulence or plasmid content, rather than who it is related to.
-
+    missing_short: Invisible
+    expressed: [absolute, relative]
+    expressed_note: State which compared set was used.
+    diversity: [low]
+    diversity_note: >-
+      Only presence is recorded, but the gene set grows with diversity. Gene gain and loss is
+      what this method measures, so it records horizontal transfer directly.
+    starts: [assemblies]
+    starts_note: Genes are identified by annotation [8].
+    organisms: [bacteria]
+    organisms_note: >-
+      Whenever the question is what an isolate carries, such as antimicrobial resistance,
+      virulence or plasmid content, rather than who it is related to.
