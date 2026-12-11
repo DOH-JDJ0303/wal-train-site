@@ -9,15 +9,15 @@ objectives:
   - Trace each relatedness method back to the input, comparison, scope and genomic unit that build it.
   - Recognize when different methods come from the same alignment, and when the same method can be reached by different routes.
   - Identify which methods are usually joint comparisons and which are only possible as independent comparisons.
-  - Describe how sensitive each method is to diversity and to recombination.
+  - Describe how sensitive each method is to diversity, including diversity introduced by recombination.
   - Identify which methods are used for which organisms in surveillance.
 ---
 
 The chart below shows how each of the most common relatedness methods is built. Read it from left to right: every method starts from reads or assemblies, compares samples by alignment or by k-mers, looks at either the whole genome or only the coding regions, and counts a particular genomic unit. Many methods can be reached by more than one route.
 
-Hover over a box, or tap it, to trace every route through it. Each method also shows whether it is usually a joint or an independent comparison, and how sensitive it is to diversity and to recombination. Select a method to jump to its details below, where each route has its own tab.
+Hover over a box, or tap it, to trace every route through it. Each method also shows whether it is usually a joint or an independent comparison, and how sensitive it is to diversity, including diversity introduced by recombination. Select a method to jump to its details below, where each route has its own tab.
 
-{% include tag-legend.html categories="compared,diversity,recombination" %}
+{% include tag-legend.html categories="compared,diversity" %}
 
 {% include method-flow.html %}
 

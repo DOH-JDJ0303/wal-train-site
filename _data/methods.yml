@@ -9,8 +9,8 @@
 # Method fields (true of the method whichever route is taken):
 #   id, name, lead
 #   compared        the most common comparison, joint or independent
-#   diversity       sensitivity to diversity, low, medium or high
-#   recombination   sensitivity to recombination, low, medium or high
+#   diversity       sensitivity to diversity, including diversity introduced
+#                   by recombination, low, medium or high
 #   units           genomic units counted
 #   expressed       absolute and/or relative
 #   organisms       viruses, bacteria and/or fungi
@@ -42,11 +42,8 @@
   diversity: [high]
   diversity_note: >-
     The whole genome has to line up at once, so a single large rearrangement can break the
-    alignment over a long stretch.
-  recombination: [high]
-  recombination_note: >-
-    Recombination is usually not corrected for, so every difference in a recombined region is
-    counted.
+    alignment over a long stretch. Recombined regions are usually not corrected for, so every
+    difference in them is counted.
   units: [substitution, indel, complex]
   unit_note: >-
     Whether an indel counts once or once per base it spans changes the result a lot, and the
@@ -87,11 +84,8 @@
   compared_note: >-
     Joint within each gene. Across genes, which genes a pair shares depends on that pair.
   diversity: [medium]
-  diversity_note: A gene that won't align drops out without affecting the others.
-  recombination: [medium]
-  recombination_note: >-
-    A recombined gene contributes every difference it carries, but the effect stays within
-    that gene.
+  diversity_note: >-
+    A gene that won't align, or that carries a recombined region, affects only that gene.
   units: [substitution, indel, complex]
   unit_note: Counted within each gene separately.
   missing: >-
@@ -123,12 +117,9 @@
     sample shrinks the core and changes every value in the matrix.
   diversity: [high]
   diversity_note: >-
-    Samples far from the reference, or from each other, compare poorly, and the core shrinks
-    as diversity grows.
-  recombination: [high]
-  recombination_note: >-
-    Recombined regions add many differences at once, so they are usually detected and masked
-    before counting [2,3].
+    Samples far from the reference, or from each other, compare poorly, and the core shrinks as
+    diversity grows. Recombined regions add many differences at once, so they are usually
+    detected and masked before counting [2,3].
   units: [substitution]
   unit_note: >-
     Indels and complex variants are usually set aside, even though they're present in the
@@ -206,11 +197,10 @@
   compared: [joint]
   compared_note: The gene set also depends on how genes were annotated and grouped.
   diversity: [medium]
-  diversity_note: Each gene is aligned on its own, but the core still shrinks as diversity grows.
-  recombination: [high]
-  recombination_note: >-
-    Recombined genes contribute all of their differences, and masking is applied less
-    consistently than in reference-based analyses.
+  diversity_note: >-
+    Each gene is aligned on its own, but the core still shrinks as diversity grows. Recombined
+    genes contribute all of their differences, and masking is applied less consistently than in
+    reference-based analyses.
   units: [substitution]
   unit_note: >-
     Only coding sequence is included. Regions between genes are left out, which removes some
@@ -244,9 +234,9 @@
     Only possible with independent comparisons. No sample has a call at every site, so each
     pair is compared over the sites the two share.
   diversity: [low]
-  diversity_note: Sites come from the whole collection, at the cost of more missing data as diversity grows.
-  recombination: [high]
-  recombination_note: Recombined and recently acquired regions are deliberately included, so they count fully.
+  diversity_note: >-
+    Sites come from the whole collection, at the cost of more missing data as diversity grows.
+    Recombined and recently acquired regions are deliberately included, so they count fully.
   units: [substitution]
   unit_note: Includes sites outside the core, which the other SNV methods leave out.
   missing: >-
@@ -295,11 +285,8 @@
   diversity: [low]
   diversity_note: >-
     A locus that fails simply drops out, but schemes only work within the species they were
-    built for.
-  recombination: [low]
-  recombination_note: >-
-    A recombined locus counts as one difference, which limits the effect of recombination
-    without having to detect it.
+    built for. A recombined locus counts as one difference, which limits the effect of
+    recombination without having to detect it.
   units: [allele]
   unit_note: Any difference within a locus counts once, however many bases differ.
   missing: >-
@@ -337,11 +324,9 @@
     The scheme is fixed in advance, but accessory loci are only present in some samples, so the
     loci a pair shares depend on that pair.
   diversity: [low]
-  diversity_note: Tolerant for the same reasons as cgMLST, although missing data grows faster.
-  recombination: [low]
-  recombination_note: >-
-    The same compression as cgMLST. Gained and lost accessory loci still count directly as
-    differences.
+  diversity_note: >-
+    Tolerant for the same reasons as cgMLST, although missing data grows faster. Gained and lost
+    accessory loci still count directly as differences.
   units: [allele, gene]
   unit_note: >-
     A difference at an accessory locus may reflect a gene being gained or lost rather than a
@@ -375,9 +360,9 @@
     The gene set comes from the collection, so results change between runs. It can include
     every gene in the collection, or only the genes a pair carries between them.
   diversity: [low]
-  diversity_note: Only presence is recorded, but the gene set grows with diversity.
-  recombination: [high]
-  recombination_note: Gene gain and loss through horizontal transfer is exactly what this method measures.
+  diversity_note: >-
+    Only presence is recorded, but the gene set grows with diversity, including genes gained
+    through horizontal transfer.
   units: [gene]
   unit_note: >-
     What counts as the same gene depends on the clustering threshold, so the unit itself is a

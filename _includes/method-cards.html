@@ -4,7 +4,7 @@
     {% include method-cards.html %}
 
   Each card opens with what is true of the method whichever route is taken
-  (its usual comparison and its sensitivity to diversity and recombination),
+  (its usual comparison and its sensitivity to diversity),
   then one tab per route showing how that route works and the tools commonly
   used for it (_data/tools.yml), then the remaining
   details. A method with a single route still shows it as one tab.
@@ -26,8 +26,6 @@
     <div><dt>Comparison</dt><dd>{% include tags.html category="compared" ids=ids %}</dd></div>
     {%- assign ids = m.diversity | join: "," %}
     <div><dt>Diversity</dt><dd>{% include tags.html category="diversity" ids=ids %}</dd></div>
-    {%- assign ids = m.recombination | join: "," %}
-    <div><dt>Recombination</dt><dd>{% include tags.html category="recombination" ids=ids %}</dd></div>
   </dl>
   {%- capture tabs_label %}Routes to {{ m.name }}{% endcapture %}
   <div class="method-tabs method-routes" data-method-tabs="{{ m.id }}" data-tabs-label="{{ tabs_label | escape }}">
@@ -76,7 +74,6 @@
     <dd>{{ m.missing | markdownify }}</dd>
     {%- include method-field.html category="expressed" ids=m.expressed note=m.expressed_note %}
     {%- include method-field.html category="diversity" note=m.diversity_note %}
-    {%- include method-field.html category="recombination" note=m.recombination_note %}
   </dl>
   {%- if m.organisms %}
   {%- assign org_ids = m.organisms | join: "," %}

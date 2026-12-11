@@ -6,7 +6,7 @@
 
   Every route is drawn as a chain of curves from input to method. Each
   method box links to its card (_includes/method-cards.html) and shows its
-  usual comparison and its sensitivity to diversity and to recombination.
+  usual comparison and its sensitivity to diversity.
   course.js adds route highlighting on hover, focus and tap, and keeps the
   highlight in step with the route tab open in each card. Without
   JavaScript the chart and its links still work.
@@ -79,14 +79,11 @@
     {%- assign iy = y0 | plus: 21 -%}
     {%- assign c_key = m.compared | first -%}
     {%- assign d_key = m.diversity | first -%}
-    {%- assign r_key = m.recombination | first -%}
     {%- assign c_tag = site.data.tags.compared.options[c_key] -%}
     {%- assign d_tag = site.data.tags.diversity.options[d_key] -%}
-    {%- assign r_tag = site.data.tags.recombination.options[r_key] -%}
     {%- assign c_icon = c_tag.icon -%}
     {%- assign d_icon = d_tag.icon -%}
-    {%- assign r_icon = r_tag.icon -%}
-    {%- capture m_desc -%}{{ m.name }}: usually {{ c_tag.label | downcase }}; {{ d_tag.label | downcase }} sensitivity to diversity; {{ r_tag.label | downcase }} sensitivity to recombination{%- endcapture %}
+    {%- capture m_desc -%}{{ m.name }}: usually {{ c_tag.label | downcase }}; {{ d_tag.label | downcase }} sensitivity to diversity{%- endcapture %}
     <a class="method-flow__method" href="#{{ m.id }}" data-node="{{ m.id }}" aria-label="{{ m_desc | escape }}">
       <title>{{ m_desc | escape }}</title>
       <rect x="{{ mcol.x }}" y="{{ y0 }}" width="{{ mcol.width }}" height="{{ mcol.height }}" rx="6"/>
@@ -94,7 +91,6 @@
       <g class="method-flow__icons" transform="translate({{ tx }} {{ iy }})">
         <g>{% include icon.html name=c_icon %}</g>
         <g transform="translate(24 0)">{% include icon.html name=d_icon %}</g>
-        <g transform="translate(48 0)">{% include icon.html name=r_icon %}</g>
       </g>
     </a>
   {%- endfor %}

@@ -83,23 +83,6 @@ diversity:
       icon: diversity-high
       description: Breaks down quickly as samples become more diverse.
 
-recombination:
-  title: Sensitivity to recombination
-  short: Recombination
-  options:
-    low:
-      label: Low
-      icon: recombination-low
-      description: Recombined regions have little effect on the result.
-    medium:
-      label: Medium
-      icon: recombination-medium
-      description: Recombined regions affect part of the result.
-    high:
-      label: High
-      icon: recombination-high
-      description: Recombined regions can add many differences at once.
-
 starts:
   title: Starts from
   short: Starts from
