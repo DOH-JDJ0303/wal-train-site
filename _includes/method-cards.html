@@ -5,7 +5,8 @@
 
   Each card opens with what is true of the method whichever route is taken
   (its usual comparison and its sensitivity to diversity and recombination),
-  then one tab per route showing how that route works, then the remaining
+  then one tab per route showing how that route works and the tools commonly
+  used for it (_data/tools.yml), then the remaining
   details. A method with a single route shows it without tabs.
 
   Route tabs use the same markup as other tabbed content: course.js turns
@@ -44,6 +45,22 @@
       <div class="method-route__summary">{{ r.summary | markdownify }}</div>
       <dl class="method-tab__questions">
         {%- include method-field.html category="starts" ids=r.starts note=r.starts_note %}
+        {%- if r.tools %}
+        <dt>Common tools</dt>
+        <dd>
+          <ul class="tool-list">
+            {%- for tool_id in r.tools -%}
+            {%- assign tool = site.data.tools[tool_id] -%}
+            {%- if tool %}
+            <li>{% if tool.url %}<a href="{{ tool.url }}" title="{{ tool.description | escape }}">{{ tool.name }}</a>{% else %}<span title="{{ tool.description | escape }}">{{ tool.name }}</span>{% endif %}</li>
+            {%- endif -%}
+            {%- endfor %}
+          </ul>
+          {%- if r.tools_note %}
+          <div class="method-tab__note">{{ r.tools_note | markdownify }}</div>
+          {%- endif %}
+        </dd>
+        {%- endif %}
         {%- if r.missing %}
         <dt>Missing data on this route</dt>
         <dd>{{ r.missing | markdownify }}</dd>

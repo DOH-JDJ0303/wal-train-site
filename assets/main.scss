@@ -976,6 +976,28 @@ a.cell {
 
 .method-card__details { margin-top: 0.4rem; }
 
+// Common tools for a route (_data/tools.yml)
+.tool-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  list-style: none;
+  margin: 0.3rem 0 0.4rem;
+  padding: 0;
+
+  li {
+    background: $white;
+    border: 1px solid $border-strong;
+    border-radius: $radius;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    padding: 0.05rem 0.55rem;
+  }
+
+  a { color: $ink; text-decoration: none; }
+  a:hover, a:focus-visible { color: $mustard-deep; text-decoration: underline; }
+}
+
 // Footnote-style context under a card field
 .method-tab__note {
   color: $muted-text;

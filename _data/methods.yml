@@ -26,6 +26,8 @@
 #   starts          tags: reads, assemblies, reference, scheme
 #   starts_note     optional
 #   missing         optional, adds route-specific detail on missing data
+#   tools           ids from _data/tools.yml, shown as common tools
+#   tools_note      optional
 #
 # All text fields accept markdown. Citation markers refer to the reference
 # list of the methods page.
@@ -73,6 +75,8 @@
       missing: >-
         With amplicon sequencing, failed amplicons leave long runs of ambiguous bases in the
         consensus. Mask them rather than count them as differences.
+      tools: [ivar, mafft, nextclade]
+      tools_note: iVar builds the consensus genomes, and MAFFT or Nextclade aligns them.
     - id: assemblies-between
       label: Assemblies, aligned to each other
       steps: [assemblies, between, whole-genome, all-variants]
@@ -81,6 +85,7 @@
         reference first.
       starts: [assemblies]
       starts_note: A reference is sometimes used to anchor the alignment, but it isn't required.
+      tools: [mafft]
 
 - id: whole-gene-alignment
   name: Whole gene alignment
@@ -114,6 +119,7 @@
         Genes are identified in each assembly by annotation, grouped across samples, and
         aligned one gene at a time.
       starts: [assemblies]
+      tools: [panaroo, pirate]
 
 - id: core-genome-snv
   name: Core genome SNV
@@ -156,6 +162,19 @@
         quality, is kept.
       starts: [reads, reference]
       starts_note: The reference concerns from Common Considerations all apply [1].
+      tools: [snippy, cfsan-snp-pipeline, lyve-set, gatk]
+      tools_note: GATK is most often used for fungi, through CDC's MycoSNP pipeline.
+    - id: assemblies-reference
+      label: Assemblies, mapped to a reference
+      steps: [assemblies, reference, whole-genome, substitutions]
+      summary: >-
+        Assemblies from each sample are aligned to a single reference, and positions that can
+        be compared in every sample form the core. This lets you include samples that only have
+        an assembly, such as public data, but the evidence behind each call is lost.
+      starts: [assemblies, reference]
+      starts_note: The reference concerns from Common Considerations all apply [1].
+      tools: [snippy, csp2]
+      tools_note: Snippy breaks assemblies into simulated reads before mapping them.
     - id: assemblies-between
       label: Assemblies, aligned to each other
       steps: [assemblies, between, whole-genome, substitutions]
@@ -164,7 +183,8 @@
         aligned in every sample form the core, and any assembly errors carry through into the
         count.
       starts: [assemblies]
-      starts_note: Tools such as Parsnp [4,5] and PanGraph [6] build the core alignment from assemblies.
+      tools: [parsnp, pangraph]
+      tools_note: Parsnp [4,5] and PanGraph [6] build the core alignment without a fixed reference.
     - id: reads-kmers
       label: Reads, split k-mers
       steps: [reads, kmers, whole-genome, substitutions]
@@ -176,11 +196,14 @@
       starts_note: >-
         Differences closer together than the k-mer length break the match, so this route works
         best for closely related samples [15].
+      tools: [ska2, ksnp4, ksnp3]
+      tools_note: SKA2 is the current version of SKA, and kSNP4 the current version of kSNP.
     - id: assemblies-kmers
       label: Assemblies, split k-mers
       steps: [assemblies, kmers, whole-genome, substitutions]
       summary: The same split k-mer approach, starting from assemblies instead of reads [15].
       starts: [assemblies]
+      tools: [ska2, ksnp4, ksnp3]
 
 - id: core-gene-snv
   name: Core gene SNV
@@ -217,6 +240,8 @@
         The genes shared by every sample are aligned one at a time and joined end to end, and
         only substitutions are counted.
       starts: [assemblies]
+      tools: [panaroo, pirate, snp-sites]
+      tools_note: Panaroo or PIRATE builds the core gene alignment, and SNP-sites extracts the variable sites.
 
 - id: pangenome-snv
   name: Pangenome SNV
@@ -250,16 +275,19 @@
         is then compared over the genes the two share.
       starts: [assemblies]
       starts_note: A pangenome graph [6] can be used instead to include the regions between genes.
+      tools: [panaroo, pirate]
     - id: reads-kmers
       label: Reads, split k-mers
       steps: [reads, kmers, whole-genome, substitutions]
       summary: Split k-mers are compared pair by pair, over whichever split k-mers each pair shares [15].
       starts: [reads]
+      tools: [ska2, ksnp4, ksnp3]
     - id: assemblies-kmers
       label: Assemblies, split k-mers
       steps: [assemblies, kmers, whole-genome, substitutions]
       summary: The same pairwise split k-mer approach, starting from assemblies [15].
       starts: [assemblies]
+      tools: [ska2, ksnp4, ksnp3]
 
 - id: cgmlst
   name: cgMLST
@@ -300,11 +328,13 @@
       steps: [assemblies, reference, coding, alleles]
       summary: Each locus in an assembly is matched against the scheme and given an allele number [9].
       starts: [assemblies, scheme]
+      tools: [chewbbaca, seqsphere, bionumerics]
     - id: reads-scheme
       label: Reads, called against a scheme
       steps: [reads, reference, coding, alleles]
       summary: Some tools call alleles directly from reads, skipping assembly.
       starts: [reads, scheme]
+      tools: [pymlst]
 
 - id: wgmlst
   name: wgMLST
@@ -336,11 +366,13 @@
       steps: [assemblies, reference, coding, alleles]
       summary: As for cgMLST, with accessory loci included in the scheme.
       starts: [assemblies, scheme]
+      tools: [chewbbaca, seqsphere, bionumerics]
     - id: reads-scheme
       label: Reads, called against a scheme
       steps: [reads, reference, coding, alleles]
       summary: Alleles are called directly from reads, including accessory loci.
       starts: [reads, scheme]
+      tools: [pymlst]
 
 - id: gene-presence-absence
   name: Gene presence and absence
@@ -374,3 +406,4 @@
         Genes are annotated and grouped across samples, and each sample is recorded as carrying
         or not carrying each one [8].
       starts: [assemblies]
+      tools: [panaroo, pirate]

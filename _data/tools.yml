@@ -1,0 +1,87 @@
+# Tools listed under "Common tools" in each route tab of the method cards
+# (_includes/method-cards.html). Routes in _data/methods.yml refer to these
+# by id. These are examples of tools widely used in public health
+# laboratories, not endorsements or a complete list.
+#
+# Fields: name (shown), url (optional; the official project page),
+# description (shown on hover and read by screen readers).
+
+snippy:
+  name: Snippy
+  url: https://github.com/tseemann/snippy
+  description: Maps reads, or assemblies broken into reads, to a reference and calls core genome SNVs.
+cfsan-snp-pipeline:
+  name: CFSAN SNP Pipeline
+  url: https://github.com/CFSAN-Biostatistics/snp-pipeline
+  description: The FDA's reference-based SNP pipeline for foodborne pathogens.
+csp2:
+  name: CSP2
+  url: https://github.com/CFSAN-Biostatistics/CSP2
+  description: CFSAN SNP Pipeline 2, which estimates SNP distances from assemblies aligned to a reference.
+lyve-set:
+  name: Lyve-SET
+  url: https://github.com/lskatz/Lyve-SET
+  description: A high-quality SNP pipeline developed at CDC for foodborne outbreak investigations.
+gatk:
+  name: GATK
+  url: https://gatk.broadinstitute.org/
+  description: A variant calling toolkit, used for fungi such as Candida auris through CDC's MycoSNP pipeline.
+parsnp:
+  name: Parsnp
+  url: https://github.com/marbl/parsnp
+  description: Builds a core genome alignment directly from assemblies.
+pangraph:
+  name: PanGraph
+  url: https://github.com/neherlab/pangraph
+  description: Builds a pangenome graph from assemblies, which can be used for core or pangenome alignments.
+ska2:
+  name: SKA2
+  url: https://github.com/bacpop/ska.rust
+  description: Split k-mer analysis, version 2. Compares split k-mers from reads or assemblies without alignment.
+ksnp4:
+  name: kSNP4
+  url: https://sourceforge.net/projects/ksnp/
+  description: Finds core and pangenome SNVs from k-mers in reads or assemblies, without a reference.
+ksnp3:
+  name: kSNP3
+  url: https://sourceforge.net/projects/ksnp/
+  description: The previous version of kSNP, still offered in some public health workflows.
+panaroo:
+  name: Panaroo
+  url: https://github.com/gtonkinhill/panaroo
+  description: Groups genes across assemblies and produces gene alignments and a gene presence and absence table.
+pirate:
+  name: PIRATE
+  url: https://github.com/SionBayliss/PIRATE
+  description: Groups genes into families across assemblies and produces core and pangenome alignments.
+snp-sites:
+  name: SNP-sites
+  url: https://github.com/sanger-pathogens/snp-sites
+  description: Extracts the variable sites from an alignment.
+ivar:
+  name: iVar
+  url: https://github.com/andersen-lab/ivar
+  description: Trims primers and builds consensus genomes from amplicon reads mapped to a reference.
+mafft:
+  name: MAFFT
+  url: https://mafft.cbrc.jp/alignment/software/
+  description: Multiple sequence alignment of genomes or genes.
+nextclade:
+  name: Nextclade
+  url: https://github.com/nextstrain/nextclade
+  description: Aligns viral genomes to a reference and assigns clades.
+chewbbaca:
+  name: chewBBACA
+  url: https://github.com/B-UMMI/chewBBACA
+  description: Open-source allele calling for cgMLST and wgMLST schemes.
+seqsphere:
+  name: Ridom SeqSphere+
+  url: https://www.ridom.de/seqsphere/
+  description: Commercial software for cgMLST and wgMLST.
+bionumerics:
+  name: BioNumerics (legacy)
+  description: Commercial software that PulseNet used for cgMLST and wgMLST until its move to PulseNet 2.0 in 2024.
+pymlst:
+  name: pyMLST
+  url: https://github.com/bvalot/pyMLST
+  description: Open-source cgMLST and wgMLST allele calling from assemblies, or directly from reads using KMA.
