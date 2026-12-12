@@ -23,5 +23,5 @@
   <text x="470" y="266" font-size="19" fill="#2E2B25" text-anchor="start" font-weight="600">=</text>
   <text x="496" y="266" font-size="19" fill="#8B651C" text-anchor="start" font-weight="600">0.57</text>
   <text x="300" y="336" font-size="11" fill="#6C6963" text-anchor="middle" font-style="italic">The union is the compared set, so a Jaccard distance is only ever relative.</text>
-  <text x="300" y="352" font-size="11" fill="#6C6963" text-anchor="middle" font-style="italic">Conventionally written as one minus the Jaccard index, which gives the same value.</text>
+  <text x="300" y="352" font-size="11" fill="#6C6963" text-anchor="middle" font-style="italic">One minus the Jaccard index gives the same value: 1 - 6/14 = 0.57.</text>
 </svg>

@@ -987,26 +987,8 @@ a.cell {
 .method-card__name { font-size: 1.4rem; margin: 0 0 0.3rem; }
 .method-card__lead { color: $muted-text; margin: 0 0 0.6rem; }
 
-.method-card__indicators {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem 1.4rem;
-  margin: 0;
-
-  div { align-items: center; display: flex; gap: 0.45rem; }
-
-  dt {
-    color: $mustard-deep;
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-  }
-
-  dd { margin: 0; }
-}
-
-.method-routes { margin: 1.1rem 0 0.4rem; }
+// The routes sit below the general description, so they get a clear gap above.
+.method-routes { margin: 1.4rem 0 0; }
 
 .method-route { scroll-margin-top: 1rem; }
 
@@ -1045,7 +1027,7 @@ a.cell {
 
 .method-route__summary p { margin: 0; }
 
-.method-card__details { margin-top: 0.4rem; }
+.method-card__details { margin-top: 0.7rem; }
 
 // Common tools for a route (_data/tools.yml)
 .tool-list {

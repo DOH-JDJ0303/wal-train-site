@@ -21,12 +21,24 @@
   {%- if m.lead %}
   <p class="method-card__lead">{{ m.lead | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
   {%- endif %}
-  <dl class="method-card__indicators">
-    {%- assign ids = m.compared | join: "," %}
-    <div><dt>Comparison</dt><dd>{% include tags.html category="compared" ids=ids %}</dd></div>
-    {%- assign ids = m.diversity | join: "," %}
-    <div><dt>Diversity</dt><dd>{% include tags.html category="diversity" ids=ids %}</dd></div>
+  <dl class="method-tab__questions method-card__details">
+    {%- include method-field.html category="unit" ids=m.units note=m.unit_note %}
+    {%- include method-field.html category="compared" ids=m.compared note=m.compared_note %}
+    <dt>Missing data</dt>
+    <dd>{{ m.missing | markdownify }}</dd>
+    {%- include method-field.html category="expressed" ids=m.expressed note=m.expressed_note %}
+    {%- include method-field.html category="diversity" ids=m.diversity note=m.diversity_note %}
   </dl>
+  {%- if m.organisms %}
+  {%- assign org_ids = m.organisms | join: "," %}
+  <div class="method-tab__organisms">
+    <span class="method-tab__organisms-label">{{ site.data.tags.organisms.title }}</span>
+    {% include tags.html category="organisms" ids=org_ids %}
+    {%- if m.organisms_note %}
+    <div class="method-tab__note">{{ m.organisms_note | markdownify }}</div>
+    {%- endif %}
+  </div>
+  {%- endif %}
   {%- capture tabs_label %}Routes to {{ m.name }}{% endcapture %}
   <div class="method-tabs method-routes" data-method-tabs="{{ m.id }}" data-tabs-label="{{ tabs_label | escape }}">
     {%- for r in m.routes %}
@@ -67,23 +79,5 @@
     </section>
     {%- endfor %}
   </div>
-  <dl class="method-tab__questions method-card__details">
-    {%- include method-field.html category="unit" ids=m.units note=m.unit_note %}
-    {%- include method-field.html category="compared" note=m.compared_note %}
-    <dt>Missing data</dt>
-    <dd>{{ m.missing | markdownify }}</dd>
-    {%- include method-field.html category="expressed" ids=m.expressed note=m.expressed_note %}
-    {%- include method-field.html category="diversity" note=m.diversity_note %}
-  </dl>
-  {%- if m.organisms %}
-  {%- assign org_ids = m.organisms | join: "," %}
-  <div class="method-tab__organisms">
-    <span class="method-tab__organisms-label">{{ site.data.tags.organisms.title }}</span>
-    {% include tags.html category="organisms" ids=org_ids %}
-    {%- if m.organisms_note %}
-    <div class="method-tab__note">{{ m.organisms_note | markdownify }}</div>
-    {%- endif %}
-  </div>
-  {%- endif %}
 </section>
 {%- endfor %}

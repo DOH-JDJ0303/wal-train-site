@@ -6,6 +6,7 @@ title: How We Measure Differences
 description: "The common model behind every genetic distance, and the four decisions that determine what a given distance means: the unit counted, how the compared set was defined, how missing data is handled, and whether the difference is expressed as an absolute count or a relative value."
 duration: 35 min
 objectives:
+  - Distinguish a measure of similarity from a measure of dissimilarity, and explain why downstream methods need a distance.
   - Explain how Hamming distance and Jaccard distance differ in what they place in the denominator.
   - Define the nucleotide-level, allele-level and gene-level units of difference and explain why they are not interconvertible.
   - Distinguish an independent comparison from a joint comparison, and explain why only the latter gives distances that share a scale.
@@ -23,38 +24,59 @@ Critical questions that we must ask:
 3. **How is missing data handled?**
 4. **Is the difference expressed as an absolute or a relative value?**
 
-Each of these is a decision about how the common model below is filled in, which is why asking how a distance was computed will generally reduce to asking these four questions rather than being a separate question of its own. The importance of each, and how we can answer them, will be covered in more detail throughout this section.
+Each of these is a decision about how a distance is calculated, which is why asking how a distance was computed will generally reduce to asking these four questions rather than being a separate question of its own. The importance of each, and how we can answer them, will be covered in more detail throughout this section.
 
-## Common Distance Metrics
+## Similarity and distance
 
-As we will see, genetic distance methods often fall into two general categories:
+There are two ways to describe how alike two samples are. A **similarity** gets larger as samples become more alike, and a **dissimilarity** gets larger as they become more different.
 
-![Basic Distance Formula]({{ '/assets/images/distance-formula.svg' | relative_url }})
+Average nucleotide identity (ANI) is a familiar similarity. Two identical genomes have an ANI of 100%, and the value falls as they diverge.
 
-An **absolute** distance is expressed without any context to what was compared (e.g., SNP differences), whereas a **relative** distance is expressed with context to what was compared. We will be covering two common distance metrics that fall into each of these categories - the Hamming distance (absolute) and the Jaccard distance (relative).
+Most of what we do with these values afterwards, such as clustering samples, building trees, or applying a threshold, needs a **distance**, and a distance is a dissimilarity: zero when two samples are identical, never negative, and the same in either direction. A similarity can usually be turned into one by subtracting it from its maximum, which is why most similarity measures have a distance counterpart. Converting the number is easy. What it does not fix is whether every pair was measured over the same thing, which is the subject of the rest of this lecture.
 
-### Hamming distance
+### Jaccard index and Jaccard distance
 
-The Hamming distance is the number of positions at which two equal-length series of values differ (e.g., two aligned sequences).
+Where no alignment exists, samples can be represented as **sets** of features - k-mers, genes, loci - and compared by set operations. The **Jaccard index** is the size of the intersection of features divided by the size of the union of features. It is a similarity: two identical sets give an index of one.
 
-![Hamming distance]({{ '/assets/images/hamming-distance.svg' | relative_url }})
-
-This is the measure underlying most of the methods we will cover. For example, a core-SNV distance is a Hamming distance over a core alignment, an MLST allele profile comparison is a Hamming distance over loci [1], and a gene presence-absence comparison is a Hamming distance over a binary vector. What changes between them is the unit occupying each position, not the arithmetic.
-
-### Jaccard distance
-
-Where no alignment exists, samples can be represented as **sets** of features - k-mers, genes, loci - and compared by set operations. The **Jaccard index** is the size of the intersection of features divided by the size of the union of features. The **Jaccard distance** is one minus the Jaccard index.
+The **Jaccard distance** is one minus the Jaccard index.
 
 ![Jaccard index and distance]({{ '/assets/images/jaccard-distance.svg' | relative_url }})
 
-Because the union is part of the calculation, a Jaccard distance is always a relative value lying between zero and one. This method is often more efficient than the Hamming distance and is therefore preferred when speed is more important than accuracy.
+Because the union is part of the calculation, a Jaccard distance always lies between zero and one. This method is often more efficient than the Hamming distance and is therefore preferred when speed is more important than accuracy.
+
+### Hamming distance
+
+The Hamming distance is the number of positions at which two equal-length series of values differ (e.g., two aligned sequences). It is a dissimilarity to begin with, so there is nothing to convert, and it is the main distance we will use.
+
+![Hamming distance]({{ '/assets/images/hamming-distance.svg' | relative_url }})
+
+This is the measure underlying most of the methods we will cover. For example, a core-SNV distance is a Hamming distance over a core alignment, and an MLST allele profile comparison is a Hamming distance over loci [1]. What changes between them is the unit occupying each position, not the arithmetic.
+
+### Gene presence and absence
+
+A gene presence-absence comparison is a Hamming distance over a binary vector: for each gene, a sample either carries it or it does not, and the distance is the number of genes where two samples disagree.
+
+What changes is what a position means. In an alignment, positions are ordered along the genome, and that order is part of the comparison. In a presence-absence vector each position is a named gene, so the genes can be listed in any order as long as both samples use the same one. This is why gene content can be compared between samples that are too different to align.
+
+### Absolute and relative values
+
+An **absolute** value is the count on its own. A **relative** value divides that count by what was compared.
+
+The Hamming distance and a gene presence-absence count are absolute: three differing positions, or twelve differing genes. Nothing is divided.
+
+The Jaccard index, the Jaccard distance and ANI are relative. Each divides by something, the union in the first two and the shared regions in the third, which is what keeps them between zero and one.
+
+A Hamming distance can also be expressed relatively, by dividing the differing positions by the positions compared. That value is called the **p-distance** [5], and in the example above three differences over twelve positions gives 0.25. It is uncommon in public health comparisons: at outbreak-level diversity the differences are a tiny fraction of the genome, so the counts are easier to read.
 
 ### Summary of measures
 
-| Measure | Input | Compared set | Expressed as | Typical use |
+| Measure | Type | Compared set | Expressed as | Typical use |
 | --- | --- | --- | --- | --- |
-| Hamming distance | Aligned sequences or equal-length profiles | Positions compared | An absolute count | Core-SNV distance, allele and gene profiles |
-| Jaccard distance | Feature sets | The union | A relative value, 0 to 1 | Sketch comparison, gene content |
+| Hamming distance | Dissimilarity | Positions compared | An absolute count | Core-SNV distance, allele profiles |
+| Gene presence and absence | Dissimilarity | Genes compared | An absolute count | Gene content |
+| Jaccard index | Similarity | The union | A relative value, 0 to 1 | Sketch comparison, gene content |
+| Jaccard distance | Dissimilarity | The union | A relative value, 0 to 1 | Sketch comparison, gene content |
+| ANI | Similarity | Shared regions | A relative value | Species assignment |
 
 > Two values computed over different compared sets are not comparable. Expressing a difference relatively makes the scale explicit but does not make the values comparable, even though both then lie between zero and one.
 {: .important}
@@ -131,6 +153,7 @@ Whether uncalled positions or loci are excluded pairwise or scored as difference
 
 ## Summary
 
+- A similarity grows as samples become more alike and a dissimilarity grows as they differ. Clustering, tree building and thresholds all need a distance, so a similarity such as ANI has to be converted first.
 - Every distance is built from two counts, the features that differ and the features compared. Measures differ in which features are compared, and in whether the two counts are divided at all.
 - Hamming distance requires alignment and a position-by-position correspondence; the Jaccard distance requires neither, and set-based comparison is generally faster for that reason.
 - Nucleotide, allele and gene-content units give different figures for the same isolate pair, and the figures do not convert between one another.
@@ -138,7 +161,7 @@ Whether uncalled positions or loci are excluded pairwise or scored as difference
 - Both are examined one pair at a time; what differs is whether the compared features were settled by that pair or by every sample in the run.
 - An absent feature and an uncalled feature are not equivalent, and a method that does not distinguish them records as differences what should be recorded as unknown.
 - Only a joint comparison yields a per-position matrix, and only that matrix supports substitution models, dating, ancestral reconstruction and resampling-based support.
-- The Hamming distance is an absolute count and the Jaccard distance is a relative value, and neither can be interpreted without the size of the compared set.
+- The Hamming distance and a gene presence-absence count are absolute, while the Jaccard index, the Jaccard distance and ANI are relative, and none of them can be interpreted without the size of the compared set.
 
 <details class="hint" markdown="1">
 <summary>References for this section</summary>
@@ -147,4 +170,5 @@ Whether uncalled positions or loci are excluded pairwise or scored as difference
 2. Croucher NJ, Page AJ, Connor TR, *et al.* (2015). Rapid phylogenetic analysis of large samples of recombinant bacterial whole genome sequences using Gubbins. *Nucleic Acids Research* 43:e15. [doi:10.1093/nar/gku1196](https://doi.org/10.1093/nar/gku1196)
 3. Treangen TJ, Ondov BD, Koren S, Phillippy AM (2014). The Harvest suite for rapid core-genome alignment and visualization of thousands of intraspecific microbial genomes. *Genome Biology* 15:524. [doi:10.1186/s13059-014-0524-x](https://doi.org/10.1186/s13059-014-0524-x)
 4. Tonkin-Hill G, MacAlasdair N, Ruis C, *et al.* (2020). Producing polished prokaryotic pangenomes with the Panaroo pipeline. *Genome Biology* 21:180. [doi:10.1186/s13059-020-02090-4](https://doi.org/10.1186/s13059-020-02090-4)
+5. Nei M, Kumar S (2000). *Molecular Evolution and Phylogenetics*. Oxford University Press, New York, p. 33.
 </details>

@@ -46,18 +46,14 @@
     alignment over a long stretch. Recombined regions are usually not corrected for, so every
     difference in them is counted.
   units: [substitution, indel, complex]
-  unit_note: >-
-    Whether an indel counts once or once per base it spans changes the result a lot, and the
-    tool often makes that choice for you.
   missing: >-
-    Mostly ambiguous bases from low or absent coverage. Positions or samples with too much
-    ambiguity are usually masked or removed. A gap in the alignment could be a real deletion,
-    an alignment error, or missing data.
-  missing_short: Ambiguous bases masked or thresholded
-  expressed: [absolute, relative]
+    An ambiguous base and a true deletion mean different things, so record them differently:
+    ambiguous positions with the proper IUPAC code, and deletions as gaps. Once the consensus
+    is built, you can't tell them apart without going back to the reads.
+  missing_short: Ambiguous bases vs. true indels
+  expressed: [absolute]
   expressed_note: >-
-    Usually a count of differing positions. Dividing by the alignment length gives a relative
-    value.
+    Differences are a tiny fraction of the genome, so a relative value is hard to interpret.
   organisms: [viruses]
   organisms_note: >-
     Small genomes that line up end to end and are effectively all core. Less suited to
