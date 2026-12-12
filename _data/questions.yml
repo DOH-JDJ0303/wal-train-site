@@ -158,3 +158,19 @@ core-diversity-threshold:
     - "Your core is larger, so distances are systematically higher and real links will be missed"
   answer: 2
   explanation: "Added background diversity shrinks the core, so fewer positions contribute to each pairwise count and every distance is computed over less sequence. The threshold was calibrated against a larger denominator, so applying it unchanged makes isolates look closer than the original calibration intended."
+
+# ---- Absolute or Relative? Comparing Measles Genomes ---------------------
+measles-relative:
+  type: open
+  question: "Using only these percentages, can you tell which two genomes are most closely related? How confident would you be explaining the difference to someone else?"
+  sample_answer: "It's hard to say. Every pair differs by only a tiny fraction of a percent, because a handful of differences is very small compared to a genome of about 16,000 bases. The numbers look almost the same, and small differences between them are easy to miss or lose to rounding."
+
+measles-absolute:
+  type: open
+  question: "Now which two genomes are most closely related? Was that easier to answer with the counts or with the percentages?"
+  sample_answer: "TODO (instructor): name the closest pair from your output. The counts are easier to read: whole numbers of differences are simple to compare, and a difference of a few positions is obvious, while the same difference as a percentage is buried in the decimal places."
+
+measles-acgt:
+  type: open
+  question: "Did the counts change when only A, C, G and T were compared? Would you still pick the same two genomes as most closely related?"
+  sample_answer: "TODO (instructor): describe how the counts changed and whether the closest pair stayed the same. Without `-a`, positions with an ambiguous base or a gap in either genome are skipped, so any differences caused by missing data or indels drop out. Because those differences aren't spread evenly across the genomes, removing them can change which pair looks closest."

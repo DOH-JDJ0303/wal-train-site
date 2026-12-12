@@ -1,7 +1,7 @@
 ---
 layout: activity
 section: genomic-relatedness
-order: 4
+order: 5
 title: "How Much Genome Are You Actually Comparing?"
 nav_title: "Activity: Core Genome and Diversity"
 description: Build the core genome for progressively more diverse sets of isolates and watch it shrink, then watch a fixed pair of closely related isolates change its SNP distance without either isolate changing.

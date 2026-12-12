@@ -1,7 +1,7 @@
 ---
 layout: lecture
 section: genomic-relatedness
-order: 3
+order: 4
 title: Methods for Measuring Relatedness
 description: A flowchart of the main relatedness methods, showing the routes that build each one, with the details of each route and the organisms each method is used for in public health surveillance.
 duration: 30 min
