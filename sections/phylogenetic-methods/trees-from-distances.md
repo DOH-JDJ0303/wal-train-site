@@ -14,66 +14,30 @@ objectives:
 
 In [How We Measure Differences](../../genomic-relatedness/measuring-differences/), we calculated a distance between two samples. An investigation rarely involves only two. This lecture is about what we do once we have a distance for every pair and want to see the relationships across the whole collection.
 
-## Collecting the distances
+## The distance matrix
 
-A distance describes one pair, so a collection of samples produces a collection of distances. Four samples give six pairs. Forty samples give 780.
-
-These values are arranged into a **distance matrix**: a square table with one row and one column for every sample, where each cell holds the distance between the sample in that row and the sample in that column.
+A collection of pairwise distances can be arranged into a **distance matrix**: a square table with one row and one column for every sample, where each cell holds the distance between the sample in that row and the sample in that column.
 
 ![Six pairwise distances between four samples, arranged into a four by four distance matrix]({{ '/assets/images/distance-matrix.svg' | relative_url }})
 
-Two features follow from the way it is built. The diagonal is zero, because a sample compared against itself has no differences. The matrix is also symmetric, because the distance from A to B is the distance from B to A, so the lower half simply repeats the upper half.
+The matricies that we will be discussing will be complete and symmetic, meaning that they have values for every pairwise comparison, including comparisons between the sample and itself, which is always zero, and that values are identifical between reciprocal pairs (A x B == B x A).
 
-> **A matrix invites comparison between its cells, and that is only valid for a joint comparison.** Every cell of an independently defined matrix was measured over whatever that particular pair happened to share, so one cell was not produced the same way as the next. Pangenome SNV distances are the clearest example: each pair is compared over the content it shares with its partner, yet the values are still assembled into a matrix and read against one another. The matrix does not record that the compared sets differed.
+> Recall that distances can be calculated in a joint or independent manner. While both distance types can be represented in a matrix, only the joint distances can be truly compared. This is because distance values determined independently for each pair are not necessarily scaled, therefore increasing the likelihood of bias. This is particularly relevant for pangenome-based SNV calculations, which are derived using independent comparisons between samples.
 {: .important}
 
-## The relationships are in the matrix, but not visible
+## The tree
 
-With four samples, you can read a matrix and see which pair is closest. With forty, you are looking at 780 numbers, and the structure of the collection is in there but no longer visible to you.
+Interpreting distance matrcies is a common source of confusion and frustration becuase they are often complex and difficult to navigate. This can make it near impossible to see meaningful trends or patterns between samples. Applying a tree building model to the matrix allows us to more readily interpret these complex relationships. As we will see throughout this section, there are several ways to build a tree, each with their specific applications and limitations.
 
-To see it, we summarise the matrix into something we can look at. That summary is a **model**: a set of rules for turning many pairwise values into one overall shape. A tree is by far the most common choice, and the rest of this section is about trees.
+<!--Insert SVG with parts of tree annotated. Tree should be with branches from left to right. Include that vertical distance is meaningless and that the total distance is the space between two points (walk the tree) -->
 
-It is worth being clear about what that means. A model is a simplification, and the shape it produces is the shape its rules can produce, not necessarily the one that generated the data. Different models applied to the same matrix can return different answers, each is built for particular kinds of data and particular questions, and none of them reports that you have asked it the wrong question. [Building the Tree](../building-trees/) takes up the three models used most often and what each one assumes.
+The diagram above depicts the key features of a tree. Further information about these features are provided below:
 
-## The parts of a tree
-
-A tree is drawn from a small number of components, and the terms are worth fixing before we compare methods.
-
-- **Tips** are the samples themselves, the things we actually observed and measured.
-- **Internal nodes** are the points where branches meet. Depending on the method, a node is either an inferred common ancestor or simply the point at which a grouping decision was made.
-- **Branches** connect tips and nodes, and a **branch length** is the value attached to that connection.
+- **Tips (leaves)** are the individual samples
+- **Nodes** are the points where branches meet. Depending on the method, a node is either an inferred common ancestor or simply the point at which a grouping decision was made.
+- **Branches** connect all points - tips and nodes. The distance between these points tell us how the samples are related.
 - The **topology** is the branching pattern on its own: who groups with whom, ignoring the lengths entirely.
 
-Topology and branch length are separate claims, and they can be right or wrong independently of each other.
-
-## Branch lengths may or may not mean something
-
-A branch length is only as meaningful as the quantity it was drawn from.
-
-In some trees it carries no information at all, and the branches are drawn to a uniform length so that only the topology is being shown. In others it is a distance in the chosen measure, which tells you how far apart the method placed two samples but nothing about how they came to be that far apart.
-
-When a branch length represents inferred **evolutionary change**, we can start to reason about the process that produced the samples rather than about the measurement. The length becomes an estimate of how much change accumulated along that lineage, and differences in length between branches become differences in how much change separates one group from another. This is what makes a tree useful in an outbreak investigation. A tree whose lengths are meaningful can indicate that two isolates are separated by more change than a single transmission chain would plausibly explain, or that an apparent cluster contains far more internal diversity than a recent common source would produce.
-
-## A dendrogram is not necessarily a phylogeny
-
-Both are trees in the graph-theoretic sense. They constitute different claims.
-
-| | Clustering dendrogram | Phylogeny |
-|---|---|---|
-| Claim | These samples are similar under the chosen measure | These samples share common ancestors in this pattern |
-| Branch lengths denote | Distance in the chosen measure | Inferred evolutionary change |
-| Internal nodes denote | A grouping decision | A hypothetical ancestor |
-| Valid when | By construction | Only if the data were generated by a single tree |
-
-A dendrogram cannot be incorrect about ancestry, since it makes no claim about it. A phylogeny can be incorrect, and the most common cause is that the data were not generated by a single tree.
-
-## Trees constructed from gene content
-
-Gene presence and absence can be converted to a distance and clustered, and the result resembles a phylogeny. It should not be interpreted as one.
-
-Mobile genetic elements are gained and lost independently in separate lineages, so identical content may be convergent rather than inherited: an element acquired twice in unrelated lineages groups those lineages together. The differences are also not independent, since one acquisition contributes many correlated loci, so the apparent support for such a grouping is inflated by the same process that makes it spurious.
-
-Gene content should be analysed as a matrix. Where a visual representation on a tree is wanted, content should be **mapped onto a tree inferred from core sequence** rather than used to construct the tree. This is also the clearest means of demonstrating recurrent gain and loss, which appears as the same element distributed across unrelated clades.
 
 ## Summary
 
