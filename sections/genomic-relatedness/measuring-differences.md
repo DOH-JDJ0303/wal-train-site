@@ -106,7 +106,7 @@ Whatever the cause, the series still has to be the same length for both samples,
 
 - **Drop the sample.** The series is unchanged for every other sample, but you lose this sample.
 - **Drop the feature.** No pair is compared at that position, but the sample is retained.
-- **Keep the feature and give the sample a value.** The series is unchanged and the sample is retained.
+- **Keep the feature and give the sample a value.** Everything is retained but the values change meaning.
 
 Dropping the feature is how a core is built, and it is why a more diverse collection ends up being compared over less: every sample that fails to call a feature removes that feature for everyone. We return to this in [Sample Diversity](../common-considerations/#sample-diversity).
 
