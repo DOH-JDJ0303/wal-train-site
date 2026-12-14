@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="282" viewBox="0 0 600 282" role="img" aria-labelledby="t d" font-family="Futura, 'Century Gothic', 'Avenir Next', 'Segoe UI', system-ui, sans-serif">
+<title id="t">Pairwise distances arranged into a distance matrix</title>
+<desc id="d">On the left, the six pairwise comparisons between four samples, each with a distance in SNVs. On the right, the same six values arranged in a four by four matrix, where every cell is one comparison. The matrix is symmetric about a diagonal of zeros, and the comparison between samples A and B is highlighted in both panels to show that each cell holds one pairwise distance and nothing more.</desc>
+<text x="110" y="22" font-size="11" fill="#6C6963" text-anchor="middle" font-weight="400">Six pairwise comparisons</text>
+<rect x="24" y="44" width="172" height="28" rx="3" fill="#F7EDDA" stroke="#DCAB4F"/>
+<text x="44" y="63" font-size="12" fill="#2E2B25" text-anchor="middle" font-weight="500">A</text>
+<line x1="56" y1="58" x2="76" y2="58" stroke="#8B651C" stroke-width="1.5"/>
+<text x="88" y="63" font-size="12" fill="#2E2B25" text-anchor="middle" font-weight="500">B</text>
+<text x="176" y="63" font-size="11" fill="#8B651C" text-anchor="end" font-weight="400">3 SNVs</text>
+<rect x="24" y="80" width="172" height="28" rx="3" fill="#F4EFE2" stroke="#E7E0CD"/>
+<text x="44" y="99" font-size="12" fill="#2E2B25" text-anchor="middle" font-weight="500">A</text>
+<line x1="56" y1="94" x2="76" y2="94" stroke="#807E78" stroke-width="1.5"/>
+<text x="88" y="99" font-size="12" fill="#2E2B25" text-anchor="middle" font-weight="500">C</text>
+<text x="176" y="99" font-size="11" fill="#6C6963" text-anchor="end" font-weight="400">12 SNVs</text>
+<rect x="24" y="116" width="172" height="28" rx="3" fill="#F4EFE2" stroke="#E7E0CD"/>
+<text x="44" y="135" font-size="12" fill="#2E2B25" text-anchor="middle" font-weight="500">A</text>
+<line x1="56" y1="130" x2="76" y2="130" stroke="#807E78" stroke-width="1.5"/>
+<text x="88" y="135" font-size="12" fill="#2E2B25" text-anchor="middle" font-weight="500">D</text>
+<text x="176" y="135" font-size="11" fill="#6C6963" text-anchor="end" font-weight="400">14 SNVs</text>
+<rect x="24" y="152" width="172" height="28" rx="3" fill="#F4EFE2" stroke="#E7E0CD"/>
+<text x="44" y="171" font-size="12" fill="#2E2B25" text-anchor="middle" font-weight="500">B</text>
+<line x1="56" y1="166" x2="76" y2="166" stroke="#807E78" stroke-width="1.5"/>
+<text x="88" y="171" font-size="12" fill="#2E2B25" text-anchor="middle" font-weight="500">C</text>
+<text x="176" y="171" font-size="11" fill="#6C6963" text-anchor="end" font-weight="400">11 SNVs</text>
+<rect x="24" y="188" width="172" height="28" rx="3" fill="#F4EFE2" stroke="#E7E0CD"/>
+<text x="44" y="207" font-size="12" fill="#2E2B25" text-anchor="middle" font-weight="500">B</text>
+<line x1="56" y1="202" x2="76" y2="202" stroke="#807E78" stroke-width="1.5"/>
+<text x="88" y="207" font-size="12" fill="#2E2B25" text-anchor="middle" font-weight="500">D</text>
+<text x="176" y="207" font-size="11" fill="#6C6963" text-anchor="end" font-weight="400">13 SNVs</text>
+<rect x="24" y="224" width="172" height="28" rx="3" fill="#F4EFE2" stroke="#E7E0CD"/>
+<text x="44" y="243" font-size="12" fill="#2E2B25" text-anchor="middle" font-weight="500">C</text>
+<line x1="56" y1="238" x2="76" y2="238" stroke="#807E78" stroke-width="1.5"/>
+<text x="88" y="243" font-size="12" fill="#2E2B25" text-anchor="middle" font-weight="500">D</text>
+<text x="176" y="243" font-size="11" fill="#6C6963" text-anchor="end" font-weight="400">4 SNVs</text>
+<line x1="214" y1="150" x2="258" y2="150" stroke="#807E78" stroke-width="1.5"/>
+<path d="M258 150 l-7 -4 v8 z" fill="#807E78"/>
+<text x="438" y="22" font-size="11" fill="#6C6963" text-anchor="middle" font-weight="400">One distance matrix</text>
+<text x="357.0" y="52" font-size="11" fill="#6C6963" text-anchor="middle" font-weight="400">A</text>
+<text x="411.0" y="52" font-size="11" fill="#6C6963" text-anchor="middle" font-weight="400">B</text>
+<text x="465.0" y="52" font-size="11" fill="#6C6963" text-anchor="middle" font-weight="400">C</text>
+<text x="519.0" y="52" font-size="11" fill="#6C6963" text-anchor="middle" font-weight="400">D</text>
+<text x="320" y="83.0" font-size="11" fill="#6C6963" text-anchor="end" font-weight="400">A</text>
+<rect x="330" y="60" width="54" height="38" fill="#F4EFE2" stroke="#E7E0CD"/>
+<text x="357.0" y="84.0" font-size="12" fill="#807E78" text-anchor="middle" font-weight="400">0</text>
+<rect x="384" y="60" width="54" height="38" fill="#F7EDDA" stroke="#DCAB4F"/>
+<text x="411.0" y="84.0" font-size="12" fill="#8B651C" text-anchor="middle" font-weight="500">3</text>
+<rect x="438" y="60" width="54" height="38" fill="#FFFFFF" stroke="#E7E0CD"/>
+<text x="465.0" y="84.0" font-size="12" fill="#2E2B25" text-anchor="middle" font-weight="400">12</text>
+<rect x="492" y="60" width="54" height="38" fill="#FFFFFF" stroke="#E7E0CD"/>
+<text x="519.0" y="84.0" font-size="12" fill="#2E2B25" text-anchor="middle" font-weight="400">14</text>
+<text x="320" y="121.0" font-size="11" fill="#6C6963" text-anchor="end" font-weight="400">B</text>
+<rect x="330" y="98" width="54" height="38" fill="#F7EDDA" stroke="#DCAB4F"/>
+<text x="357.0" y="122.0" font-size="12" fill="#8B651C" text-anchor="middle" font-weight="500">3</text>
+<rect x="384" y="98" width="54" height="38" fill="#F4EFE2" stroke="#E7E0CD"/>
+<text x="411.0" y="122.0" font-size="12" fill="#807E78" text-anchor="middle" font-weight="400">0</text>
+<rect x="438" y="98" width="54" height="38" fill="#FFFFFF" stroke="#E7E0CD"/>
+<text x="465.0" y="122.0" font-size="12" fill="#2E2B25" text-anchor="middle" font-weight="400">11</text>
+<rect x="492" y="98" width="54" height="38" fill="#FFFFFF" stroke="#E7E0CD"/>
+<text x="519.0" y="122.0" font-size="12" fill="#2E2B25" text-anchor="middle" font-weight="400">13</text>
+<text x="320" y="159.0" font-size="11" fill="#6C6963" text-anchor="end" font-weight="400">C</text>
+<rect x="330" y="136" width="54" height="38" fill="#FFFFFF" stroke="#E7E0CD"/>
+<text x="357.0" y="160.0" font-size="12" fill="#2E2B25" text-anchor="middle" font-weight="400">12</text>
+<rect x="384" y="136" width="54" height="38" fill="#FFFFFF" stroke="#E7E0CD"/>
+<text x="411.0" y="160.0" font-size="12" fill="#2E2B25" text-anchor="middle" font-weight="400">11</text>
+<rect x="438" y="136" width="54" height="38" fill="#F4EFE2" stroke="#E7E0CD"/>
+<text x="465.0" y="160.0" font-size="12" fill="#807E78" text-anchor="middle" font-weight="400">0</text>
+<rect x="492" y="136" width="54" height="38" fill="#FFFFFF" stroke="#E7E0CD"/>
+<text x="519.0" y="160.0" font-size="12" fill="#2E2B25" text-anchor="middle" font-weight="400">4</text>
+<text x="320" y="197.0" font-size="11" fill="#6C6963" text-anchor="end" font-weight="400">D</text>
+<rect x="330" y="174" width="54" height="38" fill="#FFFFFF" stroke="#E7E0CD"/>
+<text x="357.0" y="198.0" font-size="12" fill="#2E2B25" text-anchor="middle" font-weight="400">14</text>
+<rect x="384" y="174" width="54" height="38" fill="#FFFFFF" stroke="#E7E0CD"/>
+<text x="411.0" y="198.0" font-size="12" fill="#2E2B25" text-anchor="middle" font-weight="400">13</text>
+<rect x="438" y="174" width="54" height="38" fill="#FFFFFF" stroke="#E7E0CD"/>
+<text x="465.0" y="198.0" font-size="12" fill="#2E2B25" text-anchor="middle" font-weight="400">4</text>
+<rect x="492" y="174" width="54" height="38" fill="#F4EFE2" stroke="#E7E0CD"/>
+<text x="519.0" y="198.0" font-size="12" fill="#807E78" text-anchor="middle" font-weight="400">0</text>
+<text x="438" y="236" font-size="10" fill="#6C6963" text-anchor="middle" font-weight="400">Each cell is one pairwise comparison</text>
+<text x="438" y="252" font-size="10" fill="#6C6963" text-anchor="middle" font-weight="400">The matrix is symmetric: the lower half repeats the upper</text>
+</svg>

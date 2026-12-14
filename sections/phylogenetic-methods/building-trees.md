@@ -36,6 +36,23 @@ UPGMA dendrograms remain common in clustering software, including software appli
 <!-- TODO: what additivity requires of the distances, and what happens when saturation
      or uneven missing data breaks it. -->
 
+## The character matrix
+
+Both methods so far take a distance matrix. Maximum likelihood does not: it works from the **character matrix** the distances were calculated from, with one row per sample and one column per position or locus, carrying a state in every cell. Core-SNV alignments, core-gene alignments and cgMLST allele profiles are all of this form.
+
+A character matrix can always be reduced to distances. The reduction is not reversible, and several analyses require the per-position states.
+
+| Analysis | Dependence on per-position states |
+|----------|-----------------------------------|
+| **Substitution models** | They specify the probability of change at a position |
+| **Maximum likelihood and Bayesian inference** | A tree is scored by how well it explains the observed pattern at each position |
+| **Ancestral state reconstruction** | States at internal nodes are inferred position by position |
+| **Molecular dating** | Rate estimation operates on site patterns rather than on summary distances |
+| **Bootstrap and related support measures** | Resampling is resampling of positions |
+
+> A distance tree is a summary of a summary. It is appropriate for dereplicating or organising large collections and inappropriate as the basis for an inference about epidemiological linkage.
+{: .important}
+
 ## Maximum likelihood assumes a model of substitution
 
 <!-- TODO: likelihood of the alignment given a topology, branch lengths and a model;

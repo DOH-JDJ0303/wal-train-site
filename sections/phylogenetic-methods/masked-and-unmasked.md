@@ -1,7 +1,7 @@
 ---
 layout: activity
 section: phylogenetic-methods
-order: 6
+order: 5
 title: "Masked and Unmasked"
 nav_title: "Activity: Masking Recombination"
 description: Run a recombination-masking tool on one collection, build a tree before and after, and quantify how much the masking changed.
@@ -12,7 +12,7 @@ objectives:
   - Quantify the difference between the two trees in topology and in branch length
   - Decide whether masking changed a conclusion about relatedness
 prerequisites:
-  - Completed the lecture [Recombination and Tree Inference](../recombination-and-trees/)
+  - Completed the lecture [Factors That Affect Tree Interpretation](../interpreting-trees/)
   - A Linux, macOS, or WSL terminal with [micromamba](https://mamba.readthedocs.io/en/latest/installation/micromamba-installation.html) installed
 ---
 
