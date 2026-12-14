@@ -23,7 +23,7 @@ The relationship between two or more samples can be expressed as both a **simila
 
 Average nucleotide identity (ANI) is a familiar similarity, which measures the percent of nucleotides that are identical between two samples in overlapping regions. As we discussed previously, most bacteria are considered to be within the same species if they share at least 95% ANI. This could also be expressed as a dissimilarity, by switching the focus to the differences. In this case, we could state that two members of the same bacterial species generally differ at no more than 5% of the nucleotides they share.
 
-While this difference in expression seems trivial, it becomes critical for downstream analyses. As we will see in [Phylogenetic Methods and Tree Building](../../phylogenetic-methods/), most phylogenetic methods use a dissimilarity as input. As demonstrated in the exercise that follows, this is also because the differences we are measuring often account for only a small fraction of the comparable regions. Therefore, focusing on differences allows us to improve our resolution when trying to differentiate between closely related organisms.
+While this difference in expression seems trivial, it becomes critical for downstream analyses. As we will see in [Phylogenetic Methods and Tree Building](../../phylogenetic-methods/), most phylogenetic methods use a dissimilarity as input. Differences also tend to account for only a small fraction of the regions being compared, so focusing on them improves our resolution between closely related organisms, as the exercise that follows demonstrates.
 
 ### Hamming distance
 
@@ -31,24 +31,22 @@ The Hamming distance is a common method for measuring dissimilarity between geno
 
 ![Hamming distance]({{ '/assets/images/hamming-distance.svg' | relative_url }})
 
-This is the measure underlying most of the methods we will cover. For example, a core-SNV distance is a Hamming distance over a core alignment, an MLST allele profile comparison is a Hamming distance over loci [1], and a gene presence-absence comparison is a Hamming distance over a list of genes, where each sample either carries a gene or it does not. What changes between them is the unit occupying each position, not the arithmetic.
+This is the measure underlying most of the methods we will cover. For example, a core-SNV distance is calculated over a core alignment, an MLST allele profile over loci [1], and a gene presence-absence comparison over a list of genes, where each sample either carries a gene or it does not. What changes between them is the unit occupying each position, not the arithmetic.
 
 > Two values computed over different compared sets are not comparable.
 {: .important}
 
 ## Defining the series
 
-There are many ways to define the series of values used to calculate a Hamming distance. How this series is defined greatly impacts how the distance can be used and interpreted. The questions below are a good place to start when trying to understand a Hamming distance and how the series it was calculated from was defined:
+There are many ways to define the series of values used to calculate a Hamming distance. The questions below are a good place to start when trying to understand how a given series was defined:
 
 - **What occupies each position?** A nucleotide, an allele, or a gene.
 - **Which features make up the series?** Only what a pair happens to share, or a set fixed across every sample.
 - **What happens when a sample has no value at a position?** The series still has to be the same length for both samples.
 
-We will explore each of these in more detail below.
-
 ## Genomic units
 
-The first question is what occupies each position in the series. The distance metrics we just learned can be applied using multiple genomic units, and as you would imagine, the genomic unit selected will greatly impact how the relationships are interpreted.
+The first question is what occupies each position in the series. The same distance can be calculated using several different genomic units.
 
 Throughout this section, the units each method counts are shown as tags, colored by level: {% include tags.html category="unit" ids="substitution,indel,complex,allele,gene" %}
 
@@ -66,11 +64,7 @@ Gene-by-gene schemes assign each locus a categorical allele identifier, so that 
 
 ### Gene-level units
 
-| Unit | Quantity described |
-| --- | --- |
-| **Presence or absence** | Whether a locus is present at all |
-| **Synteny** | Order and genomic context, independent of presence |
-| **Copy number** | Multiplicity of a locus that is present |
+At the gene level, the unit is simply whether a gene is present or absent in a sample. Because genes are gained and lost through different processes than those that change individual nucleotides, these differences carry different information, which we return to [later in this lecture](#how-missing-data-is-handled).
 
 ## Independent and joint comparisons
 
@@ -82,16 +76,14 @@ In an **independent** comparison, each pair is evaluated on its own, and the com
 
 In a **joint** comparison, the compared features are established across every sample before any pair is evaluated. This means that all comparisons performed for sample A and B were also performed for sample A and sample C. A core genome alignment is the common example: the core is established across every sample in the run before any pair is counted [3]. Because the content must be present in every sample, it is often considerably less than any individual pair shares, but the distances that result can be interpreted in reference to each other.
 
-The choice therefore trades two things against one another: how much of what a pair shares ends up being compared, and whether the resulting distances can be read against the other pairs in the run.
-
 > **A joint comparison is still examined pairwise:** it does not produce one value for the whole collection. It gives the same pairwise distances an independent comparison would, and we still read them one pair at a time. Counting SNVs between two isolates in a core genome alignment involves two samples, and so does an ANI value between two assemblies. What differs is when the compared features were settled: by every sample in the run, or by the pair alone.
 {: .note}
 
-This is also why only a joint comparison allows values to be placed in reference to one another. Every pair has been measured over the same features, so the resulting values can be compared with each other, clustered, and assembled into a matrix in a way that independently defined values cannot.
+Because every pair has been measured over the same features, jointly defined distances can also be clustered or assembled into a matrix in a way that independently defined ones cannot.
 
 ## How missing data is handled
 
-So far we have assumed that every feature can be called as either the same or different between two samples. In practice, some features cannot be called at all, and how a method handles them will affect how you interpret your results.
+So far we have assumed that every feature can be called as either the same or different between two samples. In practice, some features cannot be called at all.
 
 It is important to differentiate between a feature that is truly absent and a feature that we simply could not call. These mean very different things, but they are frequently recorded in the same way.
 
@@ -110,15 +102,15 @@ Whatever the cause, the series still has to be the same length for both samples,
 
 Dropping the feature is how a core is built, and it is why a more diverse collection ends up being compared over less: every sample that fails to call a feature removes that feature for everyone. We return to this in [Sample Diversity](../common-considerations/#sample-diversity).
 
-If a method does not differentiate these cases well, features that should be treated as unknown get counted as differences, which artificially inflates the distance. Keep in mind that this inflation generally belongs to the sample rather than to the pair, so a sample with lower coverage or a more fragmented assembly will appear more distant from every other sample, without any biological difference behind it.
+If a method does not differentiate these cases well, features that should be treated as unknown get counted as differences, which artificially inflates the distance. This inflation generally belongs to the sample rather than to the pair, so a sample with lower coverage or a more fragmented assembly will appear more distant from every other sample, without any biological difference behind it.
 
 A related problem comes up when we treat differences caused by missing data the same as differences we actually observed. If we count the variants within a missing gene as differences, we are assigning a value to every position in a region we never compared. How much that region adds to the total then depends on how long and how variable it is, rather than on how many events actually occurred.
 
 ![Ignoring missing data against counting it as differences, and the effect on grouping]({{ '/assets/images/missing-data-bias.svg' | relative_url }})
 
-This matters because the core and accessory genome tend to evolve in different ways, as covered in [Pangenome, Core, and Accessory](../../population-genomics/pangenome-core-accessory/). Differences within the core genome arise mostly through substitution along a vertical line of descent, while differences in accessory content arise mostly through gain and loss. A single distance that sums both is mixing signals that tell us different things about relatedness, and the result is often not the substitution count we assume it to be.
+The core and accessory genome also tend to evolve in different ways, as covered in [Pangenome, Core, and Accessory](../../population-genomics/pangenome-core-accessory/). Differences within the core genome arise mostly through substitution along a vertical line of descent, while differences in accessory content arise mostly through gain and loss. A single distance that sums both is mixing signals that tell us different things about relatedness, and the result is often not the substitution count we assume it to be.
 
-Whether uncalled features are excluded pair by pair or scored as differences affects every value in your distance matrix. Excluding them pair by pair means that different pairs end up compared over different numbers of features, which brings us back to the question above: defining the features jointly does not by itself guarantee that every pair is compared over the same number of them.
+Excluding uncalled features pair by pair brings us back to the previous question: defining the features jointly does not by itself guarantee that every pair ends up compared over the same number of them.
 
 > A distance can only be interpreted alongside the size of the compared set. The count on its own does not say how much was compared to produce it.
 {: .important}
