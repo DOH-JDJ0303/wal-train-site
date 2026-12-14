@@ -15,65 +15,39 @@ objectives:
   - List the three ways a feature that cannot be called in one sample can be handled, and explain how each changes what is compared.
 ---
 
-In this lecture, we will explore multiple ways to measure the genetic relatedness of two or more microbial samples. In each case, we will be calculating a genetic **distance** using some feature of the microbial genome (e.g., nucleotides, genes, alleles). While the underlying model is largely the same across these methods, there are important differences in how each one is implemented, and these differences will often determine how the results can be used and interpreted.
+In this lecture, we will explore multiple ways to measure the genetic relatedness of two or more microbial samples. In each case, we will be calculating a genetic **distance** using some feature of the microbial genome (e.g., nucleotides, genes, alleles). While these models share many underlying similarities, there are important differences in how each one is implemented, and these differences will often determine how the results can be used and interpreted.
 
-Critical questions that we must ask:
+## Distances: Similarity vs dissimilarity, an important difference
 
-1. **What is the genomic unit being compared?**
-2. **How was the set of compared features defined?**
-3. **How is missing data handled?**
-4. **Is the difference expressed as an absolute or a relative value?**
+The relationship between two or more samples can be expressed as both a **similarity** and a **dissimilarity**. A similarity gets larger as samples become more alike, and a dissimilarity gets larger as they become more different.
 
-Each of these is a decision about how a distance is calculated, which is why asking how a distance was computed will generally reduce to asking these four questions rather than being a separate question of its own. The first three are covered below. The fourth is explored in the activity that follows.
-
-## Similarity and distance
-
-There are two ways to describe how alike two samples are. A **similarity** gets larger as samples become more alike, and a **dissimilarity** gets larger as they become more different.
-
-Average nucleotide identity (ANI) is a familiar similarity. Two identical genomes have an ANI of 100%, and the value falls as they diverge.
-
-Most of what we do with these values afterwards, such as clustering samples, building trees, or applying a threshold, needs a **distance**, and a distance is a dissimilarity: zero when two samples are identical, never negative, and the same in either direction. A similarity can usually be turned into one by subtracting it from its maximum, so 100% minus an ANI value gives a dissimilarity. Converting the number is easy. What it does not fix is whether every pair was measured over the same thing, which is the subject of the rest of this lecture.
+Average nucleotide identity (ANI) is a familiar similarity, which measures the percent of nucleotides that are identical between two samples in overlapping regions. As we discussed previously, most bacteria are considered to be within the same species if they share at least 95% ANI. This could also be expressed as a dissimilarity, by switching the focus to the differences. In this case, we could state that bacterial species generally do not differ by more than 5% average nucleotide identity. While this difference in expression seems trivial, it becomes critical for downstream analyses. As we will see the he phylogenetic tree building secion, most phylogenetic methods use a dissimilarity as input. As demonstrated in the excerise, this is often because the differences we are measuring only account for a small fraction of the comparble regions. Therefore, focusing on differences allows us to improve our resolution when trying to differentiate between closely related organisms.
 
 ### Hamming distance
 
-The Hamming distance is the number of positions at which two equal-length series of values differ (e.g., two aligned sequences). It is a dissimilarity to begin with, so there is nothing to convert, and it is the main distance we will use.
+The Hamming distance is a common method for measuring dissimilarity between genomes. It is the number of positions at which two equal-length series of values differ (e.g., two aligned sequences).
 
 ![Hamming distance]({{ '/assets/images/hamming-distance.svg' | relative_url }})
 
-This is the measure underlying most of the methods we will cover. For example, a core-SNV distance is a Hamming distance over a core alignment, and an MLST allele profile comparison is a Hamming distance over loci [1]. What changes between them is the unit occupying each position, not the arithmetic.
+This is the measure underlying most of the methods we will cover. For example, a core-SNV distance is a Hamming distance over a core alignment, an MLST allele profile comparison is a Hamming distance over loci [1], and gene presence-absence is ... What changes between them is the unit occupying each position, not the arithmetic.
 
-### Gene presence and absence
-
-A gene presence-absence comparison is a Hamming distance over a binary vector: for each gene, a sample either carries it or it does not, and the distance is the number of genes where two samples disagree.
-
-What changes is what a position means. In an alignment, positions are ordered along the genome, and that order is part of the comparison. In a presence-absence vector each position is a named gene, so the genes can be listed in any order as long as both samples use the same one. This is why gene content can be compared between samples that are too different to align.
-
-### Summary of measures
-
-| Measure | Type | Compared set | Typical use |
-| --- | --- | --- | --- |
-| Hamming distance | Dissimilarity | Positions compared | Core-SNV distance, allele profiles |
-| Gene presence and absence | Dissimilarity | Genes compared | Gene content |
-| ANI | Similarity | Shared regions | Species assignment |
 
 > Two values computed over different compared sets are not comparable.
 {: .important}
 
 ## Defining the series
 
-The Hamming distance only works if both samples are described by a series of the same length, where each position in one series stands for the same feature in the other. Two sequences of different lengths, or two gene lists that do not line up, cannot be compared this way until that correspondence has been established.
-
-So before any distance can be computed, the series itself has to be defined, and that takes three decisions:
+There are many ways to define the series of values used to calculate a Hamming distance. How this series is defined greatly impacts how the distance can used and interpred. The questions below are a good place to start when trying to understand a Hamming distance and how the series it was calculated from was defined:
 
 - **What occupies each position?** A nucleotide, an allele, or a gene.
 - **Which features make up the series?** Only what a pair happens to share, or a set fixed across every sample.
 - **What happens when a sample has no value at a position?** The series still has to be the same length for both samples.
 
-These are the first three critical questions from the start of this lecture, and each one is covered below.
+We will explore each of these in more detail below.
 
 ## Genomic units
 
-The first decision is what occupies each position in the series. The distance metrics we just learned can be applied using multiple genomic units, and as you would imagine, the genomic unit selected will greatly impact how the relationships are interpreted.
+The first question is what occupies each position in the series. The distance metrics we just learned can be applied using multiple genomic units, and as you would imagine, the genomic unit selected will greatly impact how the relationships are interpreted.
 
 Throughout this section, the units each method counts are shown as tags, colored by level: {% include tags.html category="unit" ids="substitution,indel,complex,allele,gene" %}
 
@@ -97,21 +71,21 @@ Gene-by-gene schemes assign each locus a categorical allele identifier, so that 
 | **Synteny** | Order and genomic context, independent of presence |
 | **Copy number** | Multiplicity of a locus that is present |
 
-Because gene-level differences arise predominantly through horizontal processes, they behave differently from nucleotide differences in any distance calculation.
-
 ## Independent and joint comparisons
 
-The second decision is which features make up the series. When comparing two isolates, we are often only concerned with identifying what is different between the pair being examined. However, as we introduce more samples, we must consider if the distance method used is being applied uniformly across all comparisons. This ultimately comes down to understanding how the "compared features" portion of the distance calculation was defined.
+The second decision is which features make up the series. When comparing two isolates, we are often only concerned with identifying what is different between the pair being examined. However, as we introduce more samples, we must consider if the distance method used is being applied uniformly across all comparisons.
 
 ![Independent and joint comparison of three isolates]({{ '/assets/images/independent-vs-joint.svg' | relative_url }})
 
-In an **independent** comparison, each pair is evaluated on its own, and the compared features are whatever that particular pair happens to share. There is no guarantee that what is being compared between any two samples will remain the same, but the content being compared is often maximized, since nothing is set aside on account of a third sample.
+In an **independent** comparison, each pair is evaluated on its own, and the compared features are whatever that particular pair happens to share. There is no guarantee that what is being compared between any two samples will remain the same, but the content being compared is often maximized.
 
 In a **joint** comparison, the compared features are established across every sample before any pair is evaluated. This means that all comparisons performed for sample A and B were also performed for sample A and sample C. A core genome alignment is the common example: the core is established across every sample in the run before any pair is counted [3]. Because the content must be present in every sample, it is often considerably less than any individual pair shares, but the distances that result can be interpreted in reference to each other.
 
 The choice therefore trades two things against one another: how much of what a pair shares ends up being compared, and whether the resulting distances can be read against the other pairs in the run.
 
 ### A joint comparison is still examined pairwise
+
+<!-- Make this section a callout -->
 
 A joint comparison does not produce one value for the whole collection. It produces the same pairwise distances that an independent comparison would, and those distances are still read one pair at a time. What the term describes is when the compared features were settled, not how many samples each distance involves.
 
@@ -134,9 +108,9 @@ It is important to differentiate between a feature that is truly absent and a fe
 
 Whatever the cause, the series still has to be the same length for both samples, so a feature that cannot be called in one of them leaves only three options:
 
-- **Drop the sample.** The series is unchanged for every other sample, but this one is no longer in the comparison.
-- **Drop the feature.** No pair is compared at that position, including the pairs that could have been.
-- **Keep the feature and give the sample a value anyway.** This means deciding whether the missing value counts as a difference or as unknown.
+- **Drop the sample.** The series is unchanged for every other sample, but you lose this sample.
+- **Drop the feature.** No pair is compared at that position, but the sample is retained.
+- **Keep the feature and give the sample a value.** The series is unchanged and the sample is retained.
 
 Dropping the feature is how a core is built, and it is why a more diverse collection ends up being compared over less: every sample that fails to call a feature removes that feature for everyone. We return to this in [Sample Diversity](../common-considerations/#sample-diversity).
 
