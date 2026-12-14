@@ -2,8 +2,8 @@
 layout: lecture
 section: phylogenetic-methods
 order: 1
-title: Trees from Distances and Trees from Characters
-description: What a per-position character matrix permits that a pairwise distance does not, and why a clustering dendrogram and a phylogeny constitute different claims.
+title: From a Matrix to a Tree
+description: What a pairwise distance matrix still holds once the positions are gone, what that reduction precludes, and why a clustering dendrogram and a phylogeny constitute different claims.
 duration: 30 min
 objectives:
   - Distinguish character-based from distance-based tree inference.
@@ -34,19 +34,10 @@ Several analyses require per-position states and cannot be performed on a distan
 | **Molecular dating** | Rate estimation operates on site patterns rather than on summary distances |
 | **Bootstrap and related support measures** | Resampling is resampling of positions |
 
-Distance input supports tree construction by neighbor-joining [1] or UPGMA. Both are computationally inexpensive and deterministic, and both construct a tree by agglomeration rather than by evaluating competing topologies against the data, so neither provides a measure of fit.
+Distance input still supports tree construction, by neighbor-joining or UPGMA. Both are computationally inexpensive and deterministic, and both construct a tree by agglomeration rather than by evaluating competing topologies against the data, so neither provides a measure of fit. [Building the Tree](../building-trees/) takes up the difference between them.
 
 > A distance tree is a summary of a summary. It is appropriate for dereplicating or organising large collections and inappropriate as the basis for an inference about epidemiological linkage.
 {: .important}
-
-## UPGMA and neighbor-joining differ in their assumptions
-
-The two common distance methods are not interchangeable.
-
-- **UPGMA** assumes a constant rate of change across lineages, which constrains all tips to be equidistant from the root. Where rates vary among lineages, this distorts topology as well as branch lengths.
-- **Neighbor-joining** does not assume rate constancy [1] and is, of the two, the more defensible default. It is statistically consistent given sufficient data, and it performs local optimisation to select pairs for agglomeration rather than optimising a global criterion [2].
-
-UPGMA dendrograms remain common in clustering software, including software applied to outbreak detection, so the method that produced a given dendrogram will often determine how its shape should be read.
 
 ## A dendrogram is not necessarily a phylogeny
 
@@ -73,13 +64,5 @@ Gene content should be analysed as a matrix. Where a visual representation on a 
 
 - Character matrices support model-based inference, dating, ancestral reconstruction and resampling-based support; distance matrices support none of these.
 - The reduction from characters to distances is not reversible.
-- UPGMA assumes rate constancy and can distort topology; neighbor-joining does not make that assumption.
 - A clustering dendrogram and a phylogeny constitute different claims, and only the latter can be incorrect about ancestry.
 - Trees should be inferred from core sequence, with gene content mapped onto them.
-
-<details class="hint" markdown="1">
-<summary>References for this section</summary>
-
-1. Saitou N, Nei M (1987). The neighbor-joining method: a new method for reconstructing phylogenetic trees. *Molecular Biology and Evolution* 4:406–425. [doi:10.1093/oxfordjournals.molbev.a040454](https://doi.org/10.1093/oxfordjournals.molbev.a040454)
-2. Gascuel O, Steel M (2006). Neighbor-joining revealed. *Molecular Biology and Evolution* 23:1997–2000. [doi:10.1093/molbev/msl072](https://doi.org/10.1093/molbev/msl072)
-</details>

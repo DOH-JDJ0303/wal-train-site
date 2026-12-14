@@ -1,7 +1,7 @@
 ---
 layout: lecture
 section: phylogenetic-methods
-order: 3
+order: 5
 title: Recombination and Tree Inference
 description: Why a single tree is an inadequate model for a recombining population, what masking does to topology, and how to establish whether masking altered a conclusion.
 duration: 30 min

@@ -1,7 +1,7 @@
 ---
 layout: lecture
 section: phylogenetic-methods
-order: 2
+order: 4
 title: Branch Lengths, Invariant Sites, and Time
 description: Why a tree inferred from a SNP alignment has overestimated branch lengths unless the model accounts for the omitted positions, and what a dataset requires before molecular dating is justified.
 duration: 30 min
