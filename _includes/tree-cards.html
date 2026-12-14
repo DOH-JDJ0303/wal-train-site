@@ -1,0 +1,53 @@
+{%- comment -%}
+  One card per tree-building method, from _data/tree_methods.yml.
+
+    {% include tree-cards.html %}
+
+  The same shape as _includes/method-cards.html and the same class names,
+  without the route tabs: each tree method has a single route, shown as a
+  row of steps. Each card gives how the method works, its branch lengths,
+  whether it supports evolutionary inference, what it costs to run, and the
+  tools commonly used for it (_data/tools.yml).
+{%- endcomment -%}
+{%- assign tflow = site.data.tree_flow -%}
+{%- for m in site.data.tree_methods %}
+<section class="method-card" id="{{ m.id }}">
+  <h3 class="method-card__name">{{ m.name }}</h3>
+  {%- if m.lead %}
+  <p class="method-card__lead">{{ m.lead | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
+  {%- endif %}
+  <ol class="method-route__steps" aria-label="Route">
+    {%- for step in m.steps -%}
+      {%- for col in tflow.columns -%}{%- for nd in col.nodes -%}{%- if nd.id == step %}
+    <li>{{ nd.label }}</li>
+    {%- endif -%}{%- endfor -%}{%- endfor -%}
+    {%- endfor %}
+    <li class="method-route__end">{{ m.name }}</li>
+  </ol>
+  <div class="method-route__summary">{{ m.how | markdownify }}</div>
+  <dl class="method-tab__questions method-card__details">
+    {%- include method-field.html category="branches" ids=m.branches note=m.branches_note %}
+    {%- include method-field.html category="evolution" ids=m.evolution note=m.evolution_note %}
+    {%- include method-field.html category="compute" ids=m.compute note=m.compute_note %}
+    {%- if m.tools %}
+    <dt>Common tools</dt>
+    <dd>
+      <ul class="tool-list">
+        {%- for tool_id in m.tools -%}
+        {%- assign tool = site.data.tools[tool_id] -%}
+        {%- if tool %}
+        <li>{% if tool.url %}<a href="{{ tool.url }}" title="{{ tool.description | escape }}">{{ tool.name }}</a>{% else %}<span title="{{ tool.description | escape }}">{{ tool.name }}</span>{% endif %}</li>
+        {%- endif -%}
+        {%- endfor %}
+      </ul>
+      {%- if m.tools_note %}
+      <div class="method-tab__note">{{ m.tools_note | markdownify }}</div>
+      {%- endif %}
+    </dd>
+    {%- endif %}
+  </dl>
+  {%- if m.note %}
+  <div class="method-card__closing">{{ m.note | markdownify }}</div>
+  {%- endif %}
+</section>
+{%- endfor %}

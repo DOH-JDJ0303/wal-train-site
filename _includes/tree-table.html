@@ -1,0 +1,45 @@
+{%- comment -%}
+  Comparison table of the tree-building methods, from _data/tree_methods.yml,
+  with tags shown as icons (named by the legend drawn above it).
+
+    {% include tree-table.html %}
+
+  The same shape as _includes/method-table.html. Each method name links to
+  its card.
+{%- endcomment -%}
+{%- assign tag_data = site.data.tags -%}
+{%- assign tflow = site.data.tree_flow -%}
+{% include tag-legend.html categories="branches,evolution,compute" %}
+<div class="method-table-wrap">
+<table class="method-table">
+  <thead>
+    <tr>
+      <th scope="col">Method</th>
+      {%- for col in tflow.columns %}
+      <th scope="col">{{ col.title }}</th>
+      {%- endfor %}
+      <th scope="col">{{ tag_data.branches.short }}</th>
+      <th scope="col">{{ tag_data.evolution.short }}</th>
+      <th scope="col">{{ tag_data.compute.short }}</th>
+    </tr>
+  </thead>
+  <tbody>
+  {%- for m in site.data.tree_methods %}
+    <tr>
+      <th scope="row"><a href="#{{ m.id }}">{{ m.name }}</a></th>
+      {%- for step in m.steps -%}
+      {%- for col in tflow.columns -%}{%- for nd in col.nodes -%}{%- if nd.id == step %}
+      <td class="method-table__text">{{ nd.label }}</td>
+      {%- endif -%}{%- endfor -%}{%- endfor -%}
+      {%- endfor %}
+      {%- assign ids = m.branches | join: "," %}
+      <td>{% include tags.html category="branches" ids=ids icon_only=true %}</td>
+      {%- assign ids = m.evolution | join: "," %}
+      <td>{% include tags.html category="evolution" ids=ids icon_only=true %}</td>
+      {%- assign ids = m.compute | join: "," %}
+      <td>{% include tags.html category="compute" ids=ids icon_only=true %}</td>
+    </tr>
+  {%- endfor %}
+  </tbody>
+</table>
+</div>

@@ -1,0 +1,104 @@
+{%- comment -%}
+  Flowchart of the tree-building methods, drawn from _data/tree_flow.yml
+  (columns) and _data/tree_methods.yml (methods and their routes).
+
+    {% include tree-flow.html %}
+
+  The same shape as _includes/method-flow.html, with two columns rather
+  than four and three icons per method, named by tree_flow.methods.icons.
+  It reuses the same class names and data attributes, so the highlighting
+  in assets/js/course.js works here unchanged. Without JavaScript the
+  chart and its links still work.
+{%- endcomment -%}
+{%- assign tflow = site.data.tree_flow -%}
+{%- assign mcol = tflow.methods -%}
+{%- assign tmethods = site.data.tree_methods -%}
+{%- assign chart_h = tmethods.size | times: mcol.pitch | plus: mcol.top | plus: 4 -%}
+{%- assign half_m = mcol.height | divided_by: 2 -%}
+{%- assign last_k = tflow.columns.size | minus: 1 -%}
+<div class="method-flow method-flow--compact" data-method-flow>
+<div class="method-flow__toolbar">
+  <button type="button" class="method-flow__clear" data-method-flow-clear hidden>Clear selection</button>
+</div>
+<div class="method-flow__scroll">
+<svg class="method-flow__chart" viewBox="0 0 {{ tflow.width }} {{ chart_h }}" role="group" aria-labelledby="tree-flow-title">
+  <title id="tree-flow-title">Routes from input, through the kind of tree produced, to each method</title>
+  {%- for col in tflow.columns %}
+  {%- assign cx = col.width | divided_by: 2 | plus: col.x %}
+  <text class="method-flow__col" x="{{ cx }}" y="18" text-anchor="middle">{{ col.title }}</text>
+  {%- endfor %}
+  {%- assign cx = mcol.width | divided_by: 2 | plus: mcol.x %}
+  <text class="method-flow__col" x="{{ cx }}" y="18" text-anchor="middle">{{ mcol.title }}</text>
+  <g class="method-flow__edges">
+  {%- assign seen = "|" -%}
+  {%- for m in tmethods -%}
+    {%- assign my = forloop.index0 | times: mcol.pitch | plus: mcol.top | plus: half_m -%}
+    {%- assign path = m.steps | push: m.id -%}
+    {%- for from_id in m.steps -%}
+      {%- assign k = forloop.index0 -%}
+      {%- assign k1 = forloop.index -%}
+      {%- assign to_id = path[k1] -%}
+      {%- assign key = from_id | append: ":" | append: to_id -%}
+      {%- assign key_marked = "|" | append: key | append: "|" -%}
+      {%- unless seen contains key_marked -%}
+        {%- assign seen = seen | append: key | append: "|" -%}
+        {%- for col in tflow.columns -%}{%- for nd in col.nodes -%}
+          {%- if nd.id == from_id -%}{%- assign ax = col.x | plus: col.width -%}{%- assign ay = nd.y -%}{%- endif -%}
+          {%- if nd.id == to_id -%}{%- assign bx = col.x -%}{%- assign by = nd.y -%}{%- endif -%}
+        {%- endfor -%}{%- endfor -%}
+        {%- if k == last_k -%}{%- assign bx = mcol.x -%}{%- assign by = my -%}{%- endif -%}
+        {%- assign mx = ax | plus: bx | divided_by: 2 %}
+    <path class="method-flow__edge" data-edge="{{ key }}" d="M{{ ax }} {{ ay }}C{{ mx }} {{ ay }} {{ mx }} {{ by }} {{ bx }} {{ by }}"/>
+      {%- endunless -%}
+    {%- endfor -%}
+  {%- endfor %}
+  </g>
+  <g class="method-flow__nodes">
+  {%- for col in tflow.columns -%}
+    {%- for nd in col.nodes -%}
+      {%- assign ny = nd.y | minus: 18 -%}
+      {%- assign nx = col.width | divided_by: 2 | plus: col.x %}
+    <g class="method-flow__node" data-node="{{ nd.id }}">
+      <rect x="{{ col.x }}" y="{{ ny }}" width="{{ col.width }}" height="36" rx="6"/>
+      <text class="method-flow__label" x="{{ nx }}" y="{{ nd.y }}" text-anchor="middle" dominant-baseline="central">{{ nd.label }}</text>
+    </g>
+    {%- endfor -%}
+  {%- endfor %}
+  {%- for m in tmethods -%}
+    {%- assign y0 = forloop.index0 | times: mcol.pitch | plus: mcol.top -%}
+    {%- assign tx = mcol.x | plus: 10 -%}
+    {%- assign ty = y0 | plus: 13 -%}
+    {%- assign iy = y0 | plus: 21 -%}
+    {%- capture m_desc -%}
+      {{- m.name -}}
+      {%- for cat in mcol.icons -%}
+        {%- assign key = m[cat] | first -%}
+        {%- assign tag = site.data.tags[cat].options[key] -%}
+        {%- if forloop.first %}: {% else %}; {% endif -%}
+        {{- site.data.tags[cat].title | downcase }} {{ tag.label | downcase -}}
+      {%- endfor -%}
+    {%- endcapture %}
+    <a class="method-flow__method" href="#{{ m.id }}" data-node="{{ m.id }}" aria-label="{{ m_desc | escape }}">
+      <title>{{ m_desc | escape }}</title>
+      <rect x="{{ mcol.x }}" y="{{ y0 }}" width="{{ mcol.width }}" height="{{ mcol.height }}" rx="6"/>
+      <text class="method-flow__name" x="{{ tx }}" y="{{ ty }}" dominant-baseline="central">{{ m.name }}</text>
+      <g class="method-flow__icons" transform="translate({{ tx }} {{ iy }})">
+        {%- for cat in mcol.icons -%}
+        {%- assign key = m[cat] | first -%}
+        {%- assign icon_name = site.data.tags[cat].options[key].icon -%}
+        {%- assign dx = forloop.index0 | times: 24 %}
+        <g transform="translate({{ dx }} 0)">{% include icon.html name=icon_name %}</g>
+        {%- endfor %}
+      </g>
+    </a>
+  {%- endfor %}
+  </g>
+</svg>
+</div>
+<script type="application/json" data-method-flow-routes>[
+{%- for m in tmethods -%}
+{%- unless forloop.first %},{% endunless -%}
+{"id":"{{ m.id }}--route","method":"{{ m.id }}","steps":{{ m.steps | jsonify }}}
+{%- endfor -%}
+]</script>
+</div>

@@ -81,3 +81,39 @@ pymlst:
   name: pyMLST
   url: https://github.com/bvalot/pyMLST
   description: Open-source cgMLST and wgMLST allele calling from assemblies, or directly from reads using KMA.
+rapidnj:
+  name: RapidNJ
+  url: https://birc.au.dk/software/rapidnj
+  description: A fast neighbor-joining implementation that scales to thousands of samples.
+quicktree:
+  name: QuickTree
+  url: https://github.com/khowe/quicktree
+  description: Neighbor-joining from a distance matrix or alignment, widely used in bacterial pipelines.
+biopython:
+  name: Biopython
+  url: https://biopython.org/
+  description: Python library whose Bio.Phylo.TreeConstruction module builds UPGMA and neighbor-joining trees from a distance matrix.
+scipy:
+  name: SciPy
+  url: https://docs.scipy.org/doc/scipy/reference/cluster.hierarchy.html
+  description: Python library whose cluster.hierarchy module performs UPGMA and other hierarchical clustering on a distance matrix.
+iqtree2:
+  name: IQ-TREE 2
+  url: http://www.iqtree.org/
+  description: Maximum likelihood inference with model selection, ascertainment-bias correction and fast bootstrapping.
+raxml-ng:
+  name: RAxML-NG
+  url: https://github.com/amkozlov/raxml-ng
+  description: Maximum likelihood inference built for large alignments and many cores.
+fasttree:
+  name: FastTree
+  url: http://www.microbesonline.org/fasttree/
+  description: Approximate maximum likelihood, fast enough for very large collections at some cost in accuracy.
+beast2:
+  name: BEAST 2
+  url: https://www.beast2.org/
+  description: Bayesian phylogenetic and phylodynamic inference, including time-scaled trees.
+mrbayes:
+  name: MrBayes
+  url: https://nbisweden.github.io/MrBayes/
+  description: Bayesian phylogenetic inference by Markov chain Monte Carlo.

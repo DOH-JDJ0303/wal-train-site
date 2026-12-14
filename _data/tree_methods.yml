@@ -1,0 +1,151 @@
+# Tree-building methods, drawn as a flowchart by _includes/tree-flow.html,
+# as a table by _includes/tree-table.html and as cards by
+# _includes/tree-cards.html.
+#
+# Each method has one route: the input it takes and the kind of tree it
+# returns, read left to right through the columns in _data/tree_flow.yml.
+#
+# Fields:
+#   id, name, lead
+#   steps       one node id from each column of _data/tree_flow.yml
+#   branches    scaled or unscaled, from _data/tags.yml
+#   evolution   supported or unsupported
+#   compute     low, medium or high
+#   how         how the method builds the tree (text)
+#   tools       ids from _data/tools.yml
+#   tools_note  optional
+#   note        optional, shown as a closing remark on the card
+# Each tag field can have a matching *_note shown underneath.
+#
+# All text fields accept markdown. Citation markers refer to the reference
+# list of the methods page.
+
+- id: upgma
+  name: UPGMA
+  lead: Repeatedly joins the two closest samples and replaces them with their average, until one cluster remains.
+  steps: [distance-matrix, dendrogram]
+  branches: [unscaled]
+  branches_note: >-
+    Lengths are drawn to scale, but they are halves of the measured distance under an assumed
+    constant rate of change. Where rates vary among lineages, the lengths and the topology are
+    both distorted.
+  evolution: [unsupported]
+  evolution_note: >-
+    Every tip is forced to sit the same distance from the root, which is a property of the
+    method rather than a finding about the samples.
+  compute: [low]
+  how: >-
+    The closest pair in the matrix is joined, the two rows are replaced by their average, and
+    the process repeats on the smaller matrix. Nothing is evaluated against the data, so the
+    tree is produced in one pass.
+  tools: [scipy, biopython, seqsphere, bionumerics]
+  tools_note: >-
+    UPGMA dendrograms are the usual output of clustering software, including the commercial
+    packages used for routine typing, so you will meet them whether or not you choose them.
+  note: >-
+    Read a UPGMA tree as a clustering of similar samples. It is a reasonable way to organise a
+    collection and a poor basis for a statement about transmission.
+
+- id: neighbor-joining
+  name: Neighbor-joining
+  lead: Agglomerates the pair that most reduces total branch length, without assuming a constant rate [1].
+  steps: [distance-matrix, phylogeny]
+  branches: [scaled]
+  branches_note: >-
+    Lengths estimate change along each branch and may differ between lineages, so tips need not
+    be equidistant from the root.
+  evolution: [supported]
+  evolution_note: >-
+    Statistically consistent given enough data, but it selects pairs by local optimisation
+    rather than optimising a global criterion [2], and it returns no measure of fit.
+  compute: [low]
+  how: >-
+    At each step the pair whose joining most reduces the total length of the tree is
+    agglomerated, and the matrix is reduced. Like UPGMA it builds the tree in one pass, so there
+    is no search over competing topologies.
+  tools: [rapidnj, quicktree, biopython]
+  note: >-
+    Of the two distance methods this is the more defensible default, and it is a common choice
+    for a quick tree over a large collection.
+
+- id: maximum-parsimony
+  name: Maximum parsimony
+  lead: Prefers the tree that explains the alignment with the fewest changes.
+  steps: [alignment, phylogeny]
+  branches: [counts]
+  branches_note: >-
+    A length is the number of changes the reconstruction assigns to that branch. Nothing
+    corrects for more than one change at the same position, so long branches are underestimated.
+  evolution: [supported]
+  evolution_note: >-
+    The tree is a statement about ancestry, but the criterion has a known failure: where two
+    unrelated lineages have both changed a great deal, parsimony tends to group them together
+    because that grouping needs fewer changes. This is long-branch attraction, and a diverse
+    collection is where it bites.
+  compute: [low]
+  how: >-
+    Each candidate topology is scored by the smallest number of changes that could produce the
+    observed states, summed over positions, and the lowest-scoring tree wins. The search over
+    topologies works like maximum likelihood, but scoring a tree is counting rather than
+    evaluating a probability, so it is far quicker.
+  tools: [iqtree2, raxml-ng, biopython]
+  tools_note: >-
+    Parsimony is most often met inside maximum likelihood software, which uses it to generate
+    the trees its search starts from, rather than run on its own.
+  note: >-
+    Parsimony is rarely the final answer in surveillance work, and it matters here because it
+    is fast enough to produce a reasonable tree in moments. That is what makes it useful as a
+    starting point for a likelihood search.
+
+- id: maximum-likelihood
+  name: Maximum likelihood
+  lead: Scores competing topologies by how probable the observed alignment is under a model of substitution.
+  steps: [alignment, phylogeny]
+  branches: [scaled]
+  branches_note: >-
+    Lengths are expected substitutions per site under the fitted model. They are the quantity
+    that [Factors That Impact Tree Interpretation](../interpreting-trees/) describes correcting
+    for omitted invariant sites.
+  evolution: [supported]
+  evolution_note: >-
+    The only approach here that reports how well the tree fits the data, through the likelihood
+    itself and through bootstrap or similar support values.
+  compute: [medium]
+  how: >-
+    A topology, a set of branch lengths and a substitution model together give a probability for
+    the observed pattern at each position. The software searches over topologies and optimises
+    lengths and model parameters to maximise that probability across the alignment.
+  tools: [iqtree2, raxml-ng, fasttree]
+  tools_note: >-
+    IQ-TREE 2 [3] and RAxML-NG [4] are the usual choices. FastTree trades accuracy for speed on
+    very large collections.
+  note: >-
+    Maximum likelihood infers the tree by evaluating how likely the sequence alignment is under
+    a proposed tree. That proposed tree has to come from somewhere, and in some cases it is
+    built using one of the other methods described here, including neighbor-joining and
+    parsimony. This is not strictly necessary, and the search can just as well start from
+    randomly generated trees.
+
+- id: bayesian
+  name: Bayesian inference
+  lead: Samples trees in proportion to how well they explain the alignment, returning a distribution rather than one tree.
+  steps: [alignment, phylogeny]
+  branches: [scaled]
+  branches_note: >-
+    Lengths are expected substitutions per site, and each one carries a credible interval rather
+    than a single value.
+  evolution: [supported]
+  evolution_note: >-
+    Uncertainty in the topology and in every parameter is reported directly, and dated tips and
+    a clock model can be included in the same analysis.
+  compute: [high]
+  how: >-
+    A Markov chain samples trees and model parameters, visiting each in proportion to its
+    posterior probability. The result is a set of trees that is summarised afterwards, and the
+    chain has to be run long enough to converge, which has to be checked.
+  tools: [beast2, mrbayes]
+  tools_note: BEAST 2 [5] is the usual choice where dates are involved; MrBayes [6] where they are not.
+  note: >-
+    Bayesian inference is not routinely used in surveillance. A run takes hours to days against
+    minutes for maximum likelihood, and it needs convergence diagnostics that are hard to
+    automate, so it is generally reserved for specific questions such as dating an introduction.

@@ -1,0 +1,40 @@
+# Layout of the tree-method flowchart drawn by _includes/tree-flow.html.
+#
+# Same idea as _data/flow.yml, with two columns instead of four: what the
+# method takes as input, and what kind of tree it returns. Node ids are the
+# step ids used in the routes in _data/tree_methods.yml. Positions are in
+# the chart's own units (it is 600 wide): x and width set the column, and y
+# is the vertical centre of each node.
+#
+# The last column lists the methods themselves, stacked in the order they
+# appear in _data/tree_methods.yml, starting at methods.top and spaced
+# methods.pitch apart. methods.icons names the tag categories shown as
+# icons on each method box, in order; each one is also a field on the
+# method.
+
+width: 600
+
+columns:
+  - id: input
+    title: Input
+    x: 6
+    width: 132
+    nodes:
+      - { id: distance-matrix, label: Distance matrix, y: 83 }
+      - { id: alignment, label: Alignment, y: 198 }
+  - id: output
+    title: Kind of tree
+    x: 198
+    width: 132
+    nodes:
+      - { id: dendrogram, label: Dendrogram, y: 60 }
+      - { id: phylogeny, label: Phylogeny, y: 175 }
+
+methods:
+  title: Method
+  x: 390
+  width: 204
+  top: 40
+  pitch: 46
+  height: 40
+  icons: [branches, evolution, compute]
