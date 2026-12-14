@@ -13,7 +13,7 @@ objectives:
   - Describe what an assembler discards and what read alignment retains, and explain why reads generally support more accurate calling.
 ---
 
-[How We Measure Differences](../measuring-differences/) set out four questions that determine what a distance means. The answers to those questions are not settled by arithmetic alone. Two further factors act on any comparison, and because they apply regardless of how the comparison is performed, they are considered here before the individual approaches are described.
+[How We Measure Differences](../measuring-differences/) set out the questions that determine what a distance means. The answers to those questions are not settled by arithmetic alone. Two further factors act on any comparison, and because they apply regardless of how the comparison is performed, they are considered here before the individual approaches are described.
 
 ## Sample Diversity
 
