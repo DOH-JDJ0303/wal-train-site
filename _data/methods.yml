@@ -145,7 +145,7 @@
         every sample form the core, and the evidence behind each call, such as depth and base
         quality, is kept.
       starts: [reads, reference]
-      starts_note: The reference concerns from Common Considerations all apply [1].
+      starts_note: The reference concerns from Factors That Impact Genetic Distance all apply [1].
       tools: [snippy, cfsan-snp-pipeline, lyve-set, gatk]
       tools_note: GATK is most often used for fungi, through CDC's MycoSNP pipeline.
     - id: assemblies-reference
@@ -156,7 +156,7 @@
         be compared in every sample form the core. This lets you include samples that only have
         an assembly, such as public data, but the evidence behind each call is lost.
       starts: [assemblies, reference]
-      starts_note: The reference concerns from Common Considerations all apply [1].
+      starts_note: The reference concerns from Factors That Impact Genetic Distance all apply [1].
       tools: [snippy, csp2]
       tools_note: Snippy breaks assemblies into simulated reads before mapping them.
     - id: assemblies-between

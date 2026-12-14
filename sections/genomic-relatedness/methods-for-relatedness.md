@@ -13,7 +13,7 @@ objectives:
   - Identify which methods are used for which organisms in surveillance.
 ---
 
-So far in this section, we've looked at how differences are measured in [How We Measure Differences](../measuring-differences/), and at how diversity and the choice between reads and assemblies affect every comparison in [Common Considerations](../common-considerations/). Use the flowchart and table below to explore the different methods with those concepts in mind. For each method, think about what it counts, whether its comparisons are joint or independent, how it handles missing data, and how well it holds up as samples become more diverse.
+So far in this section, we've looked at how differences are measured in [How We Measure Differences](../measuring-differences/), and at how diversity and the choice between reads and assemblies affect every comparison in [Factors That Impact Genetic Distance](../common-considerations/). Use the flowchart and table below to explore the different methods with those concepts in mind. For each method, think about what it counts, whether its comparisons are joint or independent, how it handles missing data, and how well it holds up as samples become more diverse.
 
 ## How each method is built
 

@@ -1,7 +1,7 @@
 ---
 layout: activity
 section: phylogenetic-methods
-order: 3
+order: 5
 title: "Three Methods, One Alignment"
 nav_title: "Activity: Comparing Tree-Building Methods"
 description: Build UPGMA, neighbor-joining and maximum likelihood trees from the same alignment, then compare what each one says about the same isolates.

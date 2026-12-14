@@ -2,7 +2,7 @@
 layout: lecture
 section: genomic-relatedness
 order: 3
-title: Common Considerations
+title: Factors That Impact Genetic Distance
 description: "Two factors that act on any genomic comparison: how much diversity it contains, including the part contributed by recombination, and whether it begins from reads or from assemblies."
 duration: 40 min
 objectives:

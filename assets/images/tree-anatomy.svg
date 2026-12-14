@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="330" viewBox="0 0 600 330" role="img" aria-labelledby="t d" font-family="Futura, 'Century Gothic', 'Avenir Next', 'Segoe UI', system-ui, sans-serif">
+<title id="t">The parts of a tree</title>
+<desc id="d">A rooted tree drawn left to right with four samples. Labels identify the root, an internal node where two branches meet, a branch, and the tips that are the samples themselves. The path between samples A and B is highlighted to show that the distance between two tips is the total horizontal length of the path joining them. A note states that the vertical spacing between branches carries no information, and a scale bar gives the horizontal units.</desc>
+<line x1="28" y1="150" x2="60" y2="150" stroke="#2E2B25" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="60" y1="86.0" x2="60" y2="226.0" stroke="#807E78" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="60" y1="86.0" x2="150" y2="86.0" stroke="#2E2B25" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="60" y1="226.0" x2="135" y2="226.0" stroke="#2E2B25" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="150" y1="56" x2="150" y2="116" stroke="#DCAB4F" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="150" y1="56" x2="250" y2="56" stroke="#8B651C" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="150" y1="116" x2="225" y2="116" stroke="#8B651C" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="135" y1="196" x2="135" y2="256" stroke="#807E78" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="135" y1="196" x2="275" y2="196" stroke="#2E2B25" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="135" y1="256" x2="265" y2="256" stroke="#2E2B25" stroke-width="1.8" stroke-linecap="round"/>
+<circle cx="250" cy="56" r="3.5" fill="#8B651C"/>
+<text x="259" y="60" font-size="11" fill="#2E2B25" text-anchor="start" font-weight="400">Sample A</text>
+<circle cx="225" cy="116" r="3.5" fill="#8B651C"/>
+<text x="234" y="120" font-size="11" fill="#2E2B25" text-anchor="start" font-weight="400">Sample B</text>
+<circle cx="275" cy="196" r="3.5" fill="#2E2B25"/>
+<text x="284" y="200" font-size="11" fill="#2E2B25" text-anchor="start" font-weight="400">Sample C</text>
+<circle cx="265" cy="256" r="3.5" fill="#2E2B25"/>
+<text x="274" y="260" font-size="11" fill="#2E2B25" text-anchor="start" font-weight="400">Sample D</text>
+<circle cx="60" cy="150" r="3.5" fill="#807E78"/>
+<circle cx="150" cy="86.0" r="3.5" fill="#8B651C"/>
+<circle cx="135" cy="226.0" r="3.5" fill="#807E78"/>
+<text x="24" y="138" font-size="10" fill="#6C6963" text-anchor="start" font-weight="400">Root</text>
+<line x1="151" y1="86.0" x2="196" y2="70" stroke="#807E78" stroke-width="1" stroke-linecap="butt"/>
+<text x="200" y="68" font-size="10" fill="#6C6963" text-anchor="start" font-weight="400">Internal node</text>
+<text x="200" y="82" font-size="9.5" fill="#807E78" text-anchor="start" font-weight="400">where two branches meet</text>
+<line x1="105" y1="86.0" x2="105" y2="76" stroke="#807E78" stroke-width="1" stroke-linecap="butt"/>
+<text x="105" y="70" font-size="10" fill="#6C6963" text-anchor="middle" font-weight="400">Branch</text>
+<rect x="348" y="100" width="236" height="56" rx="4" fill="#F7EDDA" stroke="#DCAB4F"/>
+<text x="360" y="120" font-size="10" fill="#8B651C" text-anchor="start" font-weight="500">Distance between two tips</text>
+<text x="360" y="136" font-size="9.5" fill="#6C6963" text-anchor="start" font-weight="400">Add the horizontal lengths along</text>
+<text x="360" y="149" font-size="9.5" fill="#6C6963" text-anchor="start" font-weight="400">the path joining them, shown here for A and B.</text>
+<path d="M356 196 v60" stroke="#807E78" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="352" y1="196" x2="360" y2="196" stroke="#807E78" stroke-width="1" stroke-linecap="butt"/>
+<line x1="352" y1="256" x2="360" y2="256" stroke="#807E78" stroke-width="1" stroke-linecap="butt"/>
+<text x="368" y="222" font-size="9.5" fill="#807E78" text-anchor="start" font-weight="400">Vertical spacing only separates the</text>
+<text x="368" y="235" font-size="9.5" fill="#807E78" text-anchor="start" font-weight="400">branches so they can be read. It carries</text>
+<text x="368" y="248" font-size="9.5" fill="#807E78" text-anchor="start" font-weight="400">no information.</text>
+<line x1="60" y1="306" x2="135" y2="306" stroke="#2E2B25" stroke-width="1.6" stroke-linecap="butt"/>
+<line x1="60" y1="302" x2="60" y2="310" stroke="#2E2B25" stroke-width="1.6" stroke-linecap="butt"/>
+<line x1="135" y1="302" x2="135" y2="310" stroke="#2E2B25" stroke-width="1.6" stroke-linecap="butt"/>
+<text x="145" y="310" font-size="10" fill="#6C6963" text-anchor="start" font-weight="400">10 SNVs</text>
+</svg>
