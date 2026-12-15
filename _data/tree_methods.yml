@@ -65,7 +65,7 @@
         This method can only be used to infer general clustering patterns, not evolutionary
         relationships.
     - id: nuc-model
-      label: Corrected distances
+      label: Alignment under a model
       steps: [nucleotides, alignment, model-applied]
       unit: [substitution]
       input: [alignment]
@@ -112,7 +112,7 @@
       unit: [gene]
       input: [distance-matrix]
       summary: >-
-        Simple method for clustering samples based on gene presence and absence.
+        Simple method for clustering samples based on gene presence and absence. Preferred over UPGMA for the same data, because lineages are not forced to the same depth.
       supports: >-
         This method can only be used to infer general clustering patterns, not evolutionary
         relationships.
@@ -123,30 +123,30 @@
       input: [distance-matrix]
       summary: >-
         Pairwise nucleotide differences are converted to a distance metric (e.g., Hamming
-        distance or p-distance) and clustered.
+        distance or p-distance) and clustered. Preferred over UPGMA for the same data, because lineages are not forced to the same depth.
       supports: >-
         This method can only be used to infer general clustering patterns, not evolutionary
         relationships.
     - id: nuc-jc
-      label: Jukes-Cantor from a matrix
+      label: Corrected distances
       steps: [nucleotides, distance-matrix, model-applied]
       unit: [substitution]
       input: [distance-matrix]
       summary: >-
-        Pairwise nucleotide differences are expressed as a proportion of the positions compared,
-        corrected using Jukes-Cantor, and then clustered. This is the only correction that can
-        be applied without returning to the alignment.
+        Pairwise nucleotide differences are expressed as a proportion of the positions compared
+        and corrected using Jukes-Cantor, then clustered. This is the only correction that can
+        be applied without returning to the alignment. Preferred over UPGMA for the same data, because lineages are not forced to the same depth.
       supports: >-
         Evolutionary relationships can be inferred, under the assumption that every type of
         substitution occurs at the same rate.
     - id: nuc-model
-      label: Full model from the alignment
+      label: Alignment under a model
       steps: [nucleotides, alignment, model-applied]
       unit: [substitution]
       input: [alignment]
       summary: >-
         Distances are calculated from the alignment under an evolutionary model (e.g., GTR) and
-        then clustered.
+        then clustered. Preferred over UPGMA for the same data, because lineages are not forced to the same depth.
       supports: >-
         Evolutionary relationships can be inferred, but no measure of how well the tree fits the
         data is reported.
