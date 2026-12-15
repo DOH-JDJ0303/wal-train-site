@@ -13,7 +13,7 @@ objectives:
   - Select a tree-building method appropriate to a given input and question.
 ---
 
-So far in this section, we've looked at how a distance matrix becomes a tree in [From a Matrix to a Tree](../trees-from-distances/), and at what a tree is claiming and what can distort it in [Factors That Impact Tree Interpretation](../interpreting-trees/). Use the flowchart and table below to explore the methods with those concepts in mind. For each method, think about what it takes as input, whether what it returns is a dendrogram or a phylogeny, and what you would be able to say with the result.
+So far in this section, we've looked at how a distance matrix becomes a tree in [How We Build Trees](../trees-from-distances/), and at what a tree is claiming and what can distort it in [Factors That Impact Tree Interpretation](../interpreting-trees/). Use the flowchart and table below to explore the methods with those concepts in mind. For each method, think about what it takes as input, whether what it returns is a dendrogram or a phylogeny, and what you would be able to say with the result.
 
 ## How each method is built
 

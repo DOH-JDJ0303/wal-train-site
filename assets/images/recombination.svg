@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="206" viewBox="0 0 600 206" role="img" aria-labelledby="t d" font-family="Futura, 'Century Gothic', 'Avenir Next', 'Segoe UI', system-ui, sans-serif">
+<title id="t">Recombination gives one region a different history</title>
+<desc id="d">Two samples compared along the genome. Across most of the genome the differences between them are few and scattered, and those regions share a common ancestor. One block, imported from a divergent donor, carries many differences packed together, and that block has a different ancestry from the rest of the genome.</desc>
+<text x="20" y="24" font-size="11.5" fill="#2E2B25" text-anchor="start" font-weight="600">Sample A compared with sample B, along the genome</text>
+<rect x="20" y="70" width="560" height="34" rx="4" fill="#FFFFFF" stroke="#E7E0CD" stroke-width="1"/>
+<rect x="330" y="70" width="120" height="34" rx="0" fill="#F7EDDA" stroke="#DCAB4F" stroke-width="1.4"/>
+<line x1="48" y1="77" x2="48" y2="97" stroke="#2E2B25" stroke-width="1.6" stroke-linecap="butt"/>
+<line x1="92" y1="77" x2="92" y2="97" stroke="#2E2B25" stroke-width="1.6" stroke-linecap="butt"/>
+<line x1="140" y1="77" x2="140" y2="97" stroke="#2E2B25" stroke-width="1.6" stroke-linecap="butt"/>
+<line x1="205" y1="77" x2="205" y2="97" stroke="#2E2B25" stroke-width="1.6" stroke-linecap="butt"/>
+<line x1="262" y1="77" x2="262" y2="97" stroke="#2E2B25" stroke-width="1.6" stroke-linecap="butt"/>
+<line x1="300" y1="77" x2="300" y2="97" stroke="#2E2B25" stroke-width="1.6" stroke-linecap="butt"/>
+<line x1="480" y1="77" x2="480" y2="97" stroke="#2E2B25" stroke-width="1.6" stroke-linecap="butt"/>
+<line x1="515" y1="77" x2="515" y2="97" stroke="#2E2B25" stroke-width="1.6" stroke-linecap="butt"/>
+<line x1="552" y1="77" x2="552" y2="97" stroke="#2E2B25" stroke-width="1.6" stroke-linecap="butt"/>
+<line x1="338" y1="77" x2="338" y2="97" stroke="#8B651C" stroke-width="1.6" stroke-linecap="butt"/>
+<line x1="345" y1="77" x2="345" y2="97" stroke="#8B651C" stroke-width="1.6" stroke-linecap="butt"/>
+<line x1="352" y1="77" x2="352" y2="97" stroke="#8B651C" stroke-width="1.6" stroke-linecap="butt"/>
+<line x1="359" y1="77" x2="359" y2="97" stroke="#8B651C" stroke-width="1.6" stroke-linecap="butt"/>
+<line x1="366" y1="77" x2="366" y2="97" stroke="#8B651C" stroke-width="1.6" stroke-linecap="butt"/>
+<line x1="373" y1="77" x2="373" y2="97" stroke="#8B651C" stroke-width="1.6" stroke-linecap="butt"/>
+<line x1="380" y1="77" x2="380" y2="97" stroke="#8B651C" stroke-width="1.6" stroke-linecap="butt"/>
+<line x1="387" y1="77" x2="387" y2="97" stroke="#8B651C" stroke-width="1.6" stroke-linecap="butt"/>
+<line x1="394" y1="77" x2="394" y2="97" stroke="#8B651C" stroke-width="1.6" stroke-linecap="butt"/>
+<line x1="401" y1="77" x2="401" y2="97" stroke="#8B651C" stroke-width="1.6" stroke-linecap="butt"/>
+<line x1="408" y1="77" x2="408" y2="97" stroke="#8B651C" stroke-width="1.6" stroke-linecap="butt"/>
+<line x1="415" y1="77" x2="415" y2="97" stroke="#8B651C" stroke-width="1.6" stroke-linecap="butt"/>
+<line x1="422" y1="77" x2="422" y2="97" stroke="#8B651C" stroke-width="1.6" stroke-linecap="butt"/>
+<line x1="429" y1="77" x2="429" y2="97" stroke="#8B651C" stroke-width="1.6" stroke-linecap="butt"/>
+<line x1="436" y1="77" x2="436" y2="97" stroke="#8B651C" stroke-width="1.6" stroke-linecap="butt"/>
+<line x1="443" y1="77" x2="443" y2="97" stroke="#8B651C" stroke-width="1.6" stroke-linecap="butt"/>
+<path d="M390 68 v-14" stroke="#DCAB4F" stroke-width="1.4"/>
+<text x="390" y="48" font-size="10.5" fill="#8B651C" text-anchor="middle" font-weight="500">imported from a divergent donor</text>
+<line x1="20" y1="118" x2="322" y2="118" stroke="#807E78" stroke-width="1" stroke-linecap="butt"/>
+<text x="171" y="136" font-size="10.5" fill="#6C6963" text-anchor="middle" font-weight="400">few, scattered differences</text>
+<text x="171" y="152" font-size="10.5" fill="#807E78" text-anchor="middle" font-weight="400">inherited from a common ancestor</text>
+<line x1="330" y1="118" x2="450" y2="118" stroke="#DCAB4F" stroke-width="1.4" stroke-linecap="butt"/>
+<text x="390" y="136" font-size="10.5" fill="#8B651C" text-anchor="middle" font-weight="400">many differences at once</text>
+<text x="390" y="152" font-size="10.5" fill="#807E78" text-anchor="middle" font-weight="400">a different ancestry</text>
+<text x="300" y="194" font-size="10.5" fill="#807E78" text-anchor="middle" font-weight="400">A single tree has to choose one of these histories, and it does so without telling you.</text>
+</svg>

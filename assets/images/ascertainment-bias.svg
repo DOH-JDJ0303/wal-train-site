@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="250" viewBox="0 0 600 250" role="img" aria-labelledby="t d" font-family="Futura, 'Century Gothic', 'Avenir Next', 'Segoe UI', system-ui, sans-serif">
+<title id="t">Why a SNP alignment overestimates branch lengths</title>
+<desc id="d">A full core alignment is drawn as a long row of positions in which only four differ. Below it, the SNP alignment keeps only those four positions. The proportion of positions that differ goes from four in 4.6 million to four in four, so a model fitted to the second estimates a far higher rate of change and returns branch lengths that are too long.</desc>
+<text x="20" y="30" font-size="11.5" fill="#2E2B25" text-anchor="start" font-weight="600">Full core alignment</text>
+<rect x="20.0" y="42" width="8" height="22" rx="2" fill="#F4EFE2" stroke="#E7E0CD" stroke-width="1"/>
+<rect x="29.3" y="42" width="8" height="22" rx="2" fill="#F4EFE2" stroke="#E7E0CD" stroke-width="1"/>
+<rect x="38.6" y="42" width="8" height="22" rx="2" fill="#F4EFE2" stroke="#E7E0CD" stroke-width="1"/>
+<rect x="47.900000000000006" y="42" width="8" height="22" rx="2" fill="#F4EFE2" stroke="#E7E0CD" stroke-width="1"/>
+<rect x="57.2" y="42" width="8" height="22" rx="2" fill="#F4EFE2" stroke="#E7E0CD" stroke-width="1"/>
+<rect x="66.5" y="42" width="8" height="22" rx="2" fill="#F4EFE2" stroke="#E7E0CD" stroke-width="1"/>
+<rect x="75.80000000000001" y="42" width="8" height="22" rx="2" fill="#F4EFE2" stroke="#E7E0CD" stroke-width="1"/>
+<rect x="85.10000000000001" y="42" width="8" height="22" rx="2" fill="#DCAB4F" stroke="#8B651C" stroke-width="1"/>
+<rect x="94.4" y="42" width="8" height="22" rx="2" fill="#F4EFE2" stroke="#E7E0CD" stroke-width="1"/>
+<rect x="103.7" y="42" width="8" height="22" rx="2" fill="#F4EFE2" stroke="#E7E0CD" stroke-width="1"/>
+<rect x="113.0" y="42" width="8" height="22" rx="2" fill="#F4EFE2" stroke="#E7E0CD" stroke-width="1"/>
+<rect x="122.30000000000001" y="42" width="8" height="22" rx="2" fill="#F4EFE2" stroke="#E7E0CD" stroke-width="1"/>
+<rect x="131.60000000000002" y="42" width="8" height="22" rx="2" fill="#F4EFE2" stroke="#E7E0CD" stroke-width="1"/>
+<rect x="140.9" y="42" width="8" height="22" rx="2" fill="#F4EFE2" stroke="#E7E0CD" stroke-width="1"/>
+<rect x="150.20000000000002" y="42" width="8" height="22" rx="2" fill="#F4EFE2" stroke="#E7E0CD" stroke-width="1"/>
+<rect x="159.5" y="42" width="8" height="22" rx="2" fill="#F4EFE2" stroke="#E7E0CD" stroke-width="1"/>
+<rect x="168.8" y="42" width="8" height="22" rx="2" fill="#F4EFE2" stroke="#E7E0CD" stroke-width="1"/>
+<rect x="178.10000000000002" y="42" width="8" height="22" rx="2" fill="#F4EFE2" stroke="#E7E0CD" stroke-width="1"/>
+<rect x="187.4" y="42" width="8" height="22" rx="2" fill="#F4EFE2" stroke="#E7E0CD" stroke-width="1"/>
+<rect x="196.70000000000002" y="42" width="8" height="22" rx="2" fill="#F4EFE2" stroke="#E7E0CD" stroke-width="1"/>
+<rect x="206.0" y="42" width="8" height="22" rx="2" fill="#F4EFE2" stroke="#E7E0CD" stroke-width="1"/>
+<rect x="215.3" y="42" width="8" height="22" rx="2" fill="#F4EFE2" stroke="#E7E0CD" stroke-width="1"/>
+<rect x="224.60000000000002" y="42" width="8" height="22" rx="2" fill="#F4EFE2" stroke="#E7E0CD" stroke-width="1"/>
+<rect x="233.9" y="42" width="8" height="22" rx="2" fill="#DCAB4F" stroke="#8B651C" stroke-width="1"/>
+<rect x="243.20000000000002" y="42" width="8" height="22" rx="2" fill="#F4EFE2" stroke="#E7E0CD" stroke-width="1"/>
+<rect x="252.50000000000003" y="42" width="8" height="22" rx="2" fill="#F4EFE2" stroke="#E7E0CD" stroke-width="1"/>
+<rect x="261.8" y="42" width="8" height="22" rx="2" fill="#F4EFE2" stroke="#E7E0CD" stroke-width="1"/>
+<rect x="271.1" y="42" width="8" height="22" rx="2" fill="#F4EFE2" stroke="#E7E0CD" stroke-width="1"/>
+<rect x="280.40000000000003" y="42" width="8" height="22" rx="2" fill="#F4EFE2" stroke="#E7E0CD" stroke-width="1"/>
+<rect x="289.70000000000005" y="42" width="8" height="22" rx="2" fill="#F4EFE2" stroke="#E7E0CD" stroke-width="1"/>
+<rect x="299.0" y="42" width="8" height="22" rx="2" fill="#F4EFE2" stroke="#E7E0CD" stroke-width="1"/>
+<rect x="308.3" y="42" width="8" height="22" rx="2" fill="#F4EFE2" stroke="#E7E0CD" stroke-width="1"/>
+<rect x="317.6" y="42" width="8" height="22" rx="2" fill="#F4EFE2" stroke="#E7E0CD" stroke-width="1"/>
+<rect x="326.90000000000003" y="42" width="8" height="22" rx="2" fill="#F4EFE2" stroke="#E7E0CD" stroke-width="1"/>
+<rect x="336.20000000000005" y="42" width="8" height="22" rx="2" fill="#F4EFE2" stroke="#E7E0CD" stroke-width="1"/>
+<rect x="345.5" y="42" width="8" height="22" rx="2" fill="#F4EFE2" stroke="#E7E0CD" stroke-width="1"/>
+<rect x="354.8" y="42" width="8" height="22" rx="2" fill="#F4EFE2" stroke="#E7E0CD" stroke-width="1"/>
+<rect x="364.1" y="42" width="8" height="22" rx="2" fill="#F4EFE2" stroke="#E7E0CD" stroke-width="1"/>
+<rect x="373.40000000000003" y="42" width="8" height="22" rx="2" fill="#DCAB4F" stroke="#8B651C" stroke-width="1"/>
+<rect x="382.70000000000005" y="42" width="8" height="22" rx="2" fill="#F4EFE2" stroke="#E7E0CD" stroke-width="1"/>
+<rect x="392.0" y="42" width="8" height="22" rx="2" fill="#F4EFE2" stroke="#E7E0CD" stroke-width="1"/>
+<rect x="401.3" y="42" width="8" height="22" rx="2" fill="#F4EFE2" stroke="#E7E0CD" stroke-width="1"/>
+<rect x="410.6" y="42" width="8" height="22" rx="2" fill="#F4EFE2" stroke="#E7E0CD" stroke-width="1"/>
+<rect x="419.90000000000003" y="42" width="8" height="22" rx="2" fill="#F4EFE2" stroke="#E7E0CD" stroke-width="1"/>
+<rect x="429.20000000000005" y="42" width="8" height="22" rx="2" fill="#F4EFE2" stroke="#E7E0CD" stroke-width="1"/>
+<rect x="438.50000000000006" y="42" width="8" height="22" rx="2" fill="#F4EFE2" stroke="#E7E0CD" stroke-width="1"/>
+<rect x="447.8" y="42" width="8" height="22" rx="2" fill="#F4EFE2" stroke="#E7E0CD" stroke-width="1"/>
+<rect x="457.1" y="42" width="8" height="22" rx="2" fill="#F4EFE2" stroke="#E7E0CD" stroke-width="1"/>
+<rect x="466.40000000000003" y="42" width="8" height="22" rx="2" fill="#F4EFE2" stroke="#E7E0CD" stroke-width="1"/>
+<rect x="475.70000000000005" y="42" width="8" height="22" rx="2" fill="#F4EFE2" stroke="#E7E0CD" stroke-width="1"/>
+<rect x="485.00000000000006" y="42" width="8" height="22" rx="2" fill="#F4EFE2" stroke="#E7E0CD" stroke-width="1"/>
+<rect x="494.3" y="42" width="8" height="22" rx="2" fill="#F4EFE2" stroke="#E7E0CD" stroke-width="1"/>
+<rect x="503.6" y="42" width="8" height="22" rx="2" fill="#DCAB4F" stroke="#8B651C" stroke-width="1"/>
+<rect x="512.9000000000001" y="42" width="8" height="22" rx="2" fill="#F4EFE2" stroke="#E7E0CD" stroke-width="1"/>
+<rect x="522.2" y="42" width="8" height="22" rx="2" fill="#F4EFE2" stroke="#E7E0CD" stroke-width="1"/>
+<rect x="531.5" y="42" width="8" height="22" rx="2" fill="#F4EFE2" stroke="#E7E0CD" stroke-width="1"/>
+<rect x="540.8000000000001" y="42" width="8" height="22" rx="2" fill="#F4EFE2" stroke="#E7E0CD" stroke-width="1"/>
+<rect x="550.1" y="42" width="8" height="22" rx="2" fill="#F4EFE2" stroke="#E7E0CD" stroke-width="1"/>
+<rect x="559.4000000000001" y="42" width="8" height="22" rx="2" fill="#F4EFE2" stroke="#E7E0CD" stroke-width="1"/>
+<rect x="568.7" y="42" width="8" height="22" rx="2" fill="#F4EFE2" stroke="#E7E0CD" stroke-width="1"/>
+<text x="20" y="82" font-size="10.5" fill="#6C6963" text-anchor="start" font-weight="400">4 of 4,600,000 positions differ</text>
+<path d="M300 96 v22" stroke="#807E78" stroke-width="1.5"/><path d="M300 122 l-4 -7 h8 z" fill="#807E78"/>
+<text x="312" y="114" font-size="10.5" fill="#807E78" text-anchor="start" font-weight="400">keep only the positions that differ</text>
+<text x="20" y="146" font-size="11.5" fill="#2E2B25" text-anchor="start" font-weight="600">SNP alignment</text>
+<rect x="20.0" y="158" width="8" height="22" rx="2" fill="#DCAB4F" stroke="#8B651C" stroke-width="1"/>
+<rect x="29.3" y="158" width="8" height="22" rx="2" fill="#DCAB4F" stroke="#8B651C" stroke-width="1"/>
+<rect x="38.6" y="158" width="8" height="22" rx="2" fill="#DCAB4F" stroke="#8B651C" stroke-width="1"/>
+<rect x="47.900000000000006" y="158" width="8" height="22" rx="2" fill="#DCAB4F" stroke="#8B651C" stroke-width="1"/>
+<text x="20" y="198" font-size="10.5" fill="#8B651C" text-anchor="start" font-weight="400">4 of 4 positions differ</text>
+<rect x="300" y="140" width="280" height="56" rx="4" fill="#F7EDDA" stroke="#DCAB4F" stroke-width="1"/>
+<text x="314" y="162" font-size="10.5" fill="#8B651C" text-anchor="start" font-weight="500">The model reads this as a much faster rate</text>
+<text x="314" y="180" font-size="10.5" fill="#6C6963" text-anchor="start" font-weight="400">of change, so the branches come out too long.</text>
+<text x="20" y="232" font-size="10.5" fill="#807E78" text-anchor="start" font-weight="400">The fix is to tell the model how many constant positions were left out.</text>
+</svg>

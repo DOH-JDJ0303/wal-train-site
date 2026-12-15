@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="286" viewBox="0 0 600 286" role="img" aria-labelledby="t d" font-family="Futura, 'Century Gothic', 'Avenir Next', 'Segoe UI', system-ui, sans-serif">
+<title id="t">The Jukes-Cantor and GTR substitution models</title>
+<desc id="d">Two substitution models drawn as the four bases A, C, G and T joined by arrows for every possible change. Under Jukes-Cantor every arrow has the same rate, so any change is as likely as any other. Under the general time reversible model each arrow has its own rate, drawn as a different line thickness, and the bases also differ in frequency.</desc>
+<text x="160" y="44" font-size="12" fill="#2E2B25" text-anchor="middle" font-weight="600">Jukes-Cantor</text>
+<line x1="118.0" y1="88.0" x2="202.0" y2="88.0" stroke="#8B651C" stroke-width="2" stroke-linecap="round"/>
+<line x1="118.0" y1="192.0" x2="202.0" y2="192.0" stroke="#8B651C" stroke-width="2" stroke-linecap="round"/>
+<line x1="98.0" y1="108.0" x2="98.0" y2="172.0" stroke="#8B651C" stroke-width="2" stroke-linecap="round"/>
+<line x1="222.0" y1="108.0" x2="222.0" y2="172.0" stroke="#8B651C" stroke-width="2" stroke-linecap="round"/>
+<line x1="113.32383086251585" y1="100.85224523952942" x2="206.67616913748415" y2="179.14775476047058" stroke="#8B651C" stroke-width="2" stroke-linecap="round"/>
+<line x1="206.67616913748415" y1="100.85224523952942" x2="113.32383086251585" y2="179.14775476047058" stroke="#8B651C" stroke-width="2" stroke-linecap="round"/>
+<circle cx="98" cy="88" r="19" fill="#F4EFE2" stroke="#2E2B25" stroke-width="1.6"/>
+<text x="98" y="93" font-size="14" fill="#2E2B25" text-anchor="middle" font-weight="600">A</text>
+<circle cx="222" cy="88" r="19" fill="#F4EFE2" stroke="#2E2B25" stroke-width="1.6"/>
+<text x="222" y="93" font-size="14" fill="#2E2B25" text-anchor="middle" font-weight="600">C</text>
+<circle cx="98" cy="192" r="19" fill="#F4EFE2" stroke="#2E2B25" stroke-width="1.6"/>
+<text x="98" y="197" font-size="14" fill="#2E2B25" text-anchor="middle" font-weight="600">G</text>
+<circle cx="222" cy="192" r="19" fill="#F4EFE2" stroke="#2E2B25" stroke-width="1.6"/>
+<text x="222" y="197" font-size="14" fill="#2E2B25" text-anchor="middle" font-weight="600">T</text>
+<text x="160" y="232" font-size="10.5" fill="#6C6963" text-anchor="middle" font-weight="400">Every change has the same rate</text>
+<text x="440" y="44" font-size="12" fill="#2E2B25" text-anchor="middle" font-weight="600">GTR</text>
+<line x1="398.0" y1="88.0" x2="482.0" y2="88.0" stroke="#8B651C" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="398.0" y1="192.0" x2="482.0" y2="192.0" stroke="#8B651C" stroke-width="3.6" stroke-linecap="round"/>
+<line x1="378.0" y1="108.0" x2="378.0" y2="172.0" stroke="#8B651C" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="502.0" y1="108.0" x2="502.0" y2="172.0" stroke="#8B651C" stroke-width="4.4" stroke-linecap="round"/>
+<line x1="393.3238308625159" y1="100.85224523952942" x2="486.6761691374841" y2="179.14775476047058" stroke="#8B651C" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="486.6761691374841" y1="100.85224523952942" x2="393.3238308625159" y2="179.14775476047058" stroke="#8B651C" stroke-width="2.8" stroke-linecap="round"/>
+<circle cx="378" cy="88" r="19" fill="#F4EFE2" stroke="#2E2B25" stroke-width="1.6"/>
+<text x="378" y="93" font-size="14" fill="#2E2B25" text-anchor="middle" font-weight="600">A</text>
+<circle cx="502" cy="88" r="19" fill="#F4EFE2" stroke="#2E2B25" stroke-width="1.6"/>
+<text x="502" y="93" font-size="14" fill="#2E2B25" text-anchor="middle" font-weight="600">C</text>
+<circle cx="378" cy="192" r="19" fill="#F4EFE2" stroke="#2E2B25" stroke-width="1.6"/>
+<text x="378" y="197" font-size="14" fill="#2E2B25" text-anchor="middle" font-weight="600">G</text>
+<circle cx="502" cy="192" r="19" fill="#F4EFE2" stroke="#2E2B25" stroke-width="1.6"/>
+<text x="502" y="197" font-size="14" fill="#2E2B25" text-anchor="middle" font-weight="600">T</text>
+<text x="440" y="232" font-size="10.5" fill="#6C6963" text-anchor="middle" font-weight="400">Each change has its own rate</text>
+<line x1="300" y1="46" x2="300" y2="236" stroke="#E7E0CD" stroke-width="1" stroke-linecap="butt"/>
+<text x="300" y="268" font-size="10" fill="#807E78" text-anchor="middle" font-weight="400">Both models also account for changes that the observed differences miss</text>
+</svg>
