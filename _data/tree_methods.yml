@@ -24,16 +24,13 @@
     Samples start out as individual clusters. Each step joins the nearest two and replaces them
     with a single cluster, whose distance to every remaining cluster is the average of the
     distances of its members. This repeats until one cluster remains. The result is an
-    ultrametric tree, in which every tip sits the same total distance from the root.
+    ultrametric tree, in which every tip has the same total distance from the root.
   compute: [low]
   tools: [scipy, biopython, mega, seqsphere, bionumerics]
   tools_note: >-
-    UPGMA is the usual output of clustering software, including the commercial packages used
-    for routine typing, so you will meet it whether or not you choose it.
+    UPGMA is common in legacy packages due to its low computational requirements.
   note: >-
-    Whatever the route, UPGMA assumes change accumulates at the same rate in every lineage.
-    Where that fails it distorts the relationships, not only the lengths, and nothing in the
-    output says so.
+    UPGMA assumes a constant rate of change across samples, which is rarely true.
   routes:
     - id: alleles
       label: Allele distances
@@ -41,54 +38,36 @@
       unit: [allele]
       input: [distance-matrix]
       summary: >-
-        The familiar cgMLST or wgMLST dendrogram. Lengths are allele differences, halved and
-        averaged by the clustering, so the tree describes how similar the profiles are and
-        nothing more.
+        UPGMA used to be a common tree-building method for cgMLST and wgMLST but is no longer recommended. Allele profiles are converted to a distance matrix and clustered.
       supports: >-
-        Grouping only. No model can be applied to an allele distance, so the tree makes no claim
-        about ancestry. This is the tree most often over-read in practice: a tight cluster here
-        is a reason to look closer, not evidence of transmission.
+        This method can only be used to infer general clustering patterns, not evolutionary relationships.
     - id: genes
       label: Gene content
       steps: [genes, distance-matrix, model-none]
       unit: [gene]
       input: [distance-matrix]
       summary: >-
-        Presence and absence converted to a distance and clustered. Lengths count genes that
-        differ, which says nothing about how much sequence change separates the samples.
+        Simple method for clustering samples based on gene presence / absence.
       supports: >-
-        Very little. Elements gained and lost independently in separate lineages make unrelated
-        samples look alike, and one acquisition contributes many correlated loci at once, so the
-        groupings can be real similarity and false ancestry. Map gene content onto a tree built
-        from sequence instead of building a tree from it.
+        This method can only be used to infer general clustering patterns, not evolutionary relationships.
     - id: nuc-raw
       label: Uncorrected distances
       steps: [nucleotides, distance-matrix, model-none]
       unit: [substitution]
       input: [distance-matrix]
       summary: >-
-        SNV counts or p-distances clustered as they stand, so the lengths are the measured
-        distance in whatever units the comparison produced. At outbreak-level divergence a
-        correction would have changed those values by a fraction of a percent, so the absence of
-        a model costs little here.
+        Pairwise nucleotide differences are converted to a distance metric (e.g., Hamming distance or p-distance) and clustered.
       supports: >-
-        Grouping, and little else. Nothing has estimated the change that was not observed, and
-        the clock assumption still applies, so the shape can be wrong even where the distances
-        are not.
+        This method can only be used to infer general clustering patterns, not evolutionary relationships.
     - id: nuc-model
       label: Corrected distances
       steps: [nucleotides, alignment, model-applied]
       unit: [substitution]
       input: [alignment]
       summary: >-
-        Distances are computed from the alignment under a model, then clustered. The lengths are
-        estimated change, but averaged to put every tip at the same depth: the model said the
-        lineages differ in how much change they accumulated, and the tree says they do not.
+        Pairwise nucleotide differences are converted to a distance metric (e.g., Hamming distance or p-distance), then the distance is corrected using Jukes-Cantor and then clustered. Application of an evolutionary model does not result in a tree that can infer evolutionary relationships, because UPGMA assumes a constant rate of change across samples.
       supports: >-
-        A phylogeny in the sense of [How We Build Trees](../trees-from-distances/), in that it is
-        attempting to represent evolutionary change. It is a correct rooted phylogeny if rates
-        really are constant across lineages, and a confidently wrong one if they are not.
-        Neighbor-joining takes the same input without that assumption.
+        This method can only be used to infer general clustering patterns, not evolutionary relationships.
 
 - id: neighbor-joining
   name: Neighbor-joining
