@@ -42,4 +42,5 @@
 <line x1="60" y1="302" x2="60" y2="310" stroke="#2E2B25" stroke-width="1.6" stroke-linecap="butt"/>
 <line x1="135" y1="302" x2="135" y2="310" stroke="#2E2B25" stroke-width="1.6" stroke-linecap="butt"/>
 <text x="145" y="310" font-size="10" fill="#6C6963" text-anchor="start" font-weight="400">10 SNVs</text>
+<text x="213" y="310" font-size="9.5" fill="#807E78" text-anchor="start" font-weight="400">The scale bar gives the units the branch lengths are drawn in.</text>
 </svg>

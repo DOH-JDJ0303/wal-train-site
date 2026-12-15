@@ -12,7 +12,8 @@ objectives:
   - Read the distance between two tips off a tree.
   - State the difference between a dendrogram and a phylogeny.
   - Explain what an evolutionary model such as Jukes-Cantor or GTR contributes to a distance.
-  - State what the branch lengths of a phylogeny are measured in, and how that differs from a dendrogram.
+  - Explain why the branch lengths of a phylogeny carry an evolutionary meaning that those of a dendrogram do not.
+  - Explain why gene presence and absence and allele distances support only a limited evolutionary context.
 ---
 
 In [How We Measure Differences](../../genomic-relatedness/measuring-differences/), we calculated a distance between two samples. An investigation rarely involves only two. This lecture is about what we do once we have a distance for every pair and want to see the relationships across the whole collection.
@@ -64,17 +65,21 @@ A model is a set of rules for that estimate. Two you will meet constantly:
 
 ![The Jukes-Cantor and GTR substitution models, drawn as the four bases joined by arrows for every possible change]({{ '/assets/images/substitution-models.svg' | relative_url }})
 
-Apply a model and the differences become an estimate of evolutionary change, which is what a phylogeny needs. Skip it and you have the measured distances, which is a dendrogram.
+Apply a model and the differences become an estimate of evolutionary change, which is what a phylogeny needs. Skip it and the tree is a dendrogram.
+
+Models of this kind work on nucleotides. There is no equivalent for the units further up: nothing converts a changed allele number, or a gene present in one sample and absent in another, into an estimate of how much evolution it represents. An allele comparison has already discarded what a model would need, since a locus differing by one nucleotide and a locus differing by twenty both count as one allele difference. Trees built from allele distances or from gene content are still useful for grouping samples, but the evolutionary context they can support is limited.
 
 ## What the branch lengths mean
 
 This difference shows up in the branch lengths, and it is the reason the distinction matters in practice.
 
-![The same four samples drawn as a dendrogram with branch lengths in SNVs and as a phylogeny with branch lengths in substitutions per site]({{ '/assets/images/branch-length-meaning.svg' | relative_url }})
+![The same four samples drawn twice, with branch lengths that are not in an evolutionary context and branch lengths that are]({{ '/assets/images/branch-length-meaning.svg' | relative_url }})
 
-On a dendrogram, a branch length is the distance that was measured, in whatever units the comparison produced. On a phylogeny, it is **substitutions per site**: an estimate of how much change accumulated along that branch, per position compared. Because the model adds back the changes we could not see, a long branch on a phylogeny is longer than the raw distance it came from.
+On a phylogeny, the branch lengths sit in an evolutionary context. They are an estimate of change inferred under a model, and because the model adds back what we could not see, a branch can be longer than the raw distance it came from. **Substitutions per site** is the most common scaling, but it is not the only one.
 
-Only the second quantity supports the reasoning an investigation needs, such as whether two isolates are separated by more change than a single transmission chain would plausibly explain.
+On a dendrogram, the lengths carry no evolutionary meaning. They describe how similar the samples are under whatever measure produced them.
+
+The question to ask of a tree is therefore not what the scale bar is counting. It is whether a model of evolution lies behind the lengths. Only then do they support the reasoning an investigation needs, such as whether two isolates are separated by more change than a single transmission chain would plausibly explain.
 
 ## Summary
 
@@ -87,4 +92,5 @@ Only the second quantity supports the reasoning an investigation needs, such as 
 - A phylogeny is meant to represent evolution and a dendrogram is not, even though both can be drawn from the same matrix.
 - What usually separates them is whether an evolutionary model, such as Jukes-Cantor or GTR, has been applied to the distances.
 - A model estimates the change we cannot see, because a position can change more than once and we only observe the result.
-- A dendrogram's branch lengths are measured distances; a phylogeny's are substitutions per site.
+- A phylogeny's branch lengths sit in an evolutionary context, most often as substitutions per site; a dendrogram's carry no evolutionary meaning. The units are not what separates them.
+- Evolutionary models work on nucleotides, so allele distances and gene content support only a limited evolutionary context.

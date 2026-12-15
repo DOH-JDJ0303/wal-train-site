@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300" role="img" aria-labelledby="t d" font-family="Futura, 'Century Gothic', 'Avenir Next', 'Segoe UI', system-ui, sans-serif">
+<title id="t">How recombination biases a tree</title>
+<desc id="d">Two trees of the same four samples. On the left, the true relationships: C is a close relative of B, and C has recently acquired a block of divergent sequence by recombination. On the right, the tree inferred from the alignment: the model has counted that block as change accumulated gradually along C's branch, so C is drawn on a long branch away from its true relatives. Masking the recombined region is what corrects this.</desc>
+<text x="38" y="34" font-size="12" fill="#2E2B25" text-anchor="start" font-weight="600">True relationships</text>
+<line x1="46" y1="145" x2="60" y2="145" stroke="#2E2B25" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="60" y1="90" x2="60" y2="200" stroke="#807E78" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="60" y1="90" x2="80" y2="90" stroke="#2E2B25" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="80" y1="60" x2="80" y2="120" stroke="#807E78" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="80" y1="60" x2="190" y2="60" stroke="#2E2B25" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="80" y1="120" x2="120" y2="120" stroke="#2E2B25" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="120" y1="100" x2="120" y2="140" stroke="#807E78" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="120" y1="100" x2="190" y2="100" stroke="#2E2B25" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="120" y1="140" x2="190" y2="140" stroke="#8B651C" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="60" y1="200" x2="190" y2="200" stroke="#2E2B25" stroke-width="1.8" stroke-linecap="round"/>
+<circle cx="190" cy="60" r="3.4" fill="#2E2B25"/>
+<text x="199" y="64" font-size="11.5" fill="#2E2B25" text-anchor="start" font-weight="400">A</text>
+<circle cx="190" cy="100" r="3.4" fill="#2E2B25"/>
+<text x="199" y="104" font-size="11.5" fill="#2E2B25" text-anchor="start" font-weight="400">B</text>
+<circle cx="190" cy="140" r="3.4" fill="#8B651C"/>
+<text x="199" y="144" font-size="11.5" fill="#2E2B25" text-anchor="start" font-weight="600">C</text>
+<circle cx="190" cy="200" r="3.4" fill="#2E2B25"/>
+<text x="199" y="204" font-size="11.5" fill="#2E2B25" text-anchor="start" font-weight="400">D</text>
+<rect x="150" y="133" width="26" height="14" rx="2" fill="#F7EDDA" stroke="#DCAB4F" stroke-width="1.3"/>
+<path d="M163 149 v12" stroke="#DCAB4F" stroke-width="1.3"/>
+<text x="163" y="174" font-size="9.5" fill="#8B651C" text-anchor="middle" font-weight="500">recent</text>
+<text x="163" y="186" font-size="9.5" fill="#8B651C" text-anchor="middle" font-weight="500">recombination</text>
+<text x="38" y="246" font-size="10.5" fill="#6C6963" text-anchor="start" font-weight="400">C is a close relative of B</text>
+<line x1="300" y1="46" x2="300" y2="254" stroke="#E7E0CD" stroke-width="1" stroke-linecap="butt"/>
+<text x="328" y="34" font-size="12" fill="#2E2B25" text-anchor="start" font-weight="600">Tree inferred from the alignment</text>
+<line x1="336" y1="130" x2="350" y2="130" stroke="#2E2B25" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="350" y1="95" x2="350" y2="200" stroke="#807E78" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="350" y1="95" x2="380" y2="95" stroke="#2E2B25" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="380" y1="70" x2="380" y2="120" stroke="#807E78" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="380" y1="70" x2="400" y2="70" stroke="#2E2B25" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="400" y1="60" x2="400" y2="80" stroke="#807E78" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="400" y1="60" x2="480" y2="60" stroke="#2E2B25" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="400" y1="80" x2="480" y2="80" stroke="#2E2B25" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="380" y1="120" x2="480" y2="120" stroke="#2E2B25" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="350" y1="200" x2="560" y2="200" stroke="#8B651C" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="480" cy="60" r="3.4" fill="#2E2B25"/>
+<text x="489" y="64" font-size="11.5" fill="#2E2B25" text-anchor="start" font-weight="400">A</text>
+<circle cx="480" cy="80" r="3.4" fill="#2E2B25"/>
+<text x="489" y="84" font-size="11.5" fill="#2E2B25" text-anchor="start" font-weight="400">B</text>
+<circle cx="480" cy="120" r="3.4" fill="#2E2B25"/>
+<text x="489" y="124" font-size="11.5" fill="#2E2B25" text-anchor="start" font-weight="400">D</text>
+<circle cx="560" cy="200" r="3.4" fill="#8B651C"/>
+<text x="569" y="204" font-size="11.5" fill="#2E2B25" text-anchor="start" font-weight="600">C</text>
+<text x="328" y="246" font-size="10.5" fill="#6C6963" text-anchor="start" font-weight="400">C is pushed out on a long branch</text>
+<text x="300" y="276" font-size="10" fill="#807E78" text-anchor="middle" font-weight="400">The model expects differences to accumulate gradually along a branch. A block that</text>
+<text x="300" y="290" font-size="10" fill="#807E78" text-anchor="middle" font-weight="400">arrives all at once is counted as change along C's branch. Masking it is the correction.</text>
+</svg>

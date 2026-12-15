@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="600" height="324" viewBox="0 0 600 324" role="img" aria-labelledby="t d" font-family="Futura, 'Century Gothic', 'Avenir Next', 'Segoe UI', system-ui, sans-serif">
 <title id="t">What branch lengths mean in a dendrogram and in a phylogeny</title>
-<desc id="d">The same four samples drawn twice. In the dendrogram on the left the branch lengths are measured distances in SNVs and every tip sits the same distance from the root. In the phylogeny on the right the branch lengths are estimated substitutions per site under a model, the tips are not level with one another, and the longest branch is longer than its measured distance because the model has accounted for changes that happened more than once at the same position.</desc>
+<desc id="d">The same four samples drawn twice. The dendrogram on the left has branch lengths that are not in an evolutionary context, here the measured distance in SNVs, and every tip sits the same distance from the root. The phylogeny on the right has branch lengths that are in an evolutionary context, here substitutions per site under a model, the tips are not level with one another, and one branch is longer than its measured distance because the model has accounted for changes that happened more than once at the same position. The units differ between tools and analyses; what separates the two is whether a model of evolution lies behind the lengths.</desc>
 <text x="30" y="42" font-size="12" fill="#2E2B25" text-anchor="start" font-weight="600">Dendrogram</text>
 <line x1="24" y1="135" x2="38" y2="135" stroke="#2E2B25" stroke-width="1.8" stroke-linecap="round"/>
 <line x1="38" y1="90.0" x2="38" y2="180.0" stroke="#807E78" stroke-width="1.3" stroke-linecap="round"/>
@@ -20,7 +20,7 @@
 <line x1="68" y1="200" x2="190" y2="200" stroke="#2E2B25" stroke-width="1.8" stroke-linecap="round"/>
 <circle cx="190" cy="200" r="3.2" fill="#2E2B25"/>
 <text x="198" y="204" font-size="11" fill="#2E2B25" text-anchor="start" font-weight="400">D</text>
-<text x="30" y="240" font-size="10.5" fill="#6C6963" text-anchor="start" font-weight="400">Branch lengths are measured distances</text>
+<text x="30" y="240" font-size="10.5" fill="#6C6963" text-anchor="start" font-weight="400">Lengths are not in an evolutionary context</text>
 <line x1="38" y1="290" x2="108" y2="290" stroke="#2E2B25" stroke-width="1.6" stroke-linecap="butt"/>
 <line x1="38" y1="286" x2="38" y2="294" stroke="#2E2B25" stroke-width="1.6" stroke-linecap="butt"/>
 <line x1="108" y1="286" x2="108" y2="294" stroke="#2E2B25" stroke-width="1.6" stroke-linecap="butt"/>
@@ -45,12 +45,12 @@
 <line x1="368" y1="200" x2="455" y2="200" stroke="#2E2B25" stroke-width="1.8" stroke-linecap="round"/>
 <circle cx="455" cy="200" r="3.2" fill="#2E2B25"/>
 <text x="463" y="204" font-size="11" fill="#2E2B25" text-anchor="start" font-weight="400">D</text>
-<text x="330" y="240" font-size="10.5" fill="#6C6963" text-anchor="start" font-weight="400">Branch lengths are estimated change</text>
+<text x="330" y="240" font-size="10.5" fill="#6C6963" text-anchor="start" font-weight="400">Lengths are in an evolutionary context</text>
 <line x1="338" y1="290" x2="408" y2="290" stroke="#2E2B25" stroke-width="1.6" stroke-linecap="butt"/>
 <line x1="338" y1="286" x2="338" y2="294" stroke="#2E2B25" stroke-width="1.6" stroke-linecap="butt"/>
 <line x1="408" y1="286" x2="408" y2="294" stroke="#2E2B25" stroke-width="1.6" stroke-linecap="butt"/>
 <text x="418" y="294" font-size="10" fill="#6C6963" text-anchor="start" font-weight="400">0.002 subs/site</text>
-<text x="330" y="260" font-size="9.5" fill="#8B651C" text-anchor="start" font-weight="400">C is longer than its measured distance: the model</text>
+<text x="330" y="260" font-size="9.5" fill="#8B651C" text-anchor="start" font-weight="400">C is longer than the distance measured: the model</text>
 <text x="330" y="272" font-size="9.5" fill="#8B651C" text-anchor="start" font-weight="400">adds back changes that fell on the same position twice.</text>
-<text x="300" y="314" font-size="10.5" fill="#807E78" text-anchor="middle" font-weight="400">Same samples, same data. What sits on the branches is a different quantity.</text>
+<text x="300" y="314" font-size="10.5" fill="#807E78" text-anchor="middle" font-weight="400">Units vary between tools. What separates the two is whether a model lies behind the lengths.</text>
 </svg>
