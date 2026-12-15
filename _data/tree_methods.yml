@@ -19,12 +19,12 @@
 
 - id: upgma
   name: UPGMA
-  lead: Repeatedly joins the two closest samples and replaces them with their average, until one cluster remains.
+  lead: Repeatedly joins the two closest clusters and replaces them with their average.
   how: >-
-    The closest pair in the matrix is joined, the two rows are replaced by their average, and
-    the process repeats on the smaller matrix. Nothing is evaluated against the data, so the
-    tree is produced in one pass. Every tip ends up the same distance from the root, which is a
-    property of the method rather than a finding about the samples.
+    Samples start out as individual clusters. Each step joins the nearest two and replaces them
+    with a single cluster, whose distance to every remaining cluster is the average of the
+    distances of its members. This repeats until one cluster remains. The result is an
+    ultrametric tree, in which every tip sits the same total distance from the root.
   compute: [low]
   tools: [scipy, biopython, mega, seqsphere, bionumerics]
   tools_note: >-
