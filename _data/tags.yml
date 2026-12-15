@@ -121,39 +121,24 @@ organisms:
       icon: fungi
       description: Fungi.
 
-# The three categories below are used by the tree-building methods
-# (_data/tree-methods.yml), drawn by _includes/tree-flow.html,
-# _includes/tree-cards.html and _includes/tree-table.html.
+# The two categories below are used by the tree-building methods
+# (_data/tree_methods.yml), drawn by _includes/tree-flow.html,
+# _includes/tree-cards.html and _includes/tree-table.html. The genomic
+# unit of a route uses the `unit` category above, shared with the
+# relatedness methods.
 
-branches:
-  title: Branch lengths
-  short: Branches
+input:
+  title: Input
+  short: Input
   options:
-    scaled:
-      label: Evolutionary change
-      icon: branch-scaled
-      description: Branch lengths estimate how much change accumulated along the branch.
-    counts:
-      label: Observed changes
-      icon: branch-counts
-      description: Branch lengths count the changes assigned to the branch, with no correction for multiple substitutions at the same position.
-    unscaled:
-      label: Distance only
-      icon: branch-unscaled
-      description: Branch lengths are a distance in the chosen measure, not an estimate of change.
-
-evolution:
-  title: Evolutionary inference
-  short: Evolution
-  options:
-    supported:
-      label: Supported
-      icon: evolution-yes
-      description: The tree can be read as a statement about shared ancestry.
-    unsupported:
-      label: Not supported
-      icon: evolution-no
-      description: The tree is a statement about similarity, not about ancestry.
+    distance-matrix:
+      label: Distance matrix
+      icon: matrix
+      description: One value per pair of samples, with the positions already summed over.
+    alignment:
+      label: Alignment
+      icon: alignment
+      description: The sequences themselves, lined up position by position.
 
 compute:
   title: Compute cost

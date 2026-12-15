@@ -3,18 +3,26 @@
 
     {% include tag-legend.html %}
     {% include tag-legend.html categories="compared,diversity" %}
+    {% include tag-legend.html categories="unit" ids="allele,gene" %}
 
   categories  optional comma-separated list; all categories when omitted
+  ids         optional comma-separated list of option keys; when given, a
+              category shows only the options named here. Use it where a
+              page draws on part of a shared vocabulary, so the legend does
+              not name values that page never shows.
 {%- endcomment -%}
 {%- assign legend_only = include.categories | split: "," -%}
+{%- assign legend_keep = include.ids | split: "," -%}
 <dl class="tag-legend">
 {%- for cat in site.data.tags %}
   {%- assign legend_key = cat[0] -%}
   {%- if include.categories -%}{%- unless legend_only contains legend_key -%}{%- continue -%}{%- endunless -%}{%- endif -%}
   {%- assign legend_ids = "" -%}
   {%- for opt in cat[1].options -%}
-    {%- if forloop.first -%}{%- assign legend_ids = opt[0] -%}{%- else -%}{%- assign legend_ids = legend_ids | append: "," | append: opt[0] -%}{%- endif -%}
+    {%- if include.ids -%}{%- unless legend_keep contains opt[0] -%}{%- continue -%}{%- endunless -%}{%- endif -%}
+    {%- if legend_ids == "" -%}{%- assign legend_ids = opt[0] -%}{%- else -%}{%- assign legend_ids = legend_ids | append: "," | append: opt[0] -%}{%- endif -%}
   {%- endfor %}
+  {%- if legend_ids == "" -%}{%- continue -%}{%- endif %}
   <div class="tag-legend__row">
     <dt>{{ cat[1].title }}</dt>
     <dd>{% include tags.html category=legend_key ids=legend_ids %}</dd>

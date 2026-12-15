@@ -117,3 +117,11 @@ mrbayes:
   name: MrBayes
   url: https://nbisweden.github.io/MrBayes/
   description: Bayesian phylogenetic inference by Markov chain Monte Carlo.
+ape:
+  name: ape (R)
+  url: https://cran.r-project.org/package=ape
+  description: R package whose dist.dna computes model-corrected distances from an alignment and whose nj builds the tree from them.
+mega:
+  name: MEGA
+  url: https://www.megasoftware.net/
+  description: Desktop software that computes model-corrected distances and builds UPGMA, neighbor-joining and maximum likelihood trees.

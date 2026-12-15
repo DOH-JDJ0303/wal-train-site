@@ -4,10 +4,12 @@
     {% include tree-cards.html %}
 
   The same shape as _includes/method-cards.html and the same class names,
-  without the route tabs: each tree method has a single route, shown as a
-  row of steps. Each card gives how the method works, its branch lengths,
-  whether it supports evolutionary inference, what it costs to run, and the
-  tools commonly used for it (_data/tools.yml).
+  so the tab enhancement in assets/js/course.js works here unchanged. What
+  the method is and what it costs sit above the tabs; the genomic unit, the
+  form of the input and what the resulting tree supports sit inside them,
+  because they depend on the route rather than on the method. Whether a
+  model was applied is a step of the route itself, so it is not repeated as
+  a field. Without JavaScript every route is shown in order.
 {%- endcomment -%}
 {%- assign tflow = site.data.tree_flow -%}
 {%- for m in site.data.tree_methods %}
@@ -16,18 +18,8 @@
   {%- if m.lead %}
   <p class="method-card__lead">{{ m.lead | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
   {%- endif %}
-  <ol class="method-route__steps" aria-label="Route">
-    {%- for step in m.steps -%}
-      {%- for col in tflow.columns -%}{%- for nd in col.nodes -%}{%- if nd.id == step %}
-    <li>{{ nd.label }}</li>
-    {%- endif -%}{%- endfor -%}{%- endfor -%}
-    {%- endfor %}
-    <li class="method-route__end">{{ m.name }}</li>
-  </ol>
   <div class="method-route__summary">{{ m.how | markdownify }}</div>
   <dl class="method-tab__questions method-card__details">
-    {%- include method-field.html category="branches" ids=m.branches note=m.branches_note %}
-    {%- include method-field.html category="evolution" ids=m.evolution note=m.evolution_note %}
     {%- include method-field.html category="compute" ids=m.compute note=m.compute_note %}
     {%- if m.tools %}
     <dt>Common tools</dt>
@@ -46,6 +38,31 @@
     </dd>
     {%- endif %}
   </dl>
+  {%- capture tabs_label %}Routes to {{ m.name }}{% endcapture %}
+  <div class="method-tabs method-routes" data-method-tabs="{{ m.id }}" data-tabs-label="{{ tabs_label | escape }}">
+    {%- for r in m.routes %}
+    <section class="method-tab method-route" id="{{ m.id }}--{{ r.id }}" data-tab-label="{{ r.label | escape }}" data-route="{{ m.id }}--{{ r.id }}">
+      <h4 class="method-tab__heading">{{ r.label }}</h4>
+      <ol class="method-route__steps" aria-label="Route">
+        {%- for step in r.steps -%}
+          {%- for col in tflow.columns -%}{%- for nd in col.nodes -%}{%- if nd.id == step %}
+        <li>{{ nd.label }}</li>
+          {%- endif -%}{%- endfor -%}{%- endfor -%}
+        {%- endfor %}
+        <li class="method-route__end">{{ m.name }}</li>
+      </ol>
+      <div class="method-route__summary">{{ r.summary | markdownify }}</div>
+      <dl class="method-tab__questions">
+        {%- include method-field.html category="unit" ids=r.unit note=r.unit_note %}
+        {%- include method-field.html category="input" ids=r.input note=r.input_note %}
+        {%- if r.supports %}
+        <dt>What it supports</dt>
+        <dd>{{ r.supports | markdownify }}</dd>
+        {%- endif %}
+      </dl>
+    </section>
+    {%- endfor %}
+  </div>
   {%- if m.note %}
   <div class="method-card__closing">{{ m.note | markdownify }}</div>
   {%- endif %}

@@ -968,10 +968,6 @@ a.cell {
   .method-flow__method.is-lit > rect { stroke: $mustard-deep; stroke-width: 1.6; }
 }
 
-// The tree-method chart (_includes/tree-flow.html) has two columns rather
-// than four, so it fits a phone without scrolling sideways.
-.method-flow--compact .method-flow__chart { min-width: 320px; }
-
 // ---- Method cards (_includes/method-cards.html) -------------
 // Each method is its own boxed section, so it's clear where one ends and
 // the next begins.

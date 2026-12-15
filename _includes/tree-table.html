@@ -1,15 +1,17 @@
 {%- comment -%}
-  Comparison table of the tree-building methods, from _data/tree_methods.yml,
-  with tags shown as icons (named by the legend drawn above it).
+  Comparison table of the tree-building methods, from _data/tree_methods.yml.
 
     {% include tree-table.html %}
 
-  The same shape as _includes/method-table.html. Each method name links to
-  its card.
+  One row per route rather than per method, because what a tree supports
+  depends on the combination that produced it. The genomic unit and the
+  input are shown as tags, the evolutionary model as text, and compute cost
+  once per method. The method name links to its card and is shown once for
+  each method, on the first of its rows.
 {%- endcomment -%}
 {%- assign tag_data = site.data.tags -%}
 {%- assign tflow = site.data.tree_flow -%}
-{% include tag-legend.html categories="branches,evolution,compute" %}
+{% include tag-legend.html categories="unit,input,compute" ids="substitution,allele,gene,distance-matrix,alignment,low,medium,high" %}
 <div class="method-table-wrap">
 <table class="method-table">
   <thead>
@@ -18,27 +20,31 @@
       {%- for col in tflow.columns %}
       <th scope="col">{{ col.title }}</th>
       {%- endfor %}
-      <th scope="col">{{ tag_data.branches.short }}</th>
-      <th scope="col">{{ tag_data.evolution.short }}</th>
       <th scope="col">{{ tag_data.compute.short }}</th>
     </tr>
   </thead>
   <tbody>
-  {%- for m in site.data.tree_methods %}
+  {%- for m in site.data.tree_methods -%}
+    {%- for r in m.routes %}
     <tr>
-      <th scope="row"><a href="#{{ m.id }}">{{ m.name }}</a></th>
-      {%- for step in m.steps -%}
-      {%- for col in tflow.columns -%}{%- for nd in col.nodes -%}{%- if nd.id == step %}
+      {%- if forloop.first %}
+      <th scope="row" rowspan="{{ m.routes.size }}"><a href="#{{ m.id }}">{{ m.name }}</a></th>
+      {%- endif %}
+      {%- assign ids = r.unit | join: "," %}
+      <td>{% include tags.html category="unit" ids=ids %}</td>
+      {%- assign ids = r.input | join: "," %}
+      <td>{% include tags.html category="input" ids=ids %}</td>
+      {%- for step in r.steps -%}
+      {%- for col in tflow.columns -%}{%- if col.id == "model" -%}{%- for nd in col.nodes -%}{%- if nd.id == step %}
       <td class="method-table__text">{{ nd.label }}</td>
-      {%- endif -%}{%- endfor -%}{%- endfor -%}
+      {%- endif -%}{%- endfor -%}{%- endif -%}{%- endfor -%}
       {%- endfor %}
-      {%- assign ids = m.branches | join: "," %}
-      <td>{% include tags.html category="branches" ids=ids icon_only=true %}</td>
-      {%- assign ids = m.evolution | join: "," %}
-      <td>{% include tags.html category="evolution" ids=ids icon_only=true %}</td>
+      {%- if forloop.first %}
       {%- assign ids = m.compute | join: "," %}
-      <td>{% include tags.html category="compute" ids=ids icon_only=true %}</td>
+      <td rowspan="{{ m.routes.size }}">{% include tags.html category="compute" ids=ids icon_only=true %}</td>
+      {%- endif %}
     </tr>
+    {%- endfor -%}
   {%- endfor %}
   </tbody>
 </table>

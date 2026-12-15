@@ -2,150 +2,269 @@
 # as a table by _includes/tree-table.html and as cards by
 # _includes/tree-cards.html.
 #
-# Each method has one route: the input it takes and the kind of tree it
-# returns, read left to right through the columns in _data/tree_flow.yml.
+# Each method carries one or more routes. A route is one path through the
+# columns of _data/tree_flow.yml: the genomic unit, the form of the input,
+# and whether an evolutionary model was applied. Several routes arrive at
+# the same method, and what the resulting tree supports differs between
+# them, so that is recorded per route rather than per method.
 #
-# Fields:
-#   id, name, lead
-#   steps       one node id from each column of _data/tree_flow.yml
-#   branches    scaled or unscaled, from _data/tags.yml
-#   evolution   supported or unsupported
-#   compute     low, medium or high
-#   how         how the method builds the tree (text)
-#   tools       ids from _data/tools.yml
-#   tools_note  optional
-#   note        optional, shown as a closing remark on the card
-# Each tag field can have a matching *_note shown underneath.
-#
-# All text fields accept markdown. Citation markers refer to the reference
-# list of the methods page.
+# Method fields: id, name, lead, how, compute (+ compute_note), tools
+#   (+ tools_note), note.
+# Route fields: id, label, steps (one node id per column), unit, input,
+#   summary, supports.
+# Tag values for unit, input and compute come from _data/tags.yml. Whether
+# a model was applied is a column of the chart, so it is not repeated as a
+# tag. All text accepts markdown, and citation markers refer to the
+# reference list of the methods page.
 
 - id: upgma
   name: UPGMA
   lead: Repeatedly joins the two closest samples and replaces them with their average, until one cluster remains.
-  steps: [distance-matrix, dendrogram]
-  branches: [unscaled]
-  branches_note: >-
-    Lengths are drawn to scale, but they are halves of the measured distance under an assumed
-    constant rate of change. Where rates vary among lineages, the lengths and the topology are
-    both distorted.
-  evolution: [unsupported]
-  evolution_note: >-
-    Every tip is forced to sit the same distance from the root, which is a property of the
-    method rather than a finding about the samples.
-  compute: [low]
   how: >-
     The closest pair in the matrix is joined, the two rows are replaced by their average, and
     the process repeats on the smaller matrix. Nothing is evaluated against the data, so the
-    tree is produced in one pass.
-  tools: [scipy, biopython, seqsphere, bionumerics]
+    tree is produced in one pass. Every tip ends up the same distance from the root, which is a
+    property of the method rather than a finding about the samples.
+  compute: [low]
+  tools: [scipy, biopython, mega, seqsphere, bionumerics]
   tools_note: >-
-    UPGMA dendrograms are the usual output of clustering software, including the commercial
-    packages used for routine typing, so you will meet them whether or not you choose them.
+    UPGMA is the usual output of clustering software, including the commercial packages used
+    for routine typing, so you will meet it whether or not you choose it.
   note: >-
-    Read a UPGMA tree as a clustering of similar samples. It is a reasonable way to organise a
-    collection and a poor basis for a statement about transmission.
+    Whatever the route, UPGMA assumes change accumulates at the same rate in every lineage.
+    Where that fails it distorts the relationships, not only the lengths, and nothing in the
+    output says so.
+  routes:
+    - id: alleles
+      label: Allele distances
+      steps: [alleles, distance-matrix, model-none]
+      unit: [allele]
+      input: [distance-matrix]
+      summary: >-
+        The familiar cgMLST or wgMLST dendrogram. Lengths are allele differences, halved and
+        averaged by the clustering, so the tree describes how similar the profiles are and
+        nothing more.
+      supports: >-
+        Grouping only. No model can be applied to an allele distance, so the tree makes no claim
+        about ancestry. This is the tree most often over-read in practice: a tight cluster here
+        is a reason to look closer, not evidence of transmission.
+    - id: genes
+      label: Gene content
+      steps: [genes, distance-matrix, model-none]
+      unit: [gene]
+      input: [distance-matrix]
+      summary: >-
+        Presence and absence converted to a distance and clustered. Lengths count genes that
+        differ, which says nothing about how much sequence change separates the samples.
+      supports: >-
+        Very little. Elements gained and lost independently in separate lineages make unrelated
+        samples look alike, and one acquisition contributes many correlated loci at once, so the
+        groupings can be real similarity and false ancestry. Map gene content onto a tree built
+        from sequence instead of building a tree from it.
+    - id: nuc-raw
+      label: Uncorrected distances
+      steps: [nucleotides, distance-matrix, model-none]
+      unit: [substitution]
+      input: [distance-matrix]
+      summary: >-
+        SNV counts or p-distances clustered as they stand, so the lengths are the measured
+        distance in whatever units the comparison produced. At outbreak-level divergence a
+        correction would have changed those values by a fraction of a percent, so the absence of
+        a model costs little here.
+      supports: >-
+        Grouping, and little else. Nothing has estimated the change that was not observed, and
+        the clock assumption still applies, so the shape can be wrong even where the distances
+        are not.
+    - id: nuc-model
+      label: Corrected distances
+      steps: [nucleotides, alignment, model-applied]
+      unit: [substitution]
+      input: [alignment]
+      summary: >-
+        Distances are computed from the alignment under a model, then clustered. The lengths are
+        estimated change, but averaged to put every tip at the same depth: the model said the
+        lineages differ in how much change they accumulated, and the tree says they do not.
+      supports: >-
+        A phylogeny in the sense of [How We Build Trees](../trees-from-distances/), in that it is
+        attempting to represent evolutionary change. It is a correct rooted phylogeny if rates
+        really are constant across lineages, and a confidently wrong one if they are not.
+        Neighbor-joining takes the same input without that assumption.
 
 - id: neighbor-joining
   name: Neighbor-joining
   lead: Agglomerates the pair that most reduces total branch length, without assuming a constant rate [1].
-  steps: [distance-matrix, phylogeny]
-  branches: [scaled]
-  branches_note: >-
-    Lengths estimate change along each branch and may differ between lineages, so tips need not
-    be equidistant from the root.
-  evolution: [supported]
-  evolution_note: >-
-    Statistically consistent given enough data, but it selects pairs by local optimisation
-    rather than optimising a global criterion [2], and it returns no measure of fit.
-  compute: [low]
   how: >-
     At each step the pair whose joining most reduces the total length of the tree is
-    agglomerated, and the matrix is reduced. Like UPGMA it builds the tree in one pass, so there
-    is no search over competing topologies.
-  tools: [rapidnj, quicktree, biopython]
+    agglomerated, and the matrix is reduced. Like UPGMA it builds the tree in one pass, so
+    there is no search over competing topologies and no measure of fit. Unlike UPGMA it lets
+    lineages differ in length [2].
+  compute: [low]
+  tools: [rapidnj, quicktree, biopython, ape, mega]
+  tools_note: >-
+    RapidNJ and QuickTree take a matrix you have already built. ape and MEGA will apply the
+    model and build the tree in one step.
   note: >-
-    Of the two distance methods this is the more defensible default, and it is a common choice
-    for a quick tree over a large collection.
+    Neighbor-joining assumes the distances are additive, which uncorrected distances stop
+    being as divergence rises. That is the argument for correcting them, and it is also why
+    neighbor-joining is the better partner for a corrected matrix than UPGMA is.
+  routes:
+    - id: alleles
+      label: Allele distances
+      steps: [alleles, distance-matrix, model-none]
+      unit: [allele]
+      input: [distance-matrix]
+      summary: >-
+        The same allele profiles as the UPGMA route, without the clock. Lengths are allele
+        differences and are free to differ between lineages, which makes this the better choice
+        for the same data.
+      supports: >-
+        Grouping, with a more honest shape than UPGMA gives. No model can be applied to allele
+        differences, so the tree still describes similarity rather than ancestry.
+    - id: genes
+      label: Gene content
+      steps: [genes, distance-matrix, model-none]
+      unit: [gene]
+      input: [distance-matrix]
+      summary: >-
+        Lengths count genes that differ. As with UPGMA, the shape can be driven by elements
+        acquired independently rather than inherited.
+      supports: >-
+        Very little, and dropping the clock does not help, because the problem is the unit rather
+        than the method.
+    - id: nuc-raw
+      label: Uncorrected distances
+      steps: [nucleotides, distance-matrix, model-none]
+      unit: [substitution]
+      input: [distance-matrix]
+      summary: >-
+        SNV counts or p-distances as they stand, so the lengths describe what was counted and
+        will underestimate change on the longest branches.
+      supports: >-
+        Within an outbreak, a reasonable tree and a common one. Across a species it is not,
+        because uncorrected distances stop being additive once saturation sets in, and
+        additivity is what the method relies on.
+    - id: nuc-jc
+      label: Jukes-Cantor from a matrix
+      steps: [nucleotides, distance-matrix, model-applied]
+      unit: [substitution]
+      input: [distance-matrix]
+      summary: >-
+        Jukes-Cantor applied to the proportion of positions that differ, without going back to
+        the sequences. This is the one correction a distance matrix can carry on its own, and it
+        needs the denominator: a count of SNVs has to be turned back into a proportion of the
+        positions compared before the correction means anything.
+      supports: >-
+        An evolutionary claim, made under the assumption that every kind of change is equally
+        likely. That assumption is wrong in detail for every organism, and it matters more the
+        more divergent the samples are.
+    - id: nuc-model
+      label: Full model from the alignment
+      steps: [nucleotides, alignment, model-applied]
+      unit: [substitution]
+      input: [alignment]
+      summary: >-
+        Distances computed from the alignment under a model that can tell transitions from
+        transversions and let positions differ in rate, giving lengths in estimated substitutions
+        per site. The standard way to get a defensible tree quickly over a large collection.
+      supports: >-
+        The strongest evolutionary claim available without searching over topologies. There is
+        still no likelihood and no measure of fit, so nothing reports how well the tree explains
+        the data.
 
 - id: maximum-parsimony
   name: Maximum parsimony
   lead: Prefers the tree that explains the alignment with the fewest changes.
-  steps: [alignment, phylogeny]
-  branches: [counts]
-  branches_note: >-
-    A length is the number of changes the reconstruction assigns to that branch. Nothing
-    corrects for more than one change at the same position, so long branches are underestimated.
-  evolution: [supported]
-  evolution_note: >-
-    The tree is a statement about ancestry, but the criterion has a known failure: where two
-    unrelated lineages have both changed a great deal, parsimony tends to group them together
-    because that grouping needs fewer changes. This is long-branch attraction, and a diverse
-    collection is where it bites.
-  compute: [low]
   how: >-
     Each candidate topology is scored by the smallest number of changes that could produce the
     observed states, summed over positions, and the lowest-scoring tree wins. The search over
     topologies works like maximum likelihood, but scoring a tree is counting rather than
     evaluating a probability, so it is far quicker.
+  compute: [low]
   tools: [iqtree2, raxml-ng, biopython]
   tools_note: >-
     Parsimony is most often met inside maximum likelihood software, which uses it to generate
     the trees its search starts from, rather than run on its own.
   note: >-
-    Parsimony is rarely the final answer in surveillance work, and it matters here because it
-    is fast enough to produce a reasonable tree in moments. That is what makes it useful as a
+    Parsimony is rarely the final answer in surveillance work. It matters here because it is
+    fast enough to produce a reasonable tree in moments, which is what makes it useful as a
     starting point for a likelihood search.
+  routes:
+    - id: nuc-nomodel
+      label: Alignment, no model
+      steps: [nucleotides, alignment, model-none]
+      unit: [substitution]
+      input: [alignment]
+      summary: >-
+        Parsimony reads the alignment position by position but applies no model to it, which
+        places it between the distance methods and maximum likelihood. A length is the number of
+        changes assigned to that branch, with no correction for repeated change at the same
+        position, so long branches are underestimated.
+      supports: >-
+        A claim about ancestry with a known failure: where two unrelated lineages have both
+        changed a great deal, the fewest-changes criterion tends to group them together. This is
+        long-branch attraction, and a diverse collection is where it bites.
 
 - id: maximum-likelihood
   name: Maximum likelihood
   lead: Scores competing topologies by how probable the observed alignment is under a model of substitution.
-  steps: [alignment, phylogeny]
-  branches: [scaled]
-  branches_note: >-
-    Lengths are expected substitutions per site under the fitted model. They are the quantity
-    that [Factors That Impact Tree Interpretation](../interpreting-trees/) describes correcting
-    for omitted invariant sites.
-  evolution: [supported]
-  evolution_note: >-
-    The only approach here that reports how well the tree fits the data, through the likelihood
-    itself and through bootstrap or similar support values.
-  compute: [medium]
   how: >-
-    A topology, a set of branch lengths and a substitution model together give a probability for
-    the observed pattern at each position. The software searches over topologies and optimises
-    lengths and model parameters to maximise that probability across the alignment.
+    A topology, a set of branch lengths and a substitution model together give a probability
+    for the observed pattern at each position. The software searches over topologies and
+    optimises lengths and model parameters to maximise that probability across the alignment.
+  compute: [medium]
   tools: [iqtree2, raxml-ng, fasttree]
   tools_note: >-
-    IQ-TREE 2 [3] and RAxML-NG [4] are the usual choices. FastTree trades accuracy for speed on
-    very large collections.
+    IQ-TREE 2 [3] and RAxML-NG [4] are the usual choices, and both will select the model for
+    you. FastTree trades accuracy for speed on very large collections.
   note: >-
     Maximum likelihood infers the tree by evaluating how likely the sequence alignment is under
     a proposed tree. That proposed tree has to come from somewhere, and in some cases it is
     built using one of the other methods described here, including neighbor-joining and
     parsimony. This is not strictly necessary, and the search can just as well start from
     randomly generated trees.
+  routes:
+    - id: nuc-model
+      label: Alignment under a model
+      steps: [nucleotides, alignment, model-applied]
+      unit: [substitution]
+      input: [alignment]
+      summary: >-
+        The only route to maximum likelihood, because the model is applied position by position
+        and the tree is scored against the site patterns themselves. A distance matrix has
+        already summed over the positions, so it cannot be used. Lengths are expected
+        substitutions per site, and these are the ones that need correcting when the input was a
+        SNV alignment, which [Factors That Impact Tree Interpretation](../interpreting-trees/)
+        takes up.
+      supports: >-
+        The strongest claim available here, and the only approach in this list that reports how
+        well the tree fits, through the likelihood itself and through bootstrap or similar
+        support values.
 
 - id: bayesian
   name: Bayesian inference
   lead: Samples trees in proportion to how well they explain the alignment, returning a distribution rather than one tree.
-  steps: [alignment, phylogeny]
-  branches: [scaled]
-  branches_note: >-
-    Lengths are expected substitutions per site, and each one carries a credible interval rather
-    than a single value.
-  evolution: [supported]
-  evolution_note: >-
-    Uncertainty in the topology and in every parameter is reported directly, and dated tips and
-    a clock model can be included in the same analysis.
-  compute: [high]
   how: >-
     A Markov chain samples trees and model parameters, visiting each in proportion to its
     posterior probability. The result is a set of trees that is summarised afterwards, and the
     chain has to be run long enough to converge, which has to be checked.
+  compute: [high]
   tools: [beast2, mrbayes]
   tools_note: BEAST 2 [5] is the usual choice where dates are involved; MrBayes [6] where they are not.
   note: >-
     Bayesian inference is not routinely used in surveillance. A run takes hours to days against
     minutes for maximum likelihood, and it needs convergence diagnostics that are hard to
     automate, so it is generally reserved for specific questions such as dating an introduction.
+  routes:
+    - id: nuc-model
+      label: Alignment under a model
+      steps: [nucleotides, alignment, model-applied]
+      unit: [substitution]
+      input: [alignment]
+      summary: >-
+        As with maximum likelihood, the alignment is required. What differs is the output: not
+        one tree but a distribution over trees, so each branch length carries a credible interval
+        rather than a single value.
+      supports: >-
+        Uncertainty in the topology and in every parameter, read directly from the distribution.
+        Dated tips and a clock model can be included in the same analysis, which is the route to
+        a time-scaled tree.

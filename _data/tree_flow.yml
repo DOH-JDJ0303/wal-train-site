@@ -1,40 +1,49 @@
 # Layout of the tree-method flowchart drawn by _includes/tree-flow.html.
 #
-# Same idea as _data/flow.yml, with two columns instead of four: what the
-# method takes as input, and what kind of tree it returns. Node ids are the
-# step ids used in the routes in _data/tree_methods.yml. Positions are in
-# the chart's own units (it is 600 wide): x and width set the column, and y
-# is the vertical centre of each node.
+# Same idea as _data/flow.yml. The columns are the three decisions described
+# in How We Build Trees: what the genomic unit is, what form the input takes,
+# and whether an evolutionary model was applied. Node ids are the step ids
+# used in the routes in _data/tree_methods.yml. Positions are in the chart's
+# own units (it is 680 wide): x and width set the column, and y is the
+# vertical centre of each node.
 #
-# The last column lists the methods themselves, stacked in the order they
-# appear in _data/tree_methods.yml, starting at methods.top and spaced
-# methods.pitch apart. methods.icons names the tag categories shown as
-# icons on each method box, in order; each one is also a field on the
-# method.
+# The last column lists the methods, stacked in the order they appear in
+# _data/tree_methods.yml, starting at methods.top and spaced methods.pitch
+# apart. methods.icons names the tag categories shown as icons on each
+# method box. Only compute cost sits there, because branch lengths and
+# evolutionary inference depend on the route rather than on the method.
 
-width: 600
+width: 680
 
 columns:
+  - id: unit
+    title: Genomic unit
+    x: 6
+    width: 100
+    nodes:
+      - { id: alleles, label: Alleles, y: 60 }
+      - { id: nucleotides, label: Substitutions, y: 150 }
+      - { id: genes, label: Genes, y: 244 }
   - id: input
     title: Input
-    x: 6
-    width: 132
+    x: 146
+    width: 112
     nodes:
-      - { id: distance-matrix, label: Distance matrix, y: 83 }
-      - { id: alignment, label: Alignment, y: 198 }
-  - id: output
-    title: Kind of tree
-    x: 198
-    width: 132
+      - { id: distance-matrix, label: Distance matrix, y: 110 }
+      - { id: alignment, label: Alignment, y: 210 }
+  - id: model
+    title: Evolutionary model
+    x: 298
+    width: 112
     nodes:
-      - { id: dendrogram, label: Dendrogram, y: 60 }
-      - { id: phylogeny, label: Phylogeny, y: 175 }
+      - { id: model-none, label: Not applied, y: 100 }
+      - { id: model-applied, label: Applied, y: 200 }
 
 methods:
   title: Method
-  x: 390
-  width: 204
+  x: 450
+  width: 224
   top: 40
   pitch: 46
   height: 40
-  icons: [branches, evolution, compute]
+  icons: [compute]
