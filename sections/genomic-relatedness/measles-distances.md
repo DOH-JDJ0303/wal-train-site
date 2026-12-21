@@ -62,7 +62,9 @@ grep ">" measles.fna
 ```
 
 ```text
-TODO: paste the three header lines here
+>QB017949.1 Measles virus genotype D8 strain MVs/Washington.USA/34.2026/WAPHL-853557, complete genome
+>PZ988141.1 Measles virus genotype D8 strain MVs/Washington.USA/Jun.25/1087, complete genome
+>PZ017009.1 Measles virus genotype D8 strain MVs/Washington.USA/05.2026/5[D8], complete genome
 ```
 {: .output}
 
@@ -82,7 +84,7 @@ echo "$ALN_LEN"
 ```
 
 ```text
-TODO: paste the alignment length here
+15865
 ```
 {: .output}
 
@@ -102,7 +104,12 @@ Here's what each part does:
 - `awk` keeps each pair once and turns each count into a percentage of the alignment length.
 
 ```text
-TODO: paste the three rows here
+This is snp-dists 1.2.0
+Will use 1 threads.
+Read 3 sequences of length 15865
+PZ988141.1      QB017949.1      2.389%
+PZ017009.1      QB017949.1      1.544%
+PZ017009.1      PZ988141.1      1.254%
 ```
 {: .output}
 
@@ -117,7 +124,12 @@ snp-dists -a -m measles_aln.fasta | awk '$1 < $2'
 ```
 
 ```text
-TODO: paste the three rows here
+This is snp-dists 1.2.0
+Will use 1 threads.
+Read 3 sequences of length 15865
+PZ988141.1      QB017949.1      379
+PZ017009.1      QB017949.1      245
+PZ017009.1      PZ988141.1      199
 ```
 {: .output}
 
@@ -132,7 +144,12 @@ snp-dists -m measles_aln.fasta | awk '$1 < $2'
 ```
 
 ```text
-TODO: paste the three rows here
+This is snp-dists 1.2.0
+Will use 1 threads.
+Read 3 sequences of length 15865
+PZ988141.1      QB017949.1      218
+PZ017009.1      QB017949.1      219
+PZ017009.1      PZ988141.1      12
 ```
 {: .output}
 
