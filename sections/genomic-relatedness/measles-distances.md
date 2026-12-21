@@ -192,7 +192,10 @@ awk 'BEGIN {print "sequence\tNs\tgaps"}
 ```
 
 ```text
-TODO
+sequence        Ns      gaps
+QB017949.1      0       161
+PZ988141.1      0       0
+PZ017009.1      0       187
 ```
 {: .output}
 
@@ -205,11 +208,22 @@ count alone. Where the gaps sit in the genome settles it.
 Print the first two lines of each aligned sequence, which is the first 120 aligned positions:
 
 ```bash
-awk '/^>/ {c = 0} ++c <= 2' measles_aln.fasta
+awk '/^>/ {c = 0} ++c <= 4' measles_aln.fasta
 ```
 
 ```text
-TODO
+>QB017949.1 Measles virus genotype D8 strain MVs/Washington.USA/34.2026/WAPHL-853557, complete genome
+------------------------------------------------------------
+-------caggagcaggattagagatatccgagatggccacacttttaaggagcttagca
+ttgttcaaaagaaacaaggacaaaccacccattacatcaggatccggtggagccatcaga
+>PZ988141.1 Measles virus genotype D8 strain MVs/Washington.USA/Jun.25/1087, complete genome
+ggtaaggatagatcaatcaatgatcatattctagtacacttaggattcaagatcctatta
+tcagggacaggagcaggattagagatatccgagatggccacacttttaaggagcttagca
+ttgttcaaaagaaacaaggacaaaccacccattacatcaggatccggtggagccatcaga
+>PZ017009.1 Measles virus genotype D8 strain MVs/Washington.USA/05.2026/5[D8], complete genome
+------------------------------------------------------------
+---------------------------------atggccacacttttaaggagcttagca
+ttgttcaaaagaaacaaggacaaaccacccattacatcaggatccggtggagccatcaga
 ```
 {: .output}
 
@@ -224,7 +238,15 @@ awk '/^>/ {if (name != "") print name ORS p2 ORS p1; name = $0; p1 = ""; p2 = ""
 ```
 
 ```text
-TODO
+>QB017949.1 Measles virus genotype D8 strain MVs/Washington.USA/34.2026/WAPHL-853557, complete genome
+------------------------------------------------------------
+-------------------------
+>PZ988141.1 Measles virus genotype D8 strain MVs/Washington.USA/Jun.25/1087, complete genome
+ctccggaaccctaaccctgctctaggtagttaggcattatttgcaatatattaaagaaaa
+ctttgaaaatacgaagtttctattc
+>PZ017009.1 Measles virus genotype D8 strain MVs/Washington.USA/05.2026/5[D8], complete genome
+------------------------------------------------------------
+-------------------------
 ```
 {: .output}
 
