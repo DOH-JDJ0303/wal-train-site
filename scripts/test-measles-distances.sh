@@ -10,6 +10,7 @@
 #    1. All three genomes download from NCBI
 #    2. The alignment holds three sequences of equal length
 #    3. The pairwise counts with -a and without it are reported
+#    4. The ambiguous bases and gaps in each aligned genome are counted
 #
 #  It also writes expected_outputs.md, with text you can paste into the
 #  activity's "TODO" output blocks, and notes whether the closest pair
@@ -106,6 +107,19 @@ step "Absolute distances (A, C, G and T only)"
 ACGT=$("${RUN[@]}" snp-dists -q -m measles_aln.fasta | awk '$1 < $2')
 printf '%s\n' "$ACGT"
 
+step "Ambiguous bases and gaps per genome"
+AMBIG=$(awk 'BEGIN {print "sequence\tNs\tgaps"}
+     /^>/ {if (name != "") print name "\t" n "\t" g; name = substr($1, 2); n = 0; g = 0; next}
+     {seq = toupper($0); n += gsub(/N/, "", seq); g += gsub(/-/, "", seq)}
+     END {print name "\t" n "\t" g}' measles_aln.fasta)
+printf '%s\n' "$AMBIG"
+if printf '%s\n' "$AMBIG" | awk 'NR > 1 && ($2 + $3) > 0 {found = 1} END {exit !found}'; then
+  pass "at least one genome carries ambiguous bases or gaps"
+else
+  echo "NOTE: no ambiguous bases or gaps were found, so the missing-data step has nothing"
+  echo "      to show. The activity's table of dropped positions assumes there are some."
+fi
+
 closest() { sort -t$'\t' -k3,3n | head -1 | awk -F'\t' '{print $1 " and " $2 " (" $3 ")"}'; }
 CLOSE_ALL=$(printf '%s\n' "$ABSOLUTE" | closest)
 CLOSE_ACGT=$(printf '%s\n' "$ACGT" | closest)
@@ -147,6 +161,11 @@ $ABSOLUTE
 ## Counts (A, C, G and T only)
 \`\`\`text
 $ACGT
+\`\`\`
+
+## Ambiguous bases and gaps per genome
+\`\`\`text
+$AMBIG
 \`\`\`
 
 Closest pair, all differences: $CLOSE_ALL

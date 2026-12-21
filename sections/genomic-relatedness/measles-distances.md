@@ -10,15 +10,16 @@ objectives:
   - Download virus genomes from NCBI with the `datasets` command-line tool
   - Align genomes with MAFFT and count pairwise differences with `snp-dists`
   - Explain why relative distances are hard to interpret when differences are small compared to the genome
+  - Count the ambiguous bases in each genome and relate them to the pairwise differences
   - Show how the choice of what counts as a difference can change a comparison
 prerequisites:
   - Completed the lecture [How We Measure Differences](../measuring-differences/)
   - A Linux, macOS, or WSL terminal with [micromamba](https://mamba.readthedocs.io/en/latest/installation/micromamba-installation.html) installed
 ---
 
-<!-- TODO (instructor): run scripts/test-measles-distances.sh and paste its output into
-     the blocks marked TODO below. Then fill in the pair names in the sample answers for
-     the questions measles-absolute and measles-acgt in _data/questions.yml. -->
+<!-- TODO (instructor): one output block below is still marked TODO, for the ambiguous
+     base counts. Run scripts/test-measles-distances.sh and paste the "Ambiguous bases and
+     gaps per genome" section of expected_outputs.md into it. -->
 
 In [How We Measure Differences](../measuring-differences/), we saw that a distance can be expressed as an **absolute** count of differences or as a **relative** value, such as a percentage of everything compared. In this activity, you'll compare the same three genomes both ways and see which one is easier to interpret.
 
@@ -135,6 +136,30 @@ PZ017009.1      PZ988141.1      199
 
 {% include question.html id="measles-absolute" %}
 
+## Count the missing bases
+
+Before changing what counts as a difference, it is worth knowing how much of each genome was
+actually determined. Count the ambiguous bases (`N`) and the gaps in each aligned sequence:
+
+```bash
+awk 'BEGIN {print "sequence\tNs\tgaps"}
+     /^>/ {if (name != "") print name "\t" n "\t" g; name = substr($1, 2); n = 0; g = 0; next}
+     {seq = toupper($0); n += gsub(/N/, "", seq); g += gsub(/-/, "", seq)}
+     END {print name "\t" n "\t" g}' measles_aln.fasta
+```
+
+```text
+TODO
+```
+{: .output}
+
+An `N` means the base could not be determined, usually because of low coverage or a failed
+amplicon. A gap means MAFFT had nothing to line up at that position.
+
+This matters because `-a` treats any mismatch as a difference, including a position where one
+genome has a real base and the other has an `N`. A genome with many ambiguous bases will look
+more distant from every other genome, whether or not it carries a single real change.
+
 ## Count only A, C, G and T
 
 Finally, run `snp-dists` without `-a`. By default, it only counts a difference where both genomes have one of A, C, G or T, so positions with an ambiguous base or a gap in either genome are skipped:
@@ -153,6 +178,24 @@ PZ017009.1      PZ988141.1      12
 ```
 {: .output}
 
+Compare these with the counts from the previous step. Every pair dropped, but by very
+different amounts:
+
+| Pair | All differences | A, C, G and T only | Positions involving an N or a gap |
+|---|---|---|---|
+| PZ017009.1 / PZ988141.1 | 199 | 12 | 187 |
+| PZ988141.1 / QB017949.1 | 379 | 218 | 161 |
+| PZ017009.1 / QB017949.1 | 245 | 219 | 26 |
+
+Almost all of the 199 differences between PZ017009.1 and PZ988141.1 were positions where one of
+them had no base to compare. Where both genomes were actually determined, they differ at 12
+positions.
+
+That changes the shape of the result, not just its size. Counting every difference, the three
+genomes look like a gradient: 199, then 245, then 379. Counting only A, C, G and T, two of them
+are nearly identical and both sit about the same distance from the third. The gradient was
+missing data.
+
 {% include question.html id="measles-acgt" %}
 
 ## What this shows
@@ -160,4 +203,6 @@ PZ017009.1      PZ988141.1      12
 
 **Small differences get lost in percentages.** When genomes are closely related, the differences are a tiny fraction of the genome, so every relative distance rounds to nearly the same small number. This relative form of a Hamming distance has a name, the **p-distance**: the differing positions divided by the positions compared (Nei and Kumar, *Molecular Evolution and Phylogenetics*, 2000). The same differences as whole counts are much easier to compare. This is why closely related genomes, like those in an outbreak, are usually compared by counting differences. A count still needs its denominator, though: always report what was compared alongside it.
 
-**What counts as a difference matters.** Ambiguous bases and gaps can come from low coverage or failed amplification as well as from real insertions and deletions. Counting them as differences treats missing data as real change. Skipping them treats real indels as missing. Neither choice is always right, but the choice can change which genomes look most closely related, so it should always be reported. This is the distinction between absent and missing features from [How We Measure Differences](../measuring-differences/#how-missing-data-is-handled).
+**What counts as a difference matters.** Ambiguous bases and gaps can come from low coverage or failed amplification as well as from real insertions and deletions. Counting them as differences treats missing data as real change. Skipping them treats real indels as missing. Neither choice is always right, but the choice can change how closely related the genomes appear, so it should always be reported. This is the distinction between absent and missing features from [How We Measure Differences](../measuring-differences/#how-missing-data-is-handled).
+
+**Count the missing data before you interpret a distance.** A per-genome count of ambiguous bases takes one command and tells you how much of a reported distance could be missing data rather than real change. A sample with far more ambiguous bases than the rest will sit apart from everything in the run, which is easy to mistake for a biological signal.

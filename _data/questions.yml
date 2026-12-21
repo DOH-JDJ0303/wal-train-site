@@ -168,9 +168,9 @@ measles-relative:
 measles-absolute:
   type: open
   question: "Now which two genomes are most closely related? Was that easier to answer with the counts or with the percentages?"
-  sample_answer: "TODO (instructor): name the closest pair from your output. The counts are easier to read: whole numbers of differences are simple to compare, and a difference of a few positions is obvious, while the same difference as a percentage is buried in the decimal places."
+  sample_answer: "PZ017009.1 and PZ988141.1, at 199 differences, with QB017949.1 furthest from both. The counts are easier to read: whole numbers of differences are simple to compare, and a gap of tens of positions is obvious, while the same gap as a percentage is buried in the decimal places."
 
 measles-acgt:
   type: open
   question: "Did the counts change when only A, C, G and T were compared? Would you still pick the same two genomes as most closely related?"
-  sample_answer: "TODO (instructor): describe how the counts changed and whether the closest pair stayed the same. Without `-a`, positions with an ambiguous base or a gap in either genome are skipped, so any differences caused by missing data or indels drop out. Because those differences aren't spread evenly across the genomes, removing them can change which pair looks closest."
+  sample_answer: "Every count dropped, and by very different amounts. Without `-a`, positions with an ambiguous base or a gap in either genome are skipped, so differences caused by missing data drop out. PZ017009.1 and PZ988141.1 are still the closest pair, but they go from 199 differences to 12, while both sit about 218 from QB017949.1. Counting everything, the three looked like a gradient; counting only A, C, G and T, two are nearly identical and the third stands apart. The missing data was not spread evenly across the genomes, so it changed the shape of the result and not only its size."
