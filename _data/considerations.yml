@@ -41,8 +41,8 @@ reference:
 scheme:
   text: >-
     The scheme fixes which loci are compared before any sample is examined. That is what makes
-    results comparable between laboratories, and it also means nothing outside the scheme is
-    ever looked at.
+    results comparable between laboratories, and it means nothing outside the scheme is
+    examined.
   source: How We Measure Differences
   path: /sections/genomic-relatedness/measuring-differences/
 

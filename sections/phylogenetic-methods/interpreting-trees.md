@@ -26,7 +26,7 @@ That is where the trouble starts, because bacterial pipelines rarely hand the mo
 
 Every constant position has been removed, so the proportion that differ is now 100%. The model has no way to know that millions of unchanged positions were dropped, so it estimates a far higher rate of change than really occurred, and the branch lengths come out too long. This is **ascertainment bias** [1].
 
-The fix is to tell the program how many constant positions were left out. That is the useful part: it needs the **counts** of constant A, C, G and T, not the alignment they came from. In IQ-TREE [2]:
+The fix is to tell the program how many constant positions were left out. It needs only the **counts** of constant A, C, G and T, not the alignment they came from. In IQ-TREE [2]:
 
 ```bash
 # counts of constant A, C, G, T in the core outside the SNP alignment
@@ -50,19 +50,19 @@ A model estimates change from the differences we observe, and to do that it assu
 
 ![Two trees of the same four samples: the true relationships, where C is a close relative of B and has recently recombined, and the tree inferred from the alignment, where C sits on a long branch away from its relatives]({{ '/assets/images/recombination-bias.svg' | relative_url }})
 
-The result is a biased tree. A sample that recently acquired divergent sequence looks far more different from everything else than it is, so its branch stretches and it can be pulled away from the relatives it actually belongs with. Nothing in the output reports this: the tree looks ordinary and its support values may look unremarkable.
+The result is a biased tree. A sample that recently acquired divergent sequence looks more different from everything else than it is, so its branch stretches and it can be pulled away from the relatives it actually belongs with. The output reports none of this. The tree looks ordinary and its support values unremarkable.
 
 This is what masking corrects. **Gubbins** [4] and **ClonalFrameML** [5] are the tools generally used to find recombinant regions and remove them before the tree is built, leaving the model with the part of the genome that did accumulate gradually.
 
 > Both identify recombination as an unusual density of differences, which is also their limit. Where a donor and recipient differ little, the imported stretch carries few differences and nothing stands out. Within a closely related collection that is the common case, so finding no recombination is weak evidence that none occurred.
 {: .warning}
 
-Recombination rates vary widely among bacteria [6]. In comparatively clonal organisms, masking changes little and a tree is an adequate model. In frequently recombining species no single tree represents the history well, and a network or a set of per-locus trees is the more appropriate representation. These are far less common in routine public health work, so the practical compromise is to mask, build the tree, and describe it as a summary of the non-recombinant part of the genome.
+Recombination rates vary widely among bacteria [6]. In comparatively clonal organisms, masking changes little and a tree is an adequate model. In frequently recombining species no single tree represents the history well, and a network or a set of per-locus trees is the more appropriate representation. Both are uncommon in routine public health work, so the practical compromise is to mask, build the tree, and describe it as a summary of the non-recombinant part of the genome.
 
 ## Summary
 
 - A SNP alignment has had every constant position removed, so a model fitted to it estimates too high a rate of change and returns branch lengths that are too long.
-- The correction needs only the counts of constant A, C, G and T, which is why it is practical: scoring every candidate tree over the full core alignment would be far too slow.
+- The correction needs only the counts of constant A, C, G and T, which is what makes it practical: scoring every candidate tree over the full core alignment would be too slow.
 - A corrected branch length multiplied by the number of sites gives an estimated number of substitutions.
 - Topology is comparatively robust to this error; rates, regressions and dates derived from the lengths are not.
 - Evolutionary models assume differences accumulated gradually along branches, and a recombined block breaks that assumption by delivering many at once.

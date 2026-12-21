@@ -14,7 +14,7 @@ objectives:
   - List the factors that determine whether a branch length means anything.
 ---
 
-Tree building is a complicated subject, and a great deal of work has gone into it. We will only be looking at the surface. The goal here is not to make you a phylogeneticist, but to let you read a tree someone hands you and know what it can and cannot support.
+Tree building is a complicated subject, and a great deal of work has gone into it. We will only be looking at the surface. The aim is to let you read a tree someone hands you and judge what it supports.
 
 It helps to break the problem into three parts, because each one is a decision that shapes the finished tree:
 
@@ -56,7 +56,7 @@ Any of these can be extended to allow some positions to change faster than other
 
 This is where the choice of input starts to matter. **Jukes-Cantor is the only one of these that can be applied directly to a distance value.** Because it assumes every change happens at the same rate, the proportion of positions that differ is all it needs, and that single number is already sitting in the matrix. Every other model draws a distinction the matrix cannot answer: which base changed into which, or which positions changed. That information only exists in the sequence data, so **everything beyond Jukes-Cantor needs the alignment**.
 
-Choosing among them is its own complicated problem, and the right answer depends on the data in hand rather than on a rule of thumb. It is enough of a problem that tools automate it: IQ-TREE's ModelFinder [1] fits a large set of candidate models to your alignment and picks the best-supported one before building the tree, which is why so many pipelines simply let it decide.
+Choosing among them is its own complicated problem, and the right answer depends on the data in hand rather than on a rule of thumb. It is enough of a problem that tools automate it: IQ-TREE's ModelFinder [1] fits a large set of candidate models to your alignment and picks the best-supported one before building the tree. Most pipelines let it decide.
 
 Models of this kind also work on nucleotides, and there is no equivalent for the units further up. Nothing converts a changed allele number, or a gene present in one sample and absent in another, into an estimate of how much evolution it represents. An allele comparison has already discarded what a model would need, since a locus differing by one nucleotide and a locus differing by twenty both count as one allele difference. Trees built from allele distances or gene content are still useful for grouping samples, but the evolutionary context they can support is limited.
 
@@ -67,7 +67,7 @@ Models of this kind also work on nucleotides, and there is no equivalent for the
 
 The last decision is how the input becomes a shape. The methods are covered in [Methods for Building Trees](../building-trees/), so we will not work through them here, but one point belongs with the other two decisions.
 
-The method carries assumptions of its own, and they are separate from the model. Choosing a good model does not protect you from a method whose assumptions your data break. UPGMA is the clearest example: it assumes change accumulates at the same rate in every lineage, and it enforces that by drawing every tip the same distance from the root. Give it beautifully corrected distances and it will still flatten any real difference in rate between lineages, which distorts the relationships, not just the lengths.
+The method carries assumptions of its own, and they are separate from the model. Choosing a good model does not protect you from a method whose assumptions your data break. UPGMA is the clearest example: it assumes change accumulates at the same rate in every lineage, and it enforces that by drawing every tip the same distance from the root. Give it beautifully corrected distances and it will still flatten any real difference in rate between lineages, which distorts the relationships as well as the lengths.
 
 So all three decisions compound. The input sets what is available, the model determines what is estimated from it, and the method determines what is done with the result.
 
@@ -94,7 +94,7 @@ A branch length is only as meaningful as the three decisions behind it, and all 
 - **The model.** Without one, the lengths are whatever the distance measured and carry no evolutionary meaning. With one, they are an estimate of change, most often expressed as substitutions per site.
 - **The method.** The method decides how those values are distributed across the tree, and a method whose assumptions fail will misplace them.
 
-The question to ask of a tree, then, is not what the scale bar is counting. It is whether all three decisions support the reading you want to make of it.
+What the scale bar counts therefore matters less than whether all three decisions hold.
 
 ## Summary
 
@@ -107,7 +107,7 @@ The question to ask of a tree, then, is not what the scale bar is counting. It i
 - Jukes-Cantor is the only common model that can be applied straight to a distance value, because it assumes every change happens at the same rate; everything beyond it needs the alignment.
 - Choosing a model is complicated enough that tools such as IQ-TREE automate the selection.
 - Models work on nucleotides, so allele distances and gene content support only a limited evolutionary context.
-- A phylogeny is attempting to represent evolutionary change and a dendrogram is not, but attempting is not the same as succeeding.
+- A phylogeny attempts to represent evolutionary change and a dendrogram does not. Attempting is not the same as succeeding.
 - A tree is made of tips, internal nodes and branches, and its topology is a separate claim from its branch lengths.
 - The distance between two tips is the total length of the path joining them, and the vertical spacing carries no information.
 - Whether a branch length means anything depends on all three decisions, not on the units it is drawn in.

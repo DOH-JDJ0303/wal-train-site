@@ -171,10 +171,8 @@ different amounts:
 | PZ017009.1 / QB017949.1 | 245 | 219 | 26 |
 
 Almost all of the 199 differences between PZ017009.1 and PZ988141.1 came from those positions.
-That on its own does not tell us which of the two counts is the better one. An ambiguous base is
-certainly missing data, but a gap might be a real deletion, and a real deletion is a difference
-we would want to count. Deciding which number to trust means finding out what those 187
-positions actually are.
+Which count is better depends on what they are. An ambiguous base is missing data, but a gap
+might be a real deletion, and a deletion is a difference we would want to count.
 
 ### Ambiguous bases, or gaps?
 
@@ -199,9 +197,8 @@ PZ017009.1      0       187
 ```
 {: .output}
 
-Gaps account for most of it, so the question comes down to what kind of gaps they are. A
-deletion of this size in a measles genome would be remarkable, but it cannot be ruled out from a
-count alone. Where the gaps sit in the genome settles it.
+Gaps account for most of it. A deletion that size in a measles genome would be remarkable,
+though a count alone cannot rule it out. Where the gaps sit settles it.
 
 ### Where the gaps are
 
@@ -227,9 +224,8 @@ ttgttcaaaagaaacaaggacaaaccacccattacatcaggatccggtggagccatcaga
 ```
 {: .output}
 
-The gaps are not scattered through the genome. They are packed into a block at the very start,
-in the genomes whose sequence begins later than the others. Now look at the other end, by
-printing the last two lines of each sequence:
+The gaps sit in a block at the very start, in the genomes whose sequence begins later than the
+others. Now look at the other end, by printing the last two lines of each sequence:
 
 ```bash
 awk '/^>/ {if (name != "") print name ORS p2 ORS p1; name = $0; p1 = ""; p2 = ""; next}
@@ -260,19 +256,14 @@ sequence covering less of the genome than the others because it was assembled ag
 different reference. These genomes have not lost those bases. Nobody determined them.
 
 A gap in the middle of the alignment would be a different matter. A deletion carried by two
-genomes and absent from a third is real signal about how they are related, and dropping `-a`
-would throw it away. That is the trade in both directions: counting everything treats missing
-data as change, and counting only A, C, G and T treats real indels as missing. Neither is
-automatically right, which is why it is worth looking before choosing.
+genomes and absent from a third says something real about how they are related, and dropping
+`-a` would throw it away. Counting everything treats missing data as change; counting only
+A, C, G and T treats real indels as missing. Look before choosing.
 
-Here the gaps are terminal and the product of trimming, so for these three genomes the A, C, G
-and T counts are the ones to trust. With `-a`, every trimmed position counted as a difference,
-so the genome trimmed hardest looked furthest from all the others. That is what produced the
-apparent gradient of 199, 245 and 379. Without it, two genomes differ at 12 positions and the
-third sits about 218 from both.
-
-Those are two different answers to the same question, and nothing about the genomes changed
-between them.
+Here the gaps are terminal and the product of trimming, so the A, C, G and T counts are the
+ones to trust. With `-a`, every trimmed position counted as a difference, so the genome trimmed
+hardest sat furthest from all the others, producing the apparent gradient of 199, 245 and 379.
+Without it, two genomes differ at 12 positions and the third sits about 218 from both.
 
 ## What this shows
 {: .no-step}
@@ -281,4 +272,4 @@ between them.
 
 **What counts as a difference matters.** Ambiguous bases and gaps can come from low coverage or failed amplification as well as from real insertions and deletions. Counting them as differences treats missing data as real change. Skipping them treats real indels as missing. Neither choice is always right, but the choice can change how closely related the genomes appear, so it should always be reported. This is the distinction between absent and missing features from [How We Measure Differences](../measuring-differences/#how-missing-data-is-handled).
 
-**Find out where the missing data is, not just how much.** Counting ambiguous bases and gaps per genome takes one command, and looking at where they sit takes another. Here they turned out to be terminal gaps from trimming rather than real indels, and treating them as differences changed which genomes looked related to which. A sample trimmed harder than the rest will sit apart from everything in the run, which is easy to mistake for a biological signal.
+**Find out where the missing data sits.** Counting ambiguous bases and gaps per genome takes one command, and locating them takes another. Here they were terminal gaps from trimming, and counting them as differences changed which genomes looked related. A sample trimmed harder than the rest sits apart from everything in the run, which is easy to mistake for a biological signal.
