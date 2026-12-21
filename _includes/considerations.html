@@ -1,0 +1,45 @@
+{%- comment -%}
+  The points from earlier lessons that apply to one route of one method,
+  as a dt and dd pair for the route's question list.
+
+    {% include considerations.html method=m route=r %}
+
+  method  an entry from _data/methods.yml
+  route   one of its routes
+
+  Which points apply is worked out from the data already on the method and
+  the route, so a method never lists them itself. The text of each point
+  lives in _data/considerations.yml. Where several points come from the
+  same lesson, the lesson is named once.
+{%- endcomment -%}
+{%- assign cons = site.data.considerations -%}
+{%- assign con_keys = "" -%}
+{%- if include.route.starts contains "assemblies" -%}{%- assign con_keys = con_keys | append: "assemblies," -%}{%- endif -%}
+{%- if include.route.starts contains "reads" -%}{%- assign con_keys = con_keys | append: "reads," -%}{%- endif -%}
+{%- if include.route.starts contains "reference" -%}{%- assign con_keys = con_keys | append: "reference," -%}{%- endif -%}
+{%- if include.route.starts contains "scheme" -%}{%- assign con_keys = con_keys | append: "scheme," -%}{%- endif -%}
+{%- if include.method.compared contains "independent" -%}{%- assign con_keys = con_keys | append: "independent," -%}{%- endif -%}
+{%- if include.method.diversity contains "high" -%}{%- assign con_keys = con_keys | append: "diversity-high," -%}{%- endif -%}
+{%- if include.method.units contains "allele" -%}{%- assign con_keys = con_keys | append: "allele," -%}{%- endif -%}
+{%- if include.method.units contains "gene" -%}{%- assign con_keys = con_keys | append: "gene," -%}{%- endif -%}
+{%- assign con_list = con_keys | split: "," -%}
+{%- if con_list.size > 0 %}
+<dt>Keep in mind</dt>
+<dd>
+  <ul class="consideration-list">
+  {%- assign con_seen = "|" -%}
+  {%- for con_key in con_list -%}
+  {%- assign con = cons[con_key] -%}
+  {%- if con -%}
+  {%- assign con_mark = "|" | append: con.path | append: "|" -%}
+  {%- assign con_new = false -%}
+  {%- unless con_seen contains con_mark -%}
+    {%- assign con_seen = con_seen | append: con.path | append: "|" -%}
+    {%- assign con_new = true -%}
+  {%- endunless %}
+    <li>{{ con.text }}{% if con_new %} <a class="consideration-list__source" href="{{ con.path | relative_url }}">{{ con.source }}</a>{% endif %}</li>
+  {%- endif -%}
+  {%- endfor %}
+  </ul>
+</dd>
+{%- endif -%}

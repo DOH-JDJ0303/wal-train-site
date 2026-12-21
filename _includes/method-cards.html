@@ -75,6 +75,7 @@
         <dt>Missing data on this route</dt>
         <dd>{{ r.missing | markdownify }}</dd>
         {%- endif %}
+        {%- include considerations.html method=m route=r %}
       </dl>
     </section>
     {%- endfor %}

@@ -1,0 +1,75 @@
+# Points made earlier in the course that bear on a particular method, restated
+# on the method cards so a reader meeting a method for the first time sees the
+# caveats that come with it.
+#
+# Nothing is listed by hand on the methods themselves. _includes/considerations.html
+# works out which of these apply to a route from the data already recorded on the
+# method and the route:
+#
+#   starts contains assemblies, reads, reference or scheme
+#   compared contains independent
+#   diversity is high
+#   units contains allele or gene
+#
+# So adding a route that starts from assemblies picks up the assembly caveat
+# automatically, and changing the wording here changes it everywhere at once.
+#
+# Each entry: the text, and the lesson it comes from.
+
+assemblies:
+  text: >-
+    De novo assembly prioritises continuity over accuracy, and a finished assembly cannot
+    distinguish a confident call from a weak one. Differences can be reported that the reads
+    behind them would not support.
+  source: Factors That Impact Genetic Distance
+  path: /sections/genomic-relatedness/common-considerations/
+
+reads:
+  text: >-
+    Reads keep the redundancy needed to separate a confident call from a weak one, at the cost
+    of storage and an alignment step before anything can be compared.
+  source: Factors That Impact Genetic Distance
+  path: /sections/genomic-relatedness/common-considerations/
+
+reference:
+  text: >-
+    Only what is present in the reference can be compared, so the reference decides what the
+    analysis is able to see. References should be selected for completeness and accuracy.
+  source: Factors That Impact Genetic Distance
+  path: /sections/genomic-relatedness/common-considerations/
+
+scheme:
+  text: >-
+    The scheme fixes which loci are compared before any sample is examined. That is what makes
+    results comparable between laboratories, and it also means nothing outside the scheme is
+    ever looked at.
+  source: How We Measure Differences
+  path: /sections/genomic-relatedness/measuring-differences/
+
+independent:
+  text: >-
+    Each pair was compared over whatever that pair happened to share, so the resulting values
+    are not on a common scale and should not be read against one another.
+  source: How We Measure Differences
+  path: /sections/genomic-relatedness/measuring-differences/
+
+diversity-high:
+  text: >-
+    Adding more divergent samples shrinks the set of positions every sample shares, which
+    changes every distance in the run and not only the ones involving the new samples.
+  source: Factors That Impact Genetic Distance
+  path: /sections/genomic-relatedness/common-considerations/
+
+allele:
+  text: >-
+    A locus differing by one nucleotide and a locus differing by twenty both count as a single
+    allele difference, so resolution below the locus is lost.
+  source: How We Measure Differences
+  path: /sections/genomic-relatedness/measuring-differences/
+
+gene:
+  text: >-
+    Genes are gained and lost through different processes than those that change nucleotides,
+    so gene differences and nucleotide differences are not interchangeable.
+  source: How We Measure Differences
+  path: /sections/genomic-relatedness/measuring-differences/

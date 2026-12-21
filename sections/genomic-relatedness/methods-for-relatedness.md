@@ -38,6 +38,14 @@ Each row summarizes one method using the same icons as the method cards, so you 
 
 {% include method-cards.html %}
 
+## Tools
+
+Every tool named on the cards above, with the methods it can be used for. Most laboratories
+settle on one or two of these rather than running them all.
+{: .section-subtext}
+
+{% include tool-table.html methods="methods" %}
+
 ## Summary
 
 - Every method is a route from an input, through a comparison and a scope, to a genomic unit.

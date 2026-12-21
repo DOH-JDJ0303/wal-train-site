@@ -38,6 +38,13 @@ One row per route, so a method with several routes has several rows. Select a me
 
 {% include tree-cards.html %}
 
+## Tools
+
+Every tool named on the cards above, with the methods it can be used for.
+{: .section-subtext}
+
+{% include tool-table.html methods="tree_methods" %}
+
 ## Summary
 
 - A method does not determine what a tree supports. The genomic unit, the form of the input and the presence of a model all come first, and several routes arrive at the same method.

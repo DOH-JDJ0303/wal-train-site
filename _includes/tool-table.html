@@ -1,0 +1,55 @@
+{%- comment -%}
+  Every tool named by a set of methods, with the methods it supports.
+
+    {% include tool-table.html methods="methods" %}
+    {% include tool-table.html methods="tree_methods" %}
+
+  methods  the name of a data file under _data: "methods" for the
+           relatedness methods, "tree_methods" for the tree methods
+
+  Tools are read from _data/tools.yml and listed in the order they appear
+  there. A tool named by none of the methods in the set is left out, so the
+  same include gives each page only its own tools. Methods may name tools
+  on the method itself or on one of its routes; both are picked up.
+{%- endcomment -%}
+{%- assign tt_methods = site.data[include.methods] -%}
+<div class="method-table-wrap">
+<table class="method-table tool-table">
+  <thead>
+    <tr>
+      <th scope="col">Tool</th>
+      <th scope="col">What it does</th>
+      <th scope="col">Supports</th>
+    </tr>
+  </thead>
+  <tbody>
+  {%- for tool_pair in site.data.tools -%}
+    {%- assign tool_id = tool_pair[0] -%}
+    {%- assign tool = tool_pair[1] -%}
+    {%- assign tool_used = "" -%}
+    {%- for m in tt_methods -%}
+      {%- assign hit = false -%}
+      {%- if m.tools contains tool_id -%}{%- assign hit = true -%}{%- endif -%}
+      {%- for r in m.routes -%}
+        {%- if r.tools contains tool_id -%}{%- assign hit = true -%}{%- endif -%}
+      {%- endfor -%}
+      {%- if hit -%}
+        {%- capture tool_entry -%}<a href="#{{ m.id }}">{{ m.name }}</a>{%- endcapture -%}
+        {%- if tool_used == "" -%}
+          {%- assign tool_used = tool_entry -%}
+        {%- else -%}
+          {%- assign tool_used = tool_used | append: ", " | append: tool_entry -%}
+        {%- endif -%}
+      {%- endif -%}
+    {%- endfor -%}
+    {%- if tool_used != "" %}
+    <tr>
+      <th scope="row">{% if tool.url %}<a href="{{ tool.url }}">{{ tool.name }}</a>{% else %}{{ tool.name }}{% endif %}</th>
+      <td class="method-table__text">{{ tool.description }}</td>
+      <td class="method-table__text">{{ tool_used }}</td>
+    </tr>
+    {%- endif -%}
+  {%- endfor %}
+  </tbody>
+</table>
+</div>

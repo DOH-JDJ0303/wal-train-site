@@ -1029,6 +1029,37 @@ a.cell {
 
 .method-card__details { margin-top: 0.7rem; }
 
+// Points from earlier lessons restated on a method card
+// (_includes/considerations.html).
+.consideration-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  li {
+    border-left: 2px solid $hairline;
+    color: $muted-text;
+    font-size: 0.9rem;
+    margin: 0 0 0.5rem;
+    padding-left: 0.7rem;
+
+    &:last-child { margin-bottom: 0; }
+  }
+}
+
+.consideration-list__source {
+  display: inline-block;
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+
+// Summary of the software named on a methods page (_includes/tool-table.html).
+.tool-table {
+  th[scope="row"] { white-space: nowrap; }
+
+  td:last-child { min-width: 11rem; }
+}
+
 // Closing remark on a tree-method card (_includes/tree-cards.html).
 .method-card__closing {
   border-top: 1px solid $hairline;
