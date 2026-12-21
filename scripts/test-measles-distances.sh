@@ -11,6 +11,8 @@
 #    2. The alignment holds three sequences of equal length
 #    3. The pairwise counts with -a and without it are reported
 #    4. The ambiguous bases and gaps in each aligned genome are counted
+#    5. The first and last two lines of each aligned sequence are shown, which is
+#       where the activity looks for terminal gaps
 #
 #  It also writes expected_outputs.md, with text you can paste into the
 #  activity's "TODO" output blocks, and notes whether the closest pair
@@ -120,6 +122,23 @@ else
   echo "      to show. The activity's table of dropped positions assumes there are some."
 fi
 
+step "First two lines of each aligned sequence"
+HEAD2=$(awk '/^>/ {c = 0} ++c <= 2' measles_aln.fasta)
+printf '%s\n' "$HEAD2"
+
+step "Last two lines of each aligned sequence"
+TAIL2=$(awk '/^>/ {if (name != "") print name ORS p2 ORS p1; name = $0; p1 = ""; p2 = ""; next}
+     {p2 = p1; p1 = $0}
+     END {print name ORS p2 ORS p1}' measles_aln.fasta)
+printf '%s\n' "$TAIL2"
+
+if printf '%s\n' "$HEAD2" "$TAIL2" | grep -q -- '-'; then
+  pass "the ends of the alignment carry gaps, as the activity describes"
+else
+  echo "NOTE: no gaps at the ends of the alignment. The activity's explanation of terminal"
+  echo "      gaps from trimming will not match what learners see."
+fi
+
 closest() { sort -t$'\t' -k3,3n | head -1 | awk -F'\t' '{print $1 " and " $2 " (" $3 ")"}'; }
 CLOSE_ALL=$(printf '%s\n' "$ABSOLUTE" | closest)
 CLOSE_ACGT=$(printf '%s\n' "$ACGT" | closest)
@@ -166,6 +185,16 @@ $ACGT
 ## Ambiguous bases and gaps per genome
 \`\`\`text
 $AMBIG
+\`\`\`
+
+## First two lines of each aligned sequence
+\`\`\`text
+$HEAD2
+\`\`\`
+
+## Last two lines of each aligned sequence
+\`\`\`text
+$TAIL2
 \`\`\`
 
 Closest pair, all differences: $CLOSE_ALL
