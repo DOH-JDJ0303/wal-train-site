@@ -13,7 +13,7 @@
   {%- endif -%}
   <h1 class="lesson-title">{{ page.title }}</h1>
   <div class="lesson-meta">
-    <span class="type-badge type-badge--{{ kind }}">{% include icon.html name=kind %} {{ kind | capitalize }}</span>
+    <span class="type-badge type-badge--{{ kind }}">{% include icon.html name=kind %} {% if kind == "activity" %}Optional activity{% else %}{{ kind | capitalize }}{% endif %}</span>
     {%- if page.duration -%}<span class="meta-item">{% include icon.html name="clock" %} {{ page.duration }}</span>{%- endif -%}
     {%- if page.instructor -%}<span class="meta-item">{{ page.instructor }}</span>{%- endif -%}
   </div>

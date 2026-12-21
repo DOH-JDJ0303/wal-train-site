@@ -3,7 +3,7 @@ layout: activity
 section: classification-subtyping
 order: 6
 title: "Cataloged Names vs. Agnostic Clusters: MLST and Floc"
-nav_title: "Activity: MLST vs. Floc"
+nav_title: "Optional: MLST vs. Floc"
 description: Type three closely related E. coli isolates with MLST and cluster them with Floc, and see how a sequence type boundary can split isolates that should be compared.
 objectives:
   - Download a set of genome assemblies from a list of accessions

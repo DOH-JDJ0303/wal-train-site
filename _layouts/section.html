@@ -25,7 +25,7 @@ layout: default
       <a class="item-card item-card--{{ it.layout }}" href="{{ it.url | relative_url }}" data-lesson="{{ it.url | relative_url }}">
         <span class="item-step">{{ forloop.index }}</span>
         <span class="item-main">
-          <span class="item-kind">{% include icon.html name=it.layout %} {{ it.layout | capitalize }}{% if it.duration %} · {{ it.duration }}{% endif %}</span>
+          <span class="item-kind">{% include icon.html name=it.layout %} {% if it.layout == "activity" %}Optional activity{% else %}{{ it.layout | capitalize }}{% endif %}{% if it.duration %} · {{ it.duration }}{% endif %}</span>
           <span class="item-title">{{ it.title }}</span>
           {%- if it.description -%}<span class="item-desc">{{ it.description }}</span>{%- endif -%}
         </span>

@@ -37,7 +37,7 @@ layout: default
           {%- else -%}
           {% include icon.html name="lecture" %} {{ lec.size }} lecture{% if lec.size != 1 %}s{% endif %}
           <span class="dot">·</span>
-          {% include icon.html name="activity" %} {{ act.size }} activit{% if act.size != 1 %}ies{% else %}y{% endif %}
+          {% include icon.html name="activity" %} {{ act.size }} optional activit{% if act.size != 1 %}ies{% else %}y{% endif %}
           {%- endif -%}
         </span>
       </a>

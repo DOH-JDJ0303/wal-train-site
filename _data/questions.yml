@@ -159,7 +159,7 @@ core-diversity-threshold:
   answer: 2
   explanation: "Added background diversity shrinks the core, so fewer positions contribute to each pairwise count and every distance is computed over less sequence. The threshold was calibrated against a larger denominator, so applying it unchanged makes isolates look closer than the original calibration intended."
 
-# ---- Absolute or Relative? Comparing Measles Genomes ---------------------
+# ---- What Counts as a Difference? Comparing Measles Genomes --------------
 measles-relative:
   type: open
   question: "Using only these percentages, can you tell which two genomes are most closely related? How confident would you be explaining the difference to someone else?"

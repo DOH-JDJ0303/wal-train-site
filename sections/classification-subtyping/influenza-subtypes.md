@@ -2,8 +2,8 @@
 layout: activity
 section: classification-subtyping
 order: 7
-title: "Optional: One Species, Many Subtypes: Influenza A"
-nav_title: "Optional activity: Influenza A"
+title: "One Species, Many Subtypes: Influenza A"
+nav_title: "Optional: Influenza A"
 description: Compare two influenza A genomes with FastANI and classify their segments with CDC LABEL to see why one species can contain very different viruses.
 objectives:
   - Download influenza genomes from NCBI with the `datasets` command-line tool

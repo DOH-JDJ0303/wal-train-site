@@ -3,7 +3,7 @@ layout: activity
 section: phylogenetic-methods
 order: 3
 title: "Masked and Unmasked"
-nav_title: "Activity: Masking Recombination"
+nav_title: "Optional: Masking Recombination"
 description: Run a recombination-masking tool on one collection, build a tree before and after, and quantify how much the masking changed.
 duration: 30 min
 objectives:

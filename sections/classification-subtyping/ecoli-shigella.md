@@ -3,7 +3,7 @@ layout: activity
 section: classification-subtyping
 order: 3
 title: "When Names and Genomes Disagree: E. coli and Shigella"
-nav_title: "Activity: E. coli vs. Shigella"
+nav_title: "Optional: E. coli vs. Shigella"
 description: Two isolates thought to be Shigella flexneri look like the same species by FastANI, until GAMBIT and ShigaPass show that one of them is E. coli.
 objectives:
   - Download genome assemblies from NCBI with the `datasets` command-line tool

@@ -2,9 +2,9 @@
 layout: activity
 section: genomic-relatedness
 order: 2
-title: "Absolute or Relative? Comparing Measles Genomes"
-nav_title: "Activity: Absolute and Relative Distances"
-description: Align three measles genomes and compare them as relative and absolute distances, then see how counting only A, C, G and T can change what the differences tell you.
+title: "What Counts as a Difference? Comparing Measles Genomes"
+nav_title: "Optional: What Counts as a Difference"
+description: Align three measles genomes and count the differences between them three ways, then work out why the counts disagree and which one to believe.
 duration: 20 min
 objectives:
   - Download virus genomes from NCBI with the `datasets` command-line tool
