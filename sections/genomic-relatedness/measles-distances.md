@@ -10,7 +10,7 @@ objectives:
   - Download virus genomes from NCBI with the `datasets` command-line tool
   - Align genomes with MAFFT and count pairwise differences with `snp-dists`
   - Explain why relative distances are hard to interpret when differences are small compared to the genome
-  - Work out where the missing data in an alignment sits, and why that matters
+  - Work out whether the gaps in an alignment are real deletions or sequence nobody determined
   - Show how the choice of what counts as a difference can change a comparison
 prerequisites:
   - Completed the lecture [How We Measure Differences](../measuring-differences/)
@@ -160,24 +160,29 @@ PZ017009.1      PZ988141.1      12
 
 ## Why the two counts differ
 
-Both runs read the same alignment, so everything that dropped was a position where at least one
-genome had something other than A, C, G or T. Every pair dropped, but by very different amounts:
+Both runs read the same alignment, so every difference that disappeared was a position where at
+least one genome held something other than A, C, G or T. Every pair dropped, but by very
+different amounts:
 
-| Pair | All differences | A, C, G and T only | Positions that were not a real comparison |
+| Pair | All differences | A, C, G and T only | Difference between the two counts |
 |---|---|---|---|
 | PZ017009.1 / PZ988141.1 | 199 | 12 | 187 |
 | PZ988141.1 / QB017949.1 | 379 | 218 | 161 |
 | PZ017009.1 / QB017949.1 | 245 | 219 | 26 |
 
-Almost all of the 199 differences between PZ017009.1 and PZ988141.1 were positions where one of
-them had no base to compare. Where both genomes were actually determined, they differ at 12
-positions. It is worth finding out where those 187 positions came from.
+Almost all of the 199 differences between PZ017009.1 and PZ988141.1 came from those positions.
+That on its own does not tell us which of the two counts is the better one. An ambiguous base is
+certainly missing data, but a gap might be a real deletion, and a real deletion is a difference
+we would want to count. Deciding which number to trust means finding out what those 187
+positions actually are.
 
 ### Ambiguous bases, or gaps?
 
-A position can fail to be a real comparison in two ways. An **ambiguous base** (`N`) means the
-base could not be determined, usually from low coverage or a failed amplicon. A **gap** (`-`)
-means MAFFT had nothing to line up there at all. Count both in each aligned sequence:
+The two have different meanings. An **ambiguous base** (`N`) is missing data by definition: the
+base could not be determined, usually from low coverage or a failed amplicon. A **gap** (`-`) is
+not so clear. It can mean one genome genuinely lacks sequence the others have, which is a real
+difference, or that the sequence was simply never determined. Count both in each aligned
+sequence:
 
 ```bash
 awk 'BEGIN {print "sequence\tNs\tgaps"}
@@ -191,9 +196,9 @@ TODO
 ```
 {: .output}
 
-Gaps account for most of it, which is the more surprising answer. These are whole genomes of the
-same virus, so a gap means one of them is missing sequence the others have. Before treating that
-as an insertion or a deletion, find out where in the genome the gaps sit.
+Gaps account for most of it, so the question comes down to what kind of gaps they are. A
+deletion of this size in a measles genome would be remarkable, but it cannot be ruled out from a
+count alone. Where the gaps sit in the genome settles it.
 
 ### Where the gaps are
 
@@ -227,20 +232,25 @@ The same pattern appears there.
 
 ### What terminal gaps actually are
 
-Gaps at the ends of an alignment are almost never biology. They come from how the sequence was
-produced and trimmed: reads clipped at the ends, primer regions removed, or a submitted sequence
-covering less of the genome than the others because it was assembled against a different
-reference. The genomes have not lost those bases. Nobody determined them.
+A gap at the end of an alignment, in a block, is rarely biology. It comes from how the sequence
+was produced and trimmed: reads clipped at the ends, primer regions removed, or a submitted
+sequence covering less of the genome than the others because it was assembled against a
+different reference. These genomes have not lost those bases. Nobody determined them.
 
-With `-a`, every one of those positions counts as a difference, so a genome that was trimmed
-harder than the rest looks further from all of them. That is what produced the apparent gradient
-of 199, 245 and 379. Counting only A, C, G and T removes those positions, and a different
-picture appears: two genomes that differ at 12 positions, with the third about 218 away from
-both.
+A gap in the middle of the alignment would be a different matter. A deletion carried by two
+genomes and absent from a third is real signal about how they are related, and dropping `-a`
+would throw it away. That is the trade in both directions: counting everything treats missing
+data as change, and counting only A, C, G and T treats real indels as missing. Neither is
+automatically right, which is why it is worth looking before choosing.
 
-Those are two different answers to the same question. One says the three genomes form a
-gradient; the other says two are nearly identical and the third is clearly apart. Nothing about
-the genomes changed between them, only the handling of positions that were never compared.
+Here the gaps are terminal and the product of trimming, so for these three genomes the A, C, G
+and T counts are the ones to trust. With `-a`, every trimmed position counted as a difference,
+so the genome trimmed hardest looked furthest from all the others. That is what produced the
+apparent gradient of 199, 245 and 379. Without it, two genomes differ at 12 positions and the
+third sits about 218 from both.
+
+Those are two different answers to the same question, and nothing about the genomes changed
+between them.
 
 ## What this shows
 {: .no-step}
