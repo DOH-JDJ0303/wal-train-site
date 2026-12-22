@@ -13,7 +13,7 @@ objectives:
   - Identify which methods are used for which organisms in surveillance.
 ---
 
-So far in this section, we've looked at how differences are measured in [How We Measure Differences](../measuring-differences/), and at how diversity and the choice between reads and assemblies affect every comparison in [Factors That Impact Genetic Distance](../common-considerations/). Now we will explore how these concepts apply to common methods used to perform high-resolution genomic comaprisons in public health. 
+So far in this section, we've looked at how differences are measured in [How We Measure Differences](../measuring-differences/), and at how diversity and the choice between reads and assemblies affect every comparison in [Factors That Impact Genetic Distance](../common-considerations/). Now we will explore how these concepts apply to common methods used to perform high-resolution genomic comparisons in public health. 
 
 Use the flowchart and table below to explore the different methods with those concepts in mind. For each method, think about what it counts, whether its comparisons are joint or independent, how it handles missing data, and how well it holds up as samples become more diverse.
 
@@ -26,7 +26,7 @@ Read the chart from left to right: every method starts from reads or assemblies,
 
 {% include method-flow.html %}
 
-> All of these methods can be performed using independent comparisons, but pangenome SNV is the only one that requires them. The other methods are shown as joint because that is how they are most commonly performed.
+> All of these methods can be performed using independent comparisons, but only pangenome SNV and wgMLST require them. These two methods include sites or loci that are only present in some samples, so what is compared differs from pair to pair. The other methods are shown as joint because that is how they are most commonly performed.
 {: .note}
 
 ## Methods side by side
@@ -55,7 +55,7 @@ Every tool named on the cards below, with the methods it can be used for.
 - Every method is a route from an input, through a comparison and a scope, to a genomic unit.
 - The same method can often be reached by more than one route, and each route brings its own caveats.
 - Core genome SNV, core gene SNV and gene presence and absence can come from the same alignments, keeping different parts of them.
-- Comparing the core is usually a joint comparison, whereas pangenome SNV requires independent comparisons because each pair is only compared at the sites both samples have.
+- Comparing the core is usually a joint comparison, whereas pangenome SNV and wgMLST require independent comparisons because each pair is usually only compared at the sites or loci both samples have.
 
 <details class="hint" markdown="1">
 <summary>References for this section</summary>

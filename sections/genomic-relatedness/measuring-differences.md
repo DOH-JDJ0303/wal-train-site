@@ -94,12 +94,12 @@ It is important to differentiate between a feature that is truly absent and a fe
 Whatever the cause, the series still has to be the same length for both samples, so a feature that cannot be called in one of them leaves only three options:
 
 - **Drop the sample.** The series is unchanged for every other sample, but you lose this sample.
-- **Drop the feature.** No pair is compared at that position, but the sample is retained.
+- **Drop the feature.** The sample is retained, but the feature is not compared. It can be dropped for every pair (a joint comparison) or only for the pairs where it is missing (an independent comparison).
 - **Keep the feature and give the sample a value.** Everything is retained but the values change meaning.
 
 Dropping samples from an analysis can obscure important epidemiological relationships and should be avoided if possible.
 
-Dropping the feature is how a _core_ is built. While this approach ensures we only count true differences, it can also exclude large portions of the genome if low-quality samples are included (too much of the genome is missing) or if the samples are too diverse (too many regions cannot be compared). We will learn more about this in [Factors That Impact Genetic Distance](../common-considerations/#sample-diversity).
+Dropping the feature for every pair is how a _core_ is built. While this approach ensures we only count true differences, it can also exclude large portions of the genome if low-quality samples are included (too much of the genome is missing) or if the samples are too diverse (too many regions cannot be compared). We will learn more about this in [Factors That Impact Genetic Distance](../common-considerations/#sample-diversity).
 
 Assigning a value to missing features seems like a reasonable compromise because it allows us to keep all samples and all features. However, this approach comes with a risk. It is often difficult to differentiate between regions that are truly missing from a sample and ambiguous regions that could not be called due to inadequate data. Even identical samples can appear very different if we count these uncertain regions as differences, as the figure below demonstrates.
 

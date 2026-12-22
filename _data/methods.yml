@@ -225,7 +225,7 @@
     samples have. The sites compared therefore differ from pair to pair.
   diversity: [low]
   diversity_note: >-
-    Diversity has a smaller impact because each pair is compared indendepently.
+    Diversity has a smaller impact because each pair is compared independently.
   units: [substitution]
   unit_note: Includes sites outside the core, which the other SNV methods leave out.
   missing: >-
@@ -274,10 +274,10 @@
   units: [allele]
   unit_note: Allele differences can result for any number of nucleotide changes (1 or 100).
   missing: >-
-    Loci that fail to type because of low coverage, a contig break, a new allele or a paralog.
-    These are usually ignored pair by pair, with a limit on how many can be missing per sample.
-    Without that limit, a sample with many untyped loci can produce unreliable distances.
-  missing_short: Untyped loci, limited per sample
+    Loci can be missing because of low coverage, a contig break, or a failed allele call. They
+    are usually skipped for that pair, which can make samples look more similar than they are.
+    Most workflows therefore limit how many loci can be missing per sample.
+  missing_short: Skipped for that pair, limited per sample
   expressed: [absolute]
   expressed_note: Reported with the number of loci compared.
   organisms: [bacteria]
@@ -304,20 +304,23 @@
 - id: wgmlst
   name: wgMLST
   lead: The scheme is extended beyond the core to include accessory loci.
-  compared: [joint]
+  compared: [independent]
   compared_note: >-
-    The scheme is fixed in advance, but accessory loci are only present in some samples, so the
-    loci a pair shares depend on that pair.
+    The scheme is fixed in advance, but many accessory loci are only present in some samples.
+    Each pair is usually compared only at the loci both samples have.
   diversity: [low]
   diversity_note: >-
-    Tolerant for the same reasons as cgMLST, although missing data grows faster. Gained and lost
-    accessory loci count directly as differences.
-  units: [allele, gene]
+    A recombined locus counts as one difference, which limits the effect of recombination.
+    However, fewer loci are shared as samples become more diverse.
+  units: [allele]
   unit_note: >-
-    A difference at an accessory locus may reflect a gene being gained or lost rather than a
-    sequence change, and the profile can't tell these apart.
-  missing: An untyped locus and an absent locus look the same in the profile.
-  missing_short: Untyped and absent look the same
+    Accessory loci only add to the distance when both samples have the locus, so gene gain and
+    loss is usually not counted.
+  missing: >-
+    Missing loci are usually skipped for that pair, whether the gene is truly absent or could not
+    be called. Some tools can treat a missing locus as its own allele. This counts gene gain and
+    loss, but it also counts failed calls as differences.
+  missing_short: Skipped for that pair
   expressed: [absolute]
   expressed_note: The number of loci compared varies between pairs, so report it.
   organisms: [bacteria]

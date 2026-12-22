@@ -281,7 +281,7 @@ diversity and epidemiological evidence, is covered in
 alignable sequence, whereas the gene core is a count of shared loci. Published analyses use both
 and do not always say which, so check which definition was used before comparing results.
 
-| | Nucleotide core (Parsnp, snippy-core) | Gene core (Panaroo, cgMLST) |
+| | Nucleotide core (Parsnp, snippy-core) | Gene core (Panaroo) |
 |---|---|---|
 | Unit | Base pairs of alignable sequence | Count of shared loci |
 | Depends on | Alignment, reference, coverage | Annotation, clustering threshold |

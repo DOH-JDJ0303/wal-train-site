@@ -40,8 +40,9 @@ reference:
 
 scheme:
   text: >-
-    The scheme fixes which loci are compared before any sample is examined. This makes results
-    comparable between laboratories, but differences outside the scheme are not examined.
+    The scheme sets which loci can be compared before any sample is examined. This helps make
+    results comparable between laboratories, but differences outside the scheme are not
+    examined.
   source: How We Measure Differences
   path: /sections/genomic-relatedness/measuring-differences/
 
