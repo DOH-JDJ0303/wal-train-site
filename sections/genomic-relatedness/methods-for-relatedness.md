@@ -13,11 +13,13 @@ objectives:
   - Identify which methods are used for which organisms in surveillance.
 ---
 
-So far in this section, we've looked at how differences are measured in [How We Measure Differences](../measuring-differences/), and at how diversity and the choice between reads and assemblies affect every comparison in [Factors That Impact Genetic Distance](../common-considerations/). Use the flowchart and table below to explore the different methods with those concepts in mind. For each method, think about what it counts, whether its comparisons are joint or independent, how it handles missing data, and how well it holds up as samples become more diverse.
+So far in this section, we've looked at how differences are measured in [How We Measure Differences](../measuring-differences/), and at how diversity and the choice between reads and assemblies affect every comparison in [Factors That Impact Genetic Distance](../common-considerations/). Now we will explore how these concepts apply to common methods used to perform high-resolution genomic comaprisons in public health. 
+
+Use the flowchart and table below to explore the different methods with those concepts in mind. For each method, think about what it counts, whether its comparisons are joint or independent, how it handles missing data, and how well it holds up as samples become more diverse.
 
 ## How each method is built
 
-Read the chart from left to right: every method starts from reads or assemblies, compares samples by alignment or by k-mers, looks at either the whole genome or only the coding regions, and counts a particular genomic unit. Hover over a box, or tap it, to trace every route through it. Select a method to jump to its details below, and use **Clear selection** to start over.
+Read the chart from left to right: every method starts from reads or assemblies, compares samples by alignment or by k-mers, looks at either the whole genome or only the coding regions, and counts a particular genomic unit. Hover over each method to see the combination of approaches commonly used. Select a method to jump to its details below, and use **Clear selection** to start over.
 {: .section-subtext}
 
 {% include tag-legend.html categories="compared,diversity" %}
@@ -34,17 +36,16 @@ Each row summarizes one method using the same icons as the method cards, so you 
 > You may also come across average nucleotide identity (ANI) and sketch distances, such as those from Mash [7]. These reduce each comparison to a single number and are useful for species identification and screening, but they don't have enough resolution for population-level investigations, so they aren't covered here. ANI is covered in [Genome-Based Species Identification](../../classification-subtyping/species-identification/).
 {: .note}
 
-## Methods
+## Methods by tool
 
-{% include method-cards.html %}
-
-## Tools
-
-Every tool named on the cards above, with the methods it can be used for. Most laboratories
-settle on one or two of these rather than running them all.
+Every tool named on the cards below, with the methods it can be used for.
 {: .section-subtext}
 
 {% include tool-table.html methods="methods" %}
+
+## Methods
+
+{% include method-cards.html %}
 
 ## Summary
 
