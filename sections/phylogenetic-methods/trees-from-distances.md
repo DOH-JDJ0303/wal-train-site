@@ -35,7 +35,7 @@ Both are representations of the relationships between multiple samples. The diff
 
 The matrices we will be discussing are complete and symmetric, meaning that they hold a value for every pairwise comparison, including the comparison of a sample against itself, which is always zero, and that the values for reciprocal pairs are identical (A x B == B x A).
 
-> Recall that distances can be calculated in a joint or independent manner. While both types of distance can be represented in a matrix, only joint distances can be truly compared with one another. Distances determined independently for each pair are not necessarily on the same scale, which increases the likelihood of bias. This is particularly relevant for pangenome-based SNV calculations, which are derived using independent comparisons between samples.
+> Recall that distances can be calculated in a joint or independent manner. While both types of distance can be represented in a matrix, only joint distances can be truly compared with one another. Distances determined independently for each pair are not necessarily on the same scale, which increases the likelihood of bias. This is particularly relevant for pangenome SNV distances, because each pair is only compared at the sites both samples have.
 {: .important}
 
 ## The evolutionary model

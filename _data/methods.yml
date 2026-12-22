@@ -221,8 +221,8 @@
   lead: Differences are counted across the whole pangenome, not just the part every sample shares.
   compared: [independent]
   compared_note: >-
-    Only possible with independent comparisons. No sample has a call at every site, so each
-    pair is compared over the sites the two share.
+    Sites are collected from every sample, but each pair is only compared at the sites both
+    samples have. The sites compared therefore differ from pair to pair.
   diversity: [low]
   diversity_note: >-
     Sites come from the whole collection, at the cost of more missing data as diversity grows.
@@ -230,10 +230,9 @@
   units: [substitution]
   unit_note: Includes sites outside the core, which the other SNV methods leave out.
   missing: >-
-    How missing sites are handled affects what the result means. Comparing each pair over the
-    sites it shares gives each pair its own denominator. Counting missing sites as differences instead
-    inflates the distance.
-  missing_short: Each pair compared over its shared sites
+    Sites missing from either sample are usually skipped for that pair. Some tools can count
+    them as differences instead, which inflates the distance.
+  missing_short: Skipped for that pair
   expressed: [absolute]
   expressed_note: Report the number of sites each pair was compared over.
   organisms: [bacteria]
@@ -246,14 +245,14 @@
       steps: [assemblies, between, coding, substitutions]
       summary: >-
         Every gene, core and accessory, is aligned across the samples that carry it. Each pair
-        is then compared over the genes the two share.
+        is then compared using only the genes both samples have.
       starts: [assemblies]
       starts_note: A pangenome graph [6] can be used instead to include the regions between genes.
       tools: [panaroo, pirate]
     - id: reads-kmers
       label: Reads, split k-mers
       steps: [reads, kmers, whole-genome, substitutions]
-      summary: Split k-mers are compared pair by pair, over whichever split k-mers each pair shares [15].
+      summary: Split k-mers are collected from every sample, but each pair is compared using only the split k-mers both samples have [15].
       starts: [reads]
       tools: [ska2, ksnp4, ksnp3]
     - id: assemblies-kmers
