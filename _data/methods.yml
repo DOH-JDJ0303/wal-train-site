@@ -69,10 +69,10 @@
 
 - id: whole-gene-alignment
   name: Whole gene alignment
-  lead: Each gene is aligned separately across samples.
+  lead: Each gene is aligned separately across samples. Differences in regions between genes (intergenic regions) are not counted.
   compared: [joint]
   compared_note: >-
-    Joint within each gene. Across genes, which genes a pair shares depends on that pair.
+    Alignments are built across each sample per gene so every pair is compared over the same positions within that gene.
   diversity: [medium]
   diversity_note: >-
     A gene that won't align, or that carries a recombined region, affects only that gene.
@@ -84,11 +84,8 @@
   missing_short: Samples without the gene left out
   expressed: [absolute]
   expressed_note: >-
-    Per gene, or summed across genes. A summed count needs the number of genes behind it.
-  organisms: [bacteria, viruses]
-  organisms_note: >-
-    Gene-level comparisons within bacterial species, and individual viral genes where whole
-    genome alignment isn't appropriate.
+    Per gene, or summed across genes.
+  organisms: [fungi, bacteria, viruses]
   routes:
     - id: assemblies-between
       label: Assemblies, aligned to each other
@@ -104,30 +101,29 @@
   lead: Differences are counted across the part of the genome that can be compared in every sample.
   compared: [joint]
   compared_note: >-
-    The core is set across every sample before any pair is compared, so adding a divergent
-    sample shrinks the core and changes every value in the matrix.
+    The core is defined across every sample before any pair is compared. Adding divergent
+    samples can limit what is compared.
   diversity: [high]
   diversity_note: >-
-    Samples far from the reference, or from each other, compare poorly, and the core shrinks as
-    diversity grows. Recombined regions add many differences at once, so they are usually
-    detected and masked before counting [2,3].
+    The core shrinks as samples become more diverse, leaving less of the genome to compare.
+    Recombination can also add many differences at once, so recombined regions are usually
+    masked before counting [2,3].
   units: [substitution]
   unit_note: >-
-    Indels and complex variants are usually set aside, even though they're present in the
-    underlying alignment.
+    Indels and complex variants may be present in the alignment but are typically excluded.
   missing: >-
-    Mostly handled by the core itself, since positions missing from too many samples are
-    excluded. A strict core requires every sample, and a soft core allows a stated fraction to
-    be missing. Relaxing the threshold usually adds many more variant sites.
+    Only core regions are compared, so positions with missing data are excluded. Some methods
+    use a _soft core_, which allows a small fraction of samples to be missing at each position.
   missing_short: Excluded by the core definition
   expressed: [absolute]
-  expressed_note: Always report the size of the core alongside it.
-  organisms: [bacteria, fungi]
+  organisms: [bacteria, fungi, viruses]
   organisms_note: >-
-    The highest-resolution option, used for transmission and outbreak linkage. In foodborne
-    surveillance it resolves clusters already found by an allele-based scheme [11], and it is
-    the more discriminatory routine option for *Mycobacterium tuberculosis* complex [12]. Also
-    used within *Candida auris* clades, against a reference from the same clade.
+    Often the best choice for organisms with larger, more complex genomes, such as bacteria and
+    fungi. It is commonly used to investigate transmission and outbreaks, including resolving
+    foodborne clusters first identified by an allele-based scheme [11], and distinguishing
+    closely related *Mycobacterium tuberculosis* complex [12] and *Candida auris* isolates. It
+    can also be used for simple genomes, such as viruses, but whole genome alignment is
+    generally preferred.
   routes:
     - id: reads-reference
       label: Reads, mapped to a reference
@@ -137,9 +133,9 @@
         every sample form the core, and the evidence behind each call, such as depth and base
         quality, is kept.
       starts: [reads, reference]
-      starts_note: Accuracy also degrades as the samples become more divergent from the reference [1].
+      starts_note: Reference quality can greatly impact accuracy [1].
       tools: [snippy, cfsan-snp-pipeline, lyve-set, gatk]
-      tools_note: GATK is most often used for fungi, through CDC's MycoSNP pipeline.
+      tools_note: Each tool is often designed for a specific type of organism (e.g., GATK for Eukaryotic organisms and snippy for bacteria).
     - id: assemblies-reference
       label: Assemblies, mapped to a reference
       steps: [assemblies, reference, whole-genome, substitutions]
@@ -148,7 +144,7 @@
         be compared in every sample form the core. This lets you include samples that only have
         an assembly, such as public data, but the evidence behind each call is lost.
       starts: [assemblies, reference]
-      starts_note: Accuracy also degrades as the samples become more divergent from the reference [1].
+      starts_note: Reference quality can greatly impact accuracy [1].
       tools: [snippy, csp2]
       tools_note: Snippy breaks assemblies into simulated reads before mapping them.
     - id: assemblies-between
@@ -170,8 +166,9 @@
         found in every sample form the core [15].
       starts: [reads]
       starts_note: >-
-        Differences closer together than the k-mer length break the match, so this route works
-        best for closely related samples [15].
+        Split k-mers only match when the sequence on both sides of the middle base is identical.
+        Differences that are close together prevent a match and can be missed, so this route
+        works best for closely related samples [15].
       tools: [ska2, ksnp4, ksnp3]
       tools_note: SKA2 is the current version of SKA, and kSNP4 the current version of kSNP.
     - id: assemblies-kmers
