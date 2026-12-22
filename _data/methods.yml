@@ -225,20 +225,16 @@
     samples have. The sites compared therefore differ from pair to pair.
   diversity: [low]
   diversity_note: >-
-    Sites come from the whole collection, at the cost of more missing data as diversity grows.
-    Recombined and recently acquired regions are deliberately included, so they count fully.
+    Diversity has a smaller impact because each pair is compared indendepently.
   units: [substitution]
   unit_note: Includes sites outside the core, which the other SNV methods leave out.
   missing: >-
-    Sites missing from either sample are usually skipped for that pair. Some tools can count
-    them as differences instead, which inflates the distance.
+    Sites missing from either sample are usually skipped for that pair.
   missing_short: Skipped for that pair
   expressed: [absolute]
-  expressed_note: Report the number of sites each pair was compared over.
-  organisms: [bacteria]
+  organisms: [fungi, bacteria]
   organisms_note: >-
-    Mostly a research method. Useful when the signal sits outside the core, and least useful
-    when a stable, portable number is needed.
+    Can be applied to any organism, but is most useful for bacteria and fungi where the pangenome is large and the core is small.
   routes:
     - id: assemblies-between
       label: Assemblies, aligned to each other
@@ -265,20 +261,18 @@
 - id: cgmlst
   name: cgMLST
   lead: >-
-    Differences are counted across a fixed scheme of loci, from seven housekeeping genes in
-    MLST to hundreds or thousands in cgMLST.
+    Samples are compared using a fixed set of core genes, called a scheme. Each gene is
+    assigned an allele number, and the distance is the number of genes with different alleles.
+    Schemes usually include hundreds to thousands of genes, compared with about seven in
+    traditional MLST.
   compared: [joint]
   compared_note: >-
-    The scheme is fixed in advance, and allele numbers are shared between laboratories [10], so
-    results can be compared between laboratories and over time. Resolution is capped by the
-    scheme.
+    The scheme is defined in advance. This can limit what differences are detected but also allows for standardization across laboratories [10].
   diversity: [low]
   diversity_note: >-
-    A locus that fails simply drops out, but schemes only work within the species they were
-    built for. A recombined locus counts as one difference, which limits the effect of
-    recombination without having to detect it.
+    Schemes are designed for a specific organism group (e.g., species or subspecies), therefore limiting the diversity of genes included. Paralogs are often difficult to differentiate and may therefore be excluded.
   units: [allele]
-  unit_note: Any difference within a locus counts once, however many bases differ.
+  unit_note: Allele differences can result for any number of nucleotide changes (1 or 100).
   missing: >-
     Loci that fail to type because of low coverage, a contig break, a new allele or a paralog.
     These are usually ignored pair by pair, with a limit on how many can be missing per sample.
@@ -317,7 +311,7 @@
   diversity: [low]
   diversity_note: >-
     Tolerant for the same reasons as cgMLST, although missing data grows faster. Gained and lost
-    accessory loci still count directly as differences.
+    accessory loci count directly as differences.
   units: [allele, gene]
   unit_note: >-
     A difference at an accessory locus may reflect a gene being gained or lost rather than a
