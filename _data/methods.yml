@@ -47,37 +47,29 @@
     difference in them is counted.
   units: [substitution, indel, complex]
   missing: >-
-    An ambiguous base and a true deletion mean different things, so record them differently:
-    ambiguous positions with the proper IUPAC code, and deletions as gaps. Once the consensus
-    is built, you can't tell them apart without going back to the reads.
+    Indels are often counted as differences using this method, so differentiate these from ambigous bases (`N`) is critical.
   missing_short: Ambiguous bases vs. true indels
   expressed: [absolute]
   expressed_note: >-
     Differences are a tiny fraction of the genome, so a relative value is hard to interpret.
   organisms: [viruses]
   organisms_note: >-
-    Small genomes that line up end to end and are effectively all core. Less suited to
-    segmented viruses such as influenza, where reassortment gives each segment its own history
-    [14].
+    Organisms with small genomes that can be aligned end to end and do not extensively recombine.
   routes:
     - id: assemblies-between
       label: Assemblies, aligned to each other
       steps: [assemblies, between, whole-genome, all-variants]
       summary: >-
         Assembled genomes are lined up end to end across every sample. For viruses, these are
-        usually consensus genomes built by mapping reads to a reference, which we treat here as
-        a form of assembly.
+        usually consensus genomes built by mapping reads to a reference; however, a common reference is not required.
       starts: [assemblies]
-      starts_note: A reference is sometimes used to anchor the alignment, but it isn't required.
-      missing: >-
-        With amplicon sequencing, failed amplicons leave long runs of ambiguous bases in the
-        consensus. Mask them rather than count them as differences.
+      starts_note: A reference is sometimes used to anchor the alignment, but is not required.
       tools: [mafft, nextclade]
       tools_note: Viral consensus genomes are usually built first with a tool such as iVar.
 
 - id: whole-gene-alignment
   name: Whole gene alignment
-  lead: Each gene is aligned separately across the samples that carry it.
+  lead: Each gene is aligned separately across samples.
   compared: [joint]
   compared_note: >-
     Joint within each gene. Across genes, which genes a pair shares depends on that pair.
