@@ -3,12 +3,12 @@ layout: lecture
 section: genomic-relatedness
 order: 1
 title: How We Measure Differences
-description: "Basic concepts of measuring genomic differences, including common distance calculations, genomic units of comparison, joint vs independent comparisons, and how we handle missing data."
+description: "Basic concepts of measuring genomic differences, including common distance calculations, genomic units of comparison, independent vs joint comparisons, and how we handle missing data."
 duration: 20 min
 objectives:
   - Distinguish between a measure of similarity and dissimilarity
   - Describe the Hamming distance
-  - Define common genomic units used to measure differences.
+  - Define common genomic units used to measure differences
   - Distinguish between independent and joint comparisons
   - Describe approaches for handling missing data
 ---
@@ -48,35 +48,35 @@ The first question is what occupies each position in the series. The same distan
 
 Throughout this section, the units each method counts are shown as tags, colored by level: {% include tags.html category="unit" ids="substitution,indel,complex,allele,gene" %}
 
-The figure below demonstrates how the choice of genomic unit can impact how similar or disimilar two samples appear.
+The figure below demonstrates how the choice of genomic unit can affect how similar or dissimilar two samples appear.
+
 ![The same pair of isolates seen at three genomic units: individual positions at the nucleotide level, whole loci at the allele level, and only the missing gene at the gene-content level]({{ '/assets/images/genomic-units.svg' | relative_url }})
 
 ### Nucleotide-level units
 
 - A **single-nucleotide variant (SNV)** is any single-nucleotide difference observed between sequences. This term is often used interchangeably with **single-nucleotide polymorphism (SNP)** in microbial genomics, whereas human genomics requires a SNV to be present in at least 1% of a population before it is called a SNP.
 - **Indels** are <u>in</u>sertions or <u>del</u>etions of nucleotides relative to a comparator (e.g., a reference genome or between samples).
-- **Complex variants** are a collection of nucleotide differences, including substitutions, insertions, and / or deletions.
+- **Complex variants** are combinations of nucleotide differences, including substitutions, insertions, and/or deletions.
 
 ### Gene-level units
 
-At the gene level, the unit is simply whether a gene is present or absent in a sample. It is important to note that gene differences and nucleotide differences arise through very different biological mechanisms, which greatly affects how we can interpret them. We will cover this in greater detail in later sections.
+At the gene level, the unit of comparison is simply whether a gene is present or absent in a sample. Importantly, gene differences and nucleotide differences arise through very different biological mechanisms, which greatly affects how we interpret each one. We will cover this in more detail in later sections.
 
 ### Allele-level units
 
 Allele differences are determined by comparing a predefined set of genes (a scheme) across samples. For each gene, every unique nucleotide sequence is assigned its own allele type, so even a single nucleotide difference results in a different allele type. The combination of allele types across all genes in the scheme defines a sample's sequence type. Samples are then compared by counting the genes at which their allele types differ.
 
-
 ## Independent and joint comparisons
 
-The second question is how the series of features being compared were defined. When comparing two isolates, we are often only concerned with identifying what is different between the pair being examined. However, as we introduce more samples, we must consider if the distance method used is being applied uniformly across all comparisons.
+The second question is how the series of features being compared was defined. When comparing two isolates, we are often only concerned with identifying what is different between the pair being examined. However, as we introduce more samples, we must consider if the distance method used is being applied uniformly across all comparisons.
 
 ![Independent and joint comparison of three isolates]({{ '/assets/images/independent-vs-joint.svg' | relative_url }})
 
-In an **independent** comparison, the features that are compared is determined independently for each sample pair.
+In an **independent** comparison, the features compared are determined separately for each pair of samples.
 
-In a **joint** comparison, the features compared are established across every sample before any pair is evaluated. 
+In a **joint** comparison, the features compared are established across every sample before any pair is evaluated.
 
-Independent comparisons often maximize the number of features compared between two samples, whereas joint comparisons ensure that all comparisons are uniform. This distinction can be critical when interpreting differences using _genomic thresholds_.
+Independent comparisons often maximize the number of features compared between two samples, whereas joint comparisons ensure that every pair is compared over the same features. This distinction can be critical when interpreting differences using _genomic thresholds_.
 
 ## How missing data is handled
 
@@ -97,11 +97,11 @@ Whatever the cause, the series still has to be the same length for both samples,
 - **Drop the feature.** No pair is compared at that position, but the sample is retained.
 - **Keep the feature and give the sample a value.** Everything is retained but the values change meaning.
 
-Dropping samples from an analysis can obfuscate important epidemiological relationships and should therefore be avoided, if possible.
+Dropping samples from an analysis can obscure important epidemiological relationships and should be avoided if possible.
 
-Dropping the feature is how a _core_ is built. While this approach ensures we only count true differences, it can also exclude large portions of the genome if low quality samples are included (missing large poritons of the genome) or if sample diversity is too great (too many uncomparable regions). We will learn more about this in [Factors That Impact Genetic Distance](../common-considerations/#sample-diversity).
+Dropping the feature is how a _core_ is built. While this approach ensures we only count true differences, it can also exclude large portions of the genome if low-quality samples are included (too much of the genome is missing) or if the samples are too diverse (too many regions cannot be compared). We will learn more about this in [Factors That Impact Genetic Distance](../common-considerations/#sample-diversity).
 
-Assigning missing features a value seems like a reasonable compromise that allows you to keep all samples and all features; however, this approach comes with a risk. It is often difficult to differentiate between regions that are truly missing in a sample veruses ambigous regions that could not be properly defined due to inadequate data. Even samples that are identical can appear very different if consider regions of uncertainty as differences. The figure below demonstrates this futher.
+Assigning a value to missing features seems like a reasonable compromise because it allows us to keep all samples and all features. However, this approach comes with a risk. It is often difficult to differentiate between regions that are truly missing from a sample and ambiguous regions that could not be called due to inadequate data. Even identical samples can appear very different if we count these uncertain regions as differences, as the figure below demonstrates.
 
 ![Ignoring missing data against counting it as differences, and the effect on grouping]({{ '/assets/images/missing-data-bias.svg' | relative_url }})
 
@@ -110,8 +110,8 @@ Assigning missing features a value seems like a reasonable compromise that allow
 - A similarity increases as samples become more alike and a dissimilarity increases as they differ. Dissimilarity is often more useful when performing high-resolution comparisons.
 - How we interpret a genomic distance depends on how we define the features being compared, including the genomic unit (nucleotides, genes, alleles), the comparison method (independent vs joint), and how missing data is handled.
 - The biological mechanisms that lead to genomic differences may vary depending on which unit is compared.
-- Only joint comparisons can be reliable evaluated across multiple samples.
-- Properly handing missing data is critical to avoid missing important epidemiological relationships.
+- Only joint comparisons can be reliably evaluated across multiple samples.
+- Properly handling missing data is critical to avoid overlooking important epidemiological relationships.
 
 <details class="hint" markdown="1">
 <summary>References for this section</summary>
