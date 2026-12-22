@@ -3,13 +3,13 @@ layout: lecture
 section: genomic-relatedness
 order: 3
 title: Factors That Impact Genetic Distance
-description: "Two factors that affect any genomic comparison: how much diversity it contains, including diversity from recombination, and whether it starts from reads or assemblies."
+description: "Two factors that affect genomic comparisons: sample diversity and starting input (reads or assemblies)."
 duration: 40 min
 objectives:
   - Explain how increasing diversity reduces the sequence available for comparison, and why a reported distance can change without any biological change.
   - Describe how diversity affects independent and joint comparisons differently.
   - Explain why a closely related, high-quality reference maximizes the proportion of each sample that can be compared.
-  - Explain why recombination can make even closely related sequences difficult to align.
+  - Explain why recombination can make even closely related sequences difficult to compare.
   - Describe what information is kept in reads but lost in an assembly, and explain why reads generally support more accurate calling.
 ---
 
@@ -27,19 +27,23 @@ The challenges that diversity presents when performing genomic comparisons can b
 
 ### Applying these concepts at the genome scale
 
-![A short insertion covered by one gap, then a large acquired region and a moved region that gaps cannot represent]({{ '/assets/images/diversity-rearrangement.svg' | relative_url }})
+As shown in the toy example, structural differences often create the largest challenges when comparing across samples. In genomic comparisons, these structural differences result from recombination via horizontal gene transfer or transposition. Given that these changes can span tens to millions of bases, it is often not possible to represent them with a simple gap like we did when aligning _crab_ in the toy example. 
 
-As shown in the toy example, structural differences often create the largest challenges when comparing across samples. In genomic comparisons, these structural differences are often the result of recombination via horizontal gene transfer or transposition, which were introduced in [Mutation, Recombination, and Horizontal Gene Transfer](../../population-genomics/mutation-recombination/#vertical-and-horizontal-inheritance) and [Pangenome, Core, and Accessory](../../population-genomics/pangenome-core-accessory/#the-accessory-genome-and-mobile-genetic-elements). Given that these changes can span tens to millions of bases, it is often not possible to represent them with a simple gap like the one used for _crab_.
+The figure below demonstrates these concepts further:
+
+![A short insertion covered by one gap, then a large acquired region and a moved region that gaps cannot represent]({{ '/assets/images/diversity-rearrangement.svg' | relative_url }})
 
 ### Impact on independent vs. joint comparisons
 
+How much diversity affects your results depends on whether your method uses an independent or joint comparison. As shown in the example below, adding a single divergent sample to a joint comparison can change how every pair of samples is compared. In an independent comparison, the impact is limited to the pairs that include the divergent sample.
+
 ![The same four words compared pairwise, first independently and then jointly]({{ '/assets/images/diversity-impact.svg' | relative_url }})
 
-How much diversity affects your results depends on whether your method uses an independent or joint comparison. As shown in the example above, adding a single divergent sample to a joint comparison changes how every pair of samples is compared, whereas in an independent comparison, the impact is limited to the comparisons that include the divergent sample.
+While this is an advantage of independent comparisons, only distances calculated using a joint comparison can be reliably compared across all pairs.
 
 ### Impact on reference selection
 
-These concepts also apply to reference genomes used in reference-based comparisons. Reference genomes that are too different from the samples will reduce how much of each sample can be compared [1] and may lead to the introduction of uncertainty and errors. The figure below shows common sources of error when comparing samples by aligning reads to a reference.
+Diversity must also be considered when selectign reference genomes for reference-based comparisons. Reference genomes that are too different from the samples will reduce how much of each sample can be compared [1] and may lead to the introduction of uncertainty and errors. The figure below shows common sources of error when comparing samples by aligning reads to a reference.
 
 ![Reads from content missing from the reference left unaligned, reads from two paralogous copies piling onto one, and reads from moved content clipped at its new boundaries]({{ '/assets/images/diversity-read-alignment.svg' | relative_url }})
 
@@ -47,12 +51,15 @@ Content that is missing from the reference, such as genes carried on a plasmid o
 
 ## Reads or assemblies
 
-Another important consideration when performing high-resolution genomic comparisons is whether your analysis starts from sequencing reads or assembled contigs. An assembly is essentially a compressed version of the reads it was built from. The assembler takes many short, redundant, and error-prone reads and condenses them into a single sequence with one base at every position. Most of the advantages and disadvantages of each data source come from this compression.
+Another important consideration when performing high-resolution genomic comparisons is whether your analysis starts from sequencing reads or assembled contigs. An assembly is essentially a compressed version of the reads. The assembler takes many short, redundant, and error-prone reads and condenses them into a single sequence with one base at every position. Most of the advantages and disadvantages of each data source come from this compression.
 
 ![Six positions seen first as stacked reads carrying depth and allele counts, then as a single assembled contig where every position looks equally called]({{ '/assets/images/reads-vs-assembly.svg' | relative_url }})
 
-In the example above, position 3 is a G in four reads and an A in two, but the assembly simply records a G. Positions 5 and 6 are supported by only two reads, but they look no different from position 1. Once reads are compressed into an assembly, there is no way to tell these low-quality calls apart from high-quality ones.
+In the example above, position 3 is a G in four reads and an A in two, but the assembly simply records a G. Positions 5 and 6 are supported by only two reads, but they look no different from position 1. Once reads are compressed into an assembly, there is no way to tell these low-quality calls apart from high-quality calls.
 
+Assembly errors are also not random. De novo assemblers are designed to balance continuity and accuracy, so they may include low-quality calls if doing so results in a less fragmented assembly. These errors tend to build up in repeats, mobile elements, and low-coverage regions.
+
+The table below provides additional considerations when selecting between reads or assemblies as input.
 | | Reads | Assemblies |
 |---|---|---|
 | **File size** | Large, since every position is covered many times | Small, roughly the size of the genome |
@@ -62,18 +69,14 @@ In the example above, position 3 is a G in four reads and an A in two, but the a
 | **Mixed samples** | Visible as positions where reads disagree | Usually hidden |
 | **Reference** | Usually required, since reads are too short to align to each other | Not required, since contigs can be aligned to one another |
 
-Assembly errors are also not random. _De novo_ assemblers are generally designed to prioritize continuity over accuracy, so errors tend to build up in repeats, mobile elements, and low-coverage regions. These are often the same regions in every sample, so errors can look like shared differences. Mixing your own reads with assemblies from other sources can also make samples group by where the data came from rather than by biology.
-
-In practice, you usually have to choose between the confidence of read-based calls and independence from a reference. Which starting point each method uses is covered in [Methods for Measuring Relatedness](../methods-for-relatedness/).
+As shown, data quality is not the only factor that must be considered when selecting between reads and assemblies as input. In some cases, assemblies are selected because they are more computationally efficient.
 
 ## Summary
 
-- The amount of diversity in an analysis is usually decided by which isolates are included, and it determines how much sequence can be compared at all.
-- The more two sequences differ, the harder they are to align, just as two dissimilar words are harder to align than two similar ones.
-- Recombination can be a large source of diversity, which is why isolates from the same species, or even the same closely related population, can still be hard to align.
-- In an independent comparison, a very different sample only affects the pairs that include it. In a joint comparison, it can reduce what is compared for every pair, so a reported distance can change even though the samples have not.
-- The same diversity concepts apply to the reference, so it should be closely related to the samples. It should also be complete and accurate, since errors in the reference can appear as variation shared by every sample.
-- Reads keep the evidence behind each position, which is lost in an assembly. Read-based calling is therefore generally more accurate, and low-quality positions can be left uncalled.
+- Too much diversity between samples can lead to errors and uncertainty in genomic comparisons. The same is true when a reference genome is too different from the samples.
+- Recombination is a major source of diversity and can make even closely related samples difficult to compare.
+- Independent comparisons can limit the impact of a divergent sample, but their distances cannot be reliably compared across all pairs.
+- Comparisons that start from sequencing reads are generally more accurate than those that start from assemblies, but they require more storage and computing.
 
 <details class="hint" markdown="1">
 <summary>References for this section</summary>
