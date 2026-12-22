@@ -59,7 +59,8 @@ In the example above, position 3 is a G in four reads and an A in two, but the a
 
 Assembly errors are also not random. De novo assemblers are designed to balance continuity and accuracy, so they may include low-quality calls if doing so results in a less fragmented assembly. These errors tend to build up in repeats, mobile elements, and low-coverage regions.
 
-The table below provides additional considerations when selecting between reads or assemblies as input.
+The table below provides additional considerations when selecting between reads or assemblies as input:
+
 | | Reads | Assemblies |
 |---|---|---|
 | **File size** | Large, since every position is covered many times | Small, roughly the size of the genome |
