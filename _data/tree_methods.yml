@@ -185,7 +185,7 @@
   how: >-
     A candidate tree, its branch lengths, and a substitution model together give a probability
     for the states observed at each position. The search adjusts the tree, the branch lengths
-    and the model parameters to maximise that probability across the alignment.
+    and the model parameters to maximize that probability across the alignment.
   compute: [medium]
   tools: [iqtree2, raxml-ng, fasttree]
   tools_note: >-
@@ -212,7 +212,7 @@
   lead: Samples trees in proportion to how well they explain the alignment.
   how: >-
     A Markov chain visits trees and model parameters in proportion to their posterior
-    probability. The set of trees it visits is summarised once the run is finished. The chain
+    probability. The set of trees it visits is summarized once the run is finished. The chain
     has to be run long enough to converge, which has to be checked.
   compute: [high]
   tools: [beast2, mrbayes]

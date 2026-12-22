@@ -18,7 +18,7 @@ Once the species is known, **subtyping** divides it into smaller, named groups u
 - The **shared (core) genome is larger**, so more of each genome contributes to the comparison.
 - Samples that are clearly unrelated, such as those from different subtypes, are **separated early** instead of distorting the analysis of the rest.
 
-> Sharing a subtype does **not** mean samples are part of the same outbreak. Subtypes are often common and long-lived. They narrow down which samples to compare; genome-wide analysis is still needed to assess relatedness.
+> Sharing a subtype does **not** mean samples are part of the same outbreak. Subtypes are often common and long-lived. Subtyping narrows down which samples to compare, but genome-wide analysis is still needed to assess relatedness.
 {: .important}
 
 ## Influenza: subtype, clade, and genotype
@@ -83,7 +83,7 @@ Because these methods need no scheme or curated catalog, they work for any organ
 - **Thresholds are choices.** A distance cutoff that separates meaningful groups in one species may lump or split another. Thresholds should be set per organism and checked against known epidemiology or established typing.
 - **Cluster stability matters.** When clusters are rebuilt from scratch each time, adding new genomes can merge two clusters or reshuffle cluster numbers. Tools that **assign new genomes to existing clusters** (as PopPUNK and Floc do) keep names stable, which is essential for surveillance.
 - **Chaining.** If a cluster grows by linking each new genome to its nearest neighbor, a series of small steps can join genomes that are quite distant from one another. Check the spread of distances within a cluster, not only whether a genome joined it.
-- **Clusters are local labels.** A cluster number from one laboratory's database means nothing elsewhere unless the database is shared, unlike an MLST sequence type or a published clade name.
+- **Clusters are local labels.** A cluster number from one laboratory's database is not meaningful elsewhere unless the database is shared, unlike an MLST sequence type or a published clade name.
 - **K-mer clusters are a grouping step, not a relatedness call.** They narrow down which genomes to compare. Methods such as core-SNP analysis, cgMLST, or split k-mer analysis (SKA) are then used to measure relatedness at outbreak resolution.
 
 ## Summary

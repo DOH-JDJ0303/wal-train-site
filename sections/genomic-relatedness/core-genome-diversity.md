@@ -4,7 +4,7 @@ section: genomic-relatedness
 order: 5
 title: "How Much Genome Are You Actually Comparing?"
 nav_title: "Optional: Core Genome and Diversity"
-description: Build the core genome for progressively more diverse sets of isolates and watch it shrink, then watch a fixed pair of closely related isolates change its SNP distance without either isolate changing.
+description: Build the core genome for progressively more diverse sets of isolates, then see how the SNP distance between the same two isolates changes along with it.
 duration: 30 min
 objectives:
   - Compute a reference-free core genome alignment with Parsnp
@@ -23,9 +23,9 @@ prerequisites:
         the blocks marked TODO. The teaching point does not depend on the exact
         values, but learners should see the same numbers you do. -->
 
-The core genome is the sequence present in every isolate being compared. It is an **intersection**, and therefore a property of the sample set rather than of the organism.
+The core genome is the sequence present in every isolate being compared. Because it is an **intersection**, it depends on which isolates are included and is not a fixed property of the organism.
 
-In this activity you will build the core genome four times over the same starting isolates, adding progressively more divergent genomes at each step. Two isolates remain in the analysis throughout and neither assembly changes, but the SNP distance reported between them will often change at each step.
+In this activity, you'll build the core genome four times, starting with the same isolates and adding more divergent genomes at each step. You'll also follow two isolates that stay in the analysis the whole time. Their assemblies never change, but the SNP distance reported between them often will.
 
 ## Set up the software
 
@@ -212,23 +212,21 @@ set4    ...
 <details class="solution" markdown="1">
 <summary>Why the distance moved</summary>
 
-Neither isolate changed. What changed is the set of positions at which they are compared.
-Each added genome removes from the core any position it does not share, and those
-positions are removed for every pair in the analysis, including the pair that was already
-closely related.
+Neither isolate changed, but the set of positions used to compare them did. When a genome is
+added, any position it does not share is removed from the core. Those positions are removed for
+every pair in the analysis, including pairs that were already closely related.
 
-The pair is therefore compared over a shorter stretch of sequence. Some of the positions
-at which they differed have been removed along with everything else the added genomes do
-not share, and the count falls accordingly.
+This means the pair is compared over less sequence. Some of the positions where the two isolates
+differed were removed along the way, so the SNP count goes down.
 
-The isolates did not become more similar. The quantity being measured became smaller.
+The isolates did not become more similar. We are simply comparing less of their genomes.
 </details>
 
 {% include question.html id="core-diversity-threshold" %}
 
 ## Optional: the other kind of core genome
 
-The core you just measured is a **nucleotide** core: alignable positions. A core defined over **genes** is a different object, and the lecture noted that the two are not comparable. If time allows, annotate the assemblies with Prokka [4] and build a gene-level pangenome:
+The core you just measured is a **nucleotide** core: alignable positions. A core can also be defined using **genes**, but the two are not directly comparable. If time allows, annotate the assemblies with Prokka [4] and build a gene-level pangenome:
 
 ```bash
 micromamba create -y -n pangenome -c conda-forge -c bioconda prokka panaroo
@@ -249,41 +247,39 @@ head -3 panaroo_out/summary_statistics.txt
 > Prokka takes a few minutes per genome, so this step is much slower than the rest of the activity. Run it as a demonstration rather than a timed exercise.
 {: .warning}
 
-`summary_statistics.txt` reports the number of core genes. Compare it with the nucleotide core in base pairs. The two numbers describe the same isolates and are not interchangeable: one is a count of loci shared across annotations, the other a length of alignable sequence.
+`summary_statistics.txt` reports the number of core genes. Compare it with the nucleotide core in base pairs. Although the two numbers describe the same isolates, they are not interchangeable: one is a count of loci shared across annotations, and the other is a length of alignable sequence.
 
 {% include question.html id="core-diversity-two-cores" %}
 
 ## What this shows
 {: .no-step}
 
-**The core genome is a property of the sample set rather than of the organism.** It is the
-intersection of all genomes in the analysis. One divergent genome removes sequence from
-the comparison for every pair, including pairs that were already closely related.
+**The core genome depends on which samples are included.** It contains only the sequence shared
+by every genome in the analysis. Adding one divergent genome removes sequence from the
+comparison for every pair, including pairs that were already closely related.
 
-**A pairwise SNP distance depends on which other isolates are in the analysis.** A value
-reported for two isolates is not a measurement of those isolates alone; it is a
-measurement taken over whichever core the full set produced. Repeating the analysis with a
-different set of isolates included yields a different value.
+**A pairwise SNP distance depends on which other isolates are in the analysis.** The distance
+between two isolates is measured over the core produced by the full set. Repeating the analysis
+with a different set of isolates can therefore give a different value.
 
-**A SNP threshold therefore does not transfer between analyses.** A threshold calibrated
-on a narrow set of outbreak isolates was calibrated over a large core. Applied to an
-analysis containing background diversity, it is applied to distances computed over a
-smaller core, which systematically produces lower counts, and isolates appear more closely
-related than the calibration intended. This effect compounds with the decline in
-variant-calling accuracy that accompanies increasing diversity within a collection [1].
+**A SNP threshold does not necessarily transfer between analyses.** A threshold developed using
+a narrow set of outbreak isolates is based on a large core. If we apply it to an analysis that
+includes more background diversity, the core will be smaller and the SNP counts will be lower,
+so isolates can appear more closely related than they would have in the original analysis.
+Variant calling also becomes less accurate as diversity increases [1], which adds to the
+problem.
 
-**Report the denominator.** Whenever you report a SNP distance, report the core size in
-base pairs alongside it, and which isolates were in the analysis. A count without its
-denominator cannot be compared with anything.
+**Report the denominator.** Whenever you report a SNP distance, also report the core size in
+base pairs and which isolates were in the analysis. Without this information, others cannot
+meaningfully compare your count with their own.
 
 How to choose a threshold in the first place, and how to weigh it against background
 diversity and epidemiological evidence, is covered in
 [Interpreting Phylogenomic Evidence in Outbreak Investigations](../../phylogenomic-evidence/).
 
-**Two things are both called the core genome.** The nucleotide core is a length of
-alignable sequence; the gene core is a count of shared loci. Published analyses use both
-and rarely say which, so a core-SNP paper and a core-gene paper are not reporting on the
-same object.
+**The term "core genome" can mean two different things.** The nucleotide core is a length of
+alignable sequence, whereas the gene core is a count of shared loci. Published analyses use both
+and do not always say which, so check which definition was used before comparing results.
 
 | | Nucleotide core (Parsnp, snippy-core) | Gene core (Panaroo, cgMLST) |
 |---|---|---|

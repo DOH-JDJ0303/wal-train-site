@@ -117,7 +117,7 @@ GCA_058079015.1.fna    ...
 
 ## Compare the allele profiles
 
-An ST is just a name for one combination of seven alleles. Look at the full allele profiles to see what separates the STs:
+An ST is a name for one combination of seven alleles. Look at the full allele profiles to see what separates the STs:
 
 ```bash
 cut -f 1,3- mlst.tsv
@@ -189,7 +189,7 @@ These signatures **are** the cluster database. When new genomes arrive, you give
 floc new_assemblies floc_db/sigs -o floc_db
 ```
 
-As long as you keep adding to the same signatures, cluster numbers stay put. But the numbers only mean something inside *this* database. Another laboratory, a rebuilt database, or a different distance threshold can give the same group of genomes a different number.
+As long as you keep adding to the same signatures, cluster numbers stay the same. However, the numbers only have meaning within *this* database. Another laboratory, a rebuilt database, or a different distance threshold can give the same group of genomes a different number.
 
 {% include question.html id="ecoli-floc-name" %}
 
@@ -198,11 +198,11 @@ As long as you keep adding to the same signatures, cluster numbers stay put. But
 
 **An ST boundary can split isolates that belong together.** These three isolates are only 10–18 SNPs apart across the whole genome, but they don't all share an ST. If you used ST to decide which isolates to compare, you would set GCA_040936765.1 aside and miss that it is closely related to the other two.
 
-**MLST names are stable and easy to communicate, but they depend on a catalog.** An ST is defined once by curators and means the same thing everywhere, so "ST405" needs no further explanation. But STs are categories based on seven genes, not a measure of genome-wide distance: a single change in one gene gives a new ST. And when an isolate has a new allele or a new combination of alleles, it has no ST at all until someone submits it and a curator assigns one.
+**MLST names are stable and easy to communicate, but they depend on a catalog.** An ST is defined once by curators and means the same thing everywhere, so "ST405" needs no further explanation. However, STs are categories based on seven genes rather than a measure of genome-wide distance, so a single change in one gene gives a new ST. In addition, when an isolate has a new allele or a new combination of alleles, it has no ST at all until someone submits it and a curator assigns one.
 
 **K-mer clustering is agnostic.** Floc needs no catalog and no curators. It compares genomes directly, so every genome is placed into a group as soon as it is sequenced, and isolates that are close across the genome end up together regardless of their ST. This makes k-mer clustering useful for any organism, with or without an established scheme.
 
-**But cluster names are harder to communicate.** A cluster number is just a label in one database. It depends on which genomes the database has seen, in what order, and with what settings, so it is not stable across laboratories or over time unless everyone shares the same database. "Cluster 1" means nothing to a partner who hasn't seen your data.
+**Cluster names are harder to communicate.** A cluster number is a label in one database. It depends on which genomes the database has seen, in what order, and with what settings, so it is not stable across laboratories or over time unless everyone shares the same database. A partner who hasn't seen your data won't know what "Cluster 1" refers to.
 
 | | MLST | Floc |
 |---|---|---|

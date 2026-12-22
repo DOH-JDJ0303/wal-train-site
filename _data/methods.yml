@@ -65,8 +65,8 @@
       steps: [assemblies, between, whole-genome, all-variants]
       summary: >-
         Assembled genomes are lined up end to end across every sample. For viruses, these are
-        usually consensus genomes built by mapping reads to a reference, which is assembly by
-        another name.
+        usually consensus genomes built by mapping reads to a reference, which we treat here as
+        a form of assembly.
       starts: [assemblies]
       starts_note: A reference is sometimes used to anchor the alignment, but it isn't required.
       missing: >-
@@ -241,8 +241,8 @@
   units: [substitution]
   unit_note: Includes sites outside the core, which the other SNV methods leave out.
   missing: >-
-    The choice that decides what the result means. Comparing each pair over the sites it
-    shares gives each pair its own denominator. Counting missing sites as differences instead
+    How missing sites are handled affects what the result means. Comparing each pair over the
+    sites it shares gives each pair its own denominator. Counting missing sites as differences instead
     inflates the distance.
   missing_short: Each pair compared over its shared sites
   expressed: [absolute]
@@ -294,7 +294,7 @@
   missing: >-
     Loci that fail to type because of low coverage, a contig break, a new allele or a paralog.
     These are usually ignored pair by pair, with a limit on how many can be missing per sample.
-    Without that limit, a sample with many untyped loci drifts away from everything else.
+    Without that limit, a sample with many untyped loci can produce unreliable distances.
   missing_short: Untyped loci, limited per sample
   expressed: [absolute]
   expressed_note: Reported with the number of loci compared.
@@ -369,12 +369,12 @@
     through horizontal transfer.
   units: [gene]
   unit_note: >-
-    What counts as the same gene depends on the clustering threshold, so the unit itself is a
-    setting.
+    What counts as the same gene depends on the clustering threshold, so changing that setting
+    can change the results.
   missing: >-
-    Invisible. A gene that is truly absent and a gene missed because of a contig break are both
-    recorded as absent.
-  missing_short: Invisible
+    Not distinguished from absence. A gene that is truly absent and a gene missed because of a
+    contig break are both recorded as absent.
+  missing_short: Recorded as absent
   expressed: [absolute, relative]
   expressed_note: State which compared set was used.
   organisms: [bacteria]

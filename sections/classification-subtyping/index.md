@@ -3,10 +3,10 @@ layout: section
 section: classification-subtyping
 title: Taxonomic Classification and Genomic Subtyping
 ---
-**Taxonomy is a way of sorting organisms into groups with consistent names.** Those names do two jobs for us in public health genomics:
+**Taxonomy is a way of sorting organisms into groups with consistent names.** Those names serve two purposes in public health genomics:
 
 - **They let us communicate.** When one laboratory reports *Salmonella enterica* or *Candidozyma auris*, every partner knows what kind of organism is meant without re-analyzing the data.
-- **They give us a first level of grouping.** Knowing the species lets us make generalizations about how a sample should be treated: which reference genome to use, which typing scheme applies, which resistance and virulence genes to look for, which samples it can sensibly be compared with, and what public health response it may need.
+- **They give us a first level of grouping.** Knowing the species lets us make generalizations about how a sample should be treated: which reference genome to use, which typing scheme applies, which resistance and virulence genes to look for, which samples it can be meaningfully compared with, and what public health response it may need.
 
 Species identification is therefore usually the first classification we perform with genomic data, and the answer shapes every analysis that follows.
 

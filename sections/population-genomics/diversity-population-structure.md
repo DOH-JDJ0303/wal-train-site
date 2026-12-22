@@ -25,11 +25,11 @@ Genetic diversity can be described at many levels: individual **nucleotides**, *
 | **Average nucleotide identity (ANI)** | Sequence identity across the regions two genomes share |
 | **Haplotype diversity** | How many distinct sequence profiles are present, and how evenly they are distributed |
 
-None of these is "the" genetic distance. A SNP distance over the core genome, an allelic distance over a cgMLST scheme, and a difference in gene content can give quite different impressions of the same pair of isolates.
+No single metric is the definitive genetic distance. A SNP distance over the core genome, an allelic distance over a cgMLST scheme, and a difference in gene content can give quite different impressions of the same pair of isolates.
 
 ## Within-host diversity
 
-An infection is often a population of genetically diverse cells, not a single genotype [1]:
+An infection often contains a population of genetically diverse cells rather than a single genotype [1]:
 
 - **Mixed infections** involve more than one distinct strain at once.
 - **Within-host diversification** occurs as the pathogen population grows and evolves during infection.
@@ -69,7 +69,7 @@ Several terms describe groups within a species:
 - **Clonal complex**: a group of closely related STs.
 - **Sublineage**, **ecotype**, and **epidemic clone**: finer or more context-specific groupings.
 
-These represent different biological or operational levels of classification and are **not interchangeable**. An ST is defined by seven or so genes; a clade is defined by a phylogeny; an epidemic clone is defined partly by its epidemiology.
+These represent different biological or operational levels of classification and are **not interchangeable**. An ST is defined by about seven genes, a clade by a phylogeny, and an epidemic clone partly by its epidemiology.
 
 ## Forces that shape population structure
 
@@ -80,7 +80,7 @@ These represent different biological or operational levels of classification and
 
 ## Linkage disequilibrium and MLST
 
-**Linkage disequilibrium** is the non-random association of alleles at different loci: certain alleles tend to be found together. In a clonal population, alleles are inherited together, so linkage disequilibrium is high. Recombination shuffles alleles between lineages and breaks these associations down.
+**Linkage disequilibrium** is the non-random association of alleles at different loci: certain alleles tend to be found together. In a clonal population, alleles are inherited together, so linkage disequilibrium is high. In contrast, recombination shuffles alleles between lineages, which breaks down these associations.
 
 This is the biological basis of **multilocus sequence typing (MLST)** [1]. Because alleles at housekeeping genes tend to travel together in clonal lineages, the combination of alleles at a handful of loci, the sequence type, identifies the lineage an isolate belongs to. MLST is covered in more detail in [Subtyping Below the Species Level](../../classification-subtyping/subtyping/).
 

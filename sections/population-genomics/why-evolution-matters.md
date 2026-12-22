@@ -18,10 +18,10 @@ It is tempting to answer with a threshold, but the same number of SNPs can mean 
 - **How quickly does the organism evolve?** Five SNPs may represent weeks of evolution in one pathogen and decades in another.
 - **How often does it recombine?** A single recombination event can introduce many SNPs at once.
 - **How much diversity exists in the background population and within a host?** If unrelated isolates in the community are often this similar, five SNPs is not unusual.
-- **What portion of the genome was compared?** Five SNPs across the core genome is a different statement from five SNPs across the whole genome.
+- **What portion of the genome was compared?** Five SNPs across the core genome does not mean the same thing as five SNPs across the whole genome.
 - **How much time elapsed between the two samples?** More time allows more differences to accumulate.
 
-Each of these is a question about evolution. The rest of this section works through them.
+Each of these is a question about evolution, and we will work through them in the rest of this section.
 
 > **Genomic similarity is evidence of shared ancestry, but not necessarily of recent transmission.** Two isolates can be nearly identical because one infected the other, because both came from a common source, or because they belong to a lineage that has spread widely without much change.
 {: .important}
@@ -37,7 +37,7 @@ Several evolutionary processes act together on every microbial population:
 - **Gene flow** moves variants between populations, for example when a strain spreads to a new region or host.
 - **Population bottlenecks and founder effects** occur when a population is reduced to a few individuals, such as during transmission to a new host. Whatever variation those few carry, by chance, becomes the starting point for the new population.
 
-Mutation and recombination generate variation; selection, drift, gene flow, and bottlenecks determine which variation persists and where it ends up.
+Mutation and recombination generate variation, while selection, drift, gene flow, and bottlenecks determine which variation persists and where it ends up.
 
 ## Selection and fitness
 
@@ -53,14 +53,14 @@ Fitness also depends on the environment. A mutation that gives antibiotic resist
 
 ## Evolution happens at several scales
 
-Microbial evolution plays out over very different time scales and population sizes:
+Microbial evolution happens over very different time scales and population sizes:
 
 - **Within a host**, a pathogen population diversifies during infection and can adapt to the host, to treatment, and to the immune response.
 - **During transmission**, often only a small number of cells pass to the next host, which acts as a bottleneck.
 - **In local and regional populations**, lineages circulate, persist, and spread between hosts, facilities, and communities.
 - **Over the long term**, lineages diversify and eventually form distinct clades and species.
 
-Outbreak investigations sit mostly at the within-host and local scales, but they are interpreted against diversity that built up over much longer periods.
+Outbreak investigations mostly focus on the within-host and local scales, but we interpret them against diversity that built up over much longer periods.
 
 > **Public health example:** antimicrobial-resistant lineages emerge and expand under antibiotic selection pressure. A resistant lineage can become common across hospitals and regions, so finding two closely related resistant isolates may reflect the success of the lineage rather than direct transmission between the two patients.
 {: .note}

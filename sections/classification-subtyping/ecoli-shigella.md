@@ -124,7 +124,7 @@ isolate_B,...
 
 ## Confirm with ShigaPass
 
-Two tools now disagree about isolate A: by ANI it belongs with a *Shigella flexneri* isolate, but GAMBIT calls it *E. coli*. **ShigaPass** settles the question by looking for the genes that define *Shigella*, rather than overall similarity:
+Two tools now disagree about isolate A: by ANI it belongs with a *Shigella flexneri* isolate, but GAMBIT calls it *E. coli*. **ShigaPass** helps resolve this by looking for the genes that define *Shigella*, rather than overall similarity:
 
 - ***ipaH***, an invasion gene carried by *Shigella* and by enteroinvasive *E. coli* (EIEC), but not by other *E. coli*
 - ***rfb*** genes, which make the O-antigen and define *Shigella* serotypes
@@ -162,7 +162,7 @@ isolate_B;ipaH+;SF...;...
 ## What happened?
 {: .no-step}
 
-Both isolates were reported as *S. flexneri*, and FastANI placed them comfortably within the same species. Yet isolate A turned out to be *E. coli*: GAMBIT identified it as *E. coli*, and ShigaPass found none of the genes that define *Shigella*. Isolate B is the true *S. flexneri*.
+Both isolates were reported as *S. flexneri*, and FastANI placed them well within the same species. However, isolate A turned out to be *E. coli*: GAMBIT identified it as *E. coli*, and ShigaPass found none of the genes that define *Shigella*. Isolate B is the true *S. flexneri*.
 
 **Genome-wide, *Shigella* is *E. coli*.** By whole-genome similarity, *E. coli* and the four *Shigella* species fall within a single species boundary, and *Shigella* lineages sit *within* the *E. coli* family tree. *Shigella* is named as a separate genus because of its clinical history and the disease it causes, which depend on a small set of genes, most importantly a large plasmid carrying the invasion genes. That is not how we usually define bacterial species, so **an ANI above 95% cannot tell *E. coli* and *Shigella* apart**.
 

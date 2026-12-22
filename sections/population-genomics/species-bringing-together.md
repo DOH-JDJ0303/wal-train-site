@@ -12,7 +12,7 @@ objectives:
 
 ## What is a microbial species?
 
-The traditional **biological species concept** defines species as groups that interbreed with each other and not with others. It fits microorganisms poorly: bacteria reproduce asexually, yet exchange genes across species boundaries through horizontal gene transfer.
+The traditional **biological species concept** defines species as groups that interbreed with each other and not with others. This does not fit microorganisms well, because bacteria reproduce asexually but can also exchange genes across species boundaries through horizontal gene transfer.
 
 Instead, several definitions are used, each emphasizing something different:
 
@@ -23,7 +23,7 @@ Instead, several definitions are used, each emphasizing something different:
 
 ## Evolutionary boundaries
 
-Species boundaries reflect a balance between genetic divergence, ecological differentiation, selection, and gene exchange. Frequent recombination within a group tends to hold it together, while reduced recombination lets groups drift apart [1]. In some groups, boundaries are clear-cut; in others, they are poorly defined, and closely related groups grade into one another.
+Species boundaries reflect a balance between genetic divergence, ecological differentiation, selection, and gene exchange. Frequent recombination within a group tends to hold it together, while reduced recombination lets groups drift apart [1]. In some groups these boundaries are clear, whereas in others they are poorly defined and closely related groups blend into one another.
 
 ## Genomic approaches
 
@@ -35,7 +35,7 @@ Species boundaries reflect a balance between genetic divergence, ecological diff
 | **Core genome phylogeny** | Placement on the tree, and whether the group forms a single branch (is monophyletic) |
 | **Alignment fraction** | How much of the genomes was actually included in the comparison |
 
-> **These thresholds are empirical conventions, not universal biological laws.** They work for many species and fail for some.
+> **These thresholds are empirical conventions, not universal biological laws.** They work well for many species, but not for all of them.
 {: .note}
 
 Species definitions, and how they differ for bacteria, viruses, and fungi, are covered in more depth in [What Is a Species?](../../classification-subtyping/species-concept/), and the methods for identifying species from genomes in [Genome-Based Species Identification](../../classification-subtyping/species-identification/).
@@ -72,7 +72,7 @@ On a phylogenetic tree, these groups show up as named "species" that either sit 
 
 ## Back to five SNPs
 
-Return to the opening question: two isolates from different patients are separated by five SNPs. Each concept in this section adds a question to ask before drawing a conclusion.
+Let's return to the opening question: two isolates from different patients are separated by five SNPs. Each concept in this section adds a question to ask before drawing a conclusion.
 
 | Evolutionary consideration | What to ask |
 |----------------------------|-------------|

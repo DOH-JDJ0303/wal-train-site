@@ -160,11 +160,11 @@ Each segment is labeled `A_` (influenza A) followed by the segment name. HA and 
 ## What this shows
 {: .no-step}
 
-**One species, very different genomes.** Both viruses are influenza A, a single species, yet their genomes share only about 85% identity, and roughly a third of the genome was too different for FastANI to compare at all. Two bacteria this different would never be called the same species. Viral species are defined by different rules, so an identity threshold that works for bacteria does not carry over.
+**One species, very different genomes.** Both viruses are influenza A, a single species, yet their genomes share only about 85% identity, and roughly a third of the genome was too different for FastANI to compare at all. Two bacteria this different would not normally be considered the same species. Viral species are defined by different rules, so an identity threshold that works for bacteria does not carry over.
 
 **The subtype comes from HA and NA.** LABEL separated the two viruses by their HA and NA segments: H1 and N1 in one, H3 and N2 in the other. These segments encode the two surface proteins, which are the main targets of the immune response and change rapidly to escape it, so HA and NA genes from different subtypes are very different from one another.
 
-**Segments have their own histories.** Influenza viruses can swap whole segments when two viruses infect the same cell (reassortment). Each segment can come from a different ancestor, so a single genome-wide number hides a lot: two viruses can share some segments closely and differ greatly in others.
+**Segments have their own histories.** Influenza viruses can swap whole segments when two viruses infect the same cell (reassortment). Each segment can come from a different ancestor, so a single genome-wide number can hide important differences: two viruses can share some segments closely and differ greatly in others.
 
 **This is why influenza is classified below the species level.** Because "influenza A" groups together such different viruses, the useful labels are the **subtype** (from HA and NA), and below that the **clade** and **genotype**. These are what LABEL and similar tools assign.
 

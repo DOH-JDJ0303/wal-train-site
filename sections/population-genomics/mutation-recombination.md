@@ -84,13 +84,13 @@ The DNA moved is often carried by **mobile genetic elements**: plasmids, transpo
 
 ## Homologous recombination
 
-In **homologous recombination**, a stretch of incoming DNA replaces the matching (homologous) region of the recipient genome. Picture a recipient sequence with a segment highlighted where the donor's version has been swapped in.
+In **homologous recombination**, a stretch of incoming DNA replaces the matching (homologous) region of the recipient genome. The result is a recipient genome in which one segment came from the donor.
 
 This matters for genomic epidemiology because:
 
 - **One event can introduce many SNPs.** If the donor is even modestly divergent, the replaced segment can carry dozens of differences at once, all from a single evolutionary event.
 - **The contribution of recombination can be measured.** The ratio **r/m** compares the number of substitutions introduced by recombination with the number introduced by mutation.
-- **Recombination frequency varies widely among species** [2]. Some bacteria are highly recombinogenic; others are largely clonal.
+- **Recombination frequency varies widely among species** [2]. Some bacteria recombine often, whereas others are largely clonal.
 
 ### Effects on phylogenetic inference
 
@@ -114,7 +114,7 @@ When recombination is frequent enough, the history of a population is often bett
 
 ## Clones, plasmids, and genes: what is spreading?
 
-Horizontal gene transfer means an outbreak may involve the spread of a **bacterial clone**, of a **plasmid** moving between different bacteria, or of a **gene** moving between different plasmids. These call for different analyses and different responses.
+Horizontal gene transfer means an outbreak may involve the spread of a **bacterial clone**, of a **plasmid** moving between different bacteria, or of a **gene** moving between different plasmids. Each of these calls for a different analysis and a different response.
 
 - ***Streptococcus pneumoniae*** and ***Neisseria gonorrhoeae*** recombine frequently. Recombination has spread vaccine-escape capsule types in pneumococci and resistance-associated alleles in gonococci.
 - **Carbapenemase genes** such as *bla*<sub>KPC</sub> spread among many species of Enterobacterales on plasmids. A hospital can see a resistance "outbreak" in which the isolates are unrelated bacteria sharing the same plasmid.

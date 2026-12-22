@@ -15,7 +15,7 @@ When a sample is sequenced, the first question is usually *what organism is this
 - **Which samples** can meaningfully be compared with each other
 - **Which interpretation guidelines** apply (for example, what counts as "closely related" for that organism)
 
-An incorrect or overly broad species call carries forward into every later step, so it is worth understanding what a species call actually means.
+An incorrect or overly broad species call carries forward into every later step, so we need to understand what a species call means.
 
 ```text
 Species             e.g. Escherichia coli · Candidozyma auris · Influenza A
@@ -37,7 +37,7 @@ As a result, two organisms in the "same species" may be far more different from 
 
 The names of bacteria (and archaea) follow the **International Code of Nomenclature of Prokaryotes**, which sets the rules for how names are formed, published, and used [1]. The Code governs *names*, not where species boundaries fall: it does not define what a species is, and it states that "Nothing in this Code may be construed to restrict the freedom of taxonomic thought or action" [1]. How bacterial species are defined is ultimately up to the scientific community, through published species descriptions and the methods that come into common use.
 
-Today, the most widely used genomic methodf for defining <u>bacterial</u> species is **average nucleotide identity (ANI)**: the average identity of the regions two genomes share. Genomes that share roughly **95–96% ANI** or more are generally considered the same species [2]. Pairs of genomes between about 85% and 95% ANI are comparatively rare, which is why this threshold works for most species, but the authors of an ANI user's guide recommend adjusting it when a group's own ANI values show the gap in a different place [2].
+Today, the most widely used genomic method for defining <u>bacterial</u> species is **average nucleotide identity (ANI)**: the average identity of the regions two genomes share. Genomes that share roughly **95–96% ANI** or more are generally considered the same species [2]. Pairs of genomes between about 85% and 95% ANI are comparatively rare, which is why this threshold works for most species, but the authors of an ANI user's guide recommend adjusting it when a group's own ANI values show the gap in a different place [2].
 
 This works well for most bacteria, but there are well-known exceptions where names and genomes disagree:
 
@@ -46,7 +46,7 @@ This works well for most bacteria, but there are well-known exceptions where nam
 | *Escherichia coli* and *Shigella* spp. | Fall within the same ANI species boundary | Kept as separate genera for clinical and historical reasons |
 | *Bacillus anthracis* and *B. cereus* | Above the ANI species threshold of each other | Named as separate species because of distinct disease and virulence plasmids |
 
-> The ANI threshold is a convention that fits most bacteria, not a law of nature. When a species call looks surprising, check whether the organism belongs to a group where names and genomic boundaries are known to disagree.
+> The ANI threshold is a convention that fits most bacteria, but there are exceptions. When a species call looks surprising, check whether the organism belongs to a group where names and genomic boundaries are known to disagree.
 {: .note}
 
 <details class="hint" markdown="1">
@@ -76,7 +76,7 @@ For influenza, then, "species" tells us relatively little on its own. The useful
 
 ## Fungi: phases, names, and hybrids
 
-Defining fungal species is just as complicated as it is for bacteria and viruses, for reasons of its own. A review of fungal taxonomy concludes that "a single set of criteria do not sufficiently describe the diversity seen among fungal lineages" [1].
+Defining fungal species is just as complicated as defining bacterial and viral species, but for different reasons. A review of fungal taxonomy concludes that "a single set of criteria do not sufficiently describe the diversity seen among fungal lineages" [1].
 
 ### One fungus, two forms, two names
 
@@ -84,7 +84,7 @@ Many fungi have two phases in their life cycle: a **sexual** phase (the *teleomo
 
 *Cryptococcus neoformans*, a major cause of fungal meningitis, is a public health example. It was described from its asexual, yeast form. When its sexual form was discovered in 1975, it was given a separate genus and species name, *Filobasidiella neoformans* [3]. Both names referred to the same organism.
 
-Mycologists have since moved to a "one fungus, one name" approach, and older phase-specific names are now treated as synonyms [2]. But those names remain in the literature, in reference databases, and in older reports, so the same organism can still appear under more than one name.
+Mycologists have since moved to a "one fungus, one name" approach, and older phase-specific names are now treated as synonyms [2]. However, those names remain in the literature, in reference databases, and in older reports, so the same organism can still appear under more than one name.
 
 ### *Candida*: the "dustbin" genus
 
@@ -99,7 +99,7 @@ Genome sequencing is now being used to sort these yeasts into genera that reflec
 
 Fungi can also form **hybrids between two different species**. When the genomes of two species combine in a single cell, the result is called **allopolyploidy** [1]. This is comparable to horizontal gene transfer in bacteria or reassortment in influenza, which also mix genetic material from different sources. In fungi, though, it can happen at the scale of the **whole genome**: a hybrid carries a full genome from each parent species.
 
-The result is a lineage that belongs fully to neither parent, a hybrid quasispecies that does not fit neatly into either parent's name. Two examples among human pathogens:
+The result is a hybrid quasispecies that does not belong fully to either parent species, or fit neatly under either name. Two examples among human pathogens:
 
 - ***Cryptococcus* "AD" hybrids** combine the genomes of *C. neoformans* and *C. deneoformans*, two species that differ by roughly 10–15% across the genome. These hybrids account for up to 40% of cryptococcal infections in Europe [4].
 - ***Candida metapsilosis*** appears to be a hybrid species: the clinical strains studied all trace back to a single past hybridization between two parental lineages that differ by about 4.5% [5].

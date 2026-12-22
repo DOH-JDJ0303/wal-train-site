@@ -6,7 +6,7 @@ title: Methods for Measuring Relatedness
 description: A flowchart of the main relatedness methods, showing the routes that build each one, with the details of each route and the organisms each method is used for in public health surveillance.
 duration: 30 min
 objectives:
-  - Trace each relatedness method back to the input, comparison, scope and genomic unit that build it.
+  - Trace each relatedness method back to its input, comparison, scope, and genomic unit.
   - Recognize when different methods come from the same alignment, and when the same method can be reached by different routes.
   - Identify which methods are usually joint comparisons and which are only possible as independent comparisons.
   - Describe how sensitive each method is to diversity, including diversity introduced by recombination.
@@ -31,7 +31,7 @@ Each row summarizes one method using the same icons as the method cards, so you 
 
 {% include method-table.html %}
 
-> You may also come across average nucleotide identity (ANI) and sketch distances, such as those from Mash [7]. These reduce each comparison to a single number and are useful for species identification and screening, but they aren't high enough resolution for population-level investigations, so they aren't covered here. ANI is covered in [Genome-Based Species Identification](../../classification-subtyping/species-identification/).
+> You may also come across average nucleotide identity (ANI) and sketch distances, such as those from Mash [7]. These reduce each comparison to a single number and are useful for species identification and screening, but they don't have enough resolution for population-level investigations, so they aren't covered here. ANI is covered in [Genome-Based Species Identification](../../classification-subtyping/species-identification/).
 {: .note}
 
 ## Methods

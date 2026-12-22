@@ -3,28 +3,28 @@ layout: lecture
 section: population-genomics
 order: 3
 title: "Pangenome, Core, and Accessory"
-description: How gene content varies within a species, the conventions used to divide a pangenome into core and accessory fractions, and why the accessory genome is largely composed of mobile elements.
+description: How gene content varies within a species, how a pangenome is divided into core and accessory genomes, and why the accessory genome is made up largely of mobile elements.
 duration: 25 min
 objectives:
   - Define the pangenome, core genome, and accessory genome.
   - Explain why none of the three is a fixed property of a species.
-  - Describe the threshold conventions used to partition a pangenome and why they are set below 100%.
-  - Describe the major classes of mobile genetic element and their consequences for comparative analysis.
+  - Describe the thresholds used to divide a pangenome and why they are set below 100%.
+  - Describe the major classes of mobile genetic elements and how they affect genomic comparisons.
 ---
 
 ## Gene content varies within a species
 
-Isolates of the same bacterial species differ not only in sequence but in which genes they carry. The **pangenome** is the full set of genes found across a sampled set of isolates [1]. It is conventionally divided into a **core genome**, the genes present in all or nearly all isolates, and an **accessory genome**, the genes present in only some. Genes found in a single isolate are sometimes distinguished as isolate-specific.
+Isolates of the same bacterial species can differ in which genes they carry as well as in their sequence. The **pangenome** is the full set of genes found across a sampled set of isolates [1]. It is usually divided into a **core genome**, which contains the genes present in all or nearly all isolates, and an **accessory genome**, which contains the genes present in only some. Genes found in a single isolate are sometimes described as isolate-specific.
 
-None of the three is a fixed property of a species. Each describes a particular collection of genomes:
+None of these is a fixed property of a species. Each one describes the particular collection of genomes being compared:
 
-- **Open and closed pangenomes.** In an open pangenome, each newly sequenced genome continues to add previously unobserved genes. In a closed pangenome, additional genomes add few or none.
-- **Gene content changes over time** through acquisition and loss, frequently mediated by mobile genetic elements.
-- **The partition depends on sampling.** Adding isolates, or more divergent isolates, changes which genes qualify as core. A core genome defined from a narrow collection is not the core genome of the species.
+- **Open and closed pangenomes.** In an open pangenome, each newly sequenced genome continues to add genes we have not seen before. In a closed pangenome, additional genomes add few or no new genes.
+- **Gene content changes over time** as genes are gained and lost, often through mobile genetic elements.
+- **The division depends on sampling.** Adding isolates, especially more divergent ones, changes which genes qualify as core. A core genome defined from a narrow collection does not necessarily represent the core genome of the species.
 
 ## Threshold conventions
 
-"Present in all isolates" is rarely the operational definition. Pangenome tools apply a threshold, and the thresholds differ between tools and studies:
+In practice, the core genome is rarely defined as the genes present in every isolate. Instead, pangenome tools apply a threshold, which can differ between tools and studies:
 
 | Fraction | Conventional label |
 |----------|--------------------|
@@ -33,57 +33,57 @@ None of the three is a fixed property of a species. Each describes a particular 
 | Intermediate fraction | Shell |
 | A small number of genomes | Cloud |
 
-These thresholds are set below 100% deliberately. Roary, for example, defines its core as genes present in at least 99% of samples specifically to tolerate assembly error in large datasets [2]. A strict core computed over hundreds of draft assemblies will exclude genes that are genuinely present but were missed in a handful of fragmented assemblies.
+Thresholds are often set below 100% on purpose. For example, Roary defines its core as genes present in at least 99% of samples to tolerate assembly errors in large datasets [2]. Without this tolerance, a strict core calculated from hundreds of draft assemblies would exclude genes that are truly present but were missed in a few fragmented assemblies.
 
-The same logic applies to gene-by-gene typing schemes, where core loci are defined as those present in all analysed strains or, more commonly, in a defined majority such as 95% [3].
+The same idea applies to gene-by-gene typing schemes, where core loci are defined as those present in all analyzed strains or, more commonly, in a defined majority such as 95% [3].
 
-Because the threshold is a choice rather than a measurement, it belongs in any description of methods: it changes which genes are compared and therefore any result derived from them.
+Because the threshold determines which genes are compared, it can affect every result that follows. We should therefore always report the threshold when describing our methods.
 
 ## Annotation determines the partition
 
-A pangenome is assembled from gene calls, not from sequence directly, so annotation quality propagates into the partition. Errors arising from fragmented assemblies, contamination, mis-annotation and mis-assembly accumulate across a collection and reduce the estimated size of the core genome [4]. Graph-based clustering approaches such as Panaroo were developed in part to correct for these sources of error [4].
+A pangenome is built from gene calls rather than directly from sequence, so the quality of the annotation affects which genes are labeled core or accessory. Errors from fragmented assemblies, contamination, misannotation, and misassembly accumulate across a collection and reduce the estimated size of the core genome [4]. Graph-based clustering approaches, such as Panaroo, were developed in part to correct for these errors [4].
 
-Two consequences follow for interpretation:
+This affects how we interpret a pangenome in two ways:
 
-- A locus absent from an assembly because of a coverage gap or a contig break is indistinguishable from a locus genuinely deleted.
-- Gene family clustering depends on an identity threshold, so the same genomes can yield different core sizes under different parameters.
+- A locus that is missing from an assembly because of a coverage gap or contig break looks the same as a locus that was truly deleted.
+- Gene family clustering depends on an identity threshold, so the same genomes can produce different core sizes when different settings are used.
 
 ## What the core genome offers
 
-Analyses that compare isolates at high resolution generally operate on the core rather than the pangenome, for a structural reason. Because every genome in the set has a value at every core position, the comparison yields a complete matrix: each position has a state in each isolate. This is the data structure required by substitution models and by the phylogenetic methods built on them.
+High-resolution comparisons generally use the core genome rather than the full pangenome. Because every genome in the set has a value at every core position, the comparison produces a complete matrix with no missing values. This is the type of input required by substitution models and the phylogenetic methods built on them.
 
-The cost is that the core excludes recently acquired and lineage-restricted sequence. A plasmid distinguishing an outbreak strain from its background is, by definition, not part of the core.
+The tradeoff is that the core excludes sequence that was recently acquired or is found only in certain lineages. For example, a plasmid that distinguishes an outbreak strain from its background is, by definition, not part of the core.
 
-Reference-based and assembly-based approaches also differ in what they can see. Aligning isolates to a single reference genome cannot incorporate sequence absent from that reference, whereas de novo assemblies allow non-reference sequence to be analysed [2]. The analytical consequences of that distinction are developed in [High-Resolution Genomic Relatedness](../../genomic-relatedness/).
+Reference-based and assembly-based approaches also differ in what they can detect. When isolates are aligned to a single reference genome, any sequence missing from that reference is left out, whereas _de novo_ assemblies allow us to analyze non-reference sequence [2]. We will explore how this affects our comparisons in [High-Resolution Genomic Relatedness](../../genomic-relatedness/).
 
 ## The accessory genome and mobile genetic elements
 
-A **mobile genetic element (MGE)** is a segment of DNA capable of moving within a genome or between genomes rather than being inherited solely vertically. The mechanisms of transfer are described in [Mutation, Recombination, and Horizontal Gene Transfer](../mutation-recombination/). The major classes are:
+A **mobile genetic element (MGE)** is a segment of DNA that can move within a genome or between genomes, rather than only being passed from parent to offspring. The ways that DNA moves between lineages are described in [Mutation, Recombination, and Horizontal Gene Transfer](../mutation-recombination/). The major classes are:
 
 | Element | Description |
 |---------|-------------|
-| **Plasmids** | Independently replicating elements, frequently conjugative, often carrying antimicrobial resistance or virulence genes |
+| **Plasmids** | Independently replicating elements that can often transfer by conjugation and often carry antimicrobial resistance or virulence genes |
 | **Prophage** | Integrated bacteriophage genomes |
-| **Insertion sequences (IS)** | The smallest transposable elements, comprising a transposase and flanking inverted repeats |
-| **Transposons** | Insertion sequences carrying additional cargo genes |
-| **Integrons** | Site-specific gene capture and expression platforms |
-| **Integrative and conjugative elements (ICEs)** | Self-transmissible elements that integrate into the chromosome |
-| **Genomic islands** | Larger acquired regions, often distinguishable by GC content and codon usage |
+| **Insertion sequences (IS)** | The smallest transposable elements, made up of a transposase and flanking inverted repeats |
+| **Transposons** | Insertion sequences that carry additional cargo genes |
+| **Integrons** | Elements that capture genes at a specific site and express them |
+| **Integrative and conjugative elements (ICEs)** | Elements that integrate into the chromosome and can transfer themselves between cells |
+| **Genomic islands** | Larger acquired regions, often recognizable by their GC content and codon usage |
 
-MGEs dominate the accessory genome, which has four consequences for comparative analysis:
+MGEs make up much of the accessory genome, which affects genomic comparisons in four ways:
 
-1. **Acquisition is a single event affecting many loci.** One plasmid acquisition introduces tens to hundreds of genes simultaneously, so these differences are correlated rather than independent.
-2. **Many MGEs are repetitive and multi-copy.** They create ambiguity in sequence alignment and are a common cause of contig breaks in short-read assemblies.
-3. **Gain and loss recur independently.** The same element can be present in lineages that do not share recent ancestry, so identical gene content does not imply common descent.
-4. **Accessory content therefore tracks element distribution rather than lineage.** It can separate groups of isolates effectively while being a poor basis for inferring evolutionary relationships.
+1. **A single event can affect many loci.** Acquiring one plasmid can introduce tens to hundreds of genes at once, so these differences are correlated rather than independent.
+2. **Many MGEs are repetitive and present in multiple copies.** They create ambiguity in sequence alignment and are a common cause of contig breaks in short-read assemblies.
+3. **The same element can be gained or lost more than once.** It can be present in lineages that do not share recent ancestry, so identical gene content does not necessarily mean common descent.
+4. **Accessory content often reflects where elements have spread rather than lineage.** It can be useful for separating groups of isolates, but it is generally a poor basis for inferring evolutionary relationships.
 
 ## Summary
 
-- The pangenome, core genome, and accessory genome describe a sampled collection rather than a species, and shift as isolates are added.
-- Core thresholds are conventions set below 100% to tolerate assembly and annotation error, and the threshold used determines which genes are compared.
-- Annotation and assembly quality propagate directly into the size and composition of the core.
-- The core genome is used for high-resolution comparison because it yields a complete character matrix, at the cost of excluding recently acquired sequence.
-- The accessory genome consists largely of mobile genetic elements, whose correlated, recurrent and repetitive nature makes gene content informative about element distribution rather than ancestry.
+- The pangenome, core genome, and accessory genome describe a sampled collection rather than a species, and they can change as isolates are added.
+- Core thresholds are often set below 100% to tolerate assembly and annotation errors, and the threshold used determines which genes are compared.
+- Annotation and assembly quality directly affect the size and content of the core.
+- The core genome is used for high-resolution comparisons because every isolate has a value at every position, but it excludes recently acquired sequence.
+- The accessory genome is made up largely of mobile genetic elements, so gene content often tells us more about where those elements have spread than about ancestry.
 
 <details class="hint" markdown="1">
 <summary>References for this section</summary>

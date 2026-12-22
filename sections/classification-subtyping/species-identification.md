@@ -69,7 +69,7 @@ As with bacteria, whole-genome methods avoid most of these problems when a genom
 
 Viruses have no equivalent of 16S rRNA or ITS. They do not have ribosomes of their own, and no gene is shared by all viruses: as a consensus statement on virus taxonomy puts it, "viruses lack universal genes that can be used to construct a unified phylogeny" [1].
 
-Conserved genes can still be useful **within** particular groups. Examples include the RNA-dependent RNA polymerase (RdRp) of RNA viruses and the replication-associated protein (Rep) of many small circular DNA viruses [1]. But no single gene can identify any virus, so viral identification relies on targets specific to a virus or virus family, or on the whole genome, followed by lower-level labels such as subtype or clade (as with influenza).
+Conserved genes can still be useful **within** particular groups. Examples include the RNA-dependent RNA polymerase (RdRp) of RNA viruses and the replication-associated protein (Rep) of many small circular DNA viruses [1]. However, no single gene can be used to identify every virus, so viral identification relies on targets specific to a virus or virus family, or on the whole genome, followed by lower-level labels such as subtype or clade (as with influenza).
 
 <details class="hint" markdown="1">
 <summary>References for this section</summary>
@@ -119,7 +119,7 @@ No method is perfect, and in practice laboratories often use more than one:
 - Use a **read-level classifier** (Kraken2) to check for contamination or mixed samples.
 - When methods disagree, or the call is unexpected for the specimen, investigate before moving on: check sample quality, contamination, and whether the organism belongs to a group with known naming problems.
 
-> A species call should match what you expected from the specimen and the laboratory work. A surprising result is a reason to investigate, not to accept the top hit.
+> A species call should match what you expected from the specimen and the laboratory work. If the result is surprising, investigate it before accepting the top hit.
 {: .tip}
 
 In the next activity you'll run several of these methods on two genomes where species names and genome similarity don't line up. After that, once the species is established, we'll look at how to describe organisms at a finer scale.

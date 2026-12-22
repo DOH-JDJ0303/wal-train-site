@@ -4,13 +4,13 @@ section: genomic-relatedness
 order: 2
 title: "What Counts as a Difference? Comparing Measles Genomes"
 nav_title: "Optional: What Counts as a Difference"
-description: Align three measles genomes and count the differences between them three ways, then work out why the counts disagree and which one to believe.
+description: Align three measles genomes and count the differences between them three ways, then work out why the counts disagree and which one to use.
 duration: 20 min
 objectives:
   - Download virus genomes from NCBI with the `datasets` command-line tool
   - Align genomes with MAFFT and count pairwise differences with `snp-dists`
   - Explain why relative distances are hard to interpret when differences are small compared to the genome
-  - Work out whether the gaps in an alignment are real deletions or sequence nobody determined
+  - Work out whether the gaps in an alignment are real deletions or sequence that was never determined
   - Show how the choice of what counts as a difference can change a comparison
 prerequisites:
   - Completed the lecture [How We Measure Differences](../measuring-differences/)
@@ -160,9 +160,9 @@ PZ017009.1      PZ988141.1      12
 
 ## Why the two counts differ
 
-Both runs read the same alignment, so every difference that disappeared was a position where at
-least one genome held something other than A, C, G or T. Every pair dropped, but by very
-different amounts:
+Both runs read the same alignment, so every difference that disappeared was at a position where
+at least one genome had something other than A, C, G or T. The count dropped for every pair, but
+by very different amounts:
 
 | Pair | All differences | A, C, G and T only | Difference between the two counts |
 |---|---|---|---|
@@ -197,8 +197,8 @@ PZ017009.1      0       187
 ```
 {: .output}
 
-Gaps account for most of it. A deletion that size in a measles genome would be remarkable,
-though a count alone cannot rule it out. Where the gaps sit settles it.
+Gaps account for most of it. A deletion that size would be unusual in a measles genome, but we
+cannot rule it out from the count alone. To find out, we need to look at where the gaps are.
 
 ### Where the gaps are
 
@@ -224,7 +224,7 @@ ttgttcaaaagaaacaaggacaaaccacccattacatcaggatccggtggagccatcaga
 ```
 {: .output}
 
-The gaps sit in a block at the very start, in the genomes whose sequence begins later than the
+The gaps are in a block at the very start, in the genomes whose sequence begins later than the
 others. Now look at the other end, by printing the last two lines of each sequence:
 
 ```bash
@@ -246,24 +246,26 @@ ctttgaaaatacgaagtttctattc
 ```
 {: .output}
 
-The same pattern appears there.
+The same pattern appears at this end.
 
 ### What terminal gaps actually are
 
-A gap at the end of an alignment, in a block, is rarely biology. It comes from how the sequence
-was produced and trimmed: reads clipped at the ends, primer regions removed, or a submitted
-sequence covering less of the genome than the others because it was assembled against a
-different reference. These genomes have not lost those bases. Nobody determined them.
+A block of gaps at the end of an alignment is rarely a real biological difference. It usually
+comes from how the sequence was produced and trimmed. For example, reads may have been clipped
+at the ends, primer regions may have been removed, or the sequence may cover less of the genome
+because it was assembled against a different reference. These bases were most likely never
+determined, rather than lost from the genomes.
 
-A gap in the middle of the alignment would be a different matter. A deletion carried by two
-genomes and absent from a third says something real about how they are related, and dropping
-`-a` would throw it away. Counting everything treats missing data as change; counting only
-A, C, G and T treats real indels as missing. Look before choosing.
+A gap in the middle of the alignment is more likely to be real. A deletion carried by two
+genomes but not a third tells us something about how they are related, and dropping `-a` would
+ignore it. Counting everything treats missing data as change, whereas counting only A, C, G and
+T treats real indels as missing. For this reason, look at where the gaps are before choosing
+which count to use.
 
-Here the gaps are terminal and the product of trimming, so the A, C, G and T counts are the
-ones to trust. With `-a`, every trimmed position counted as a difference, so the genome trimmed
-hardest sat furthest from all the others, producing the apparent gradient of 199, 245 and 379.
-Without it, two genomes differ at 12 positions and the third sits about 218 from both.
+Here, the gaps are at the ends and come from trimming, so the A, C, G and T counts are the
+better choice. With `-a`, every trimmed position was counted as a difference, which added to the
+distances and produced the apparent gradient of 199, 245 and 379. Without it, two genomes differ
+at only 12 positions, and the third differs from both by about 218.
 
 ## What this shows
 {: .no-step}
@@ -272,4 +274,4 @@ Without it, two genomes differ at 12 positions and the third sits about 218 from
 
 **What counts as a difference matters.** Ambiguous bases and gaps can come from low coverage or failed amplification as well as from real insertions and deletions. Counting them as differences treats missing data as real change. Skipping them treats real indels as missing. Neither choice is always right, but the choice can change how closely related the genomes appear, so it should always be reported. This is the distinction between absent and missing features from [How We Measure Differences](../measuring-differences/#how-missing-data-is-handled).
 
-**Find out where the missing data sits.** Counting ambiguous bases and gaps per genome takes one command, and locating them takes another. Here they were terminal gaps from trimming, and counting them as differences changed which genomes looked related. A sample trimmed harder than the rest sits apart from everything in the run, which is easy to mistake for a biological signal.
+**Find out where the missing data is.** Counting ambiguous bases and gaps per genome takes one command, and locating them takes another. Here they were terminal gaps from trimming, and counting them as differences changed which genomes looked related. A sample that was trimmed more than the rest can appear distant from everything else in the run, which can be mistaken for a biological signal.

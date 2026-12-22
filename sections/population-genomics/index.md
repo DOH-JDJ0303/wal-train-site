@@ -7,14 +7,14 @@ title: Foundations of Microbial Population Genomics
 
 Consider a common question in an outbreak investigation: two bacterial isolates from different patients differ by five single-nucleotide polymorphisms (SNPs). Are the patients part of the same outbreak? The number alone can't answer that. It depends on how fast the organism evolves, how often it recombines, how much diversity exists in the wider population and within each patient, which part of the genome was compared, and how much time passed between the two samples.
 
-This section covers the evolutionary concepts behind those questions. It moves from the processes that create genetic variation, to how that variation is organized into populations and species, to what this means when we infer relatedness and transmission from genomes. The focus is on bacteria, with viral and fungal examples where they help.
+This section covers the evolutionary concepts behind those questions. We start with the processes that create genetic variation, then look at how that variation is organized into populations and species, and finish with what this means when we infer relatedness and transmission from genomes. The focus is on bacteria, with viral and fungal examples where they help.
 
 ## Learning objectives
 
 By the end of this section you should be able to:
 
 - Describe the evolutionary forces that shape microbial genomes and populations.
-- Tell apart mutation, recombination, and horizontal gene transfer.
+- Distinguish between mutation, recombination, and horizontal gene transfer.
 - Explain how population structure affects genomic relatedness.
 - Distinguish core and accessory genome diversity.
 - Describe the biological and computational challenges of delineating species.

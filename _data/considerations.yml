@@ -18,45 +18,44 @@
 
 assemblies:
   text: >-
-    De novo assembly prioritises continuity over accuracy, and a finished assembly cannot
-    distinguish a confident call from a weak one. Differences can be reported that the reads
-    behind them would not support.
+    De novo assemblers generally prioritize continuity over accuracy, and a finished assembly
+    does not show which calls are low quality. As a result, some reported differences may not be
+    supported by the reads.
   source: Factors That Impact Genetic Distance
   path: /sections/genomic-relatedness/common-considerations/
 
 reads:
   text: >-
-    Reads keep the redundancy needed to separate a confident call from a weak one, at the cost
-    of storage and an alignment step before anything can be compared.
+    Reads keep the evidence needed to separate high-quality calls from low-quality ones, but
+    they take more storage and must be aligned before samples can be compared.
   source: Factors That Impact Genetic Distance
   path: /sections/genomic-relatedness/common-considerations/
 
 reference:
   text: >-
-    Only what is present in the reference can be compared, so the reference decides what the
-    analysis is able to see. References should be selected for completeness and accuracy.
+    Only what is present in the reference can be compared, so choose a reference that is
+    complete and accurate.
   source: Factors That Impact Genetic Distance
   path: /sections/genomic-relatedness/common-considerations/
 
 scheme:
   text: >-
-    The scheme fixes which loci are compared before any sample is examined. That is what makes
-    results comparable between laboratories, and it means nothing outside the scheme is
-    examined.
+    The scheme fixes which loci are compared before any sample is examined. This makes results
+    comparable between laboratories, but differences outside the scheme are not examined.
   source: How We Measure Differences
   path: /sections/genomic-relatedness/measuring-differences/
 
 independent:
   text: >-
-    Each pair was compared over whatever that pair happened to share, so the resulting values
-    are not on a common scale and should not be read against one another.
+    Each pair is compared over the features that pair shares, so the resulting values are not on
+    a common scale and should not be compared with one another.
   source: How We Measure Differences
   path: /sections/genomic-relatedness/measuring-differences/
 
 diversity-high:
   text: >-
     Adding more divergent samples shrinks the set of positions every sample shares, which
-    changes every distance in the run and not only the ones involving the new samples.
+    can change every distance in the analysis, including those between the original samples.
   source: Factors That Impact Genetic Distance
   path: /sections/genomic-relatedness/common-considerations/
 
