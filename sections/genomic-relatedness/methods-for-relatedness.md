@@ -26,6 +26,9 @@ Read the chart from left to right: every method starts from reads or assemblies,
 
 {% include method-flow.html %}
 
+> All of these methods can be performed using independent comparisons, but pangenome SNV is the only one that requires them. The other methods are shown as joint because that is how they are most commonly performed.
+{: .note}
+
 ## Methods side by side
 
 Each row summarizes one method using the same icons as the method cards, so you can compare methods at a glance. Select a method's name to jump to its card.
