@@ -89,6 +89,7 @@ iqtree2 --version
 ```
 
 <!-- output: tool-versions -->
+
 <details class="output" markdown="1">
 <summary>Expected output</summary>
 
@@ -152,6 +153,7 @@ ls -s assemblies
 ```
 
 <!-- output: ls-s-assemblies -->
+
 <details class="output" markdown="1">
 <summary>Expected output</summary>
 
@@ -177,6 +179,7 @@ wc -c < reference.fna
 ```
 
 <!-- output: reference-contigs-and-file-size -->
+
 <details class="output" markdown="1">
 <summary>Expected output</summary>
 
@@ -214,6 +217,7 @@ done
 ```
 
 <!-- output: variants-called-per-isolate -->
+
 <details class="output" markdown="1">
 <summary>Expected output</summary>
 
@@ -235,6 +239,7 @@ snippy-core --ref reference.fna --prefix core snippy/*/
 ```
 
 <!-- output: snippy-core -->
+
 <details class="output" markdown="1">
 <summary>Expected output</summary>
 
@@ -281,6 +286,7 @@ run_gubbins.py --prefix gubbins --threads 4 clean.full.aln
 ```
 
 <!-- output: run-gubbins-py-tail-of-the-log -->
+
 <details class="output" markdown="1">
 <summary>Expected output</summary>
 
@@ -317,6 +323,7 @@ awk -F'\t' '!/^#/ {
 ```
 
 <!-- output: predicted-recombinant-regions-by-branch file: gubbins.recombination_predictions.gff -->
+
 <details class="output" markdown="1">
 <summary>Expected output</summary>
 
@@ -353,6 +360,7 @@ awk '/^>/ {if (name != "") print name "\t" n; name = substr($1, 2); n = 0; next}
 ```
 
 <!-- output: masked-bases-per-isolate -->
+
 <details class="output" markdown="1">
 <summary>Expected output</summary>
 
@@ -382,6 +390,7 @@ done
 ```
 
 <!-- output: variable-positions-before-and-after-masking file: unmasked.snps.aln, masked.snps.aln -->
+
 <details class="output" markdown="1">
 <summary>Expected output</summary>
 
@@ -438,6 +447,7 @@ Rscript compare.R
 ```
 
 <!-- output: rscript-compare-r file: tanglegram.png, unmasked.treefile, masked.treefile -->
+
 <details class="output" markdown="1">
 <summary>Expected output</summary>
 
@@ -485,6 +495,7 @@ paste dists_unmasked.tsv dists_masked.tsv | cut -f1,2,3,6
 `-m` prints one row per pair instead of a matrix, and `-q` suppresses the banner `snp-dists` otherwise writes above its results, which would end up in the saved files.
 
 <!-- output: snp-dists-unmasked-and-masked file: dists_unmasked.tsv, dists_masked.tsv -->
+
 <details class="output" markdown="1">
 <summary>Expected output</summary>
 
@@ -544,6 +555,7 @@ Rscript patristic.R unmasked.treefile "$UNMASKED_SNPS"
 ```
 
 <!-- output: patristic-distances-scaled-by-the-snp-alignment-length-no-fconst -->
+
 <details class="output" markdown="1">
 <summary>Expected output</summary>
 
@@ -583,6 +595,7 @@ Rscript patristic.R unmasked.treefile "$REF_BP"
 ```
 
 <!-- output: patristic-distances-scaled-by-the-reference-genome-size-no-fconst -->
+
 <details class="output" markdown="1">
 <summary>Expected output</summary>
 
@@ -623,6 +636,7 @@ snp-sites -C masked.full.aln
 ```
 
 <!-- output: snp-sites-c -->
+
 <details class="output" markdown="1">
 <summary>Expected output</summary>
 
@@ -656,6 +670,7 @@ echo "masked sites:   $MASKED_TOTAL"
 ```
 
 <!-- output: site-totals -->
+
 <details class="output" markdown="1">
 <summary>Expected output</summary>
 
@@ -675,6 +690,7 @@ Rscript patristic.R masked_const.treefile   "$MASKED_TOTAL"
 ```
 
 <!-- output: patristic-distances-with-fconst file: unmasked_const.treefile, masked_const.treefile -->
+
 <details class="output" markdown="1">
 <summary>Expected output</summary>
 

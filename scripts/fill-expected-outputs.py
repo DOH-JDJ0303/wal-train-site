@@ -86,7 +86,11 @@ def published_files(results, activity, names):
 def details_block(key, text, files, show_text, activity):
     """Build the collapsed block that replaces a marker's region."""
     summary = "Expected output" if show_text and text is not None else "Result files"
-    lines = ["<details class=\"output\" markdown=\"1\">",
+    # The blank line matters: without it kramdown treats the marker comment and
+    # this element as one HTML block and ignores markdown="1", so the fenced
+    # block inside is never converted and the page shows raw markup.
+    lines = ["",
+             "<details class=\"output\" markdown=\"1\">",
              f"<summary>{summary}</summary>",
              ""]
     if show_text and text is not None:
@@ -253,6 +257,19 @@ def main():
                 print(f"    {key:<48} {preview}")
         return 0
 
+    # Every file a page offers must actually be in the repository. Publishing
+    # with -p leaves the files untracked, and "git commit -a" skips untracked
+    # files, so the links can reach a page while the files never do.
+    def check_links():
+        missing = []
+        for page in set(pages.values()):
+            if not page.is_file():
+                continue
+            for ref in re.findall(r"/assets/files/([^']+?)'", page.read_text()):
+                if not (REPO_ROOT / "assets" / "files" / ref).is_file():
+                    missing.append((page.name, ref))
+        return missing
+
     problems = 0
     for activity in sorted(pages):
         page = pages[activity]
@@ -288,9 +305,20 @@ def main():
         if not args.check and not args.dry_run and new_text != text:
             page.write_text(new_text)
 
-    if args.check and problems:
-        print("\nSome blocks are missing, unmarked, or out of date.",
+    broken = check_links()
+    if broken:
+        print()
+        for page_name, ref in broken:
+            print(f"warning: {page_name} offers assets/files/{ref}, which is not "
+                  f"in the repository", file=sys.stderr)
+        print(f"{len(broken)} download links would 404. Run "
+              f"run-all-activities.sh -p, then 'git add assets/files'.",
               file=sys.stderr)
+        problems += 1
+
+    if args.check and problems:
+        print("\nSome blocks are missing, unmarked, or out of date, or a "
+              "download link has no file.", file=sys.stderr)
         return 1
     return 0
 

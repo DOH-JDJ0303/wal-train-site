@@ -110,6 +110,7 @@ cut -f 1,3 mlst.tsv
 Each line shows the file and its ST.
 
 <!-- output: assign-sequence-types-with-mlst -->
+
 <details class="output" markdown="1">
 <summary>Expected output</summary>
 
@@ -133,6 +134,7 @@ cut -f 1,3- mlst.tsv
 ```
 
 <!-- output: compare-the-allele-profiles -->
+
 <details class="output" markdown="1">
 <summary>Expected output</summary>
 
@@ -161,6 +163,7 @@ cat floc_db/clusters.csv
 `clusters.csv` lists each sample (`sid`) and its cluster number.
 
 <!-- output: cluster-the-isolates-with-floc -->
+
 <details class="output" markdown="1">
 <summary>Expected output</summary>
 
@@ -187,6 +190,7 @@ join -t $'\t' st.tsv floc.tsv
 ```
 
 <!-- output: compare-sts-with-floc-clusters -->
+
 <details class="output" markdown="1">
 <summary>Expected output</summary>
 

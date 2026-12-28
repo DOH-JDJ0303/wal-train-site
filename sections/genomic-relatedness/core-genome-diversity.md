@@ -149,6 +149,10 @@ done
 ```
 
 <!-- TODO: paste the expected output here -->
+
+<details class="output" markdown="1">
+<summary>Expected output</summary>
+
 ```text
 set1    ...
 set2    ...
@@ -156,6 +160,8 @@ set3    ...
 set4    ...
 ```
 {: .output}
+
+</details>
 
 Put the numbers in one table so the trend is visible:
 
@@ -169,6 +175,10 @@ done
 ```
 
 <!-- TODO: paste the expected output here -->
+
+<details class="output" markdown="1">
+<summary>Expected output</summary>
+
 ```text
 set     genomes core_bp
 1       3       ...
@@ -177,6 +187,8 @@ set     genomes core_bp
 4       14      ...
 ```
 {: .output}
+
+</details>
 
 {% include question.html id="core-diversity-shrink" %}
 
@@ -199,6 +211,10 @@ done
 ```
 
 <!-- TODO: paste the expected output here -->
+
+<details class="output" markdown="1">
+<summary>Expected output</summary>
+
 ```text
 set     snps_between_the_fixed_pair
 set1    ...
@@ -207,6 +223,8 @@ set3    ...
 set4    ...
 ```
 {: .output}
+
+</details>
 
 {% include question.html id="core-diversity-pair" %}
 

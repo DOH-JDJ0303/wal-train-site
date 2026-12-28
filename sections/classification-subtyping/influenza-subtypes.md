@@ -85,11 +85,16 @@ Each file should contain eight sequences, one per segment. Check:
 grep -c ">" virus_1.fna virus_2.fna
 ```
 
+<details class="output" markdown="1">
+<summary>Expected output</summary>
+
 ```text
 virus_1.fna:8
 virus_2.fna:8
 ```
 {: .output}
+
+</details>
 
 ## Compare the whole genomes with FastANI
 
@@ -102,10 +107,15 @@ cat flu_genome_ani.txt
 
 Note the `--fragLen 500` option. FastANI normally splits genomes into 3,000 bp fragments, but every influenza segment is shorter than that (the longest is about 2,300 bp), so with the default setting, no fragments would be compared at all.
 
+<details class="output" markdown="1">
+<summary>Expected output</summary>
+
 ```text
 virus_1.fna    virus_2.fna    85.5116    16    23
 ```
 {: .output}
+
+</details>
 
 The two genomes share about **85.5%** ANI. Look at the last two columns too: only **16 of the 23** fragments found a match at all. The other 7 were too different to be matched, so the 85.5% describes only the parts of the genomes that FastANI *could* compare. The true genome-wide identity is lower still.
 
@@ -132,6 +142,9 @@ Each run prints a table of results and saves it as `label_out/<project>_final.tx
 cat label_out/virus_1_final.txt label_out/virus_2_final.txt
 ```
 
+<details class="output" markdown="1">
+<summary>Expected output</summary>
+
 ```text
                                                      VIRUS STRAIN    CLADE
 NC_002017.1_Influenza_A_virus_(A/Puerto_Rico/8/1934(H1N1))_segment_4_complete_sequence    A_HA_H1
@@ -153,6 +166,8 @@ NC_007372.1_Influenza_A_virus_(A/New_York/392/2004(H3N2))_segment_2_complete_seq
 NC_007373.1_Influenza_A_virus_(A/New_York/392/2004(H3N2))_segment_1_complete_sequence     A_PB2
 ```
 {: .output}
+
+</details>
 
 Each segment is labeled `A_` (influenza A) followed by the segment name. HA and NA segments also carry their subtype. For example, `A_HA_H3` and `A_NA_N2` together mean the virus is H3N2.
 

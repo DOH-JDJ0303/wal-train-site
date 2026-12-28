@@ -213,6 +213,7 @@ collect_artifacts() {
 
 # ---- Run each activity ------------------------------------------------------
 declare -A STATUS ELAPSED BLOCKS PEAKMB DISKMB PUBLISHED
+PUBLISHED_DIRS=()
 OVERALL=0
 
 for a in "${ACTIVITIES[@]}"; do
@@ -270,6 +271,7 @@ for a in "${ACTIVITIES[@]}"; do
     mkdir -p "$REPO_ROOT/assets/files/$a"
     cp -p "$out"/published/* "$REPO_ROOT/assets/files/$a/"
     info "copied into assets/files/$a/"
+    PUBLISHED_DIRS+=("assets/files/$a")
   fi
 
   {
@@ -345,6 +347,14 @@ fi
 
 step "Summary"
 cat "$RESULTS/summary.md"
+
+if [ "${#PUBLISHED_DIRS[@]}" -gt 0 ]; then
+  step "Published files are not staged yet"
+  info "They are new files, and 'git commit -a' does not pick up untracked files,"
+  info "so the download links in the activity pages would 404. Stage them with:"
+  info ""
+  info "  git add ${PUBLISHED_DIRS[*]}"
+fi
 
 if [ "$TARBALL" -eq 1 ]; then
   tar -czf "$RESULTS.tar.gz" -C "$(dirname "$RESULTS")" \

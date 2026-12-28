@@ -94,10 +94,16 @@ cat isolates_ani.txt
 The output has five columns: the query, the reference, the **ANI**, the number of fragments that matched, and the total number of fragments in the query.
 
 <!-- TODO: paste the expected FastANI line here -->
+
+<details class="output" markdown="1">
+<summary>Expected output</summary>
+
 ```text
 isolate_A.fna    isolate_B.fna    ...
 ```
 {: .output}
+
+</details>
 
 For bacteria, genomes that share about **95% ANI or more** are usually considered the same species.
 
@@ -115,12 +121,18 @@ cut -d, -f 1-3 gambit.csv
 The columns show the isolate (`query`), GAMBIT's prediction (`predicted.name`), and how specific the prediction is (`predicted.rank`). The full `gambit.csv` also lists the closest reference genome for each isolate.
 
 <!-- TODO: paste the expected GAMBIT output here -->
+
+<details class="output" markdown="1">
+<summary>Expected output</summary>
+
 ```text
 query,predicted.name,predicted.rank
 isolate_A,Escherichia coli,species
 isolate_B,...
 ```
 {: .output}
+
+</details>
 
 {% include question.html id="ecoli-shigella-gambit" %}
 
@@ -150,12 +162,18 @@ The last command shows the four columns that matter here: the isolate (`Name`), 
 | `Not Shigella/EIEC` | *ipaH* is absent; not *Shigella* and not EIEC |
 
 <!-- TODO: paste the expected ShigaPass summary here -->
+
+<details class="output" markdown="1">
+<summary>Expected output</summary>
+
 ```text
 Name;ipaH;Predicted_Serotype;Predicted_FlexSerotype
 isolate_A;ipaH-;Not Shigella/EIEC;
 isolate_B;ipaH+;SF...;...
 ```
 {: .output}
+
+</details>
 
 {% include question.html id="ecoli-shigella-ipah" %}
 

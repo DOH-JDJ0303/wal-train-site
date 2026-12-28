@@ -66,12 +66,17 @@ The file should contain three sequences. List their names:
 grep ">" measles.fna
 ```
 
+<details class="output" markdown="1">
+<summary>Expected output</summary>
+
 ```text
 >QB017949.1 Measles virus genotype D8 strain MVs/Washington.USA/34.2026/WAPHL-853557, complete genome
 >PZ988141.1 Measles virus genotype D8 strain MVs/Washington.USA/Jun.25/1087, complete genome
 >PZ017009.1 Measles virus genotype D8 strain MVs/Washington.USA/05.2026/5[D8], complete genome
 ```
 {: .output}
+
+</details>
 
 ## Align the genomes
 
@@ -88,10 +93,15 @@ ALN_LEN=$(awk '/^>/ {n++; next} n == 1 {len += length($0)} END {print len}' meas
 echo "$ALN_LEN"
 ```
 
+<details class="output" markdown="1">
+<summary>Expected output</summary>
+
 ```text
 15865
 ```
 {: .output}
+
+</details>
 
 ## Look at the differences as percentages
 
@@ -108,6 +118,9 @@ Here's what each part does:
 - `-m` prints the results in long format, with one row per pair of genomes instead of a matrix.
 - `awk` keeps each pair once and turns each count into a percentage of the alignment length.
 
+<details class="output" markdown="1">
+<summary>Expected output</summary>
+
 ```text
 This is snp-dists 1.2.0
 Will use 1 threads.
@@ -117,6 +130,8 @@ PZ017009.1      QB017949.1      1.544%
 PZ017009.1      PZ988141.1      1.254%
 ```
 {: .output}
+
+</details>
 
 {% include question.html id="measles-relative" %}
 
@@ -128,6 +143,9 @@ Now run the same comparison, but keep the counts as they are:
 snp-dists -a -m measles_aln.fasta | awk '$1 < $2'
 ```
 
+<details class="output" markdown="1">
+<summary>Expected output</summary>
+
 ```text
 This is snp-dists 1.2.0
 Will use 1 threads.
@@ -137,6 +155,8 @@ PZ017009.1      QB017949.1      245
 PZ017009.1      PZ988141.1      199
 ```
 {: .output}
+
+</details>
 
 {% include question.html id="measles-absolute" %}
 
@@ -148,6 +168,9 @@ Finally, run `snp-dists` without `-a`. By default, it only counts a difference w
 snp-dists -m measles_aln.fasta | awk '$1 < $2'
 ```
 
+<details class="output" markdown="1">
+<summary>Expected output</summary>
+
 ```text
 This is snp-dists 1.2.0
 Will use 1 threads.
@@ -157,6 +180,8 @@ PZ017009.1      QB017949.1      219
 PZ017009.1      PZ988141.1      12
 ```
 {: .output}
+
+</details>
 
 {% include question.html id="measles-acgt" %}
 
@@ -191,6 +216,9 @@ awk 'BEGIN {print "sequence\tNs\tgaps"}
      END {print name "\t" n "\t" g}' measles_aln.fasta
 ```
 
+<details class="output" markdown="1">
+<summary>Expected output</summary>
+
 ```text
 sequence        Ns      gaps
 QB017949.1      0       161
@@ -198,6 +226,8 @@ PZ988141.1      0       0
 PZ017009.1      0       187
 ```
 {: .output}
+
+</details>
 
 Gaps account for most of it. A deletion that size would be unusual in a measles genome, but we
 cannot rule it out from the count alone. To find out, we need to look at where the gaps are.
@@ -209,6 +239,9 @@ Print the first two lines of each aligned sequence, which is the first 120 align
 ```bash
 awk '/^>/ {c = 0} ++c <= 4' measles_aln.fasta
 ```
+
+<details class="output" markdown="1">
+<summary>Expected output</summary>
 
 ```text
 >QB017949.1 Measles virus genotype D8 strain MVs/Washington.USA/34.2026/WAPHL-853557, complete genome
@@ -226,6 +259,8 @@ ttgttcaaaagaaacaaggacaaaccacccattacatcaggatccggtggagccatcaga
 ```
 {: .output}
 
+</details>
+
 The gaps are in a block at the very start, in the genomes whose sequence begins later than the
 others. Now look at the other end, by printing the last two lines of each sequence:
 
@@ -234,6 +269,9 @@ awk '/^>/ {if (name != "") print name ORS p2 ORS p1; name = $0; p1 = ""; p2 = ""
      {p2 = p1; p1 = $0}
      END {print name ORS p2 ORS p1}' measles_aln.fasta
 ```
+
+<details class="output" markdown="1">
+<summary>Expected output</summary>
 
 ```text
 >QB017949.1 Measles virus genotype D8 strain MVs/Washington.USA/34.2026/WAPHL-853557, complete genome
@@ -247,6 +285,8 @@ ctttgaaaatacgaagtttctattc
 -------------------------
 ```
 {: .output}
+
+</details>
 
 The same pattern appears at this end.
 

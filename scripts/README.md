@@ -133,6 +133,11 @@ This is what to run after changing a command in an activity, or after a tool
 version changes. A block reported as `differ` means the page and the pipeline
 no longer agree, which is a content bug rather than a formatting one.
 
+It also reports any download link whose file is not in the repository. That
+happens when `-p` has published the files but they were never staged: they are
+new files, and `git commit -a` does not pick up untracked files, so the links
+reach the site while the files do not. Fix it with `git add assets/files`.
+
 ## Adding a script for a new activity
 
 Follow the shape of `test-measles-distances.sh`. Two things matter for the
