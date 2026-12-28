@@ -24,20 +24,19 @@ It helps to break tree building into three parts, because each one is a decision
 
 A tree can be built from two common inputs:
 
-- A **distance matrix**, which holds one distance measure for every pair of samples.
-- A **multiple sequence alignment**, which holds the sequences themselves lined up position by position. This may be a whole genome alignment, a core SNV alignment, or any of the other forms covered in [Methods for Measuring Relatedness](../../genomic-relatedness/methods-for-relatedness/).
+- A **distance matrix**, which holds one distance measure for every pair of samples using one of the methods described in [Methods for Measuring Relatedness](../../genomic-relatedness/methods-for-relatedness/).
+- A **multiple sequence alignment**, which holds the sequences themselves lined up position by position. This is often limited to whole genome alignment or core SNV alignment.
 
 Both are representations of the relationships between multiple samples. The difference is how much detail they keep. An alignment can always be reduced to a distance matrix, but a distance matrix cannot be turned back into an alignment.
 
-<!-- update the figure below with basic representations of a sequence alignment and the corresponding distance matrix -->
-![Six pairwise distances between four samples, arranged into a four by four distance matrix]({{ '/assets/images/distance-matrix.svg' | relative_url }})
+![An alignment of four short sequences with the five varying positions shaded, and the four by four distance matrix counted from it]({{ '/assets/images/distance-matrix.svg' | relative_url }})
 
 > Recall that distances can be calculated in a joint or independent manner. While both types of distance can be represented in a matrix, only joint distances can be truly compared with one another. Distances determined independently for each pair are not necessarily on the same scale, which increases the likelihood of bias. This is particularly relevant for pangenome SNV and wgMLST distances, because each pair is usually only compared at the sites or loci both samples have.
 {: .important}
 
 ## The evolutionary model
 
-A distance counts the differences we can see, whereas an **evolutionary model** estimates the changes that actually happened. These numbers can be different because a base can change more than once, or change back to what it was, and we only see the end result. The more divergent two samples are, the more of these hidden changes there are likely to be.
+A distance measures the observed differences between sequences, while an **evolutionary model** accounts for the possibility that the observed differences underestimate the actual number of substitutions that occurred. These numbers can be different because a base can change more than once, or change back to what it was, and we only see the end result. The more divergent two samples are, the more of these hidden changes there are likely to be.
 
 A model is a set of rules for making that estimate. The common nucleotide models differ in how many simplifying assumptions they make, from the simplest (JC69) to the most flexible (GTR):
 
