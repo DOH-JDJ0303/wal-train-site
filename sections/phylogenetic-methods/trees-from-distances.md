@@ -3,37 +3,34 @@ layout: lecture
 section: phylogenetic-methods
 order: 1
 title: How We Build Trees
-description: An introduction to the three things that go into a tree (the input, the evolutionary model, and the tree building method) and how each one affects what the finished tree can tell you.
+description: Basic concepts of tree building, including starting inputs, evolutionary models, and tree building methods.
 duration: 30 min
 objectives:
-  - Name the two forms of input a tree can be built from and state what each one holds.
-  - Explain why distances from independent comparisons cannot be compared with each other, even when they sit in the same matrix.
-  - Describe what an evolutionary model contributes, and which models need the alignment rather than a distance matrix.
-  - State the difference between a dendrogram and a phylogeny.
-  - Identify the tips, internal nodes and branches of a tree and read the distance between two tips.
-  - List the factors that determine whether a branch length is meaningful.
+  - Describe two common inputs used to build trees
+  - Describe the difference between a dendrogram and a phylogeny.
+  - General familiarity with evoltionary models and their use when building trees
+  - Describe the key features of a tree
 ---
 
 Tree building is a complicated subject, and we will only cover the basics here. The goal is for you to be able to read a tree and judge what conclusions it can support.
 
 It helps to break tree building into three parts, because each one is a decision that affects the finished tree:
 
-1. **The input**, which is what we start from.
-2. **The evolutionary model**, which is how we account for change we cannot see.
-3. **The tree building method**, which is how the input is turned into a tree.
+1. **The input** - what we start from.
+2. **The evolutionary model** - how we account for changes that might have occured in the past.
+3. **The tree building method** - how we represent relationships between all samples.
 
 ## The input
 
-A tree is built from one of two things:
+A tree can be built from two common inputs:
 
-- A **distance matrix**, which holds one value for every pair of samples.
+- A **distance matrix**, which holds one distance measure for every pair of samples.
 - A **multiple sequence alignment**, which holds the sequences themselves lined up position by position. This may be a whole genome alignment, a core SNV alignment, or any of the other forms covered in [Methods for Measuring Relatedness](../../genomic-relatedness/methods-for-relatedness/).
 
 Both are representations of the relationships between multiple samples. The difference is how much detail they keep. An alignment can always be reduced to a distance matrix, but a distance matrix cannot be turned back into an alignment.
 
+<!-- update the figure below with basic representations of a sequence alignment and the corresponding distance matrix -->
 ![Six pairwise distances between four samples, arranged into a four by four distance matrix]({{ '/assets/images/distance-matrix.svg' | relative_url }})
-
-The matrices we will be discussing are complete and symmetric, meaning that they hold a value for every pairwise comparison, including the comparison of a sample against itself, which is always zero, and that the values for reciprocal pairs are identical (A x B == B x A).
 
 > Recall that distances can be calculated in a joint or independent manner. While both types of distance can be represented in a matrix, only joint distances can be truly compared with one another. Distances determined independently for each pair are not necessarily on the same scale, which increases the likelihood of bias. This is particularly relevant for pangenome SNV and wgMLST distances, because each pair is usually only compared at the sites or loci both samples have.
 {: .important}

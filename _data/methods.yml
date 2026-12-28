@@ -343,7 +343,7 @@
 
 - id: gene-presence-absence
   name: Gene presence and absence
-  lead: Each sample is recorded as carrying or not carrying each gene, and those records are compared.
+  lead: Differences are counted as genes found in one sample but not the other.
   compared: [joint]
   compared_note: >-
     The gene set comes from the collection, so results change between runs. It can include
