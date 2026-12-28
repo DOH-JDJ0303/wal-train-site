@@ -138,6 +138,24 @@ Use `class="solution"` for worked solutions.
 
 **Links to course files.** `{{ '/assets/files/example.fasta' | absolute_url }}` gives a full URL learners can pass to `curl` or `wget`.
 
+## Verifying activities
+
+Every activity that can be run end to end has a script in `scripts/`, named
+`test-<activity>.sh`, which runs its commands and writes paste-ready output.
+`scripts/run-all-activities.sh` runs all of them and collects the results, and
+`scripts/fill-expected-outputs.py` copies those results into the pages:
+
+```bash
+scripts/run-all-activities.sh -c -k          # run everything, keep going on failure
+scripts/fill-expected-outputs.py --dry-run   # say what would change
+scripts/fill-expected-outputs.py             # fill the pages
+scripts/fill-expected-outputs.py --check     # verify the pages still match
+```
+
+A page marks a fillable block with a comment above the fence, such as
+`<!-- output: snp-sites-c -->`. See `scripts/README.md` for the naming rule and
+for what a new activity script has to provide.
+
 ## Questions
 
 Add questions to `_data/questions.yml`, then place them anywhere:

@@ -15,7 +15,9 @@ prerequisites:
   - A Linux, macOS, or WSL terminal with [micromamba](https://mamba.readthedocs.io/en/latest/installation/micromamba-installation.html) installed
 ---
 
-<!-- TODO (instructor): fill in the expected-output blocks marked TODO. -->
+<!-- TODO (instructor): fill in the expected-output blocks marked TODO, with:
+         scripts/run-all-activities.sh -c -f ecoli-mlst-floc
+         scripts/fill-expected-outputs.py --results activity-outputs -->
 
 Subtyping is often used as a first grouping step: isolates that share a type are compared in more detail, and isolates that don't are set aside. In this activity you'll see what happens when that first step gives the wrong answer.
 
@@ -105,11 +107,11 @@ cut -f 1,3 mlst.tsv
 
 Each line shows the file and its ST.
 
-<!-- TODO: paste the expected output here -->
+<!-- output: assign-sequence-types-with-mlst -->
 ```text
-GCA_032856485.1.fna    ...
-GCA_040936765.1.fna    ...
-GCA_058079015.1.fna    ...
+GCA_032856485.1.fna	15233
+GCA_040936765.1.fna	405
+GCA_058079015.1.fna	15233
 ```
 {: .output}
 
@@ -123,10 +125,11 @@ An ST is a name for one combination of seven alleles. Look at the full allele pr
 cut -f 1,3- mlst.tsv
 ```
 
-<!-- TODO: paste the expected output here -->
+<!-- output: compare-the-allele-profiles -->
 ```text
-GCA_032856485.1.fna    ...    adk(...)  fumC(...)  gyrB(...)  icd(...)  mdh(...)  purA(...)  recA(...)
-...
+GCA_032856485.1.fna	15233	adk(35)	fumC(37)	gyrB(29)	icd(25)	mdh(4)	purA(5)	recA(1200)
+GCA_040936765.1.fna	405	adk(35)	fumC(37)	gyrB(29)	icd(25)	mdh(4)	purA(5)	recA(73)
+GCA_058079015.1.fna	15233	adk(35)	fumC(37)	gyrB(29)	icd(25)	mdh(4)	purA(5)	recA(1200)
 ```
 {: .output}
 
@@ -145,10 +148,12 @@ cat floc_db/clusters.csv
 
 `clusters.csv` lists each sample (`sid`) and its cluster number.
 
-<!-- TODO: paste the expected output here -->
+<!-- output: cluster-the-isolates-with-floc -->
 ```text
 sid,cluster
-...
+GCA_032856485.1,1
+GCA_040936765.1,1
+GCA_058079015.1,1
 ```
 {: .output}
 
@@ -164,12 +169,12 @@ printf "sample\tST\tfloc\n"
 join -t $'\t' st.tsv floc.tsv
 ```
 
-<!-- TODO: paste the expected output here -->
+<!-- output: compare-sts-with-floc-clusters -->
 ```text
-sample             ST    floc
-GCA_032856485.1    ...   ...
-GCA_040936765.1    ...   ...
-GCA_058079015.1    ...   ...
+sample	ST	floc
+GCA_032856485.1	15233	1
+GCA_040936765.1	405	1
+GCA_058079015.1	15233	1
 ```
 {: .output}
 

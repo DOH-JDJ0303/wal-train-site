@@ -22,8 +22,8 @@
 #  Options:
 #    -w DIR        Working directory (default: ./ecoli-mlst-floc-test)
 #    -e NAME       micromamba environment to use (default: typing)
-#    -c            Create the micromamba environment if it does not exist,
-#                  and install Floc into it if it is missing
+#    -c            Create the micromamba environment, removing any existing one
+#                  of the same name first, and install Floc into it
 #    -h            Show this help
 #
 #  Requirements: micromamba (or tools already on PATH), git, unzip, awk, join.
@@ -73,13 +73,23 @@ missing_tools() { local t; for t in "${TOOLS[@]}"; do command -v "$t" > /dev/nul
 step "Checking software"
 for t in git unzip awk join; do command -v "$t" > /dev/null || die "'$t' is required but not installed."; done
 
+if [ "$CREATE_ENV" = 1 ]; then
+  command -v micromamba > /dev/null || die "-c needs micromamba, which is not available."
+  if micromamba env list --json | grep -q "/envs/$ENV_NAME\""; then
+    info "Removing the existing '$ENV_NAME' environment ..."
+    micromamba env remove -y -n "$ENV_NAME" || die "Could not remove '$ENV_NAME'."
+  fi
+  info "Creating micromamba environment '$ENV_NAME' ..."
+  micromamba create -y -n "$ENV_NAME" -c conda-forge -c bioconda python=3.11 ncbi-datasets-cli mlst \
+    || die "Could not create '$ENV_NAME'."
+fi
+
 if [ -n "$(missing_tools)" ] || ! command -v floc > /dev/null; then
   command -v micromamba > /dev/null || die "Missing tools and micromamba is not available."
   eval "$(micromamba shell hook --shell bash)"
   if ! micromamba env list --json | grep -q "/envs/$ENV_NAME\""; then
-    [ "$CREATE_ENV" = 1 ] || die "micromamba environment '$ENV_NAME' not found. Rerun with -c to create it."
-    info "Creating micromamba environment '$ENV_NAME' ..."
-    micromamba create -y -n "$ENV_NAME" -c conda-forge -c bioconda python=3.11 ncbi-datasets-cli mlst
+    [ "$CREATE_ENV" = 1 ] && die "The '$ENV_NAME' environment was just created but cannot be found. Check 'micromamba env list'."
+    die "micromamba environment '$ENV_NAME' not found. Rerun with -c to create it."
   fi
   micromamba activate "$ENV_NAME"
   [ -z "$(missing_tools)" ] || die "Still missing after activating '$ENV_NAME': $(missing_tools | tr '\n' ' ')"

@@ -25,8 +25,8 @@
 #                  reused between runs. Can also be set with the
 #                  GAMBIT_DB_PATH environment variable. (default: <workdir>/db)
 #    -e NAME       micromamba environment to use (default: species-id)
-#    -c            Create the micromamba environment if it does not exist,
-#                  or add missing tools to it
+#    -c            Create the micromamba environment, removing any existing one
+#                  of the same name first
 #    -t N          Threads for ShigaPass (default: 4)
 #    -h            Show this help
 #
@@ -85,13 +85,23 @@ missing_tools() { local t; for t in "${TOOLS[@]}"; do command -v "$t" > /dev/nul
 step "Checking software"
 for t in git curl unzip awk; do command -v "$t" > /dev/null || die "'$t' is required but not installed."; done
 
+if [ "$CREATE_ENV" = 1 ]; then
+  command -v micromamba > /dev/null || die "-c needs micromamba, which is not available."
+  if micromamba env list --json | grep -q "/envs/$ENV_NAME\""; then
+    info "Removing the existing '$ENV_NAME' environment ..."
+    micromamba env remove -y -n "$ENV_NAME" || die "Could not remove '$ENV_NAME'."
+  fi
+  info "Creating micromamba environment '$ENV_NAME' ..."
+  micromamba create -y -n "$ENV_NAME" -c conda-forge -c bioconda $PACKAGES \
+    || die "Could not create '$ENV_NAME'."
+fi
+
 if [ -n "$(missing_tools)" ]; then
   command -v micromamba > /dev/null || die "Missing tools: $(missing_tools | tr '\n' ' ')and micromamba is not available."
   eval "$(micromamba shell hook --shell bash)"
   if ! micromamba env list --json | grep -q "/envs/$ENV_NAME\""; then
-    [ "$CREATE_ENV" = 1 ] || die "micromamba environment '$ENV_NAME' not found. Rerun with -c to create it."
-    info "Creating micromamba environment '$ENV_NAME' ..."
-    micromamba create -y -n "$ENV_NAME" -c conda-forge -c bioconda $PACKAGES
+    [ "$CREATE_ENV" = 1 ] && die "The '$ENV_NAME' environment was just created but cannot be found. Check 'micromamba env list'."
+    die "micromamba environment '$ENV_NAME' not found. Rerun with -c to create it."
   fi
   micromamba activate "$ENV_NAME"
   if [ -n "$(missing_tools)" ] && [ "$CREATE_ENV" = 1 ]; then

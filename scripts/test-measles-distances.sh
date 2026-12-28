@@ -24,7 +24,8 @@
 #  Options:
 #    -w DIR        Working directory (default: ./measles-distances-test)
 #    -e NAME       micromamba environment to use (default: distances)
-#    -c            Create the micromamba environment if it does not exist
+#    -c            Create the micromamba environment, removing any existing one
+#                  of the same name first
 #    -h            Show this help
 #
 #  Requirements: micromamba (or the tools already on PATH), unzip, awk.
@@ -56,13 +57,18 @@ pass() { printf 'PASS: %s\n' "$*"; }
 # ---- Tools ------------------------------------------------------------------
 step "Checking tools"
 if command -v micromamba >/dev/null 2>&1; then
-  if ! micromamba env list | awk '{print $1}' | grep -qx "$ENV_NAME"; then
-    if [ "$CREATE_ENV" -eq 1 ]; then
-      micromamba create -y -n "$ENV_NAME" -c conda-forge -c bioconda \
-        ncbi-datasets-cli mafft snp-dists
-    else
-      fail "micromamba environment '$ENV_NAME' not found (rerun with -c to create it)"
+  if [ "$CREATE_ENV" -eq 1 ]; then
+    if micromamba env list | awk '{print $1}' | grep -qx "$ENV_NAME"; then
+      step "Removing the existing '$ENV_NAME' environment"
+      micromamba env remove -y -n "$ENV_NAME" \
+        || fail "could not remove the '$ENV_NAME' environment"
     fi
+    step "Creating '$ENV_NAME'"
+    micromamba create -y -n "$ENV_NAME" -c conda-forge -c bioconda \
+      ncbi-datasets-cli mafft snp-dists \
+      || fail "could not create the '$ENV_NAME' environment"
+  elif ! micromamba env list | awk '{print $1}' | grep -qx "$ENV_NAME"; then
+    fail "micromamba environment '$ENV_NAME' not found (rerun with -c to create it)"
   fi
   RUN=(micromamba run -n "$ENV_NAME")
 else

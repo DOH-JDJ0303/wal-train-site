@@ -19,10 +19,14 @@ prerequisites:
   - About 8 GB of memory and 10 GB of free disk space
 ---
 
-<!-- TODO (instructor): every output block below is still marked TODO. Run
-     scripts/test-masked-and-unmasked.sh and paste the matching sections of
-     expected_outputs.md into them. The teaching points do not depend on the
-     exact values, but learners should see the same numbers you do.
+<!-- TODO (instructor): every output block below is still marked TODO. Each one
+     carries an `output:` marker, so run the pipeline and fill them in with:
+         scripts/run-all-activities.sh -c -f masked-and-unmasked
+         scripts/fill-expected-outputs.py --results activity-outputs
+     The summary table in the last step has no marker and is filled by hand from
+     activity-outputs/masked-and-unmasked/expected_outputs.md. The teaching
+     points do not depend on the exact values, but learners should see the same
+     numbers you do.
 
      Two things to check while verifying:
      1. Gubbins must predict at least one recombinant region on the branches
@@ -56,11 +60,20 @@ Create an environment with the tools for the whole activity:
 
 ```bash
 micromamba create -y -n masking -c conda-forge -c bioconda \
-  ncbi-datasets-cli snippy gubbins snp-sites snp-dists iqtree r-ape
+  ncbi-datasets-cli 'snippy=4.6.0' gubbins snp-sites snp-dists \
+  'iqtree=2.4.0' r-ape
 
 micromamba activate masking
 mkdir -p ~/course/masking && cd ~/course/masking
 ```
+
+If you already made a `masking` environment before, remove it first, because `micromamba create` leaves an existing environment alone and the pinned versions below would not take effect:
+
+```bash
+micromamba env remove -y -n masking
+```
+
+Two of these are pinned on purpose. The `iqtree` package now resolves to IQ-TREE 3, which installs its program as `iqtree3` and provides no `iqtree2`, so the commands later in this activity would not be found. Pinning `iqtree=2.4.0` keeps the program named `iqtree2`, as it is in [Factors That Impact Tree Interpretation](../interpreting-trees/#ascertainment-bias). Pinning `snippy=4.6.0` keeps the newest Snippy, which the solver otherwise drops to an older release.
 
 Check that each one runs:
 
@@ -73,14 +86,24 @@ snp-dists -v
 iqtree2 --version
 ```
 
-<!-- TODO: paste the expected output here -->
+<!-- output: tool-versions -->
 ```text
-...
+datasets version: 18.44.1
+snippy 4.6.0
+/home/jdj0303/micromamba/envs/masking/lib/python3.9/site-packages/gubbins/__init__.py:12: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+3.4
+snp-sites 2.5.1
+snp-dists 0.8.2
+IQ-TREE multicore version 2.4.0 for Linux x86 64-bit built Feb 12 2025
 ```
 {: .output}
 
 > Snippy pins several dependencies, so this environment can take 10 minutes or more to solve. Build it before the session rather than during it.
 {: .tip}
+
+> Snippy's pins also hold back the tools installed alongside it, so expect Gubbins 3.4 and `snp-dists` 0.8.2 rather than the current releases. Every option used in this activity works in those versions. If you install the tools in separate environments instead, check the Gubbins output file names, which have changed between releases.
+{: .note}
 
 ## Download the assemblies
 
@@ -121,9 +144,15 @@ done < names.tsv
 ls -s assemblies
 ```
 
-<!-- TODO: paste the expected output here -->
+<!-- output: ls-s-assemblies -->
 ```text
-...
+total 29236
+4952 2020JQ-00052.fna
+4820 2020JQ-00056.fna
+4868 2021JQ-00003.fna
+4748 2021JQ-00471.fna
+4820 2023JQ-00512.fna
+5028 2023JQ-00659.fna
 ```
 {: .output}
 
@@ -135,9 +164,10 @@ grep -c ">" reference.fna
 wc -c < reference.fna
 ```
 
-<!-- TODO: paste the expected output here -->
+<!-- output: reference-contigs-and-file-size -->
 ```text
-...
+108
+5068431
 ```
 {: .output}
 
@@ -166,9 +196,13 @@ for d in snippy/*/; do
 done
 ```
 
-<!-- TODO: paste the expected output here -->
+<!-- output: variants-called-per-isolate -->
 ```text
-...
+2020JQ-00056	32
+2021JQ-00003	15529
+2021JQ-00471	29
+2023JQ-00512	1651
+2023JQ-00659	507
 ```
 {: .output}
 
@@ -178,9 +212,28 @@ Now combine the per-isolate results into one alignment. `snippy-core` writes two
 snippy-core --ref reference.fna --prefix core snippy/*/
 ```
 
-<!-- TODO: paste the expected output here -->
+<!-- output: snippy-core -->
 ```text
-...
+Processing contig: ABDTZW010000094.1
+Processing contig: ABDTZW010000095.1
+Processing contig: ABDTZW010000096.1
+Processing contig: ABDTZW010000097.1
+Processing contig: ABDTZW010000098.1
+Processing contig: ABDTZW010000099.1
+Processing contig: ABDTZW010000100.1
+Processing contig: ABDTZW010000101.1
+Processing contig: ABDTZW010000102.1
+Processing contig: ABDTZW010000103.1
+Processing contig: ABDTZW010000104.1
+Processing contig: ABDTZW010000105.1
+Processing contig: ABDTZW010000106.1
+Processing contig: ABDTZW010000107.1
+Processing contig: ABDTZW010000108.1
+Generating core.full.aln
+Creating TSV file: core.txt
+Running: snp-sites -c -o core.aln core.full.aln
+Have a suggestion? Tell me at http://github.com/tseemann/snippy/issues
+Done.
 ```
 {: .output}
 
@@ -200,9 +253,20 @@ Run Gubbins on the cleaned alignment. It builds a tree, looks for regions of unu
 run_gubbins.py --prefix gubbins --threads 4 clean.full.aln
 ```
 
-<!-- TODO: paste the expected output here -->
+<!-- output: run-gubbins-py-tail-of-the-log -->
 ```text
-...
+
+Running Gubbins to detect recombinations...
+gubbins -r -v clean.full.aln.gaps.vcf -a 100 -b 10000 -f /home/jdj0303/dev/western-region-leads/wal-train-site/activity-outputs/.work/masked-and-unmasked/tmpkv165oeh/clean.full.aln -t clean.full.iteration_4.tre -m 3 -p 0.05 -i 1.0 -n 4 /home/jdj0303/dev/western-region-leads/wal-train-site/activity-outputs/.work/masked-and-unmasked/tmpkv165oeh/clean.full.iteration_4.internal.joint.aln
+...done. Run time: 67.70 s
+
+Checking for convergence...
+Convergence after 4 iterations: Tree observed before.
+
+Exiting the main loop.
+
+Creating the final output...
+...finished. Total run time: 67.71 s
 ```
 {: .output}
 
@@ -220,9 +284,12 @@ awk -F'\t' '!/^#/ {
   gubbins.recombination_predictions.gff | sort -k3,3nr
 ```
 
-<!-- TODO: paste the expected output here -->
+<!-- output: predicted-recombinant-regions-by-branch -->
 ```text
-...
+2023JQ-00512	5	114247
+2023JQ-00659	5	55902
+2021JQ-00471 2023JQ-00512  2023JQ-00659  2020JQ-00056 Reference	431	820765
+Reference	2	165
 ```
 {: .output}
 
@@ -246,9 +313,14 @@ awk '/^>/ {if (name != "") print name "\t" n; name = substr($1, 2); n = 0; next}
      END {print name "\t" n}' masked.full.aln
 ```
 
-<!-- TODO: paste the expected output here -->
+<!-- output: masked-bases-per-isolate -->
 ```text
-...
+2020JQ-00056	27108
+2021JQ-00003	55669
+2021JQ-00471	27541
+2023JQ-00512	26384
+2023JQ-00659	30643
+Reference	0
 ```
 {: .output}
 
@@ -265,9 +337,10 @@ for f in unmasked.snps.aln masked.snps.aln; do
 done
 ```
 
-<!-- TODO: paste the expected output here -->
+<!-- output: variable-positions-before-and-after-masking -->
 ```text
-...
+unmasked.snps.aln	20614
+masked.snps.aln	1828
 ```
 {: .output}
 
@@ -311,9 +384,17 @@ EOF
 Rscript compare.R
 ```
 
-<!-- TODO: paste the expected output here -->
+<!-- output: rscript-compare-r -->
 ```text
-...
+unmasked: ((((2020JQ-00056:0.0005078605,Reference:0.0035476046):0.0002294359,(2021JQ-00471:0.0003042667,2023JQ-00659:0.0251430815)69:0.002540721)69:0.0194809415,2023JQ-00512:0.0955360241)93:0,2021JQ-00003:2.861239107)Root; 
+masked:   (((2020JQ-00056:0.0044767442,Reference:0.0061364377):2.0156e-06,((2021JQ-00471:0.0035457579,2023JQ-00512:0.0073956646)64:0.0005619065,2023JQ-00659:0.0063808565)51:0.0005847905)32:0,2021JQ-00003:3.811521952)Root; 
+Robinson-Foulds distance: 4 
+Warning message:
+In dist.topo(unmasked, masked) :
+  Some trees were rooted: topological distances may be spurious.
+unmasked total tree length: 3.008529 
+masked total tree length:   3.840606 
+          1 
 ```
 {: .output}
 
@@ -339,9 +420,23 @@ paste dists_unmasked.tsv dists_masked.tsv | cut -f1,2,3,6
 
 `-m` prints one row per pair instead of a matrix, and `-q` suppresses the banner `snp-dists` otherwise writes above its results, which would end up in the saved files.
 
-<!-- TODO: paste the expected output here -->
+<!-- output: snp-dists-unmasked-and-masked -->
 ```text
-...
+2020JQ-00056	2021JQ-00003	18217	1766
+2020JQ-00056	2021JQ-00471	18	14
+2020JQ-00056	2023JQ-00512	2028	22
+2020JQ-00056	2023JQ-00659	176	18
+2020JQ-00056	Reference	34	18
+2021JQ-00003	2021JQ-00471	18191	1767
+2021JQ-00003	2023JQ-00512	18474	1748
+2021JQ-00003	2023JQ-00659	18419	1778
+2021JQ-00003	Reference	18526	1781
+2021JQ-00471	2023JQ-00512	2012	19
+2021JQ-00471	2023JQ-00659	23	16
+2021JQ-00471	Reference	31	19
+2023JQ-00512	2023JQ-00659	2166	25
+2023JQ-00512	Reference	2052	25
+2023JQ-00659	Reference	620	23
 ```
 {: .output}
 
@@ -375,9 +470,24 @@ MASKED_SNPS=$(awk '/^>/ {n++; next} n == 1 {len += length($0)} END {print len}' 
 Rscript patristic.R unmasked.treefile "$UNMASKED_SNPS"
 ```
 
-<!-- TODO: paste the expected output here -->
+<!-- output: patristic-distances-scaled-by-the-snp-alignment-length-no-fconst -->
 ```text
-...
+s1	s2	per_site	scaled
+2020JQ-00056	2021JQ-00003	2.8814573454	59398.4
+2020JQ-00056	2021JQ-00471	0.0035822841	73.8
+2020JQ-00056	2023JQ-00512	0.115754262	2386.2
+2020JQ-00056	2023JQ-00659	0.0284210989	585.9
+2020JQ-00056	Reference	0.0040554651	83.6
+2021JQ-00003	2021JQ-00471	2.8835650367	59441.8
+2021JQ-00003	2023JQ-00512	2.9567751316	60951
+2021JQ-00003	2023JQ-00659	2.9084038515	59953.8
+2021JQ-00003	Reference	2.8844970895	59461
+2021JQ-00471	2023JQ-00659	0.0254473482	524.6
+2021JQ-00471	Reference	0.0066220282	136.5
+2023JQ-00512	2021JQ-00471	0.1178619533	2429.6
+2023JQ-00512	2023JQ-00659	0.1427007681	2941.6
+2023JQ-00512	Reference	0.1187940061	2448.8
+2023JQ-00659	Reference	0.031460843	648.5
 ```
 {: .output}
 
@@ -394,9 +504,24 @@ echo "reference genome: $REF_BP bp"
 Rscript patristic.R unmasked.treefile "$REF_BP"
 ```
 
-<!-- TODO: paste the expected output here -->
+<!-- output: patristic-distances-scaled-by-the-reference-genome-size-no-fconst -->
 ```text
-...
+s1	s2	per_site	scaled
+2020JQ-00056	2021JQ-00003	2.8814573454	14385301.2
+2020JQ-00056	2021JQ-00471	0.0035822841	17884.1
+2020JQ-00056	2023JQ-00512	0.115754262	577888.1
+2020JQ-00056	2023JQ-00659	0.0284210989	141888.6
+2020JQ-00056	Reference	0.0040554651	20246.4
+2021JQ-00003	2021JQ-00471	2.8835650367	14395823.6
+2021JQ-00003	2023JQ-00512	2.9567751316	14761315.5
+2021JQ-00003	2023JQ-00659	2.9084038515	14519828.1
+2021JQ-00003	Reference	2.8844970895	14400476.7
+2021JQ-00471	2023JQ-00659	0.0254473482	127042.6
+2021JQ-00471	Reference	0.0066220282	33059.6
+2023JQ-00512	2021JQ-00471	0.1178619533	588410.5
+2023JQ-00512	2023JQ-00659	0.1427007681	712415
+2023JQ-00512	Reference	0.1187940061	593063.6
+2023JQ-00659	Reference	0.031460843	157064.2
 ```
 {: .output}
 
@@ -414,9 +539,10 @@ snp-sites -C clean.full.aln
 snp-sites -C masked.full.aln
 ```
 
-<!-- TODO: paste the expected output here -->
+<!-- output: snp-sites-c -->
 ```text
-...
+1232036,1276886,1241294,1221540
+1227575,1270734,1236117,1216486
 ```
 {: .output}
 
@@ -439,14 +565,57 @@ UNMASKED_TOTAL=$(( $(echo "$UNMASKED_CONST" | tr ',' '+' | bc) + UNMASKED_SNPS )
 MASKED_TOTAL=$(( $(echo "$MASKED_CONST" | tr ',' '+' | bc) + MASKED_SNPS ))
 echo "unmasked sites: $UNMASKED_TOTAL"
 echo "masked sites:   $MASKED_TOTAL"
+```
 
+<!-- output: site-totals -->
+```text
+unmasked sites: 4992370
+masked sites:   4952740
+```
+{: .output}
+
+The masked total is smaller, because masking replaced bases with `N` and those positions are no longer counted in either category. Each tree therefore has its own denominator. Now scale both sets of branch lengths:
+
+```bash
 Rscript patristic.R unmasked_const.treefile "$UNMASKED_TOTAL"
 Rscript patristic.R masked_const.treefile   "$MASKED_TOTAL"
 ```
 
-<!-- TODO: paste the expected output here -->
+<!-- output: patristic-distances-with-fconst -->
 ```text
-...
+s1	s2	per_site	scaled
+2020JQ-00056	2021JQ-00003	0.0037988626	18965.3
+2020JQ-00056	2021JQ-00471	2.01859e-05	100.8
+2020JQ-00056	2023JQ-00512	0.0004139022	2066.4
+2020JQ-00056	2023JQ-00659	0.0001098479	548.4
+2020JQ-00056	Reference	1.99798e-05	99.7
+2021JQ-00003	2021JQ-00471	0.0038133413	19037.6
+2021JQ-00003	2023JQ-00512	0.0038994354	19467.4
+2021JQ-00003	2023JQ-00659	0.0039030033	19485.2
+2021JQ-00003	Reference	0.0038140554	19041.2
+2021JQ-00471	2023JQ-00659	9.24912e-05	461.8
+2021JQ-00471	Reference	3.53787e-05	176.6
+2023JQ-00512	2021JQ-00471	0.0004283809	2138.6
+2023JQ-00512	2023JQ-00659	0.0005180429	2586.3
+2023JQ-00512	Reference	0.000429095	2142.2
+2023JQ-00659	Reference	0.0001250407	624.2
+
+s1	s2	per_site	scaled
+2020JQ-00056	2021JQ-00003	0.0003607794	1786.8
+2020JQ-00056	2021JQ-00471	3.3133e-06	16.4
+2020JQ-00056	2023JQ-00512	4.6488e-06	23
+2020JQ-00056	2023JQ-00659	4.1458e-06	20.5
+2020JQ-00056	Reference	3.8387e-06	19
+2021JQ-00003	2021JQ-00471	0.0003608775	1787.3
+2021JQ-00003	2023JQ-00512	0.000362213	1793.9
+2021JQ-00003	2023JQ-00659	0.00036171	1791.5
+2021JQ-00003	Reference	0.0003604159	1785
+2021JQ-00471	2023JQ-00512	3.8933e-06	19.3
+2021JQ-00471	2023JQ-00659	3.8053e-06	18.8
+2023JQ-00512	2023JQ-00659	5.1408e-06	25.5
+Reference	2021JQ-00471	3.9368e-06	19.5
+Reference	2023JQ-00512	5.2723e-06	26.1
+Reference	2023JQ-00659	4.7693e-06	23.6
 ```
 {: .output}
 

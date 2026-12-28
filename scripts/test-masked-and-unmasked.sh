@@ -27,10 +27,14 @@
 #    -w DIR        Working directory (default: ./masked-and-unmasked-test)
 #    -e NAME       micromamba environment to use (default: masking)
 #    -t N          Threads for snippy and gubbins (default: 4)
-#    -c            Create the micromamba environment if it does not exist
+#    -c            Create the micromamba environment, removing any existing one
+#                  of the same name first, so the pinned versions below apply
 #    -h            Show this help
 #
 #  Requirements: micromamba (or the tools already on PATH), unzip, awk, bc.
+#  The -c option pins snippy=4.6.0 and iqtree=2.4.0. The iqtree pin matters:
+#  the unpinned package resolves to IQ-TREE 3, which installs iqtree3 and no
+#  iqtree2, so every tree-building step would fail to find its program.
 #  Runtime: roughly 20-40 minutes, most of it Snippy and Gubbins.
 # =============================================================================
 set -euo pipefail
@@ -76,13 +80,19 @@ note() { printf 'NOTE: %s\n' "$*"; }
 # ---- Tools ------------------------------------------------------------------
 step "Checking tools"
 if command -v micromamba >/dev/null 2>&1; then
-  if ! micromamba env list | awk '{print $1}' | grep -qx "$ENV_NAME"; then
-    if [ "$CREATE_ENV" -eq 1 ]; then
-      micromamba create -y -n "$ENV_NAME" -c conda-forge -c bioconda \
-        ncbi-datasets-cli snippy gubbins snp-sites snp-dists iqtree r-ape
-    else
-      fail "micromamba environment '$ENV_NAME' not found (rerun with -c to create it)"
+  if [ "$CREATE_ENV" -eq 1 ]; then
+    if micromamba env list | awk '{print $1}' | grep -qx "$ENV_NAME"; then
+      step "Removing the existing '$ENV_NAME' environment"
+      micromamba env remove -y -n "$ENV_NAME" \
+        || fail "could not remove the '$ENV_NAME' environment"
     fi
+    step "Creating '$ENV_NAME'"
+    micromamba create -y -n "$ENV_NAME" -c conda-forge -c bioconda \
+      ncbi-datasets-cli 'snippy=4.6.0' gubbins snp-sites snp-dists \
+      'iqtree=2.4.0' r-ape \
+      || fail "could not create the '$ENV_NAME' environment"
+  elif ! micromamba env list | awk '{print $1}' | grep -qx "$ENV_NAME"; then
+    fail "micromamba environment '$ENV_NAME' not found (rerun with -c to create it)"
   fi
   RUN=(micromamba run -n "$ENV_NAME")
 else
@@ -90,7 +100,14 @@ else
 fi
 for tool in datasets snippy snippy-core snippy-clean_full_aln run_gubbins.py \
             mask_gubbins_aln.py snp-sites snp-dists iqtree2 Rscript; do
-  "${RUN[@]}" bash -c "command -v $tool" >/dev/null || fail "$tool not found"
+  if ! "${RUN[@]}" bash -c "command -v $tool" >/dev/null; then
+    if [ "$tool" = "iqtree2" ] && "${RUN[@]}" bash -c "command -v iqtree3" >/dev/null; then
+      fail "iqtree2 not found, but iqtree3 is installed. The 'iqtree' package now
+      resolves to IQ-TREE 3, which provides no iqtree2. Recreate the environment with
+      'iqtree=2.4.0' pinned, as the activity and this script's -c option do."
+    fi
+    fail "$tool not found"
+  fi
 done
 "${RUN[@]}" Rscript -e 'library(ape)' >/dev/null 2>&1 || fail "the R package 'ape' is not installed"
 pass "every tool and the R package ape are available"
@@ -401,11 +418,10 @@ $CONST_OUT
 $SITE_TOTALS
 \`\`\`
 
-## Patristic distances with -fconst (unmasked, then masked)
+## Patristic distances with -fconst
 \`\`\`text
 $PAT_CONST_UNMASKED
-\`\`\`
-\`\`\`text
+
 $PAT_CONST_MASKED
 \`\`\`
 
