@@ -11,7 +11,8 @@
 # Method fields: id, name, lead, how, compute (+ compute_note), tools
 #   (+ tools_note), note.
 # Route fields: id, label, steps (one node id per column), unit, input,
-#   summary, supports.
+#   summary, supports. A label names the genomic unit and what was done
+#   about an evolutionary model, so the tabs read the same way on every card.
 # Tag values for unit, input and compute come from _data/tags.yml. Whether
 # a model was applied is a column of the chart, so it is not repeated as a
 # tag. All text accepts markdown, and citation markers refer to the
@@ -30,10 +31,13 @@
   tools_note: >-
     UPGMA is common in legacy packages due to its low computational requirements.
   note: >-
-    UPGMA assumes a constant rate of change across samples, which is rarely true.
+    UPGMA assumes a constant rate of change across samples, which is rarely true. Applying an
+    evolutionary model to the distances first does not fix this, so it is not shown as an option
+    here. Neighbor-joining accepts the same inputs without that assumption and should be
+    preferred.
   routes:
     - id: alleles
-      label: Allele distances
+      label: Alleles, no model
       steps: [alleles, distance-matrix, model-none]
       unit: [allele]
       input: [distance-matrix]
@@ -44,7 +48,7 @@
         This method can only be used to infer general clustering patterns, not evolutionary
         relationships.
     - id: genes
-      label: Gene content
+      label: Genes, no model
       steps: [genes, distance-matrix, model-none]
       unit: [gene]
       input: [distance-matrix]
@@ -54,26 +58,13 @@
         This method can only be used to infer general clustering patterns, not evolutionary
         relationships.
     - id: nuc-raw
-      label: Uncorrected distances
+      label: Nucleotides, no model
       steps: [nucleotides, distance-matrix, model-none]
       unit: [substitution]
       input: [distance-matrix]
       summary: >-
         Pairwise nucleotide differences are converted to a distance metric (e.g., Hamming
         distance or p-distance) and clustered.
-      supports: >-
-        This method can only be used to infer general clustering patterns, not evolutionary
-        relationships.
-    - id: nuc-model
-      label: Alignment under a model
-      steps: [nucleotides, alignment, model-applied]
-      unit: [substitution]
-      input: [alignment]
-      summary: >-
-        Distances are calculated from the alignment under an evolutionary model (e.g.,
-        Jukes-Cantor or GTR) and then clustered. Applying a model does not make the tree a valid
-        representation of evolutionary relationships, because UPGMA assumes a constant rate of
-        change across samples.
       supports: >-
         This method can only be used to infer general clustering patterns, not evolutionary
         relationships.
@@ -96,7 +87,7 @@
     samples become divergent.
   routes:
     - id: alleles
-      label: Allele distances
+      label: Alleles, no model
       steps: [alleles, distance-matrix, model-none]
       unit: [allele]
       input: [distance-matrix]
@@ -107,7 +98,7 @@
         This method can only be used to infer general clustering patterns, not evolutionary
         relationships.
     - id: genes
-      label: Gene content
+      label: Genes, no model
       steps: [genes, distance-matrix, model-none]
       unit: [gene]
       input: [distance-matrix]
@@ -117,7 +108,7 @@
         This method can only be used to infer general clustering patterns, not evolutionary
         relationships.
     - id: nuc-raw
-      label: Uncorrected distances
+      label: Nucleotides, no model
       steps: [nucleotides, distance-matrix, model-none]
       unit: [substitution]
       input: [distance-matrix]
@@ -128,7 +119,7 @@
         This method can only be used to infer general clustering patterns, not evolutionary
         relationships.
     - id: nuc-jc
-      label: Corrected distances
+      label: Nucleotides, model from a matrix
       steps: [nucleotides, distance-matrix, model-applied]
       unit: [substitution]
       input: [distance-matrix]
@@ -140,7 +131,7 @@
         Evolutionary relationships can be inferred, under the assumption that every type of
         substitution occurs at the same rate.
     - id: nuc-model
-      label: Alignment under a model
+      label: Nucleotides, model from an alignment
       steps: [nucleotides, alignment, model-applied]
       unit: [substitution]
       input: [alignment]
@@ -168,7 +159,7 @@
     together because that grouping requires fewer changes.
   routes:
     - id: nuc-nomodel
-      label: Alignment, no model
+      label: Nucleotides, no model
       steps: [nucleotides, alignment, model-none]
       unit: [substitution]
       input: [alignment]
@@ -196,7 +187,7 @@
     or parsimony, though randomly generated trees can also be used.
   routes:
     - id: nuc-model
-      label: Alignment under a model
+      label: Nucleotides, model from an alignment
       steps: [nucleotides, alignment, model-applied]
       unit: [substitution]
       input: [alignment]
@@ -223,7 +214,7 @@
     and require convergence checks that are difficult to automate.
   routes:
     - id: nuc-model
-      label: Alignment under a model
+      label: Nucleotides, model from an alignment
       steps: [nucleotides, alignment, model-applied]
       unit: [substitution]
       input: [alignment]
