@@ -5,11 +5,8 @@ order: 2
 title: Genome-Based Species Identification
 description: "From single marker genes (16S rRNA and ITS) to whole-genome k-mer methods: how each approach works and where it falls short."
 objectives:
-  - Describe what a marker gene is, and explain why bacteria, fungi, and viruses each call for a different approach.
-  - Explain why 16S rRNA does not always resolve bacteria to the species level.
-  - Describe how k-mer methods compare a sample against reference genomes without aligning them.
-  - Compare Mash, Kraken2, and GAMBIT in terms of what each one reports and what it was built for.
-  - Decide when to combine methods, and what to check when a species call is unexpected.
+  - Understand the difference bwteen gene-based versus whole-genome-based taxonomic classification
+  - Understand common whole-genome-based taxonomic classification methods
 ---
 
 ## Single-gene identification

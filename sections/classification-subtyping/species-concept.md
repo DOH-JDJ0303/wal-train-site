@@ -5,11 +5,8 @@ order: 1
 title: What Is a Species?
 description: Why species identification comes first, and why species definitions for bacteria, viruses, and fungi are less consistent than they appear.
 objectives:
-  - Explain why a species call is a starting point for an analysis rather than its finest resolution.
-  - Describe how bacterial species boundaries are set in practice, and why roughly 95-96% ANI works as a convention.
-  - Explain why a single virus species can contain viruses that are genetically very different from one another.
-  - Describe the naming problems particular to fungi, including dual names, polyphyletic genera, and hybrids between species.
-  - Explain why a threshold or an expectation drawn from one organism should not be applied to another.
+  - Explain why species classification is a common starting point for whole genome analysis.
+  - Describe common species definitions for bacteria, viruses, and fungi
 ---
 
 ## Importance of species identification
