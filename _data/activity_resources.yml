@@ -1,0 +1,13 @@
+# What each activity used on one real run.
+# Written by scripts/run-all-activities.sh -r. Do not edit by hand.
+# Shown in the activity header by _includes/lesson-header.html.
+#
+# measured_on  the date of the run
+# wall_minutes how long the whole activity took
+# peak_memory_mb  largest resident set size of any step
+# threads      what the activity was given (-t)
+# host_cpus    how many the machine had
+# disk_mb      working directory size at the end
+#
+# No run has been recorded yet. Until one is, activity headers show the
+# estimated duration from each page's front matter and nothing else.

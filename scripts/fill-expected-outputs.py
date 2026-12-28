@@ -5,13 +5,24 @@ scripts/run-all-activities.sh writes one plain-text file per captured block,
 at <results>/<activity>/blocks/<key>.txt. This script copies those into the
 matching fenced blocks in the activity pages.
 
-A page marks a block by putting a marker comment directly above the fence:
+A page marks a block by putting a marker comment where the output should go:
 
     <!-- output: snp-sites-c -->
+    <!-- TODO: paste the expected output here -->
     ```text
     ...
     ```
     {: .output}
+
+Filling replaces everything from the marker to the end of that block with a
+collapsed <details> element, so learners see the output only when they ask for
+it. A marker can also name files to offer alongside the text, which must have
+been published by run-all-activities.sh -p:
+
+    <!-- output: rscript-compare-r file: tanglegram.png, unmasked.treefile -->
+
+Give the key alone to show text only, and `text: no` to offer only the files,
+which is the way to handle a result too large to read in the page.
 
 The key is the heading the block came from in expected_outputs.md, lowercased
 with runs of non-alphanumeric characters turned into hyphens. Run with --list
@@ -36,9 +47,60 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SCRIPT_DIR = REPO_ROOT / "scripts"
 
-MARKER = re.compile(r"^<!--\s*output:\s*([A-Za-z0-9._-]+)\s*-->\s*$")
+MARKER = re.compile(r"^<!--\s*output:\s*([A-Za-z0-9._-]+)\s*(.*?)\s*-->\s*$")
+LOOSE_MARKER = re.compile(r"^<!--\s*output:")
+ATTR_FILE = re.compile(r"\bfile:\s*(.*?)(?=\s+\w+:|$)")
+ATTR_TEXT = re.compile(r"\btext:\s*(yes|no)\b")
+
+
+def marker_attrs(rest):
+    """Parse the optional file: and text: attributes, in any order."""
+    names = []
+    mf = ATTR_FILE.search(rest)
+    if mf:
+        names = [n.strip() for n in mf.group(1).split(",") if n.strip()]
+    mt = ATTR_TEXT.search(rest)
+    return names, (mt.group(1) if mt else "yes") == "yes"
 TODO = re.compile(r"^<!--\s*TODO: paste the expected output here\s*-->\s*$")
 FENCE = re.compile(r"^```")
+DETAILS_OPEN = re.compile(r"^<details\b")
+DETAILS_CLOSE = re.compile(r"^</details>\s*$")
+
+# Bytes to a human-readable size, for the download links.
+def human_size(n):
+    for unit, step in (("GB", 1 << 30), ("MB", 1 << 20), ("kB", 1 << 10)):
+        if n >= step:
+            return f"{n / step:.1f} {unit}".replace(".0 ", " ")
+    return f"{n} bytes"
+
+
+def published_files(results, activity, names):
+    """Resolve each named file in <results>/<activity>/published/."""
+    out = []
+    for name in names:
+        f = results / activity / "published" / name
+        out.append((name, f if f.is_file() else None))
+    return out
+
+
+def details_block(key, text, files, show_text, activity):
+    """Build the collapsed block that replaces a marker's region."""
+    summary = "Expected output" if show_text and text is not None else "Result files"
+    lines = ["<details class=\"output\" markdown=\"1\">",
+             f"<summary>{summary}</summary>",
+             ""]
+    if show_text and text is not None:
+        lines += ["```text", *text.splitlines(), "```", "{: .output}", ""]
+    for name, path in files:
+        if path is None:
+            print(f"warning: {activity}: '{key}' names {name}, which was not "
+                  f"published. Run run-all-activities.sh -p.", file=sys.stderr)
+            continue
+        size = human_size(path.stat().st_size)
+        url = "{{ '/assets/files/%s/%s' | relative_url }}" % (activity, name)
+        lines += [f"[{name}]({url}) ({size})", ""]
+    lines.append("</details>")
+    return lines
 
 
 def activity_pages():
@@ -62,8 +124,14 @@ def load_blocks(results, activity):
     return {f.stem: f.read_text().rstrip("\n") for f in sorted(d.glob("*.txt"))}
 
 
-def rewrite(page_text, blocks, activity, check=False):
-    """Return (new_text, filled, unchanged, missing, unmarked, mismatched)."""
+def rewrite(page_text, blocks, activity, results, check=False):
+    """Return (new_text, filled, unchanged, missing, unmarked, mismatched).
+
+    A marker owns everything from itself to the end of the block that follows,
+    whether that is a bare fenced block (the first time it is filled) or a
+    <details> element (every time after). The whole region is regenerated, so
+    repeated runs converge instead of nesting.
+    """
     lines = page_text.splitlines()
     out = []
     filled = unchanged = unmarked = 0
@@ -71,64 +139,82 @@ def rewrite(page_text, blocks, activity, check=False):
     i = 0
     while i < len(lines):
         line = lines[i]
-        m = MARKER.match(line)
         if TODO.match(line):
             unmarked += 1
+        m = MARKER.match(line)
         if not m:
+            if LOOSE_MARKER.match(line):
+                print(f"warning: {activity}: could not read the output marker on "
+                      f"line {i + 1}: {line.strip()}", file=sys.stderr)
             out.append(line)
             i += 1
             continue
 
         key = m.group(1)
-        # Find the fence that opens the block this marker refers to. Allow a
-        # TODO comment and blank lines between the marker and the fence.
+        names, show_text = marker_attrs(m.group(2) or "")
+
+        # Skip blank lines and a leftover TODO comment to reach the region.
         j = i + 1
         while j < len(lines) and (not lines[j].strip() or TODO.match(lines[j])):
             j += 1
-        if j >= len(lines) or not FENCE.match(lines[j]):
-            print(f"warning: {activity}: marker '{key}' is not followed by a "
-                  f"fenced block (line {i + 1})", file=sys.stderr)
-            out.append(line)
-            i += 1
-            continue
 
-        close = j + 1
-        while close < len(lines) and not FENCE.match(lines[close]):
-            close += 1
-        if close >= len(lines):
-            print(f"warning: {activity}: unterminated block for '{key}'",
+        region_end = None
+        if j < len(lines) and DETAILS_OPEN.match(lines[j]):
+            depth = 0
+            for k in range(j, len(lines)):
+                if DETAILS_OPEN.match(lines[k]):
+                    depth += 1
+                elif DETAILS_CLOSE.match(lines[k]):
+                    depth -= 1
+                    if depth == 0:
+                        region_end = k
+                        break
+        elif j < len(lines) and FENCE.match(lines[j]):
+            for k in range(j + 1, len(lines)):
+                if FENCE.match(lines[k]):
+                    region_end = k
+                    break
+            if region_end is not None:
+                nxt = region_end + 1
+                if nxt < len(lines) and lines[nxt].strip() == "{: .output}":
+                    region_end = nxt
+
+        if region_end is None:
+            print(f"warning: {activity}: marker '{key}' is not followed by a "
+                  f"fenced block or a <details> element (line {i + 1})",
                   file=sys.stderr)
             out.append(line)
             i += 1
             continue
 
-        current = "\n".join(lines[j + 1:close]).rstrip("\n")
-        if key not in blocks:
+        text = blocks.get(key)
+        if show_text and text is None:
             missing.append(key)
-            out.extend(lines[i:close + 1])
-            i = close + 1
+            out.extend(lines[i:region_end + 1])
+            i = region_end + 1
             continue
 
-        new = blocks[key]
-        if current == new:
+        files = published_files(results, activity, names)
+        new_region = details_block(key, text, files, show_text, activity)
+        existing = [l for l in lines[i + 1:region_end + 1] if l.strip()]
+        if [l for l in new_region if l.strip()] == existing:
             unchanged += 1
+            keep = lines[i + 1:region_end + 1]
+        elif check:
+            mismatched.append(key)
+            keep = lines[i + 1:region_end + 1]
         else:
-            if check:
-                mismatched.append(key)
-            else:
-                filled += 1
-        # Keep the marker, drop any TODO comment now that we have real output.
-        out.append(line)
-        out.extend(l for l in lines[i + 1:j] if not TODO.match(l))
-        out.append(lines[j])
-        out.extend((new if not check else current).splitlines())
-        out.append(lines[close])
-        i = close + 1
+            filled += 1
+            keep = new_region
 
-    text = "\n".join(out)
+        out.append(line)
+        out.extend(keep)
+        i = region_end + 1
+
+    text_out = "\n".join(out)
     if page_text.endswith("\n"):
-        text += "\n"
-    return text, filled, unchanged, missing, unmarked, mismatched
+        text_out += "\n"
+    return text_out, filled, unchanged, missing, unmarked, mismatched
 
 
 def main():
@@ -180,7 +266,7 @@ def main():
 
         text = page.read_text()
         new_text, filled, unchanged, missing, unmarked, mismatched = rewrite(
-            text, blocks, activity, check=args.check)
+            text, blocks, activity, results, check=args.check)
 
         bits = []
         if filled:

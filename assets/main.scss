@@ -274,6 +274,25 @@ hr { border: 0; border-top: 1px solid $hairline; margin: 2rem 0; }
 }
 .type-badge--lecture  { background: $mustard-tint; border: 1px solid $mustard; }
 .type-badge--activity { background: $mustard; border: 1px solid $mustard; }
+
+// Expected difficulty, set with `difficulty:` in an activity's front matter
+.difficulty-badge {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+  padding: 0.18rem 0.6rem; border-radius: 999px; color: $ink; border: 1px solid transparent;
+}
+.difficulty-badge--introductory { background: $accent-green-tint; border-color: $accent-green; }
+.difficulty-badge--intermediate { background: $mustard-tint; border-color: $mustard; }
+.difficulty-badge--advanced     { background: $accent-purple-tint; border-color: $accent-purple; }
+
+// What one real run of the activity used, from _data/activity_resources.yml
+.lesson-resources {
+  display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; align-items: baseline;
+  font-size: 0.82rem; color: $muted-text; margin: 0.6rem 0 0;
+  .resource-item { display: inline-flex; align-items: center; gap: 0.3rem; }
+  .resource-label { font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; font-size: 0.72rem; }
+  .resource-note { font-style: italic; }
+}
 .lesson-lede { font-size: 1.1rem; color: $muted-text; margin: 1rem 0 0; max-width: 65ch; }
 
 .lesson-brief {
@@ -447,6 +466,32 @@ details.hint, details.solution {
   > :last-child { margin-bottom: 1rem; }
 }
 details.solution > summary { color: $accent-purple; }
+
+// Expected output, collapsed until the learner opens it. Written by
+// scripts/fill-expected-outputs.py as <details class="output">.
+details.output {
+  border: 1px solid $hairline; border-radius: $radius; margin: 0 0 1.25rem; background: $page-bg;
+  > summary {
+    cursor: pointer; padding: 0.6rem 1rem; font-weight: 600; font-size: 0.93rem; color: $muted-text;
+    &:hover { background: $surface; }
+  }
+  &[open] > summary { border-bottom: 1px solid $hairline; }
+  > :not(summary) { margin-left: 1rem; margin-right: 1rem; }
+  > :nth-child(2) { margin-top: 0.9rem; }
+  > :last-child { margin-bottom: 1rem; }
+  // Style the code block directly as well, so it still reads as output if the
+  // {: .output} class does not survive a kramdown change.
+  div.highlighter-rouge pre.highlight {
+    background: $page-bg; border: 1px dashed $border-strong; color: $muted-text;
+  }
+  // Download links for the result files offered with the output
+  > p > a[href$=".aln"], > p > a[href$=".treefile"], > p > a[href$=".tsv"],
+  > p > a[href$=".gff"], > p > a[href$=".png"], > p > a[href$=".nwk"],
+  > p > a[href$=".txt"], > p > a[href$=".csv"] {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    font-family: $mono-font; font-size: 0.86rem;
+  }
+}
 
 // ============================================================
 //  Activity steps (built by course.js from each "## " heading)

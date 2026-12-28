@@ -16,6 +16,10 @@
 #  It also writes expected_outputs.md, with text you can paste into the
 #  activity's "Expected output" blocks.
 #
+#  Files worth keeping for learners, copied into assets/files/ by
+#  scripts/run-all-activities.sh -p:
+#  publish: gambit_short.txt shigapass_short.txt isolates_ani.txt gambit.csv
+#
 #  Usage:
 #    scripts/test-ecoli-shigella.sh [options]
 #

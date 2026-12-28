@@ -3,6 +3,7 @@ layout: activity
 section: classification-subtyping
 order: 7
 title: "One Species, Many Subtypes: Influenza A"
+difficulty: introductory
 nav_title: "Optional: Influenza A"
 description: Compare two influenza A genomes with FastANI and classify their segments with CDC LABEL to see why one species can contain very different viruses.
 objectives:

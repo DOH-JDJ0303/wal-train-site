@@ -3,6 +3,8 @@ layout: activity
 section: your-section-id
 order: 2
 title: Activity Title
+difficulty: introductory      # introductory | intermediate | advanced
+activity_id: your-activity    # matches scripts/test-<activity_id>.sh, omit if none
 description: One sentence shown under the title and on section pages.
 duration: 45 min
 objectives:
@@ -21,12 +23,22 @@ Explain what to do, then give the command:
 echo "run me"
 ```
 
-Show what learners should see:
+Show what learners should see. Leave the block marked, and let
+`scripts/fill-expected-outputs.py` fill it from a real run:
 
+<!-- output: a-heading-from-expected-outputs -->
+<!-- TODO: paste the expected output here -->
 ```text
 run me
 ```
 {: .output}
+
+Once filled, the block becomes a collapsed `<details>` that learners open when
+they want it. Add `file:` to the marker to offer result files for download, and
+`text: no` for a result too large to read in the page:
+
+    <!-- output: the-key file: tree.treefile, distances.tsv -->
+    <!-- output: the-key text: no file: alignment.aln -->
 
 {% include question.html id="your-question-id" %}
 

@@ -3,6 +3,7 @@ layout: activity
 section: genomic-relatedness
 order: 5
 title: "How Much Genome Are You Actually Comparing?"
+difficulty: intermediate
 nav_title: "Optional: Core Genome and Diversity"
 description: Build the core genome for progressively more diverse sets of isolates, then see how the SNP distance between the same two isolates changes along with it.
 duration: 30 min

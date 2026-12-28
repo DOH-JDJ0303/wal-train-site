@@ -3,6 +3,8 @@ layout: activity
 section: phylogenetic-methods
 order: 3
 title: "Masked and Unmasked"
+difficulty: advanced
+activity_id: masked-and-unmasked
 nav_title: "Optional: Masking Recombination"
 description: Call variants on six E. coli assemblies, mask the recombinant regions, and build a tree before and after, then check which set of branch lengths matches the SNP distances.
 duration: 90 min
@@ -87,6 +89,9 @@ iqtree2 --version
 ```
 
 <!-- output: tool-versions -->
+<details class="output" markdown="1">
+<summary>Expected output</summary>
+
 ```text
 datasets version: 18.44.1
 snippy 4.6.0
@@ -98,6 +103,8 @@ snp-dists 0.8.2
 IQ-TREE multicore version 2.4.0 for Linux x86 64-bit built Feb 12 2025
 ```
 {: .output}
+
+</details>
 
 > Snippy pins several dependencies, so this environment can take 10 minutes or more to solve. Build it before the session rather than during it.
 {: .tip}
@@ -145,6 +152,9 @@ ls -s assemblies
 ```
 
 <!-- output: ls-s-assemblies -->
+<details class="output" markdown="1">
+<summary>Expected output</summary>
+
 ```text
 total 29236
 4952 2020JQ-00052.fna
@@ -156,6 +166,8 @@ total 29236
 ```
 {: .output}
 
+</details>
+
 The reference also needs to be on its own, because Snippy takes it separately from the isolates it is comparing:
 
 ```bash
@@ -165,11 +177,16 @@ wc -c < reference.fna
 ```
 
 <!-- output: reference-contigs-and-file-size -->
+<details class="output" markdown="1">
+<summary>Expected output</summary>
+
 ```text
 108
 5068431
 ```
 {: .output}
+
+</details>
 
 > The reference is one of the isolates in the collection. That is common in outbreak work, and it means 2020JQ-00052 has no variants called against itself, so it sits at zero distance from the reference by construction. [Factors That Impact Genetic Distance](../../genomic-relatedness/common-considerations/) covers what else the choice of reference affects.
 {: .note}
@@ -197,6 +214,9 @@ done
 ```
 
 <!-- output: variants-called-per-isolate -->
+<details class="output" markdown="1">
+<summary>Expected output</summary>
+
 ```text
 2020JQ-00056	32
 2021JQ-00003	15529
@@ -206,6 +226,8 @@ done
 ```
 {: .output}
 
+</details>
+
 Now combine the per-isolate results into one alignment. `snippy-core` writes two files you'll use: `core.aln`, which holds only the variable positions, and `core.full.aln`, which holds every reference position, variable or not.
 
 ```bash
@@ -213,6 +235,9 @@ snippy-core --ref reference.fna --prefix core snippy/*/
 ```
 
 <!-- output: snippy-core -->
+<details class="output" markdown="1">
+<summary>Expected output</summary>
+
 ```text
 Processing contig: ABDTZW010000094.1
 Processing contig: ABDTZW010000095.1
@@ -232,10 +257,12 @@ Processing contig: ABDTZW010000108.1
 Generating core.full.aln
 Creating TSV file: core.txt
 Running: snp-sites -c -o core.aln core.full.aln
-Have a suggestion? Tell me at http://github.com/tseemann/snippy/issues
+You can mask columns using '--mask BEDFILE --mask-char X'
 Done.
 ```
 {: .output}
+
+</details>
 
 Gubbins needs the full alignment, not the SNP alignment, because it looks for regions where differences are unusually dense and cannot measure density without the positions in between. Clean it first, which replaces the characters Snippy uses for low-confidence and absent positions with `N`:
 
@@ -254,11 +281,14 @@ run_gubbins.py --prefix gubbins --threads 4 clean.full.aln
 ```
 
 <!-- output: run-gubbins-py-tail-of-the-log -->
+<details class="output" markdown="1">
+<summary>Expected output</summary>
+
 ```text
 
 Running Gubbins to detect recombinations...
-gubbins -r -v clean.full.aln.gaps.vcf -a 100 -b 10000 -f /home/jdj0303/dev/western-region-leads/wal-train-site/activity-outputs/.work/masked-and-unmasked/tmpkv165oeh/clean.full.aln -t clean.full.iteration_4.tre -m 3 -p 0.05 -i 1.0 -n 4 /home/jdj0303/dev/western-region-leads/wal-train-site/activity-outputs/.work/masked-and-unmasked/tmpkv165oeh/clean.full.iteration_4.internal.joint.aln
-...done. Run time: 67.70 s
+gubbins -r -v clean.full.aln.gaps.vcf -a 100 -b 10000 -f /home/jdj0303/dev/western-region-leads/wal-train-site/activity-outputs/.work/masked-and-unmasked/tmpn84lvp1d/clean.full.aln -t clean.full.iteration_4.tre -m 3 -p 0.05 -i 1.0 -n 4 /home/jdj0303/dev/western-region-leads/wal-train-site/activity-outputs/.work/masked-and-unmasked/tmpn84lvp1d/clean.full.iteration_4.internal.joint.aln
+...done. Run time: 76.86 s
 
 Checking for convergence...
 Convergence after 4 iterations: Tree observed before.
@@ -266,9 +296,11 @@ Convergence after 4 iterations: Tree observed before.
 Exiting the main loop.
 
 Creating the final output...
-...finished. Total run time: 67.71 s
+...finished. Total run time: 76.87 s
 ```
 {: .output}
+
+</details>
 
 The regions it found are in `gubbins.recombination_predictions.gff`, one line per region, with the branch it was assigned to. Summarize them by branch:
 
@@ -284,7 +316,10 @@ awk -F'\t' '!/^#/ {
   gubbins.recombination_predictions.gff | sort -k3,3nr
 ```
 
-<!-- output: predicted-recombinant-regions-by-branch -->
+<!-- output: predicted-recombinant-regions-by-branch file: gubbins.recombination_predictions.gff -->
+<details class="output" markdown="1">
+<summary>Expected output</summary>
+
 ```text
 2023JQ-00512	5	114247
 2023JQ-00659	5	55902
@@ -292,6 +327,10 @@ awk -F'\t' '!/^#/ {
 Reference	2	165
 ```
 {: .output}
+
+[gubbins.recombination_predictions.gff]({{ '/assets/files/masked-and-unmasked/gubbins.recombination_predictions.gff' | relative_url }}) (82.3 kB)
+
+</details>
 
 Each row is a set of isolates that share the predicted regions, the number of regions, and the total length. Note how much of the sequence this accounts for, and which isolates it belongs to.
 
@@ -314,6 +353,9 @@ awk '/^>/ {if (name != "") print name "\t" n; name = substr($1, 2); n = 0; next}
 ```
 
 <!-- output: masked-bases-per-isolate -->
+<details class="output" markdown="1">
+<summary>Expected output</summary>
+
 ```text
 2020JQ-00056	27108
 2021JQ-00003	55669
@@ -323,6 +365,8 @@ awk '/^>/ {if (name != "") print name "\t" n; name = substr($1, 2); n = 0; next}
 Reference	0
 ```
 {: .output}
+
+</details>
 
 ## Build both trees with the same model
 
@@ -337,12 +381,21 @@ for f in unmasked.snps.aln masked.snps.aln; do
 done
 ```
 
-<!-- output: variable-positions-before-and-after-masking -->
+<!-- output: variable-positions-before-and-after-masking file: unmasked.snps.aln, masked.snps.aln -->
+<details class="output" markdown="1">
+<summary>Expected output</summary>
+
 ```text
 unmasked.snps.aln	20614
 masked.snps.aln	1828
 ```
 {: .output}
+
+[unmasked.snps.aln]({{ '/assets/files/masked-and-unmasked/unmasked.snps.aln' | relative_url }}) (120.9 kB)
+
+[masked.snps.aln]({{ '/assets/files/masked-and-unmasked/masked.snps.aln' | relative_url }}) (10.8 kB)
+
+</details>
 
 The second number is how many variable positions survived masking.
 
@@ -384,7 +437,10 @@ EOF
 Rscript compare.R
 ```
 
-<!-- output: rscript-compare-r -->
+<!-- output: rscript-compare-r file: tanglegram.png, unmasked.treefile, masked.treefile -->
+<details class="output" markdown="1">
+<summary>Expected output</summary>
+
 ```text
 unmasked: ((((2020JQ-00056:0.0005078605,Reference:0.0035476046):0.0002294359,(2021JQ-00471:0.0003042667,2023JQ-00659:0.0251430815)69:0.002540721)69:0.0194809415,2023JQ-00512:0.0955360241)93:0,2021JQ-00003:2.861239107)Root; 
 masked:   (((2020JQ-00056:0.0044767442,Reference:0.0061364377):2.0156e-06,((2021JQ-00471:0.0035457579,2023JQ-00512:0.0073956646)64:0.0005619065,2023JQ-00659:0.0063808565)51:0.0005847905)32:0,2021JQ-00003:3.811521952)Root; 
@@ -397,6 +453,14 @@ masked total tree length:   3.840606
           1 
 ```
 {: .output}
+
+[tanglegram.png]({{ '/assets/files/masked-and-unmasked/tanglegram.png' | relative_url }}) (22 kB)
+
+[unmasked.treefile]({{ '/assets/files/masked-and-unmasked/unmasked.treefile' | relative_url }}) (207 bytes)
+
+[masked.treefile]({{ '/assets/files/masked-and-unmasked/masked.treefile' | relative_url }}) (207 bytes)
+
+</details>
 
 `tanglegram.png` draws the two trees facing each other with a line joining each isolate to itself. Open it. The isolates whose lines cross are the ones that moved.
 
@@ -420,7 +484,10 @@ paste dists_unmasked.tsv dists_masked.tsv | cut -f1,2,3,6
 
 `-m` prints one row per pair instead of a matrix, and `-q` suppresses the banner `snp-dists` otherwise writes above its results, which would end up in the saved files.
 
-<!-- output: snp-dists-unmasked-and-masked -->
+<!-- output: snp-dists-unmasked-and-masked file: dists_unmasked.tsv, dists_masked.tsv -->
+<details class="output" markdown="1">
+<summary>Expected output</summary>
+
 ```text
 2020JQ-00056	2021JQ-00003	18217	1766
 2020JQ-00056	2021JQ-00471	18	14
@@ -439,6 +506,12 @@ paste dists_unmasked.tsv dists_masked.tsv | cut -f1,2,3,6
 2023JQ-00659	Reference	620	23
 ```
 {: .output}
+
+[dists_unmasked.tsv]({{ '/assets/files/masked-and-unmasked/dists_unmasked.tsv' | relative_url }}) (445 bytes)
+
+[dists_masked.tsv]({{ '/assets/files/masked-and-unmasked/dists_masked.tsv' | relative_url }}) (430 bytes)
+
+</details>
 
 Now get the same pairs from the trees. The distance between two tips along the tree is the **patristic distance**, which is the sum of the branch lengths on the path between them:
 
@@ -471,6 +544,9 @@ Rscript patristic.R unmasked.treefile "$UNMASKED_SNPS"
 ```
 
 <!-- output: patristic-distances-scaled-by-the-snp-alignment-length-no-fconst -->
+<details class="output" markdown="1">
+<summary>Expected output</summary>
+
 ```text
 s1	s2	per_site	scaled
 2020JQ-00056	2021JQ-00003	2.8814573454	59398.4
@@ -491,6 +567,8 @@ s1	s2	per_site	scaled
 ```
 {: .output}
 
+</details>
+
 Compare the `scaled` column with the SNP distances from `snp-dists`. They will not agree, and they will not be close.
 
 {% include question.html id="masking-scaled-mismatch" %}
@@ -505,6 +583,9 @@ Rscript patristic.R unmasked.treefile "$REF_BP"
 ```
 
 <!-- output: patristic-distances-scaled-by-the-reference-genome-size-no-fconst -->
+<details class="output" markdown="1">
+<summary>Expected output</summary>
+
 ```text
 s1	s2	per_site	scaled
 2020JQ-00056	2021JQ-00003	2.8814573454	14385301.2
@@ -525,6 +606,8 @@ s1	s2	per_site	scaled
 ```
 {: .output}
 
+</details>
+
 This overshoots in the other direction. Neither denominator is right, because the branch lengths themselves are wrong: they came from an alignment in which every position varies.
 
 > The reference genome size and the core alignment length are not the same number. The core is only the part of the reference that could be called in every isolate, so it is always smaller. Report which one you used.
@@ -540,11 +623,16 @@ snp-sites -C masked.full.aln
 ```
 
 <!-- output: snp-sites-c -->
+<details class="output" markdown="1">
+<summary>Expected output</summary>
+
 ```text
 1232036,1276886,1241294,1221540
 1227575,1270734,1236117,1216486
 ```
 {: .output}
+
+</details>
 
 Rebuild both trees with those counts, keeping everything else the same:
 
@@ -568,11 +656,16 @@ echo "masked sites:   $MASKED_TOTAL"
 ```
 
 <!-- output: site-totals -->
+<details class="output" markdown="1">
+<summary>Expected output</summary>
+
 ```text
 unmasked sites: 4992370
 masked sites:   4952740
 ```
 {: .output}
+
+</details>
 
 The masked total is smaller, because masking replaced bases with `N` and those positions are no longer counted in either category. Each tree therefore has its own denominator. Now scale both sets of branch lengths:
 
@@ -581,7 +674,10 @@ Rscript patristic.R unmasked_const.treefile "$UNMASKED_TOTAL"
 Rscript patristic.R masked_const.treefile   "$MASKED_TOTAL"
 ```
 
-<!-- output: patristic-distances-with-fconst -->
+<!-- output: patristic-distances-with-fconst file: unmasked_const.treefile, masked_const.treefile -->
+<details class="output" markdown="1">
+<summary>Expected output</summary>
+
 ```text
 s1	s2	per_site	scaled
 2020JQ-00056	2021JQ-00003	0.0037988626	18965.3
@@ -618,6 +714,12 @@ Reference	2023JQ-00512	5.2723e-06	26.1
 Reference	2023JQ-00659	4.7693e-06	23.6
 ```
 {: .output}
+
+[unmasked_const.treefile]({{ '/assets/files/masked-and-unmasked/unmasked_const.treefile' | relative_url }}) (208 bytes)
+
+[masked_const.treefile]({{ '/assets/files/masked-and-unmasked/masked_const.treefile' | relative_url }}) (207 bytes)
+
+</details>
 
 Put the four sets of numbers side by side for one pair of isolates, and check which came closest to the SNP distance:
 

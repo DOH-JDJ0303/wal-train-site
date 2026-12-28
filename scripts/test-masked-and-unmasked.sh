@@ -20,6 +20,12 @@
 #  It also writes expected_outputs.md, with text you can paste into the
 #  activity's "TODO" output blocks.
 #
+#  Files worth keeping for learners, copied into assets/files/ by
+#  scripts/run-all-activities.sh -p:
+#  publish: unmasked.snps.aln masked.snps.aln unmasked.treefile masked.treefile
+#  publish: unmasked_const.treefile masked_const.treefile tanglegram.png
+#  publish: gubbins.recombination_predictions.gff dists_unmasked.tsv dists_masked.tsv
+#
 #  Usage:
 #    scripts/test-masked-and-unmasked.sh [options]
 #

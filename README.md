@@ -83,6 +83,7 @@ Copy `templates/lecture.md` or `templates/activity.md` into the section folder a
 | `order` | Its position in the section (1, 2, 3…) |
 | `title`, `description`, `duration` | Shown in headers, lists, and the sidebar |
 | `objectives`, `prerequisites` | Shown in the summary box at the top |
+| `difficulty`, `activity_id` | Activities only: `introductory`, `intermediate` or `advanced`, and the name of the matching `scripts/test-<id>.sh` |
 | `slides`, `slides_file`, `slides_link`, `video` | Lectures only: optional embedded or linked media |
 
 The sidebar, section page, course overview, home page counts, and previous/next links all update automatically. Links inside front matter are not processed by Liquid, so use relative links there, e.g. `[Setup](../../getting-started/setup/)`.
@@ -146,15 +147,31 @@ Every activity that can be run end to end has a script in `scripts/`, named
 `scripts/fill-expected-outputs.py` copies those results into the pages:
 
 ```bash
-scripts/run-all-activities.sh -c -k          # run everything, keep going on failure
+scripts/run-all-activities.sh -c -k -p -r    # run everything, publish files, record usage
 scripts/fill-expected-outputs.py --dry-run   # say what would change
 scripts/fill-expected-outputs.py             # fill the pages
 scripts/fill-expected-outputs.py --check     # verify the pages still match
 ```
 
 A page marks a fillable block with a comment above the fence, such as
-`<!-- output: snp-sites-c -->`. See `scripts/README.md` for the naming rule and
-for what a new activity script has to provide.
+`<!-- output: snp-sites-c -->`. Filling turns the block into a collapsed
+`<details>`, so expected output starts hidden, and the marker can name result
+files to offer as downloads:
+
+```text
+<!-- output: rscript-compare-r file: tanglegram.png, unmasked.treefile -->
+```
+
+`-p` copies those files into `assets/files/<activity>/`, from a `publish:` list
+in each test script, skipping anything over 5 MB so assemblies stay out of the
+repository. `-r` records the wall time, peak memory, threads and disk each
+activity used into `_data/activity_resources.yml`, which the activity header
+shows. See `scripts/README.md` for the details.
+
+Activities also carry `difficulty` (`introductory`, `intermediate` or
+`advanced`) and `activity_id` in their front matter. The difficulty appears as
+a badge beside the duration, and the `activity_id` is what links a page to its
+test script and its recorded resource usage.
 
 ## Questions
 

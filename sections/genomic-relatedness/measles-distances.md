@@ -3,6 +3,8 @@ layout: activity
 section: genomic-relatedness
 order: 2
 title: "What Counts as a Difference? Comparing Measles Genomes"
+difficulty: introductory
+activity_id: measles-distances
 nav_title: "Optional: What Counts as a Difference"
 description: Align three measles genomes and count the differences between them three ways, then work out why the counts disagree and which one to use.
 duration: 20 min

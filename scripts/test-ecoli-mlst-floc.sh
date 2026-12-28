@@ -16,6 +16,10 @@
 #  It also writes expected_outputs.md, with text you can paste into the
 #  activity's "Expected output" blocks.
 #
+#  Files worth keeping for learners, copied into assets/files/ by
+#  scripts/run-all-activities.sh -p:
+#  publish: mlst_st.txt mlst_alleles.txt mlst_full.tsv floc_clusters.txt compare.txt
+#
 #  Usage:
 #    scripts/test-ecoli-mlst-floc.sh [options]
 #

@@ -15,8 +15,24 @@
   <div class="lesson-meta">
     <span class="type-badge type-badge--{{ kind }}">{% include icon.html name=kind %} {% if kind == "activity" %}Optional activity{% else %}{{ kind | capitalize }}{% endif %}</span>
     {%- if page.duration -%}<span class="meta-item">{% include icon.html name="clock" %} {{ page.duration }}</span>{%- endif -%}
+    {%- if page.difficulty -%}
+    <span class="difficulty-badge difficulty-badge--{{ page.difficulty | downcase }}">{{ page.difficulty }}</span>
+    {%- endif -%}
     {%- if page.instructor -%}<span class="meta-item">{{ page.instructor }}</span>{%- endif -%}
   </div>
+  {%- if site.data.activity_resources and page.activity_id -%}
+    {%- assign res = site.data.activity_resources[page.activity_id] -%}
+    {%- if res -%}
+  <p class="lesson-resources">
+    <span class="resource-label">One measured run</span>
+    {%- if res.wall_minutes -%}<span class="resource-item">{% include icon.html name="clock" %} {{ res.wall_minutes }} min</span>{%- endif -%}
+    {%- if res.peak_memory_mb -%}<span class="resource-item">{{ res.peak_memory_mb }} MB peak memory</span>{%- endif -%}
+    {%- if res.threads -%}<span class="resource-item">{{ res.threads }} threads{% if res.host_cpus %} of {{ res.host_cpus }} CPUs{% endif %}</span>{%- endif -%}
+    {%- if res.disk_mb -%}<span class="resource-item">{{ res.disk_mb }} MB on disk</span>{%- endif -%}
+    {%- if res.measured_on -%}<span class="resource-item resource-note">measured {{ res.measured_on }}</span>{%- endif -%}
+  </p>
+    {%- endif -%}
+  {%- endif -%}
   {%- if page.description -%}<p class="lesson-lede">{{ page.description }}</p>{%- endif -%}
 </header>
 

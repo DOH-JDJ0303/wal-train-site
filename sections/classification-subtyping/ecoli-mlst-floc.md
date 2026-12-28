@@ -3,6 +3,8 @@ layout: activity
 section: classification-subtyping
 order: 6
 title: "Cataloged Names vs. Agnostic Clusters: MLST and Floc"
+difficulty: introductory
+activity_id: ecoli-mlst-floc
 nav_title: "Optional: MLST vs. Floc"
 description: Type three closely related E. coli isolates with MLST and cluster them with Floc, and see how a sequence type boundary can split isolates that should be compared.
 objectives:
@@ -108,12 +110,17 @@ cut -f 1,3 mlst.tsv
 Each line shows the file and its ST.
 
 <!-- output: assign-sequence-types-with-mlst -->
+<details class="output" markdown="1">
+<summary>Expected output</summary>
+
 ```text
 GCA_032856485.1.fna	15233
 GCA_040936765.1.fna	405
 GCA_058079015.1.fna	15233
 ```
 {: .output}
+
+</details>
 
 {% include question.html id="ecoli-st-compare" %}
 
@@ -126,12 +133,17 @@ cut -f 1,3- mlst.tsv
 ```
 
 <!-- output: compare-the-allele-profiles -->
+<details class="output" markdown="1">
+<summary>Expected output</summary>
+
 ```text
 GCA_032856485.1.fna	15233	adk(35)	fumC(37)	gyrB(29)	icd(25)	mdh(4)	purA(5)	recA(1200)
 GCA_040936765.1.fna	405	adk(35)	fumC(37)	gyrB(29)	icd(25)	mdh(4)	purA(5)	recA(73)
 GCA_058079015.1.fna	15233	adk(35)	fumC(37)	gyrB(29)	icd(25)	mdh(4)	purA(5)	recA(1200)
 ```
 {: .output}
+
+</details>
 
 Each allele number stands for one exact gene sequence. A single nucleotide change anywhere in one of the seven genes creates a different allele, and a different allele means a different ST. ST numbers are labels, not distances: two STs can differ by one SNP in one gene, or by many changes in all seven.
 
@@ -149,6 +161,9 @@ cat floc_db/clusters.csv
 `clusters.csv` lists each sample (`sid`) and its cluster number.
 
 <!-- output: cluster-the-isolates-with-floc -->
+<details class="output" markdown="1">
+<summary>Expected output</summary>
+
 ```text
 sid,cluster
 GCA_032856485.1,1
@@ -156,6 +171,8 @@ GCA_040936765.1,1
 GCA_058079015.1,1
 ```
 {: .output}
+
+</details>
 
 ## Compare STs with Floc clusters
 
@@ -170,6 +187,9 @@ join -t $'\t' st.tsv floc.tsv
 ```
 
 <!-- output: compare-sts-with-floc-clusters -->
+<details class="output" markdown="1">
+<summary>Expected output</summary>
+
 ```text
 sample	ST	floc
 GCA_032856485.1	15233	1
@@ -177,6 +197,8 @@ GCA_040936765.1	405	1
 GCA_058079015.1	15233	1
 ```
 {: .output}
+
+</details>
 
 {% include question.html id="ecoli-floc-together" %}
 

@@ -18,6 +18,10 @@
 #  activity's "TODO" output blocks, and notes whether the closest pair
 #  changes when only A, C, G and T are compared.
 #
+#  Files worth keeping for learners, copied into assets/files/ by
+#  scripts/run-all-activities.sh -p:
+#  publish: measles_aln.fasta
+#
 #  Usage:
 #    scripts/test-measles-distances.sh [options]
 #
