@@ -5,7 +5,7 @@ order: 2
 title: Genome-Based Species Identification
 description: "From single marker genes (16S rRNA and ITS) to whole-genome k-mer methods: how each approach works and where it falls short."
 objectives:
-  - Understand the difference bwteen gene-based versus whole-genome-based taxonomic classification
+  - Understand the difference between gene-based and whole-genome-based taxonomic classification
   - Understand common whole-genome-based taxonomic classification methods
 ---
 
@@ -124,5 +124,13 @@ No method is perfect, and in practice laboratories often use more than one:
 
 > A species call should match what you expected from the specimen and the laboratory work. If the result is surprising, investigate it before accepting the top hit.
 {: .tip}
+
+## Summary
+
+- Marker genes identify an organism from a single locus. 16S rRNA cannot always separate closely related bacteria, ITS serves the same purpose for fungi, and viruses have no universal marker gene.
+- K-mer methods compare whole genomes without aligning them, which makes it practical to screen a sample against thousands of references in seconds to minutes.
+- Mash, Kraken2, and GAMBIT answer different questions: the closest reference genomes, what is in the sample read by read, and a species call made against a threshold set for each species.
+- No reference collection is complete or perfectly labelled, so the top hit should be read alongside the next few rather than on its own.
+- Laboratories usually combine a whole-genome method with a read-level classifier, and a surprising call should be investigated before it is accepted.
 
 In the next activity you'll run several of these methods on two genomes where species names and genome similarity don't line up. After that, once the species is established, we'll look at how to describe organisms at a finer scale.

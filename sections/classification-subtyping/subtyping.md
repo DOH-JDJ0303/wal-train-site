@@ -99,10 +99,10 @@ Because these methods need no scheme or curated catalog, they work for any organ
 | *C. auris* | Clade | AuriClass |
 | Any organism | K-mer distance clusters | Mash, PopPUNK, Floc |
 
-- Species identification tells you **which subtyping scheme applies**.
-- Subtyping gives a **shared language** for describing organisms below the species level.
-- **K-mer clustering** offers scheme-free grouping for any organism, but thresholds and cluster names need care.
-- Subtyping groups closely related samples so that **genome-wide analysis** compares like with like.
-- The same subtype is **not evidence of an outbreak** on its own; that requires the higher-resolution methods in the next course.
+- Species identification tells you which subtyping scheme applies.
+- Subtyping gives a shared language for describing organisms below the species level.
+- K-mer clustering offers scheme-free grouping for any organism, but thresholds and cluster names need care.
+- Subtyping groups closely related samples so that genome-wide analysis compares like with like.
+- The same subtype is not evidence of an outbreak on its own; that requires the higher-resolution methods in the next course.
 
 In the next activity you'll put this into practice by typing a set of *E. coli* isolates with both MLST and Floc. An optional activity at the end of the section classifies influenza A segments and subtypes with LABEL.

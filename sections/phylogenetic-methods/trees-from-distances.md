@@ -7,8 +7,8 @@ description: Basic concepts of tree building, including starting inputs, evoluti
 duration: 30 min
 objectives:
   - Describe two common inputs used to build trees
-  - Describe the difference between a dendrogram and a phylogeny.
-  - General familiarity with evoltionary models and their use when building trees
+  - Describe the difference between a dendrogram and a phylogeny
+  - Describe evolutionary models and their use when building trees
   - Describe the key features of a tree
 ---
 
@@ -17,7 +17,7 @@ Tree building is a complicated subject, and we will only cover the basics here. 
 It helps to break tree building into three parts, because each one is a decision that affects the finished tree:
 
 1. **The input** - what we start from.
-2. **The evolutionary model** - how we account for changes that might have occured in the past.
+2. **The evolutionary model** - how we account for changes that might have occurred in the past.
 3. **The tree building method** - how we represent relationships between all samples.
 
 ## The input

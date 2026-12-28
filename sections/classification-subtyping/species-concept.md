@@ -5,7 +5,7 @@ order: 1
 title: What Is a Species?
 description: Why species identification comes first, and why species definitions for bacteria, viruses, and fungi are less consistent than they appear.
 objectives:
-  - Explain why species classification is a common starting point for whole genome analysis.
+  - Explain why species classification is a common starting point for whole genome analysis
   - Describe common species definitions for bacteria, viruses, and fungi
 ---
 
@@ -109,6 +109,16 @@ The result is a hybrid quasispecies that does not belong fully to either parent 
 
 Changes in ploidy (the number of genome copies) and mobile genetic elements add further complexity, and some fungi that look identical turn out to be genetically distinct "cryptic" species [1].
 
+## Summary
+
+- A species call is a starting point rather than the finest resolution. It tells you which methods, references, and subtyping schemes apply next.
+- Species definitions are conventions. They differ between bacteria, viruses, and fungi, and they have changed as methods have changed.
+- Bacterial species are usually separated at roughly 95-96% ANI, but viruses have no equivalent threshold and a single virus species can be very diverse.
+- Fungal names carry further complications, including separate names for different life stages, polyphyletic genera such as *Candida*, and hybrids between species.
+- A threshold or an expectation taken from one organism should not be applied to another without evidence, and older names for the same organism may still appear in reports and databases.
+
+The next lecture covers the methods used to make the species call itself.
+
 <details class="hint" markdown="1">
 <summary>References for this section</summary>
 
@@ -119,12 +129,3 @@ Changes in ploidy (the number of genome copies) and mobile genetic elements add 
 5. Pryszcz LP, *et al.* (2015). The genomic aftermath of hybridization in the opportunistic pathogen *Candida metapsilosis*. *PLoS Genetics* 11:e1005626. [doi:10.1371/journal.pgen.1005626](https://doi.org/10.1371/journal.pgen.1005626)
 6. Liu F, *et al.* (2024). Phylogenomic analysis of the *Candida auris*-*Candida haemuli* clade and related taxa in the Metschnikowiaceae, and proposal of thirteen new genera, fifty-five new combinations and nine new species. *Persoonia* 52:22–43. [doi:10.3767/persoonia.2024.52.02](https://doi.org/10.3767/persoonia.2024.52.02)
 </details>
-
-## Why this matters for outbreak work
-
-- A **species call is a starting point**, not the finest resolution. It tells you which methods and references apply next.
-- **The same word means different things** for different organisms. "Same species" may imply near-identity for one pathogen and substantial diversity for another.
-- **Thresholds do not transfer** between organisms. A cutoff that works for one species should not be applied to another without evidence.
-- **Names can change or have synonyms**, especially for fungi. Check older reports and databases for alternative names of the same organism.
-
-The next lecture covers the methods used to make the species call itself.
