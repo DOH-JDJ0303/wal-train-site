@@ -4,6 +4,12 @@ section: classification-subtyping
 order: 4
 title: Subtyping Below the Species Level
 description: Influenza subtypes and genotypes, bacterial MLST, C. auris clades, and k-mer clustering, and why subtyping comes before genome-wide analysis.
+objectives:
+  - Explain what subtyping adds once the species is known, and why the species call determines which scheme applies.
+  - Describe how influenza A is divided into subtypes, clades, and genotypes.
+  - Describe how multilocus sequence typing assigns a sequence type from a fixed set of loci.
+  - Explain how k-mer clustering groups samples without a predefined scheme, and what to watch for in its thresholds and cluster names.
+  - Explain why a shared subtype is not on its own evidence of an outbreak.
 ---
 
 ## Why subtype?
