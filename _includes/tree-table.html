@@ -3,8 +3,10 @@
 
     {% include tree-table.html %}
 
-  One row per route rather than per method, because what a tree supports
-  depends on the combination that produced it. The genomic unit and the
+  One row per combination of genomic unit and input rather than per method,
+  because what a tree supports depends on the combination that produced it.
+  Where the same combination can be run with and without an evolutionary
+  model, one row names both. The genomic unit and the
   input are shown as tags, the evolutionary model as text, and compute cost
   once per method. The method name links to its card and is shown once for
   each method, on the first of its rows.
@@ -25,25 +27,61 @@
   </thead>
   <tbody>
   {%- for m in site.data.tree_methods -%}
-    {%- for r in m.routes %}
+    {%- comment -%}
+      Routes that share a genomic unit and an input differ only in whether a
+      model was applied, so they become one row that names both options.
+      Count those rows first, for the cells that span them.
+    {%- endcomment -%}
+    {%- assign tt_counted = "|" -%}
+    {%- assign tt_rows = 0 -%}
+    {%- for r in m.routes -%}
+      {%- assign tt_key = r.steps[0] | append: ":" | append: r.steps[1] -%}
+      {%- assign tt_mark = "|" | append: tt_key | append: "|" -%}
+      {%- unless tt_counted contains tt_mark -%}
+        {%- assign tt_counted = tt_counted | append: tt_key | append: "|" -%}
+        {%- assign tt_rows = tt_rows | plus: 1 -%}
+      {%- endunless -%}
+    {%- endfor -%}
+    {%- assign tt_done = "|" -%}
+    {%- assign tt_first = true -%}
+    {%- for r in m.routes -%}
+    {%- assign tt_key = r.steps[0] | append: ":" | append: r.steps[1] -%}
+    {%- assign tt_mark = "|" | append: tt_key | append: "|" -%}
+    {%- unless tt_done contains tt_mark -%}
+    {%- assign tt_done = tt_done | append: tt_key | append: "|" -%}
+    {%- assign tt_models = "" -%}
+    {%- for r2 in m.routes -%}
+      {%- assign tt_key2 = r2.steps[0] | append: ":" | append: r2.steps[1] -%}
+      {%- if tt_key2 == tt_key -%}
+        {%- for col in tflow.columns -%}{%- if col.id == "model" -%}{%- for nd in col.nodes -%}
+          {%- if nd.id == r2.steps[2] -%}
+            {%- unless tt_models contains nd.label -%}
+              {%- if tt_models == "" -%}
+                {%- assign tt_models = nd.label -%}
+              {%- else -%}
+                {%- assign tt_models = tt_models | append: " / " | append: nd.label -%}
+              {%- endif -%}
+            {%- endunless -%}
+          {%- endif -%}
+        {%- endfor -%}{%- endif -%}{%- endfor -%}
+      {%- endif -%}
+    {%- endfor %}
     <tr>
-      {%- if forloop.first %}
-      <th scope="row" rowspan="{{ m.routes.size }}"><a href="#{{ m.id }}">{{ m.name }}</a></th>
+      {%- if tt_first %}
+      <th scope="row" rowspan="{{ tt_rows }}"><a href="#{{ m.id }}">{{ m.name }}</a></th>
       {%- endif %}
       {%- assign ids = r.unit | join: "," %}
       <td>{% include tags.html category="unit" ids=ids %}</td>
       {%- assign ids = r.input | join: "," %}
       <td>{% include tags.html category="input" ids=ids %}</td>
-      {%- for step in r.steps -%}
-      {%- for col in tflow.columns -%}{%- if col.id == "model" -%}{%- for nd in col.nodes -%}{%- if nd.id == step %}
-      <td class="method-table__text">{{ nd.label }}</td>
-      {%- endif -%}{%- endfor -%}{%- endif -%}{%- endfor -%}
-      {%- endfor %}
-      {%- if forloop.first %}
+      <td class="method-table__text">{{ tt_models }}</td>
+      {%- if tt_first %}
       {%- assign ids = m.compute | join: "," %}
-      <td rowspan="{{ m.routes.size }}">{% include tags.html category="compute" ids=ids icon_only=true %}</td>
+      <td rowspan="{{ tt_rows }}">{% include tags.html category="compute" ids=ids icon_only=true %}</td>
       {%- endif %}
     </tr>
+    {%- assign tt_first = false -%}
+    {%- endunless -%}
     {%- endfor -%}
   {%- endfor %}
   </tbody>
