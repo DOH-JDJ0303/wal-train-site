@@ -49,9 +49,10 @@ that section gets its first activities before its lecture set is complete.
 
 ## A1. Recombination distorts the tree
 
-*Idea already under consideration. Reassigned to the tree-building section — it builds two
-trees and compares their topology. Pairs with
-`sections/phylogenetic-methods/recombination-and-trees.md`.*
+*Built, together with A7, as `sections/phylogenetic-methods/masked-and-unmasked.md`,
+verified by `scripts/test-masked-and-unmasked.sh`. Output blocks are still marked TODO.
+Uses six WAPHL E. coli isolates rather than PMEN1, because two of them change position
+when masked. Pairs with the lecture `interpreting-trees.md`.*
 
 **What it demonstrates.** Recombination imports divergent sequence in tracts. Those
 tracts inflate local SNV density, which inflates pairwise distances and pulls tree
@@ -231,8 +232,9 @@ building one, and pre-stage it.
 
 ## A7. The missing invariant sites
 
-*Reassigned to the tree-building section. Pairs with
-`sections/phylogenetic-methods/branch-lengths-and-time.md`.*
+*Built as the last three steps of `sections/phylogenetic-methods/masked-and-unmasked.md`,
+so the constant-site correction is applied to an alignment learners have already built
+rather than to a shipped example. Pairs with the lecture `interpreting-trees.md`.*
 
 **What it demonstrates.** A SNP-only alignment has no constant sites, so branch lengths
 are badly overestimated unless the model is told how many invariant sites were removed.

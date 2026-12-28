@@ -174,3 +174,44 @@ measles-acgt:
   type: open
   question: "Did the counts change when only A, C, G and T were compared? Would you still pick the same two genomes as most closely related?"
   sample_answer: "Every count dropped, and by very different amounts. Without `-a`, positions where either genome has an ambiguous base or a gap are skipped, so any difference involving one of them is no longer counted. PZ017009.1 and PZ988141.1 are still the closest pair, but they go from 199 differences to 12, while both sit about 218 from QB017949.1. Counting everything, the three looked like a gradient; counting only A, C, G and T, two are nearly identical and the third stands apart. Which count is better depends on whether those skipped positions were real differences or sequence that was never determined, so check this before choosing one."
+
+# ---- Masked and Unmasked -------------------------------------------------
+masking-why-full-aln:
+  type: choice
+  question: "Gubbins is given `clean.full.aln` rather than the SNP alignment `core.aln`. Why does it need the full alignment?"
+  options:
+    - "It needs the constant sites to estimate the evolutionary model correctly"
+    - "It looks for regions where differences are unusually dense, which it cannot measure without the positions in between"
+    - "The SNP alignment has no coordinates, so the output GFF would have nothing to refer to"
+  answer: 2
+  explanation: "Gubbins identifies recombination by finding stretches of the genome carrying far more differences than the rest. Density is a count of differences per length of sequence, so it needs to know how long each stretch is. A SNP alignment has had all of the unchanged positions removed, which destroys that information."
+
+masking-which-isolates:
+  type: open
+  question: "Which isolates were the predicted recombinant regions assigned to, and how much sequence did they cover in total? How does that compare with the size of the reference genome?"
+  sample_answer: "Most of the predicted sequence is assigned to the branches leading to 2021JQ-00471 and 2023JQ-00512. The total length is a small fraction of the reference genome, usually well under a few percent, yet it carries a large share of the differences that separate those isolates from the rest. That ratio is the point: a region too small to notice in a genome summary can dominate a pairwise distance."
+
+masking-tanglegram:
+  type: open
+  question: "Looking at the tanglegram, which isolates changed position between the two trees, and which stayed where they were?"
+  sample_answer: "2021JQ-00471 and 2023JQ-00512 move, and their connector lines cross everything else. The remaining isolates keep the same relative arrangement. The isolates that moved are the ones the predicted recombinant regions were assigned to, which is what you would expect if those regions were what pulled them out of place."
+
+masking-conclusion:
+  type: open
+  question: "Suppose you had only built the unmasked tree, and reported that 2021JQ-00471 and 2023JQ-00512 are each distant from the rest of the collection. What would you have to change in that report after seeing the masked tree?"
+  sample_answer: "Both the placement and the distances. On the unmasked tree the two isolates sit apart from the others on long branches, which reads as a longer independent history. After masking they move in among the collection and their pairwise distances fall, so the apparent distance came largely from a small number of imported regions rather than from change accumulating over time. A report built on the unmasked tree would overstate how distantly related they are, and any exclusion based on that distance would need to be revisited."
+
+masking-scaled-mismatch:
+  type: choice
+  question: "The branch lengths from the first tree, multiplied by the number of variable positions, do not match the `snp-dists` counts. What went wrong?"
+  options:
+    - "The wrong number of sites was used; the reference genome size is the right denominator"
+    - "`snp-dists` and IQ-TREE disagree because one counts gaps and the other does not"
+    - "The branch lengths themselves are inflated, because the model was given an alignment in which every position varies"
+  answer: 3
+  explanation: "IQ-TREE was shown only the variable positions, so as far as the model is concerned 100% of the sites differ in at least one sample. It estimates a much higher rate of change than really occurred and the branch lengths come out too long. No choice of denominator fixes that, because the problem is in the lengths and not in the multiplication. This is ascertainment bias, covered in [Factors That Impact Tree Interpretation](../interpreting-trees/#ascertainment-bias)."
+
+masking-fconst-match:
+  type: open
+  question: "Which tree produced scaled branch lengths closest to the `snp-dists` counts, and why are the two numbers still not identical?"
+  sample_answer: "The trees built with `-fconst`. Once the model knows how many constant positions were examined and found not to vary, the branch lengths are on a per-site scale that covers the whole core genome, so multiplying by the total number of sites gives a count comparable to a SNP distance. They stay slightly apart because the two quantities are not the same thing: `snp-dists` counts the differences visible between two sequences, while a branch length estimates the substitutions that occurred, including any position that changed and then changed again. The model's estimate should be a little larger, and the gap grows with distance."
