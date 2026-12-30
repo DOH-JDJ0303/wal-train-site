@@ -232,6 +232,15 @@ hr { border: 0; border-top: 1px solid $hairline; margin: 2rem 0; }
 .nav-item.current a { color: $ink; font-weight: 600; background: $mustard-tint; border-left-color: $mustard; }
 .nav-item .icon { color: $mustard-deep; }
 .nav-item-title { flex: 1; }
+// Activities are optional, so they get their own color and a label
+.nav-item--activity a, .nav-item--activity a:visited, .nav-item--activity.current a { color: $accent-green; }
+.nav-item--activity .icon-activity { color: $accent-green; }
+.nav-item--activity.current a { background: $accent-green-tint; border-left-color: $accent-green; }
+.nav-optional {
+  display: inline-block; padding: 0 0.35rem;
+  border: 1px solid $accent-green; border-radius: $radius;
+  font-size: 0.68rem; font-weight: 600; line-height: 1.5; vertical-align: 0.08em;
+}
 .nav-done {
   display: none; color: $accent-green;
   .is-complete > & { display: inline-flex; }

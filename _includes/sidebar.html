@@ -34,7 +34,9 @@
             <li class="nav-item nav-item--{{ it.layout }}{% if page.url == it.url %} current{% endif %}" data-lesson="{{ it.url | relative_url }}">
               <a href="{{ it.url | relative_url }}"{% if page.url == it.url %} aria-current="page"{% endif %}>
                 {% include icon.html name=it.layout %}
-                <span class="nav-item-title">{{ it.nav_title | default: it.title }}</span>
+                <span class="nav-item-title">{{ it.nav_title | default: it.title | remove_first: "Optional: " }}
+                  {%- if it.layout == "activity" %} <span class="nav-optional">Optional</span>{% endif -%}
+                </span>
                 <span class="nav-done" title="Completed">{% include icon.html name="check" %}</span>
               </a>
             </li>
