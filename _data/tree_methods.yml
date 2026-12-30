@@ -20,7 +20,7 @@
 
 - id: upgma
   name: UPGMA
-  lead: Repeatedly joins the two closest clusters and replaces them with their average.
+  lead: Repeatedly joins the two closest clusters and replaces them with their average [1].
   how: >-
     Samples start out as individual clusters. Each step joins the nearest two and replaces them
     with a single cluster, whose distance to every remaining cluster is the average of the
@@ -71,12 +71,12 @@
 
 - id: neighbor-joining
   name: Neighbor-joining
-  lead: Joins the pair of clusters that most reduces the total length of the tree [1].
+  lead: Joins the pair of clusters that most reduces the total length of the tree [2].
   how: >-
     Samples start out as individual clusters. Each step joins the pair whose joining most
     reduces the total branch length of the tree, and the matrix is reduced. This repeats until
     one cluster remains. Each decision is made locally rather than against a global criterion
-    [2]. Lineages are free to differ in length, so the result is not ultrametric.
+    [3]. Lineages are free to differ in length, so the result is not ultrametric.
   compute: [low]
   tools: [rapidnj, quicktree, biopython, ape, mega]
   tools_note: >-
@@ -180,7 +180,7 @@
   compute: [medium]
   tools: [iqtree2, raxml-ng, fasttree]
   tools_note: >-
-    IQ-TREE 2 [3] and RAxML-NG [4] will also select the model. FastTree trades accuracy for
+    IQ-TREE 2 [4] and RAxML-NG [5] will also select the model. FastTree trades accuracy for
     speed on very large collections.
   note: >-
     The tree the search starts from is often built by a faster method, such as neighbor-joining
@@ -208,7 +208,7 @@
   compute: [high]
   tools: [beast2, mrbayes]
   tools_note: >-
-    BEAST 2 [5] is used where sampling dates are involved, and MrBayes [6] where they are not.
+    BEAST 2 [6] is used where sampling dates are involved, and MrBayes [7] where they are not.
   note: >-
     Bayesian inference is rarely used for routine surveillance, because runs take hours to days
     and require convergence checks that are difficult to automate.

@@ -6,8 +6,8 @@ title: Genome-Based Species Identification
 description: "From single marker genes (16S rRNA and ITS) to whole-genome k-mer methods: how each approach works and where it falls short."
 duration: 10 min read
 objectives:
-  - Understand the difference between gene-based and whole-genome-based taxonomic classification
-  - Understand common whole-genome-based taxonomic classification methods
+  - Distinguish between gene-based and whole-genome-based taxonomic classification
+  - Describe common whole-genome-based classification methods
 ---
 
 ## Single-gene identification
@@ -36,7 +36,7 @@ Many genomes also carry several copies of the 16S gene (up to 15), and in most g
 3. Ash C, *et al.* (1991). Comparative analysis of *Bacillus anthracis*, *Bacillus cereus*, and related species on the basis of reverse transcriptase sequencing of 16S rRNA. *International Journal of Systematic Bacteriology* 41:343–346. [doi:10.1099/00207713-41-3-343](https://doi.org/10.1099/00207713-41-3-343)
 4. Scholz CFP, Poulsen K, Kilian M (2012). Novel molecular method for identification of *Streptococcus pneumoniae* applicable to clinical microbiology and 16S rRNA sequence-based microbiome studies. *Journal of Clinical Microbiology* 50:1968–1973. [doi:10.1128/JCM.00365-12](https://doi.org/10.1128/JCM.00365-12)
 5. Větrovský T, Baldrian P (2013). The variability of the 16S rRNA gene in bacterial genomes and its consequences for bacterial community analyses. *PLoS ONE* 8:e57923. [doi:10.1371/journal.pone.0057923](https://doi.org/10.1371/journal.pone.0057923)
-6. Pei AY, *et al.* (2010). Diversity of 16S rRNA genes within individual prokaryotic genomes. *Applied and Environmental Microbiology* 76:3886–3897. [PMID 20418441](https://pubmed.ncbi.nlm.nih.gov/20418441/)
+6. Pei AY, *et al.* (2010). Diversity of 16S rRNA genes within individual prokaryotic genomes. *Applied and Environmental Microbiology* 76:3886–3897. [doi:10.1128/AEM.02953-09](https://doi.org/10.1128/AEM.02953-09)
 7. Richter M, Rosselló-Móra R (2009). Shifting the genomic gold standard for the prokaryotic species definition. *PNAS* 106:19126–19131. [doi:10.1073/pnas.0906412106](https://doi.org/10.1073/pnas.0906412106)
 8. Jain C, *et al.* (2018). High throughput ANI analysis of 90K prokaryotic genomes reveals clear species boundaries. *Nature Communications* 9:5114. [doi:10.1038/s41467-018-07641-9](https://doi.org/10.1038/s41467-018-07641-9)
 9. Chun J, *et al.* (2018). Proposed minimal standards for the use of genome data for the taxonomy of prokaryotes. *International Journal of Systematic and Evolutionary Microbiology* 68:461–466. [doi:10.1099/ijsem.0.002516](https://doi.org/10.1099/ijsem.0.002516)
@@ -92,7 +92,7 @@ A **k-mer** is a short sequence of fixed length *k*. A genome can be broken into
 
 ## Mash with a RefSeq sketch
 
-**Mash** reduces each genome to a small "sketch": a random subset of its k-mers chosen with a technique called MinHash. Comparing two sketches gives the **Mash distance**, which approximates how different the two genomes are; a Mash distance of about 0.05 roughly corresponds to 95% ANI.
+**Mash** [1] reduces each genome to a small "sketch": a random subset of its k-mers chosen with a technique called MinHash. Comparing two sketches gives the **Mash distance**, which approximates how different the two genomes are; a Mash distance of about 0.05 roughly corresponds to 95% ANI.
 
 A common approach is to compare a sample against a pre-built sketch of the NCBI **RefSeq** genome collection and look at the closest hits.
 
@@ -101,14 +101,14 @@ A common approach is to compare a sample against a pre-built sketch of the NCBI 
 
 ## Kraken2
 
-**Kraken2** matches k-mers against a database built from reference genomes. Each k-mer is linked to the *lowest common ancestor* of all genomes that contain it, so a k-mer shared by several species is assigned only to the genus or higher. Each read is then classified based on its k-mers.
+**Kraken2** [2] matches k-mers against a database built from reference genomes. Each k-mer is linked to the *lowest common ancestor* of all genomes that contain it, so a k-mer shared by several species is assigned only to the genus or higher. Each read is then classified based on its k-mers.
 
 - **Strengths:** classifies every read, so it can show **contamination or mixed samples** that a single "top hit" would hide; databases are available for bacteria, viruses, fungi, and human.
 - **Watch out for:** results depend heavily on the database chosen; closely related species can share many k-mers, which pushes reads up to the genus level; low-level hits to unexpected organisms are common and usually reflect database artifacts rather than real contamination.
 
 ## GAMBIT
 
-**GAMBIT** (Genomic Approximation Method for Bacterial Identification and Tracking) was designed for species identification of bacterial isolates in public health and clinical laboratories. It compares a fixed, targeted subset of each genome's k-mers (those that immediately follow a specific short sequence) against a curated database of about 50,000 RefSeq genomes.
+**GAMBIT** [3] (Genomic Approximation Method for Bacterial Identification and Tracking) was designed for species identification of bacterial isolates in public health and clinical laboratories. It compares a fixed, targeted subset of each genome's k-mers (those that immediately follow a specific short sequence) against a curated database of about 50,000 RefSeq genomes.
 
 Its key difference from a simple closest-match approach is that it uses **species-specific thresholds**. Each species has its own cutoff, based on how diverse that species is in the database. If a sample is too far from every species to fall within a threshold, GAMBIT reports a less specific answer (for example, the genus) instead of forcing a species call.
 
@@ -125,6 +125,14 @@ No method is perfect, and in practice laboratories often use more than one:
 
 > A species call should match what you expected from the specimen and the laboratory work. If the result is surprising, investigate it before accepting the top hit.
 {: .tip}
+
+<details class="hint" markdown="1">
+<summary>References for this section</summary>
+
+1. Ondov BD, Treangen TJ, Melsted P, *et al.* (2016). Mash: fast genome and metagenome distance estimation using MinHash. *Genome Biology* 17:132. [doi:10.1186/s13059-016-0997-x](https://doi.org/10.1186/s13059-016-0997-x)
+2. Wood DE, Lu J, Langmead B (2019). Improved metagenomic analysis with Kraken 2. *Genome Biology* 20:257. [doi:10.1186/s13059-019-1891-y](https://doi.org/10.1186/s13059-019-1891-y)
+3. Lumpe J, Gumbleton L, Gorzalski A, *et al.* (2023). GAMBIT (Genomic Approximation Method for Bacterial Identification and Tracking): a methodology to rapidly leverage whole genome sequencing of bacterial isolates for clinical identification. *PLOS ONE* 18:e0277575. [doi:10.1371/journal.pone.0277575](https://doi.org/10.1371/journal.pone.0277575)
+</details>
 
 ## Summary
 

@@ -6,7 +6,7 @@ title: How We Measure Differences
 description: "Basic concepts of measuring genomic differences, including common distance calculations, genomic units of comparison, independent vs joint comparisons, and how we handle missing data."
 duration: 15 min read
 objectives:
-  - Distinguish between a measure of similarity and dissimilarity
+  - Distinguish between similarity and dissimilarity
   - Describe the Hamming distance
   - Define common genomic units used to measure differences
   - Distinguish between independent and joint comparisons
@@ -25,11 +25,11 @@ While this difference in expression seems trivial, it becomes critical for downs
 
 ### Hamming distance
 
-The Hamming distance is a common method for measuring dissimilarity between genomes. It is the number of positions at which two equal-length series of values differ (e.g., two aligned sequences).
+The Hamming distance [1] is a common method for measuring dissimilarity between genomes. It is the number of positions at which two equal-length series of values differ (e.g., two aligned sequences).
 
 ![Hamming distance]({{ '/assets/images/hamming-distance.svg' | relative_url }})
 
-This is the measure underlying most of the methods we will cover. For example, a core-SNV distance is calculated over a core alignment, an MLST allele profile over loci [1], and a gene presence-absence comparison over a list of genes, where each sample either carries a gene or it does not. What changes between them is the unit occupying each position.
+This is the measure underlying most of the methods we will cover. For example, a core-SNV distance is calculated over a core alignment, an MLST allele profile over loci [2], and a gene presence-absence comparison over a list of genes, where each sample either carries a gene or it does not. What changes between them is the unit occupying each position.
 
 > Two values computed over different compared sets are not comparable.
 {: .important}
@@ -86,7 +86,7 @@ It is important to differentiate between a feature that is truly absent and a fe
 
 ![Two causes of a feature having no value, and how each should be treated]({{ '/assets/images/missing-data-causes.svg' | relative_url }})
 
-> A region of low coverage is not a deletion, and a gene that is not found in an assembly is not necessarily absent from the genome. Automated annotation of prokaryotic genomes is imperfect. Fragmented assemblies, misassembly, contamination and large gene families all generate false negative gene calls, and these errors accumulate as more genomes are added to a collection [4].
+> A region of low coverage is not a deletion, and a gene that is not found in an assembly is not necessarily absent from the genome. Automated annotation of prokaryotic genomes is imperfect. Fragmented assemblies, misassembly, contamination and large gene families all generate false negative gene calls, and these errors accumulate as more genomes are added to a collection [3].
 {: .important}
 
 ### Keeping the series the same length
@@ -116,8 +116,7 @@ Assigning a value to missing features seems like a reasonable compromise because
 <details class="hint" markdown="1">
 <summary>References for this section</summary>
 
-1. Silva M, Machado MP, Silva DN, *et al.* (2018). chewBBACA: A complete suite for gene-by-gene schema creation and strain identification. *Microbial Genomics* 4:e000166. [doi:10.1099/mgen.0.000166](https://doi.org/10.1099/mgen.0.000166)
-2. Croucher NJ, Page AJ, Connor TR, *et al.* (2015). Rapid phylogenetic analysis of large samples of recombinant bacterial whole genome sequences using Gubbins. *Nucleic Acids Research* 43:e15. [doi:10.1093/nar/gku1196](https://doi.org/10.1093/nar/gku1196)
-3. Treangen TJ, Ondov BD, Koren S, Phillippy AM (2014). The Harvest suite for rapid core-genome alignment and visualization of thousands of intraspecific microbial genomes. *Genome Biology* 15:524. [doi:10.1186/s13059-014-0524-x](https://doi.org/10.1186/s13059-014-0524-x)
-4. Tonkin-Hill G, MacAlasdair N, Ruis C, *et al.* (2020). Producing polished prokaryotic pangenomes with the Panaroo pipeline. *Genome Biology* 21:180. [doi:10.1186/s13059-020-02090-4](https://doi.org/10.1186/s13059-020-02090-4)
+1. Hamming RW (1950). Error detecting and error correcting codes. *The Bell System Technical Journal* 29:147–160. [doi:10.1002/j.1538-7305.1950.tb00463.x](https://doi.org/10.1002/j.1538-7305.1950.tb00463.x)
+2. Silva M, Machado MP, Silva DN, *et al.* (2018). chewBBACA: A complete suite for gene-by-gene schema creation and strain identification. *Microbial Genomics* 4:e000166. [doi:10.1099/mgen.0.000166](https://doi.org/10.1099/mgen.0.000166)
+3. Tonkin-Hill G, MacAlasdair N, Ruis C, *et al.* (2020). Producing polished prokaryotic pangenomes with the Panaroo pipeline. *Genome Biology* 21:180. [doi:10.1186/s13059-020-02090-4](https://doi.org/10.1186/s13059-020-02090-4)
 </details>

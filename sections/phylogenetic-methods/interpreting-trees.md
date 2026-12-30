@@ -6,12 +6,8 @@ title: Factors That Impact Tree Interpretation
 description: "Two factors that can bias a tree without any obvious sign that something is wrong: the constant sites left out of a SNP alignment, and recombination, which can introduce many differences in a single event."
 duration: 10 min read
 objectives:
-  - Explain why a SNP alignment produces branch lengths that are too long.
-  - Describe what a tree-building program needs to correct for this.
-  - Convert a branch length in substitutions per site into an estimated number of substitutions.
-  - Explain why recombination causes different regions of a genome to support different trees.
-  - Explain why recombination breaks an assumption that evolutionary models rely on.
-  - Name the tools used to detect and mask recombination, and describe their limitations.
+  - Define ascertainment bias
+  - Describe how recombination affects tree building
 ---
 
 A tree-building method will generally return a tree from whatever input it is given, even when that input breaks the assumptions of the model. In this lecture, we will look at two common ways this can happen: removing constant positions from an alignment and recombination. In both cases, the tree can look completely normal, so it is important to know when to check for them.
@@ -75,5 +71,4 @@ We can reduce this bias by **masking** recombinant regions, which excludes them 
 2. Minh BQ, Schmidt HA, Chernomor O, *et al.* (2020). IQ-TREE 2: new models and efficient methods for phylogenetic inference in the genomic era. *Molecular Biology and Evolution* 37:1530–1534. [doi:10.1093/molbev/msaa015](https://doi.org/10.1093/molbev/msaa015)
 3. Croucher NJ, Page AJ, Connor TR, *et al.* (2015). Rapid phylogenetic analysis of large samples of recombinant bacterial whole genome sequences using Gubbins. *Nucleic Acids Research* 43:e15. [doi:10.1093/nar/gku1196](https://doi.org/10.1093/nar/gku1196)
 4. Didelot X, Wilson DJ (2015). ClonalFrameML: efficient inference of recombination in whole bacterial genomes. *PLoS Computational Biology* 11:e1004041. [doi:10.1371/journal.pcbi.1004041](https://doi.org/10.1371/journal.pcbi.1004041)
-5. Vos M, Didelot X (2009). A comparison of homologous recombination rates in bacteria and archaea. *The ISME Journal* 3:199–208. [doi:10.1038/ismej.2008.93](https://doi.org/10.1038/ismej.2008.93)
 </details>

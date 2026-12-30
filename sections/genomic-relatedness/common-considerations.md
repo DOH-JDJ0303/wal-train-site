@@ -6,11 +6,11 @@ title: Factors That Impact Genetic Distance
 description: "Two factors that affect genomic comparisons: sample diversity and starting input (reads or assemblies)."
 duration: 15 min read
 objectives:
-  - Explain how increasing diversity reduces the sequence available for comparison, and why a reported distance can change without any biological change.
-  - Describe how diversity affects independent and joint comparisons differently.
-  - Explain why a closely related, high-quality reference maximizes the proportion of each sample that can be compared.
-  - Explain why recombination can make even closely related sequences difficult to compare.
-  - Describe what information is kept in reads but lost in an assembly, and explain why reads generally support more accurate calling.
+  - Explain why a reported distance can change when diversity is added, with no biological change in the samples
+  - Describe how diversity affects independent and joint comparisons differently
+  - Explain why a closely related, high-quality reference maximizes what can be compared
+  - Explain why recombination can make even closely related sequences difficult to compare
+  - Explain why reads generally support more accurate calling than assemblies
 ---
 
 [How We Measure Differences](../measuring-differences/) covered the questions that determine what a distance means. In this lecture, we will look at two more factors that can affect any genomic comparison, regardless of the method used: how diverse the samples are, and whether the analysis starts from reads or assemblies.
@@ -75,7 +75,7 @@ As shown, data quality is not the only factor that must be considered when selec
 ## Summary
 
 - Too much diversity between samples can lead to errors and uncertainty in genomic comparisons. The same is true when a reference genome is too different from the samples.
-- Recombination is a major source of diversity and can make even closely related samples difficult to compare.
+- Recombination is a major source of diversity and can make even closely related samples difficult to compare [2].
 - Independent comparisons can limit the impact of a divergent sample, but their distances cannot be reliably compared across all pairs.
 - Comparisons that start from sequencing reads are generally more accurate than those that start from assemblies, but they require more storage and computing.
 
@@ -84,7 +84,4 @@ As shown, data quality is not the only factor that must be considered when selec
 
 1. Bush SJ, Foster D, Eyre DW, *et al.* (2020). Genomic diversity affects the accuracy of bacterial single-nucleotide polymorphism-calling pipelines. *GigaScience* 9:giaa007. [doi:10.1093/gigascience/giaa007](https://doi.org/10.1093/gigascience/giaa007)
 2. Vos M, Didelot X (2009). A comparison of homologous recombination rates in bacteria and archaea. *The ISME Journal* 3:199–208. [doi:10.1038/ismej.2008.93](https://doi.org/10.1038/ismej.2008.93)
-3. Page AJ, Cummins CA, Hunt M, *et al.* (2015). Roary: rapid large-scale prokaryote pan genome analysis. *Bioinformatics* 31:3691–3693. [doi:10.1093/bioinformatics/btv421](https://doi.org/10.1093/bioinformatics/btv421)
-4. Croucher NJ, Page AJ, Connor TR, *et al.* (2015). Rapid phylogenetic analysis of large samples of recombinant bacterial whole genome sequences using Gubbins. *Nucleic Acids Research* 43:e15. [doi:10.1093/nar/gku1196](https://doi.org/10.1093/nar/gku1196)
-5. Didelot X, Wilson DJ (2015). ClonalFrameML: efficient inference of recombination in whole bacterial genomes. *PLoS Computational Biology* 11:e1004041. [doi:10.1371/journal.pcbi.1004041](https://doi.org/10.1371/journal.pcbi.1004041)
 </details>

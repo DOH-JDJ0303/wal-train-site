@@ -6,11 +6,8 @@ title: Methods for Measuring Relatedness
 description: A flowchart of the main relatedness methods, showing the routes that build each one, with the details of each route and the organisms each method is used for in public health surveillance.
 duration: 20 min read
 objectives:
-  - Trace each relatedness method back to its input, comparison, scope, and genomic unit.
-  - Recognize when different methods come from the same alignment, and when the same method can be reached by different routes.
-  - Identify which methods are usually joint comparisons and which are only possible as independent comparisons.
-  - Describe how sensitive each method is to diversity, including diversity introduced by recombination.
-  - Identify which methods are used for which organisms in surveillance.
+  - Describe common high-resolution genomic comparison methods
+  - Select an appropriate comparison method for a given input and question
 ---
 
 So far in this section, we've looked at how differences are measured in [How We Measure Differences](../measuring-differences/), and at how diversity and the choice between reads and assemblies affect every comparison in [Factors That Impact Genetic Distance](../common-considerations/). Now we will explore how these concepts apply to common methods used to perform high-resolution genomic comparisons in public health. 

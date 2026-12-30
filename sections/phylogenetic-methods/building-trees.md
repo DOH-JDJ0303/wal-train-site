@@ -6,11 +6,8 @@ title: Methods for Building Trees
 description: A flowchart of the tree-building methods, showing the genomic unit, the form of the input, and whether a model was applied, along with what each combination can support.
 duration: 15 min read
 objectives:
-  - Trace each tree-building method back through the genomic unit, the form of the input, and whether a model was applied.
-  - Explain why the same method can support different conclusions depending on the route used.
-  - Explain why UPGMA places every tip the same distance from the root, and when this distorts a tree.
-  - Explain what a substitution model adds that an uncorrected distance or parsimony cannot.
-  - Select an appropriate tree-building method for a given input and question.
+  - Describe common tree-building methods
+  - Select an appropriate tree-building method for a given input and question
 ---
 
 So far in this section, we've looked at how a distance matrix becomes a tree in [How We Build Trees](../trees-from-distances/), and at the factors that can bias a tree in [Factors That Impact Tree Interpretation](../interpreting-trees/). Use the flowchart and table below to explore the methods with those concepts in mind. The same method can be reached by more than one route, so for each one, think about how it was reached and what conclusions the result can support.
@@ -60,10 +57,11 @@ Every tool named on the cards above, with the methods it can be used for.
 <details class="hint" markdown="1">
 <summary>References for this section</summary>
 
-1. Saitou N, Nei M (1987). The neighbor-joining method: a new method for reconstructing phylogenetic trees. *Molecular Biology and Evolution* 4:406–425. [doi:10.1093/oxfordjournals.molbev.a040454](https://doi.org/10.1093/oxfordjournals.molbev.a040454)
-2. Gascuel O, Steel M (2006). Neighbor-joining revealed. *Molecular Biology and Evolution* 23:1997–2000. [doi:10.1093/molbev/msl072](https://doi.org/10.1093/molbev/msl072)
-3. Minh BQ, Schmidt HA, Chernomor O, *et al.* (2020). IQ-TREE 2: new models and efficient methods for phylogenetic inference in the genomic era. *Molecular Biology and Evolution* 37:1530–1534. [doi:10.1093/molbev/msaa015](https://doi.org/10.1093/molbev/msaa015)
-4. Kozlov AM, Darriba D, Flouri T, Morel B, Stamatakis A (2019). RAxML-NG: a fast, scalable and user-friendly tool for maximum likelihood phylogenetic inference. *Bioinformatics* 35:4453–4455. [doi:10.1093/bioinformatics/btz305](https://doi.org/10.1093/bioinformatics/btz305)
-5. Bouckaert R, Vaughan TG, Barido-Sottani J, *et al.* (2019). BEAST 2.5: an advanced software platform for Bayesian evolutionary analysis. *PLoS Computational Biology* 15:e1006650. [doi:10.1371/journal.pcbi.1006650](https://doi.org/10.1371/journal.pcbi.1006650)
-6. Ronquist F, Teslenko M, van der Mark P, *et al.* (2012). MrBayes 3.2: efficient Bayesian phylogenetic inference and model choice across a large model space. *Systematic Biology* 61:539–542. [doi:10.1093/sysbio/sys029](https://doi.org/10.1093/sysbio/sys029)
+1. Sokal RR, Michener CD (1958). A statistical method for evaluating systematic relationships. *University of Kansas Science Bulletin* 38:1409–1438.
+2. Saitou N, Nei M (1987). The neighbor-joining method: a new method for reconstructing phylogenetic trees. *Molecular Biology and Evolution* 4:406–425. [doi:10.1093/oxfordjournals.molbev.a040454](https://doi.org/10.1093/oxfordjournals.molbev.a040454)
+3. Gascuel O, Steel M (2006). Neighbor-joining revealed. *Molecular Biology and Evolution* 23:1997–2000. [doi:10.1093/molbev/msl072](https://doi.org/10.1093/molbev/msl072)
+4. Minh BQ, Schmidt HA, Chernomor O, *et al.* (2020). IQ-TREE 2: new models and efficient methods for phylogenetic inference in the genomic era. *Molecular Biology and Evolution* 37:1530–1534. [doi:10.1093/molbev/msaa015](https://doi.org/10.1093/molbev/msaa015)
+5. Kozlov AM, Darriba D, Flouri T, Morel B, Stamatakis A (2019). RAxML-NG: a fast, scalable and user-friendly tool for maximum likelihood phylogenetic inference. *Bioinformatics* 35:4453–4455. [doi:10.1093/bioinformatics/btz305](https://doi.org/10.1093/bioinformatics/btz305)
+6. Bouckaert R, Vaughan TG, Barido-Sottani J, *et al.* (2019). BEAST 2.5: an advanced software platform for Bayesian evolutionary analysis. *PLoS Computational Biology* 15:e1006650. [doi:10.1371/journal.pcbi.1006650](https://doi.org/10.1371/journal.pcbi.1006650)
+7. Ronquist F, Teslenko M, van der Mark P, *et al.* (2012). MrBayes 3.2: efficient Bayesian phylogenetic inference and model choice across a large model space. *Systematic Biology* 61:539–542. [doi:10.1093/sysbio/sys029](https://doi.org/10.1093/sysbio/sys029)
 </details>

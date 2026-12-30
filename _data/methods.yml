@@ -55,6 +55,8 @@
   organisms: [viruses]
   organisms_note: >-
     Organisms with small genomes that can be aligned end to end and do not extensively recombine.
+    Segmented viruses such as influenza can still reassort, so each segment can carry a different
+    history [14].
   routes:
     - id: assemblies-between
       label: Assemblies, aligned to each other

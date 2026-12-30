@@ -7,7 +7,7 @@ description: Basic concepts of tree building, including starting inputs, evoluti
 duration: 15 min read
 objectives:
   - Describe two common inputs used to build trees
-  - Describe the difference between a dendrogram and a phylogeny
+  - Distinguish between a dendrogram and a phylogeny
   - Describe evolutionary models and their use when building trees
   - Describe the key features of a tree
 ---
@@ -40,11 +40,11 @@ A distance measures the observed differences between sequences, while an **evolu
 
 A model is a set of rules for making that estimate. The common nucleotide models differ in how many simplifying assumptions they make, from the simplest (JC69) to the most flexible (GTR):
 
-- **JC69** (Jukes-Cantor). Every base is equally common, and every change is equally likely.
-- **F81**. Bases can differ in how common they are.
-- **K2P**. Transitions and transversions have separate rates.
-- **HKY85**. Combines F81 and K2P, so bases can differ in how common they are, and transitions and transversions have separate rates.
-- **GTR** (general time reversible). Each of the six kinds of change has its own rate, and bases can differ in how common they are.
+- **JC69** (Jukes-Cantor) [1]. Every base is equally common, and every change is equally likely.
+- **F81** [2]. Bases can differ in how common they are.
+- **K2P** [3]. Transitions and transversions have separate rates.
+- **HKY85** [4]. Combines F81 and K2P, so bases can differ in how common they are, and transitions and transversions have separate rates.
+- **GTR** (general time reversible) [5]. Each of the six kinds of change has its own rate, and bases can differ in how common they are.
 
 Any of these can be extended to allow some positions to change faster than others, written as suffixes such as **+G** or **+I**. GTR+G is probably the combination you will see most often in bacterial work.
 
@@ -52,7 +52,7 @@ Any of these can be extended to allow some positions to change faster than other
 
 This is where the choice of input starts to matter. **Jukes-Cantor is the only one of these that can be applied directly to a distance value.** Because it assumes every change happens at the same rate, it only needs the proportion of positions that differ, which can be calculated from the distance. The other models also need to know which bases changed or how common each base is. That information only exists in the sequence data, so **everything beyond Jukes-Cantor needs the alignment**.
 
-Choosing a model can be complicated, and the best choice depends on your data. Fortunately, some tools can do this for you. For example, IQ-TREE's ModelFinder [1] fits a large set of candidate models to your alignment and picks the best-supported one before building the tree.
+Choosing a model can be complicated, and the best choice depends on your data. Fortunately, some tools can do this for you. For example, IQ-TREE's ModelFinder [6] fits a large set of candidate models to your alignment and picks the best-supported one before building the tree.
 
 These models are designed for nucleotides and cannot be applied to alleles or gene content. For example, a locus that differs by one nucleotide and a locus that differs by twenty both count as one allele difference, so the information a model would need has already been lost. Trees built from allele distances or gene content are still useful for grouping samples, but they provide limited evolutionary context.
 
@@ -110,5 +110,10 @@ When interpreting branch lengths, consider all three decisions along with the un
 <details class="hint" markdown="1">
 <summary>References for this section</summary>
 
-1. Kalyaanamoorthy S, Minh BQ, Wong TKF, von Haeseler A, Jermiin LS (2017). ModelFinder: fast model selection for accurate phylogenetic estimates. *Nature Methods* 14:587–589. [doi:10.1038/nmeth.4285](https://doi.org/10.1038/nmeth.4285)
+1. Jukes TH, Cantor CR (1969). Evolution of protein molecules. In: Munro HN (ed.) *Mammalian Protein Metabolism*, vol. 3. Academic Press, pp. 21–132. [doi:10.1016/B978-1-4832-3211-9.50009-7](https://doi.org/10.1016/B978-1-4832-3211-9.50009-7)
+2. Felsenstein J (1981). Evolutionary trees from DNA sequences: a maximum likelihood approach. *Journal of Molecular Evolution* 17:368–376. [doi:10.1007/BF01734359](https://doi.org/10.1007/BF01734359)
+3. Kimura M (1980). A simple method for estimating evolutionary rates of base substitutions through comparative studies of nucleotide sequences. *Journal of Molecular Evolution* 16:111–120. [doi:10.1007/BF01731581](https://doi.org/10.1007/BF01731581)
+4. Hasegawa M, Kishino H, Yano T (1985). Dating of the human-ape splitting by a molecular clock of mitochondrial DNA. *Journal of Molecular Evolution* 22:160–174. [doi:10.1007/BF02101694](https://doi.org/10.1007/BF02101694)
+5. Tavaré S (1986). Some probabilistic and statistical problems in the analysis of DNA sequences. *Lectures on Mathematics in the Life Sciences* 17:57–86.
+6. Kalyaanamoorthy S, Minh BQ, Wong TKF, von Haeseler A, Jermiin LS (2017). ModelFinder: fast model selection for accurate phylogenetic estimates. *Nature Methods* 14:587–589. [doi:10.1038/nmeth.4285](https://doi.org/10.1038/nmeth.4285)
 </details>

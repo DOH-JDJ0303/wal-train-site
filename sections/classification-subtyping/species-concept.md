@@ -6,7 +6,7 @@ title: What Is a Species?
 description: Why species identification comes first, and why species definitions for bacteria, viruses, and fungi are less consistent than they appear.
 duration: 10 min read
 objectives:
-  - Explain why species classification is a common starting point for whole genome analysis
+  - Explain why species classification is a common starting point for whole-genome analysis
   - Describe common species definitions for bacteria, viruses, and fungi
 ---
 
@@ -47,8 +47,8 @@ This works well for most bacteria, but there are well-known exceptions where nam
 
 | Example | What the genomes say | What the names say |
 |---------|----------------------|--------------------|
-| *Escherichia coli* and *Shigella* spp. | Fall within the same ANI species boundary | Kept as separate genera for clinical and historical reasons |
-| *Bacillus anthracis* and *B. cereus* | Above the ANI species threshold of each other | Named as separate species because of distinct disease and virulence plasmids |
+| *Escherichia coli* and *Shigella* spp. | Fall within the same ANI species boundary [3] | Kept as separate genera for clinical and historical reasons |
+| *Bacillus anthracis* and *B. cereus* | Above the ANI species threshold of each other [4] | Named as separate species because of distinct disease and virulence plasmids |
 
 > The ANI threshold is a convention that fits most bacteria, but there are exceptions. When a species call looks surprising, check whether the organism belongs to a group where names and genomic boundaries are known to disagree.
 {: .note}
@@ -58,6 +58,8 @@ This works well for most bacteria, but there are well-known exceptions where nam
 
 1. Oren A, Arahal DR, Göker M, Moore ERB, Rosselló-Móra R, Sutcliffe IC (2023). International Code of Nomenclature of Prokaryotes. Prokaryotic Code (2022 Revision). *International Journal of Systematic and Evolutionary Microbiology* 73:005585. [doi:10.1099/ijsem.0.005585](https://doi.org/10.1099/ijsem.0.005585)
 2. Rodriguez-R LM, Viver T, Conrad RE, Aldeguer-Riquelme B, Hatt JK, Amann R, Rosselló-Móra R, Konstantinidis KT. A user's guide to the bioinformatic analysis of ANI and other genome sequence data for prokaryotic species description. In *Bergey's Manual of Systematics of Archaea and Bacteria*. [doi:10.1002/9781118960608.bm00056](https://doi.org/10.1002/9781118960608.bm00056)
+3. Pupo GM, Lan R, Reeves PR (2000). Multiple independent origins of *Shigella* clones of *Escherichia coli* and convergent evolution of many of their characteristics. *PNAS* 97:10567–10572. [doi:10.1073/pnas.180094797](https://doi.org/10.1073/pnas.180094797)
+4. Carroll LM, Wiedmann M, Kovac J (2020). Proposal of a taxonomic nomenclature for the *Bacillus cereus* group which reconciles genomic definitions of bacterial species with clinical and industrial phenotypes. *mBio* 11:e00034-20. [doi:10.1128/mBio.00034-20](https://doi.org/10.1128/mBio.00034-20)
 </details>
 
 ## Viruses: species can be very diverse
