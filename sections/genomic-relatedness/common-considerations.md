@@ -4,7 +4,7 @@ section: genomic-relatedness
 order: 3
 title: Factors That Impact Genetic Distance
 description: "Two factors that affect genomic comparisons: sample diversity and starting input (reads or assemblies)."
-duration: 40 min
+duration: 15 min read
 objectives:
   - Explain how increasing diversity reduces the sequence available for comparison, and why a reported distance can change without any biological change.
   - Describe how diversity affects independent and joint comparisons differently.

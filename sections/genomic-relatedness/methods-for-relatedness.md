@@ -4,7 +4,7 @@ section: genomic-relatedness
 order: 4
 title: Methods for Measuring Relatedness
 description: A flowchart of the main relatedness methods, showing the routes that build each one, with the details of each route and the organisms each method is used for in public health surveillance.
-duration: 30 min
+duration: 20 min read
 objectives:
   - Trace each relatedness method back to its input, comparison, scope, and genomic unit.
   - Recognize when different methods come from the same alignment, and when the same method can be reached by different routes.

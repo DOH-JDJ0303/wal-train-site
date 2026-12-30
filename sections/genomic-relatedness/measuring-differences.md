@@ -4,7 +4,7 @@ section: genomic-relatedness
 order: 1
 title: How We Measure Differences
 description: "Basic concepts of measuring genomic differences, including common distance calculations, genomic units of comparison, independent vs joint comparisons, and how we handle missing data."
-duration: 20 min
+duration: 15 min read
 objectives:
   - Distinguish between a measure of similarity and dissimilarity
   - Describe the Hamming distance

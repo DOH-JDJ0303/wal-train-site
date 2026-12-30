@@ -4,7 +4,7 @@ section: phylogenetic-methods
 order: 4
 title: Methods for Building Trees
 description: A flowchart of the tree-building methods, showing the genomic unit, the form of the input, and whether a model was applied, along with what each combination can support.
-duration: 30 min
+duration: 15 min read
 objectives:
   - Trace each tree-building method back through the genomic unit, the form of the input, and whether a model was applied.
   - Explain why the same method can support different conclusions depending on the route used.

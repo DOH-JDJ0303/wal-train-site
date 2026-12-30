@@ -4,7 +4,7 @@ section: phylogenetic-methods
 order: 1
 title: How We Build Trees
 description: Basic concepts of tree building, including starting inputs, evolutionary models, and tree building methods.
-duration: 30 min
+duration: 15 min read
 objectives:
   - Describe two common inputs used to build trees
   - Describe the difference between a dendrogram and a phylogeny

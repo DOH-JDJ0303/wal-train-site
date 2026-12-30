@@ -4,6 +4,7 @@ section: classification-subtyping
 order: 1
 title: What Is a Species?
 description: Why species identification comes first, and why species definitions for bacteria, viruses, and fungi are less consistent than they appear.
+duration: 10 min read
 objectives:
   - Explain why species classification is a common starting point for whole genome analysis
   - Describe common species definitions for bacteria, viruses, and fungi

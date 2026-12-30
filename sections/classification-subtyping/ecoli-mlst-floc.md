@@ -7,6 +7,7 @@ difficulty: introductory
 activity_id: ecoli-mlst-floc
 nav_title: "Optional: MLST vs. Floc"
 description: Type three closely related E. coli isolates with MLST and cluster them with Floc, and see how a sequence type boundary can split isolates that should be compared.
+duration: 15 min read, plus run time
 objectives:
   - Download a set of genome assemblies from a list of accessions
   - Assign sequence types with `mlst` and compare allele profiles

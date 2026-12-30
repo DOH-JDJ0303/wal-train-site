@@ -7,7 +7,7 @@ difficulty: advanced
 activity_id: masked-and-unmasked
 nav_title: "Optional: Masking Recombination"
 description: Call variants on six E. coli assemblies, mask the recombinant regions, and build a tree before and after, then check which set of branch lengths matches the SNP distances.
-duration: 90 min
+duration: 40 min read, 90 min hands-on
 objectives:
   - Call core genome variants from assemblies with Snippy
   - Detect and mask candidate recombinant regions with Gubbins

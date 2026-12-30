@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # =============================================================================
 #  Test run for the activity
-#  "Absolute or Relative? Comparing Measles Genomes"
+#  "What Counts as a Difference? Comparing Measles Genomes"
 #  (sections/genomic-relatedness/measles-distances.md)
 #
 #  Runs every step of the activity in order, using the same commands learners
@@ -106,16 +106,11 @@ lens=$(awk '/^>/ {if (l) print l; l = 0; next} {l += length($0)} END {print l}' 
 pass "alignment length is $ALN_LEN"
 
 # ---- Distances --------------------------------------------------------------
-step "Relative distances (all differences)"
-RELATIVE=$("${RUN[@]}" snp-dists -q -a -m measles_aln.fasta \
-  | awk -v len="$ALN_LEN" '$1 < $2 {printf "%s\t%s\t%.3f%%\n", $1, $2, 100 * $3 / len}')
-printf '%s\n' "$RELATIVE"
-
-step "Absolute distances (all differences)"
+step "Counts (all differences)"
 ABSOLUTE=$("${RUN[@]}" snp-dists -q -a -m measles_aln.fasta | awk '$1 < $2')
 printf '%s\n' "$ABSOLUTE"
 
-step "Absolute distances (A, C, G and T only)"
+step "Counts (A, C, G and T only)"
 ACGT=$("${RUN[@]}" snp-dists -q -m measles_aln.fasta | awk '$1 < $2')
 printf '%s\n' "$ACGT"
 
@@ -172,14 +167,9 @@ cat > expected_outputs.md <<EOF
 $HEADERS
 \`\`\`
 
-## echo "\$ALN_LEN"
+## Alignment length
 \`\`\`text
 $ALN_LEN
-\`\`\`
-
-## Percentages (snp-dists -a, divided by alignment length)
-\`\`\`text
-$RELATIVE
 \`\`\`
 
 ## Counts (snp-dists -a)

@@ -4,7 +4,7 @@ section: phylogenetic-methods
 order: 2
 title: Factors That Impact Tree Interpretation
 description: "Two factors that can bias a tree without any obvious sign that something is wrong: the constant sites left out of a SNP alignment, and recombination, which can introduce many differences in a single event."
-duration: 30 min
+duration: 10 min read
 objectives:
   - Explain why a SNP alignment produces branch lengths that are too long.
   - Describe what a tree-building program needs to correct for this.

@@ -6,12 +6,11 @@ title: "What Counts as a Difference? Comparing Measles Genomes"
 difficulty: introductory
 activity_id: measles-distances
 nav_title: "Optional: What Counts as a Difference"
-description: Align three measles genomes and count the differences between them three ways, then work out why the counts disagree and which one to use.
-duration: 20 min
+description: Align three measles genomes and count the differences between them two ways, then work out why the counts disagree and which one to use.
+duration: 15 min read, 20 min hands-on
 objectives:
   - Download virus genomes from NCBI with the `datasets` command-line tool
   - Align genomes with MAFFT and count pairwise differences with `snp-dists`
-  - Explain why relative distances are hard to interpret when differences are small compared to the genome
   - Work out whether the gaps in an alignment are real deletions or sequence that was never determined
   - Show how the choice of what counts as a difference can change a comparison
 prerequisites:
@@ -25,7 +24,7 @@ prerequisites:
      scripts/test-measles-distances.sh and paste the matching sections of
      expected_outputs.md into them. -->
 
-In [How We Measure Differences](../measuring-differences/), we saw that a distance can be expressed as an **absolute** count of differences or as a **relative** value, such as a percentage of everything compared. In this activity, you'll compare the same three genomes both ways and see which one is easier to interpret.
+In [How We Measure Differences](../measuring-differences/), we saw that a distance depends on what is counted as a difference and how missing data is handled. In this activity, you'll count the differences between the same three genomes in two ways and work out which count better reflects how they are related.
 
 The genomes are measles viruses sequenced by the Washington State Public Health Laboratories (WAPHL). A measles genome is only about 16,000 bases long, and genomes from closely related cases differ at just a handful of positions.
 
@@ -86,11 +85,10 @@ Line the three genomes up with MAFFT:
 mafft --auto measles.fna > measles_aln.fasta
 ```
 
-Every sequence in an alignment has the same length, including any gaps added to line them up. Save that length so you can use it in the next step:
+Every sequence in an alignment has the same length, including any gaps added to line them up. Check that length:
 
 ```bash
-ALN_LEN=$(awk '/^>/ {n++; next} n == 1 {len += length($0)} END {print len}' measles_aln.fasta)
-echo "$ALN_LEN"
+awk '/^>/ {n++; next} n == 1 {len += length($0)} END {print len}' measles_aln.fasta
 ```
 
 <details class="output" markdown="1">
@@ -103,45 +101,19 @@ echo "$ALN_LEN"
 
 </details>
 
-## Look at the differences as percentages
+## Count every difference
 
-Count the differences between each pair of genomes with `snp-dists`, then divide each count by the alignment length:
+Count the differences between each pair of genomes with `snp-dists`:
 
 ```bash
-snp-dists -a -m measles_aln.fasta \
-  | awk -v len="$ALN_LEN" '$1 < $2 {printf "%s\t%s\t%.3f%%\n", $1, $2, 100 * $3 / len}'
+snp-dists -a -m measles_aln.fasta | awk '$1 < $2'
 ```
 
 Here's what each part does:
 
 - `-a` counts **every** difference, including ambiguous bases (such as `N`) and gaps, not just changes between A, C, G and T.
 - `-m` prints the results in long format, with one row per pair of genomes instead of a matrix.
-- `awk` keeps each pair once and turns each count into a percentage of the alignment length.
-
-<details class="output" markdown="1">
-<summary>Expected output</summary>
-
-```text
-This is snp-dists 1.2.0
-Will use 1 threads.
-Read 3 sequences of length 15865
-PZ988141.1      QB017949.1      2.389%
-PZ017009.1      QB017949.1      1.544%
-PZ017009.1      PZ988141.1      1.254%
-```
-{: .output}
-
-</details>
-
-{% include question.html id="measles-relative" %}
-
-## Look at the differences as counts
-
-Now run the same comparison, but keep the counts as they are:
-
-```bash
-snp-dists -a -m measles_aln.fasta | awk '$1 < $2'
-```
+- `awk` keeps each pair once.
 
 <details class="output" markdown="1">
 <summary>Expected output</summary>
@@ -162,7 +134,7 @@ PZ017009.1      PZ988141.1      199
 
 ## Count only A, C, G and T
 
-Finally, run `snp-dists` without `-a`. By default, it only counts a difference where both genomes have one of A, C, G or T, so positions with an ambiguous base or a gap in either genome are skipped:
+Now run `snp-dists` without `-a`. By default, it only counts a difference where both genomes have one of A, C, G or T, so positions with an ambiguous base or a gap in either genome are skipped:
 
 ```bash
 snp-dists -m measles_aln.fasta | awk '$1 < $2'
@@ -311,8 +283,6 @@ at only 12 positions, and the third differs from both by about 218.
 
 ## What this shows
 {: .no-step}
-
-**Small differences get lost in percentages.** When genomes are closely related, the differences are a tiny fraction of the genome, so every relative distance rounds to nearly the same small number. This relative form of a Hamming distance has a name, the **p-distance**: the differing positions divided by the positions compared (Nei and Kumar, *Molecular Evolution and Phylogenetics*, 2000). The same differences as whole counts are much easier to compare. This is why closely related genomes, like those in an outbreak, are usually compared by counting differences. A count still needs its denominator, though: always report what was compared alongside it.
 
 **What counts as a difference matters.** Ambiguous bases and gaps can come from low coverage or failed amplification as well as from real insertions and deletions. Counting them as differences treats missing data as real change. Skipping them treats real indels as missing. Neither choice is always right, but the choice can change how closely related the genomes appear, so it should always be reported. This is the distinction between absent and missing features from [How We Measure Differences](../measuring-differences/#how-missing-data-is-handled).
 

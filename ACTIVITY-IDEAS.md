@@ -36,7 +36,7 @@ easiest thing to demonstrate at a terminal.
 | A9 | A sample is a population | Substrate hides mixed populations | Relatedness (split) | Choosing a Substrate and a Reference | Low–med | 20–30 min | Medium |
 | A10 | The same gene, five times over | Homoplasy of mobile elements | **Tree building** | Trees from Distances and Trees from Characters | Low | 10 min | Medium (add-on) |
 
-A2 is drafted at `sections/genomic-relatedness/core-genome-diversity.md` as a worked
+A2 was drafted at `sections/genomic-relatedness/core-genome-diversity.md` (removed until it is finished; see git history) as a worked
 example of the shape. The rest are specified below but not written.
 
 **Minimum viable set:** A7 (cheapest, 15-minute bolt-on, tree building), A2 (drafted,
@@ -92,7 +92,7 @@ or very divergent sets.
 
 ## A2. How much genome are you comparing?
 
-*Idea already under consideration. Drafted at `sections/genomic-relatedness/core-genome-diversity.md`.*
+*Idea already under consideration. Drafted at `sections/genomic-relatedness/core-genome-diversity.md`, removed until it is finished (see git history).*
 
 **What it demonstrates.** The core genome is an intersection, so it shrinks as diversity
 is added — and adding one divergent genome costs resolution for every pair in the set,

@@ -6,6 +6,7 @@ title: "One Species, Many Subtypes: Influenza A"
 difficulty: introductory
 nav_title: "Optional: Influenza A"
 description: Compare two influenza A genomes with FastANI and classify their segments with CDC LABEL to see why one species can contain very different viruses.
+duration: 10 min read, plus run time
 objectives:
   - Download influenza genomes from NCBI with the `datasets` command-line tool
   - Measure whole-genome similarity with FastANI

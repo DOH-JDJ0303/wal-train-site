@@ -4,6 +4,7 @@ section: classification-subtyping
 order: 2
 title: Genome-Based Species Identification
 description: "From single marker genes (16S rRNA and ITS) to whole-genome k-mer methods: how each approach works and where it falls short."
+duration: 10 min read
 objectives:
   - Understand the difference between gene-based and whole-genome-based taxonomic classification
   - Understand common whole-genome-based taxonomic classification methods
