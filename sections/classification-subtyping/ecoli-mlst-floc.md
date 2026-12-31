@@ -154,7 +154,7 @@ Each allele number stands for one exact gene sequence. A single nucleotide chang
 
 ## Cluster the isolates with Floc
 
-Now cluster the same three isolates with Floc. Floc sketches each genome with sourmash, compares the sketches, and groups genomes that are within a distance of 0.03 of one another (the default):
+Now cluster the same three isolates with Floc. Floc sketches each genome with sourmash, compares the sketches, and groups genomes that are within a distance of 0.1 of one another (the default):
 
 ```bash
 floc assemblies -o floc_db

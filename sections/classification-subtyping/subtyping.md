@@ -79,7 +79,7 @@ Because these methods need no scheme or curated catalog, they work for any organ
 |------|--------------------------|-----------------------|
 | **Mash** [10] | MinHash sketches; Mash distance approximates 1 − ANI | Distances only. Clusters are formed by applying a threshold yourself, or visualized as a quick tree (for example with Mashtree [11]) |
 | **PopPUNK** [12] | Compares k-mers at several lengths to separate differences in **shared (core) sequence** from differences in **gene content (accessory genome)** | Defines clusters (strains) automatically from the distance distribution; new genomes can be assigned to an existing database without re-running everything |
-| **Floc** [13] | Sourmash k-mer sketches and containment | Iterative clustering for routine surveillance: new assemblies join existing clusters or start new ones, using a distance threshold (0.03 by default) |
+| **Floc** [13] | Sourmash k-mer sketches and containment | Iterative clustering for routine surveillance: new assemblies join existing clusters or start new ones, using a distance threshold (0.1 by default) |
 
 **PopPUNK** is especially useful for bacteria with a large accessory genome, where two strains may share almost identical core sequence but carry different genes. PopPUNK databases can be shared, so different laboratories can assign genomes to the same named clusters. For example, the Global Pneumococcal Sequence Clusters (GPSCs) are an international PopPUNK-based naming system for *Streptococcus pneumoniae* lineages [14].
 
