@@ -441,7 +441,10 @@ div.output, .code-block--output {
 
 // FASTA blocks: header lines marked up by course.js, set bold against the
 // regular weight of the sequence lines below them
-.fasta-h { font-weight: 700; }
+.fasta-h {
+  font-weight: 700; color: $ink;
+  background: #ebebeb; padding: 1px 4px; border-radius: 2px;
+}
 
 // ============================================================
 //  Callouts:  > text   then   {: .note }  (.tip .warning .important .checkpoint)
