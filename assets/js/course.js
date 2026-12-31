@@ -95,7 +95,7 @@
   var TERMINAL = ["bash", "shell", "sh", "zsh", "console", "shell-session", "terminal"];
   var LABELS = { python: "Python", r: "R", yaml: "YAML", json: "JSON", javascript: "JavaScript", js: "JavaScript",
     html: "HTML", css: "CSS", sql: "SQL", text: "Text", plaintext: "Text", nextflow: "Nextflow", groovy: "Groovy",
-    dockerfile: "Dockerfile", toml: "TOML", markdown: "Markdown", csv: "CSV", fasta: "FASTA" };
+    dockerfile: "Dockerfile", toml: "TOML", markdown: "Markdown", csv: "CSV" };
 
   function langOf(el) {
     var m = (el.className || "").match(/language-([\w-]+)/);
@@ -130,9 +130,11 @@
     document.body.removeChild(ta);
   }
 
-  // ```fasta blocks: Rouge has no FASTA lexer, so the header lines are marked
-  // here instead. Everything is re-escaped, because the block arrives as plain
-  // text with no tokens of its own.
+  // FASTA blocks, written as a ```text fence with {: .fasta}. Rouge has no FASTA
+  // lexer, and a ```fasta fence makes kramdown skip the highlighter altogether and
+  // emit a bare <pre> that this file never sees, so the class is what marks them.
+  // The header lines are marked here, re-escaped, because the block arrives as
+  // plain text with no tokens of its own.
   function markFasta(code) {
     if (code.getAttribute("data-fasta") === "done") return;
     var html = code.textContent.replace(/\n$/, "").split("\n").map(function (line) {
@@ -150,9 +152,10 @@
       if (!code) return;
       var lang = langOf(block) || langOf(code);
       var isOutput = block.classList.contains("output");
+      var isFasta = block.classList.contains("fasta");
       var isTerm = !isOutput && TERMINAL.indexOf(lang) !== -1;
 
-      if (lang === "fasta") markFasta(code);
+      if (isFasta) markFasta(code);
 
       // Inside a collapsible panel the summary already reads "Expected output",
       // so a labelled bar on top of the block would state it a second time.
@@ -166,7 +169,8 @@
       if (isTerm) {
         label.innerHTML = '<span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>Terminal';
       } else {
-        label.textContent = block.getAttribute("data-label") || (isOutput ? "Expected output" : (LABELS[lang] || lang || "Code"));
+        label.textContent = block.getAttribute("data-label")
+          || (isOutput ? "Expected output" : isFasta ? "FASTA" : (LABELS[lang] || lang || "Code"));
       }
       bar.appendChild(label);
 
