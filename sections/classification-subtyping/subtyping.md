@@ -111,13 +111,13 @@ In the next activity you'll put this into practice by typing a set of *E. coli* 
 <details class="hint" markdown="1">
 <summary>References for this section</summary>
 
-1. Shepard SS, Davis CT, Bahl J, Rivailler P, York IA, Donis RO (2014). LABEL: fast and accurate lineage assignment with assessment of H5N1 and H9N2 influenza A hemagglutinins. *PLoS ONE* 9:e86921. [doi:10.1371/journal.pone.0086921](https://doi.org/10.1371/journal.pone.0086921)
+1. Shepard SS, Davis CT, Bahl J, *et al.* (2014). LABEL: fast and accurate lineage assignment with assessment of H5N1 and H9N2 influenza A hemagglutinins. *PLoS ONE* 9:e86921. [doi:10.1371/journal.pone.0086921](https://doi.org/10.1371/journal.pone.0086921)
 2. GenoFLU. U.S. Department of Agriculture, Animal and Plant Health Inspection Service. [github.com/USDA-VS/GenoFLU](https://github.com/USDA-VS/GenoFLU)
 3. Maiden MCJ, Bygraves JA, Feil E, *et al.* (1998). Multilocus sequence typing: a portable approach to the identification of clones within populations of pathogenic microorganisms. *PNAS* 95:3140–3145. [doi:10.1073/pnas.95.6.3140](https://doi.org/10.1073/pnas.95.6.3140)
 4. Jolley KA, Bray JE, Maiden MCJ (2018). Open-access bacterial population genomics: BIGSdb software, the PubMLST.org website and their applications. *Wellcome Open Research* 3:124. [doi:10.12688/wellcomeopenres.14826.1](https://doi.org/10.12688/wellcomeopenres.14826.1)
 5. Seemann T. mlst. [github.com/tseemann/mlst](https://github.com/tseemann/mlst)
 6. Lockhart SR, Etienne KA, Vallabhaneni S, *et al.* (2017). Simultaneous emergence of multidrug-resistant *Candida auris* on 3 continents confirmed by whole-genome sequencing and epidemiological analyses. *Clinical Infectious Diseases* 64:134–140. [doi:10.1093/cid/ciw691](https://doi.org/10.1093/cid/ciw691)
-7. Chow NA, de Groot T, Badali H, Abastabar M, Chiller TM, Meis JF (2019). Potential fifth clade of *Candida auris*, Iran, 2018. *Emerging Infectious Diseases* 25:1780–1781. [doi:10.3201/eid2509.190686](https://doi.org/10.3201/eid2509.190686)
+7. Chow NA, de Groot T, Badali H, *et al.* (2019). Potential fifth clade of *Candida auris*, Iran, 2018. *Emerging Infectious Diseases* 25:1780–1781. [doi:10.3201/eid2509.190686](https://doi.org/10.3201/eid2509.190686)
 8. Suphavilai C, Ko KKK, Lim KM, *et al.* (2024). Detection and characterisation of a sixth *Candida auris* clade in Singapore: a genomic and phenotypic study. *The Lancet Microbe* 5:100878. [doi:10.1016/S2666-5247(24)00101-0](https://doi.org/10.1016/S2666-5247(24)00101-0)
 9. AuriClass. National Institute for Public Health and the Environment (RIVM), the Netherlands. [github.com/RIVM-bioinformatics/auriclass](https://github.com/RIVM-bioinformatics/auriclass)
 10. Ondov BD, Treangen TJ, Melsted P, *et al.* (2016). Mash: fast genome and metagenome distance estimation using MinHash. *Genome Biology* 17:132. [doi:10.1186/s13059-016-0997-x](https://doi.org/10.1186/s13059-016-0997-x)
