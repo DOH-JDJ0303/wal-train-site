@@ -3,7 +3,7 @@ layout: lecture
 section: phylogenetic-methods
 order: 1
 title: How We Build Trees
-description: Basic concepts of tree building, including starting inputs, evolutionary models, and tree building methods.
+description: Basic concepts of tree building, including starting inputs, evolutionary models, and tree-building methods.
 duration: 15 min read
 objectives:
   - Describe two common inputs used to build trees
@@ -18,7 +18,7 @@ It helps to break tree building into three parts, because each one is a decision
 
 1. **The input** - what we start from.
 2. **The evolutionary model** - how we account for changes that might have occurred in the past.
-3. **The tree building method** - how we represent relationships between all samples.
+3. **The tree-building method** - how we represent relationships between all samples.
 
 ## The input
 
@@ -59,7 +59,7 @@ These models are designed for nucleotides and cannot be applied to alleles or ge
 > **Dendrogram or phylogeny?** A **phylogeny** is a tree that attempts to represent evolutionary change, which usually means a model was used. A **dendrogram** groups samples by how similar they are and makes no claim about ancestry. Calling a tree a phylogeny describes what it is meant to represent, but it does not guarantee that the tree is accurate. For example, a phylogeny built using a poorly suited model may not represent evolutionary relationships well.
 {: .important}
 
-## The tree building method
+## The tree-building method
 
 The last decision is how the input is turned into a tree. We will cover the individual methods in [Methods for Building Trees](../building-trees/), but there is one point to consider here.
 
@@ -94,7 +94,7 @@ When interpreting branch lengths, consider all three decisions along with the un
 
 ## Summary
 
-- Every tree comes from three decisions: the input, the evolutionary model, and the tree building method.
+- Every tree comes from three decisions: the input, the evolutionary model, and the tree-building method.
 - The input is either a distance matrix or a multiple sequence alignment, and both represent the relationships between multiple samples.
 - An alignment can be reduced to a distance matrix, but not the other way around.
 - Values in the same matrix are only comparable when the distances were defined jointly.

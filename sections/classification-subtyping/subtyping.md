@@ -11,6 +11,8 @@ objectives:
   - Explain when scheme-based or general-purpose subtyping methods apply
 ---
 
+So far in this section, we've looked at what a species is in [What Is a Species?](../species-concept/) and at how one is identified in [Genome-Based Species Identification](../species-identification/). In this lecture, we will go a level finer, to the named groups a species is divided into and the methods used to assign them.
+
 ## Why subtype?
 
 Once the species is known, **subtyping** divides it into smaller, named groups using a defined, shared method. Subtyping serves two main purposes.
@@ -91,7 +93,7 @@ Because these methods need no scheme or curated catalog, they work for any organ
 - **Clusters are local labels.** A cluster number from one laboratory's database is not meaningful elsewhere unless the database is shared, unlike an MLST sequence type or a published clade name.
 - **K-mer clusters are a grouping step, not a relatedness call.** They narrow down which genomes to compare. Methods such as core-SNP analysis, cgMLST, or split k-mer analysis (SKA) [15] are then used to measure relatedness at outbreak resolution.
 
-## Summary
+The table below collects the subtyping levels covered in this lecture, with the tools commonly used for each.
 
 | Organism | Subtyping level | Example tools |
 |----------|-----------------|---------------|
@@ -100,13 +102,13 @@ Because these methods need no scheme or curated catalog, they work for any organ
 | *C. auris* | Clade | AuriClass |
 | Any organism | K-mer distance clusters | Mash, PopPUNK, Floc |
 
+## Summary
+
 - Species identification tells you which subtyping scheme applies.
 - Subtyping gives a shared language for describing organisms below the species level.
 - K-mer clustering offers scheme-free grouping for any organism, but thresholds and cluster names need care.
 - Subtyping groups closely related samples so that genome-wide analysis compares like with like.
 - The same subtype is not evidence of an outbreak on its own; that requires the higher-resolution methods in the next course.
-
-In the next activity you'll put this into practice by typing a set of *E. coli* isolates with both MLST and Floc. An optional activity at the end of the section classifies influenza A segments and subtypes with LABEL.
 
 <details class="hint" markdown="1">
 <summary>References for this section</summary>

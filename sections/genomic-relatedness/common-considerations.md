@@ -15,7 +15,7 @@ objectives:
 
 [How We Measure Differences](../measuring-differences/) covered the questions that determine what a distance means. In this lecture, we will look at two more factors that can affect any genomic comparison, regardless of the method used: how diverse the samples are, and whether the analysis starts from reads or assemblies.
 
-## Sample Diversity
+## Sample diversity
 
 The more closely related your samples are, the easier they are to compare with high-resolution genomic methods. This is the rationale behind "pre-clustering" samples into subtypes, using approaches like those covered in [Subtyping Below the Species Level](../../classification-subtyping/subtyping/). This makes it less likely that important genomic differences will be missed because the samples being compared are too diverse.
 

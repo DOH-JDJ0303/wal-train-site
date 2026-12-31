@@ -3,7 +3,7 @@ layout: lecture
 section: phylogenetic-methods
 order: 2
 title: Factors That Impact Tree Interpretation
-description: "Two factors that can bias a tree without any obvious sign that something is wrong: the constant sites left out of a SNP alignment, and recombination, which can introduce many differences in a single event."
+description: "Two factors that can bias a tree without any obvious sign that something is wrong: the constant sites left out of a SNV alignment, and recombination, which can introduce many differences in a single event."
 duration: 10 min read
 objectives:
   - Define ascertainment bias
@@ -18,7 +18,7 @@ A tree-building method will generally return a tree from whatever input it is gi
 
 This can be a problem for bacterial genomes, because many pipelines provide the model with a **core SNV alignment**, which contains only the positions that differ in one or more samples. For example, a 4.6 Mb genome may be reduced to a few thousand variable positions.
 
-![A full core alignment in which four positions differ, reduced to a SNP alignment in which every position differs]({{ '/assets/images/ascertainment-bias.svg' | relative_url }})
+![A full core alignment in which four positions differ, reduced to a SNV alignment in which every position differs]({{ '/assets/images/ascertainment-bias.svg' | relative_url }})
 
 Every constant position has been removed, so the proportion that differ is now 100%. The model has no way to know that millions of unchanged positions were dropped, so it estimates a far higher rate of change than really occurred, and the branch lengths come out too long. This is **ascertainment bias** [1].
 
@@ -35,7 +35,7 @@ Each of the four numbers is a count of constant positions in the core genome, gi
 - `1259000` positions where every sample has a G
 - `1043000` positions where every sample has a T
 
-Together they tell the model that about 4.6 million positions were examined and found not to vary. We could give it the same information by supplying the full core alignment, but every candidate tree would then be scored over millions of positions instead of a few thousand! Many variant-calling pipelines report these counts alongside the SNP alignment.
+Together they tell the model that about 4.6 million positions were examined and found not to vary. We could give it the same information by supplying the full core alignment, but every candidate tree would then be scored over millions of positions instead of a few thousand! Many variant-calling pipelines report these counts alongside the SNV alignment.
 
 > Once the branch lengths are scaled properly, we can convert them into an estimated number of substitutions. Branch lengths are given in substitutions **per site**, so we multiply them by the number of sites. For example, a branch of 0.0002 across a 4.6 Mb core genome is about 920 substitutions. This number is often more intuitive to report, but it is only meaningful after the correction has been applied.
 {: .important}

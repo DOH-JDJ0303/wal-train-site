@@ -6,15 +6,15 @@ title: "Masked and Unmasked"
 difficulty: advanced
 activity_id: masked-and-unmasked
 nav_title: "Optional: Masking Recombination"
-description: Call variants on six E. coli assemblies, mask the recombinant regions, and build a tree before and after, then check which set of branch lengths matches the SNP distances.
+description: Call variants on six E. coli assemblies, mask the recombinant regions, and build a tree before and after, then check which set of branch lengths matches the SNV distances.
 duration: 40 min read, 90 min hands-on
 objectives:
   - Call core genome variants from assemblies with Snippy
   - Detect and mask candidate recombinant regions with Gubbins
   - Build trees from the masked and unmasked alignments using the same evolutionary model
   - Describe how masking changed the placement of two isolates, and what that changes about the conclusion
-  - Convert branch lengths into nucleotide differences and compare them with pairwise SNP distances
-  - Show that branch lengths only match the SNP distances once the model is told how many constant sites were removed
+  - Convert branch lengths into nucleotide differences and compare them with pairwise SNV distances
+  - Show that branch lengths only match the SNV distances once the model is told how many constant sites were removed
 prerequisites:
   - Completed the lecture [Factors That Impact Tree Interpretation](../interpreting-trees/)
   - A Linux, macOS, or WSL terminal with [micromamba](https://mamba.readthedocs.io/en/latest/installation/micromamba-installation.html) installed
@@ -269,7 +269,7 @@ Done.
 
 </details>
 
-Gubbins needs the full alignment, not the SNP alignment, because it looks for regions where differences are unusually dense and cannot measure density without the positions in between. Clean it first, which replaces the characters Snippy uses for low-confidence and absent positions with `N`:
+Gubbins needs the full alignment, not the SNV alignment, because it looks for regions where differences are unusually dense and cannot measure density without the positions in between. Clean it first, which replaces the characters Snippy uses for low-confidence and absent positions with `N`:
 
 ```bash
 snippy-clean_full_aln core.full.aln > clean.full.aln
@@ -545,7 +545,7 @@ write.table(out, sep = "\t", quote = FALSE, row.names = FALSE)
 EOF
 ```
 
-The script needs the number of sites the branch lengths are relative to. IQ-TREE only saw the SNP alignment, so for these two trees that is the number of variable positions. Use the lengths you measured earlier:
+The script needs the number of sites the branch lengths are relative to. IQ-TREE only saw the SNV alignment, so for these two trees that is the number of variable positions. Use the lengths you measured earlier:
 
 ```bash
 UNMASKED_SNPS=$(awk '/^>/ {n++; next} n == 1 {len += length($0)} END {print len}' unmasked.snps.aln)
@@ -581,7 +581,7 @@ s1	s2	per_site	scaled
 
 </details>
 
-Compare the `scaled` column with the SNP distances from `snp-dists`. They will not agree, and they will not be close.
+Compare the `scaled` column with the SNV distances from `snp-dists`. They will not agree, and they will not be close.
 
 {% include question.html id="masking-scaled-mismatch" %}
 
@@ -737,7 +737,7 @@ Reference	2023JQ-00659	4.7693e-06	23.6
 
 </details>
 
-Put the four sets of numbers side by side for one pair of isolates, and check which came closest to the SNP distance:
+Put the four sets of numbers side by side for one pair of isolates, and check which came closest to the SNV distance:
 
 <!-- TODO: paste the expected output here. Keep the row labels; fill the numbers
      from expected_outputs.md once the pipeline has been run. -->
@@ -749,7 +749,7 @@ Put the four sets of numbers side by side for one pair of isolates, and check wh
 
 {% include question.html id="masking-fconst-match" %}
 
-> The corrected branch lengths will come close to the SNP distances but will not match them exactly, and should not. `snp-dists` counts the differences you can see, while a branch length estimates the change that occurred, including positions that changed more than once. The model's estimate is expected to be slightly larger.
+> The corrected branch lengths will come close to the SNV distances but will not match them exactly, and should not. `snp-dists` counts the differences you can see, while a branch length estimates the change that occurred, including positions that changed more than once. The model's estimate is expected to be slightly larger.
 {: .note}
 
 ## What this shows
@@ -757,8 +757,8 @@ Put the four sets of numbers side by side for one pair of isolates, and check wh
 
 **Masking changed where two isolates sit, not just how long their branches are.** On the unmasked alignment, 2021JQ-00471 and 2023JQ-00512 carry a set of dense differences that the model has to account for as change along their branches. After masking, those differences are gone, and both isolates move to a different part of the tree. Nothing about the isolates changed between the two runs, and both trees were built with the same model, so the difference comes entirely from which positions were in the alignment.
 
-**The recombinant regions were a small part of the genome and a large part of the differences.** The Gubbins output gives you both numbers: the total length of the predicted regions, and how much the pairwise SNP distances fell once they were masked. A pair can drop from hundreds of differences to a handful, which is enough to move it across a typical outbreak threshold. This is why a distance should be reported alongside whether recombination was masked.
+**The recombinant regions were a small part of the genome and a large part of the differences.** The Gubbins output gives you both numbers: the total length of the predicted regions, and how much the pairwise SNV distances fell once they were masked. A pair can drop from hundreds of differences to a handful, which is enough to move it across a typical outbreak threshold. This is why a distance should be reported alongside whether recombination was masked.
 
-**Branch lengths from a SNP-only alignment cannot be converted into a count of differences.** Scaling them by the SNP alignment length, or by the reference genome size, gives numbers that do not resemble the SNP distances. Once IQ-TREE is given the constant-site counts with `-fconst`, the same multiplication produces values close to what `snp-dists` reported. The topology was usable either way, but only the corrected tree has branch lengths you can report as nucleotide differences or use for a rate estimate.
+**Branch lengths from a SNV-only alignment cannot be converted into a count of differences.** Scaling them by the SNV alignment length, or by the reference genome size, gives numbers that do not resemble the SNV distances. Once IQ-TREE is given the constant-site counts with `-fconst`, the same multiplication produces values close to what `snp-dists` reported. The topology was usable either way, but only the corrected tree has branch lengths you can report as nucleotide differences or use for a rate estimate.
 
 **Masking is a decision that needs a rationale.** Gubbins finds regions of unusually dense differences, so it needs enough isolates and enough divergence to recognize one. In a small or very closely related collection it may find nothing, and that is not evidence that no recombination occurred. Record the tool, its version, the alignment it ran on, and what was masked, so someone reading the tree knows which positions it was built from.

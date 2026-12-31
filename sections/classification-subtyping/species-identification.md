@@ -10,6 +10,8 @@ objectives:
   - Describe common whole-genome-based classification methods
 ---
 
+[What Is a Species?](../species-concept/) covered how species are defined. In this lecture, we will look at how a species is identified from sequence data, starting with the single marker genes used before whole genomes were routine and moving to the k-mer methods that compare genomes directly.
+
 ## Single-gene identification
 
 Before whole genomes were routine, organisms were identified by sequencing a single **marker gene**: one that is found in every member of a group, is conserved enough to amplify with the same primers, and varies enough to tell taxa apart. Which marker works depends on the kind of organism, and for viruses there is no universal one.
@@ -103,10 +105,8 @@ No method is perfect, and in practice laboratories often use more than one:
 - Marker genes identify an organism from a single locus. 16S rRNA cannot always separate closely related bacteria, ITS serves the same purpose for fungi, and viruses have no universal marker gene.
 - K-mer methods compare whole genomes without aligning them, which makes it practical to screen a sample against thousands of references in seconds to minutes.
 - Mash, Kraken2, and GAMBIT answer different questions: the closest reference genomes, what is in the sample read by read, and a species call made against a threshold set for each species.
-- No reference collection is complete or perfectly labelled, so the top hit should be read alongside the next few rather than on its own.
+- No reference collection is complete or perfectly labeled, so the top hit should be read alongside the next few rather than on its own.
 - Laboratories usually combine a whole-genome method with a read-level classifier, and a surprising call should be investigated before it is accepted.
-
-In the next activity you'll run several of these methods on two genomes where species names and genome similarity don't line up. After that, once the species is established, we'll look at how to describe organisms at a finer scale.
 
 <details class="hint" markdown="1">
 <summary>References for this section</summary>

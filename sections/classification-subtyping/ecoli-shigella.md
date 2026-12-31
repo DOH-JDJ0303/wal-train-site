@@ -180,7 +180,7 @@ isolate_B;ipaH+;SF...;...
 
 {% include question.html id="ecoli-shigella-which" %}
 
-## What happened?
+## What this shows
 {: .no-step}
 
 Both isolates were reported as *S. flexneri*, and FastANI placed them well within the same species. However, isolate A turned out to be *E. coli*: GAMBIT identified it as *E. coli*, and ShigaPass found none of the genes that define *Shigella*. Isolate B is the true *S. flexneri*.

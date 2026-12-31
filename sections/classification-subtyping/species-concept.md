@@ -10,6 +10,8 @@ objectives:
   - Describe common species definitions for bacteria, viruses, and fungi
 ---
 
+A species name looks like a fixed biological fact, but in microbiology it is partly a practical convention. In this lecture, we will look at why species identification is usually the first step in a genomic analysis, and at how species boundaries are drawn for bacteria, viruses, and fungi.
+
 ## Importance of species identification
 
 When a sample is sequenced, the first question is usually *what organism is this?* Species identification is often the first level of classification we perform with genomic data, and nearly every downstream decision can depend on it:
@@ -104,8 +106,6 @@ Changes in ploidy (the number of genome copies) and mobile genetic elements add 
 - Bacterial species are usually separated at roughly 95-96% ANI, but viruses have no equivalent threshold and a single virus species can be very diverse.
 - Fungal names carry further complications, including separate names for different life stages, polyphyletic genera such as *Candida*, and hybrids between species.
 - A threshold or an expectation taken from one organism should not be applied to another without evidence, and older names for the same organism may still appear in reports and databases.
-
-The next lecture covers the methods used to make the species call itself.
 
 <details class="hint" markdown="1">
 <summary>References for this section</summary>
