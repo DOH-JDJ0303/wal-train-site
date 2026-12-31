@@ -14,8 +14,8 @@
 #       assigned to 2021JQ-00471 and 2023JQ-00512
 #    5. Masking replaces bases in those isolates, and the SNP count falls
 #    6. The masked and unmasked trees differ in topology (Robinson-Foulds > 0)
-#    7. Branch lengths scaled without -fconst do not match the snp-dists counts,
-#       and branch lengths scaled with -fconst come closer
+#    7. On the masked tree, branch lengths scaled without -fconst overstate the
+#       outgroup pairs, and branch lengths scaled with -fconst come closer
 #
 #  It also writes expected_outputs.md, with text you can paste into the
 #  activity's "TODO" output blocks.
@@ -23,7 +23,7 @@
 #  Files worth keeping for learners, copied into assets/files/ by
 #  scripts/run-all-activities.sh -p:
 #  publish: unmasked.snps.aln masked.snps.aln unmasked.treefile masked.treefile
-#  publish: unmasked_const.treefile masked_const.treefile tanglegram.png
+#  publish: masked_const.treefile tanglegram.png scaled_trees.png
 #  publish: gubbins.recombination_predictions.gff dists_unmasked.tsv dists_masked.tsv
 #
 #  Usage:
@@ -270,70 +270,107 @@ step "Pairwise SNP distances"
 DISTS=$(paste dists_unmasked.tsv dists_masked.tsv | cut -f1,2,3,6)
 printf '%s\n' "$DISTS"
 
-cat > patristic.R <<'EOF'
+cat > lengths.R <<'EOF'
 library(ape)
-args <- commandArgs(trailingOnly = TRUE)
-tree <- read.tree(args[1])
+args  <- commandArgs(trailingOnly = TRUE)
+tree  <- read.tree(args[1])
 sites <- as.numeric(args[2])
 d <- cophenetic(tree)
-pairs <- which(upper.tri(d), arr.ind = TRUE)
+p <- which(upper.tri(d), arr.ind = TRUE)
+a <- rownames(d)[p[, 1]]
+b <- colnames(d)[p[, 2]]
 out <- data.frame(
-  s1 = rownames(d)[pairs[, 1]],
-  s2 = colnames(d)[pairs[, 2]],
+  pair     = paste(pmin(a, b), pmax(a, b)),
   per_site = d[upper.tri(d)],
-  scaled = round(d[upper.tri(d)] * sites, 1)
+  scaled   = round(d[upper.tri(d)] * sites, 1)
 )
-out <- out[order(out$s1, out$s2), ]
+out <- out[order(out$pair), ]
 write.table(out, sep = "\t", quote = FALSE, row.names = FALSE)
 EOF
 
-step "Branch lengths scaled by the SNP alignment length (no -fconst)"
-PAT_SNPLEN=$("${RUN[@]}" Rscript patristic.R unmasked.treefile "$UNMASKED_SNPS")
-printf '%s\n' "$PAT_SNPLEN"
-
-step "Branch lengths scaled by the reference genome size (no -fconst)"
-PAT_REFBP=$("${RUN[@]}" Rscript patristic.R unmasked.treefile "$REF_BP")
-printf '%s\n' "$PAT_REFBP"
+step "Masked tree: branch lengths scaled by the SNV alignment length (no -fconst)"
+PAT_NOCONST=$("${RUN[@]}" Rscript lengths.R masked.treefile "$MASKED_SNPS")
+printf '%s\n' "$PAT_NOCONST"
 
 # ---- Constant sites ---------------------------------------------------------
 step "Constant site counts from snp-sites -C"
-UNMASKED_CONST=$("${RUN[@]}" snp-sites -C clean.full.aln)
 MASKED_CONST=$("${RUN[@]}" snp-sites -C masked.full.aln)
-CONST_OUT=$(printf '%s\n%s\n' "$UNMASKED_CONST" "$MASKED_CONST")
+CONST_OUT="$MASKED_CONST"
 printf '%s\n' "$CONST_OUT"
 
-"${RUN[@]}" iqtree2 -s unmasked.snps.aln -m GTR+G -B 1000 -seed 12345 \
-  -fconst "$UNMASKED_CONST" -pre unmasked_const > /dev/null 2>&1 \
-  || fail "iqtree2 -fconst failed on the unmasked alignment"
 "${RUN[@]}" iqtree2 -s masked.snps.aln -m GTR+G -B 1000 -seed 12345 \
   -fconst "$MASKED_CONST" -pre masked_const > /dev/null 2>&1 \
   || fail "iqtree2 -fconst failed on the masked alignment"
 
-UNMASKED_TOTAL=$(( $(echo "$UNMASKED_CONST" | tr ',' '+' | bc) + UNMASKED_SNPS ))
+UNMASKED_TOTAL=$(( $(echo "$("${RUN[@]}" snp-sites -C clean.full.aln)" | tr ',' '+' | bc) + UNMASKED_SNPS ))
 MASKED_TOTAL=$(( $(echo "$MASKED_CONST" | tr ',' '+' | bc) + MASKED_SNPS ))
-SITE_TOTALS=$(printf "unmasked sites: %s\nmasked sites:   %s\n" "$UNMASKED_TOTAL" "$MASKED_TOTAL")
+SITE_TOTALS=$(printf "masked sites: %s\n" "$MASKED_TOTAL")
 printf '%s\n' "$SITE_TOTALS"
 step "Comparing the core alignment length with the reference genome size"
 echo "core (constant + variable): $UNMASKED_TOTAL bp"
 echo "reference genome:           $REF_BP bp"
 
-step "Branch lengths scaled with -fconst"
-PAT_CONST_UNMASKED=$("${RUN[@]}" Rscript patristic.R unmasked_const.treefile "$UNMASKED_TOTAL")
-PAT_CONST_MASKED=$("${RUN[@]}" Rscript patristic.R masked_const.treefile "$MASKED_TOTAL")
-printf '%s\n' "$PAT_CONST_UNMASKED"
-printf '%s\n' "$PAT_CONST_MASKED"
+step "Combined branch length table"
+cat > combine.R <<'EOF'
+library(ape)
+args <- commandArgs(trailingOnly = TRUE)
+scaled <- function(file, sites) {
+  d <- cophenetic(read.tree(file))
+  p <- which(upper.tri(d), arr.ind = TRUE)
+  a <- rownames(d)[p[, 1]]; b <- colnames(d)[p[, 2]]
+  setNames(round(d[upper.tri(d)] * sites, 1), paste(pmin(a, b), pmax(a, b)))
+}
+snps <- read.table("dists_masked.tsv", sep = "\t")
+out  <- data.frame(pair = paste(snps$V1, snps$V2), snp_dists = snps$V3)
+out$no_fconst   <- scaled(args[1], as.numeric(args[2]))[out$pair]
+out$with_fconst <- scaled(args[3], as.numeric(args[4]))[out$pair]
+out <- out[order(-out$snp_dists, out$pair), ]
+write.table(out, sep = "\t", quote = FALSE, row.names = FALSE)
+EOF
+COMBINED=$("${RUN[@]}" Rscript combine.R masked.treefile "$MASKED_SNPS" \
+  masked_const.treefile "$MASKED_TOTAL")
+printf '%s\n' "$COMBINED"
+PAT_CONST_MASKED=$("${RUN[@]}" Rscript lengths.R masked_const.treefile "$MASKED_TOTAL")
+
+step "Both masked trees drawn with their own scale bars"
+cat > scaled_trees.R <<'EOF'
+library(ape)
+og     <- "2021JQ-00003"
+before <- root(read.tree("masked.treefile"),       og, resolve.root = TRUE)
+after  <- root(read.tree("masked_const.treefile"), og, resolve.root = TRUE)
+
+cat("Robinson-Foulds distance:", dist.topo(before, after), "\n")
+
+png("scaled_trees.png", width = 1600, height = 800, res = 150)
+par(mfrow = c(1, 2), mar = c(4, 1, 3, 1))
+plot(before, main = "Masked, no -fconst")
+add.scale.bar(lwd = 2, cex = 0.8)
+plot(after, main = "Masked, with -fconst")
+add.scale.bar(lwd = 2, cex = 0.8)
+dev.off()
+EOF
+SCALED_TREES=$("${RUN[@]}" Rscript scaled_trees.R 2>&1 | grep -v '^null device\|^ *1$')
+printf '%s\n' "$SCALED_TREES"
+RF_CONST=$(printf '%s\n' "$SCALED_TREES" | awk '/Robinson-Foulds/ {print $3}')
+if [ "$RF_CONST" = "0" ]; then
+  pass "-fconst left the topology unchanged (Robinson-Foulds = 0)"
+else
+  note "-fconst changed the topology (Robinson-Foulds = $RF_CONST). The activity says"
+  note "the two trees have the same shape, so check this before teaching it."
+fi
+[ -s scaled_trees.png ] || note "scaled_trees.png was not written"
 
 # ---- Does -fconst actually help? -------------------------------------------
 step "Checking that -fconst brings the branch lengths closer to the SNP distances"
-mean_abs_err() {  # $1 = patristic table, $2 = snp-dists table
-  awk -F'\t' 'NR == FNR { if (FNR > 1) d[$1 FS $2] = $4; next }
-    { key = $1 FS $2; rev = $2 FS $1
+mean_abs_err() {  # $1 = lengths.R table (pair/per_site/scaled), $2 = snp-dists table
+  awk -F'\t' 'NR == FNR { if (FNR > 1) d[$1] = $3; next }
+    { key = $1 " " $2; rev = $2 " " $1
       v = (key in d) ? d[key] : d[rev]
       if (v != "") { e += (v > $3) ? v - $3 : $3 - v; n++ } }
     END { if (n) printf "%.1f\n", e / n; else print "NA" }' <(printf '%s\n' "$1") "$2"
 }
-ERR_NOCONST=$(mean_abs_err "$PAT_SNPLEN" dists_unmasked.tsv)
-ERR_CONST=$(mean_abs_err "$PAT_CONST_UNMASKED" dists_unmasked.tsv)
+ERR_NOCONST=$(mean_abs_err "$PAT_NOCONST" dists_masked.tsv)
+ERR_CONST=$(mean_abs_err "$PAT_CONST_MASKED" dists_masked.tsv)
 echo "mean absolute difference from snp-dists, no -fconst: $ERR_NOCONST"
 echo "mean absolute difference from snp-dists, -fconst:    $ERR_CONST"
 if [ "$ERR_NOCONST" != "NA" ] && [ "$ERR_CONST" != "NA" ] \
@@ -403,15 +440,9 @@ $COMPARE
 $DISTS
 \`\`\`
 
-## Patristic distances scaled by the SNP alignment length (no -fconst)
+## Patristic distances no -fconst
 \`\`\`text
-$PAT_SNPLEN
-\`\`\`
-
-## Patristic distances scaled by the reference genome size (no -fconst)
-reference genome: $REF_BP bp
-\`\`\`text
-$PAT_REFBP
+$PAT_NOCONST
 \`\`\`
 
 ## snp-sites -C
@@ -424,17 +455,21 @@ $CONST_OUT
 $SITE_TOTALS
 \`\`\`
 
-## Patristic distances with -fconst
+## Combined branch length table
 \`\`\`text
-$PAT_CONST_UNMASKED
-
-$PAT_CONST_MASKED
+$COMBINED
 \`\`\`
 
-## Summary table for the final step
+## Rscript scaled_trees.R
+\`\`\`text
+$SCALED_TREES
+\`\`\`
+
+## Notes for the instructor
 Mean absolute difference from snp-dists, no -fconst: $ERR_NOCONST
 Mean absolute difference from snp-dists, with -fconst: $ERR_CONST
-Robinson-Foulds distance between the two topologies: $RF
+Robinson-Foulds distance, unmasked vs masked: $RF
+Robinson-Foulds distance, masked with vs without -fconst: $RF_CONST
 Core alignment length: $UNMASKED_TOTAL bp; reference genome: $REF_BP bp
 EOF
 
@@ -442,3 +477,4 @@ step "Done"
 echo "Working directory: $(pwd)"
 echo "Paste from:        $(pwd)/expected_outputs.md"
 echo "Tanglegram:        $(pwd)/tanglegram.png"
+echo "Scaled trees:      $(pwd)/scaled_trees.png"

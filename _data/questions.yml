@@ -158,15 +158,25 @@ masking-conclusion:
 
 masking-scaled-mismatch:
   type: choice
-  question: "The branch lengths from the first tree, multiplied by the number of variable positions, do not match the `snp-dists` counts. What went wrong?"
+  question: "The close pairs scale to within a few differences of their `snp-dists` counts, but the five pairs involving 2021JQ-00003 come out around four times too large. What went wrong?"
   options:
     - "The wrong number of sites was used; the reference genome size is the right denominator"
     - "`snp-dists` and IQ-TREE disagree because one counts gaps and the other does not"
     - "The branch lengths themselves are inflated, because the model was given an alignment in which every position varies"
   answer: 3
-  explanation: "IQ-TREE was shown only the variable positions, so as far as the model is concerned 100% of the sites differ in at least one sample. It estimates a much higher rate of change than really occurred and the branch lengths come out too long. No choice of denominator fixes that, because the problem is in the lengths and not in the multiplication. This is ascertainment bias, covered in [Factors That Impact Tree Interpretation](../interpreting-trees/#ascertainment-bias)."
+  explanation: "IQ-TREE was shown only the variable positions, so as far as the model is concerned every site differs in at least one sample. It estimates a far higher rate of change than really occurred, and corrects for repeat changes it believes it cannot see. On a short branch that correction is small, which is why the close pairs still look reasonable. On a long branch it compounds, which is how the outgroup reaches more than three substitutions per site. No choice of denominator repairs it, because the problem is in the lengths and not in the multiplication. This is ascertainment bias, covered in [Factors That Impact Tree Interpretation](../interpreting-trees/#ascertainment-bias)."
 
 masking-fconst-match:
   type: open
-  question: "Which tree produced scaled branch lengths closest to the `snp-dists` counts, and why are the two numbers still not identical?"
-  sample_answer: "The trees built with `-fconst`. Once the model knows how many constant positions were examined and found not to vary, the branch lengths are on a per-site scale that covers the whole core genome, so multiplying by the total number of sites gives a count comparable to a SNP distance. They stay slightly apart because the two quantities are not the same thing: `snp-dists` counts the differences visible between two sequences, while a branch length estimates the substitutions that occurred, including any position that changed and then changed again. The model's estimate should be a little larger, and the gap grows with distance."
+  question: "Reading across the combined table, which column tracks the `snp_dists` counts, and why are those two numbers still not identical?"
+  sample_answer: "The `with_fconst` column. Once the model knows how many constant positions were examined and found not to vary, the branch lengths are on a per-site scale that covers the whole masked core genome, so multiplying by the total number of sites gives a count comparable to a SNV distance. Every pair lands within a few differences, including the outgroup pairs that the uncorrected tree overstated by about four times. They stay slightly apart because the two quantities are not the same thing: `snp-dists` counts the differences visible between two sequences, while a branch length estimates the substitutions that occurred, including any position that changed and then changed again. The model's estimate should be a little larger, and the gap grows with distance."
+
+masking-same-shape:
+  type: choice
+  question: "The two panels of `scaled_trees.png` have the same shape and a Robinson-Foulds distance of 0. What does that tell you about the effect of ascertainment bias?"
+  options:
+    - "It had no effect on this collection, so the correction was unnecessary"
+    - "It left the grouping of the isolates alone, and changed only the scale the branches are measured on"
+    - "It affects only trees built from more than six isolates"
+  answer: 2
+  explanation: "Ascertainment bias rescales the branches without rearranging the tips, so conclusions about which isolates group together hold either way. That is the opposite of what masking recombination did, which moved two isolates into a different part of the tree. The correction still matters, because anything that reads a number off the branches, such as a SNV distance, a substitution rate, or a date, depends on the scale being right."

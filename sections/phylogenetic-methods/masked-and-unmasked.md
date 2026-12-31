@@ -2,19 +2,19 @@
 layout: activity
 section: phylogenetic-methods
 order: 3
-title: "Masked and Unmasked"
+title: "What the Tree Does Not Show: Recombination and Ascertainment Bias"
 difficulty: advanced
 activity_id: masked-and-unmasked
-nav_title: "Optional: Masking Recombination"
-description: Call variants on six E. coli assemblies, mask the recombinant regions, and build a tree before and after, then check which set of branch lengths matches the SNV distances.
+nav_title: "Optional: Recombination and Ascertainment Bias"
+description: Work a suspected outbreak cluster of six E. coli isolates through both of the biases covered in the lecture, and see what each one does and does not change about the tree.
 duration: 40 min read, 90 min hands-on
 objectives:
   - Call core genome variants from assemblies with Snippy
   - Detect and mask candidate recombinant regions with Gubbins
-  - Build trees from the masked and unmasked alignments using the same evolutionary model
-  - Describe how masking changed the placement of two isolates, and what that changes about the conclusion
-  - Convert branch lengths into nucleotide differences and compare them with pairwise SNV distances
-  - Show that branch lengths only match the SNV distances once the model is told how many constant sites were removed
+  - Compare trees built before and after masking, and describe how the clustering changed
+  - Scale branch lengths from the masked tree into nucleotide differences and compare them with pairwise SNV distances
+  - Rebuild the masked tree with the constant-site counts, and set both sets of branch lengths side by side in one table
+  - Explain what each bias changes about a tree, and why neither is visible in the tree itself
 prerequisites:
   - Completed the lecture [Factors That Impact Tree Interpretation](../interpreting-trees/)
   - A Linux, macOS, or WSL terminal with [micromamba](https://mamba.readthedocs.io/en/latest/installation/micromamba-installation.html) installed
@@ -25,10 +25,11 @@ prerequisites:
      carries an `output:` marker, so run the pipeline and fill them in with:
          scripts/run-all-activities.sh -c -f masked-and-unmasked
          scripts/fill-expected-outputs.py --results activity-outputs
-     The summary table in the last step has no marker and is filled by hand from
-     activity-outputs/masked-and-unmasked/expected_outputs.md. The teaching
-     points do not depend on the exact values, but learners should see the same
-     numbers you do.
+     The teaching points do not depend on the exact values, but learners should
+     see the same numbers you do. The combined table in the last step and the
+     patristic table before it were computed from the recorded masked.treefile
+     and masked_const.treefile; both carry markers and will be overwritten by a
+     run.
 
      Two things to check while verifying:
      1. Gubbins must predict at least one recombinant region on the branches
@@ -41,18 +42,20 @@ prerequisites:
         unversioned accession to the current version and the alignment length
         will shift if a version changes. -->
 
-A tree is only as good as the alignment it was built from. In [Factors That Impact Tree Interpretation](../interpreting-trees/#recombination), we saw that recombination can import hundreds of differences in a single event, and that the evolutionary model has no way to recognize them as one event. In this activity, you'll watch that happen to a real collection, and then correct it.
+A tree is only as good as the alignment it was built from. [Factors That Impact Tree Interpretation](../interpreting-trees/) described two ways an alignment can bias a tree without the tree itself looking wrong: **recombination**, which gives one part of the genome a different history from the rest, and **ascertainment bias**, which comes from showing the model only the positions that vary. This activity meets both, in that order, on one collection.
 
-You have six *Escherichia coli* isolates sequenced by the Washington State Public Health Laboratories (WAPHL). Two of them, **2021JQ-00471** and **2023JQ-00512**, move a long way when the recombinant regions are masked. The other four stay where they are, which is what makes the change easy to see.
+You have six *Escherichia coli* isolates sequenced by the Washington State Public Health Laboratories (WAPHL) and submitted together as a suspected outbreak. You have been asked which of them are closely related, and how closely.
 
-| Sample | GENBANK accession | Role in this activity |
-|---|---|---|
-| 2020JQ-00052 | GCA_020824495.1 | Reference for variant calling |
-| 2020JQ-00056 | GCA_020824755.4 | Background |
-| 2021JQ-00003 | GCA_020693885.4 | Outgroup |
-| 2021JQ-00471 | GCA_022477255.1 | Moves when masked |
-| 2023JQ-00512 | GCA_032848785.2 | Moves when masked |
-| 2023JQ-00659 | GCA_035079705.1 | Background |
+| Sample | GENBANK accession |
+|---|---|
+| 2020JQ-00052 | GCA_020824495.1 |
+| 2020JQ-00056 | GCA_020824755.4 |
+| 2021JQ-00003 | GCA_020693885.4 |
+| 2021JQ-00471 | GCA_022477255.1 |
+| 2023JQ-00512 | GCA_032848785.2 |
+| 2023JQ-00659 | GCA_035079705.1 |
+
+2020JQ-00052 is used as the reference for variant calling, and 2021JQ-00003 is the most distantly related of the six, so it serves as the outgroup the trees are rooted on. Neither bias announces itself, so work through the steps before deciding what you would report.
 
 Six genomes is a small collection for this kind of analysis, chosen so that every step finishes in a few minutes. Gubbins has less information to work with in a set this size, so treat the regions it reports here as a demonstration rather than a finished result.
 
@@ -376,7 +379,7 @@ Reference	0
 
 </details>
 
-## Build both trees with the same model
+## Build a tree before and after masking
 
 Reduce each alignment to its variable positions. This is what the lecture calls a core SNV alignment, and it is what most pipelines hand to the tree builder:
 
@@ -478,13 +481,7 @@ masked total tree length:   3.840606
 
 The Robinson-Foulds distance counts the splits present in one tree and absent in the other, so it tells you how much of the topology changed without telling you which part. Use it to confirm the trees differ, and the tanglegram to see where.
 
-{% include question.html id="masking-conclusion" %}
-
-## Convert branch lengths into nucleotide differences
-
-A tree reports branch lengths in substitutions **per site**, while an outbreak report usually gives a count of differences. To move between them, multiply the distance along the tree by the number of sites, as described in [Factors That Impact Tree Interpretation](../interpreting-trees/#ascertainment-bias).
-
-First get the counts you're aiming for. Run `snp-dists` on both full alignments, which counts the positions where two isolates differ in A, C, G or T and skips masked positions:
+The distances moved as well. Run `snp-dists` on both full alignments, which counts the positions where two isolates differ in A, C, G or T and skips masked positions:
 
 ```bash
 snp-dists -q -m clean.full.aln  | awk '$1 < $2' | sort > dists_unmasked.tsv
@@ -524,114 +521,85 @@ paste dists_unmasked.tsv dists_masked.tsv | cut -f1,2,3,6
 
 </details>
 
-Now get the same pairs from the trees. The distance between two tips along the tree is the **patristic distance**, which is the sum of the branch lengths on the path between them:
+The last two columns are the same pair before and after masking. Several pairs fall from thousands of differences to fewer than thirty, which is the kind of change that moves a pair across an outbreak threshold.
+
+{% include question.html id="masking-conclusion" %}
+
+## Turn the branch lengths into counts
+
+Recombination has been dealt with. From here on, work only with the masked alignment and the tree built from it, and ask a different question: do the branch lengths on that tree mean what they appear to mean?
+
+A tree reports branch lengths in substitutions **per site**, while an outbreak report usually gives a count of differences. To move between them, multiply the distance along the tree by the number of sites, as described in [Factors That Impact Tree Interpretation](../interpreting-trees/#ascertainment-bias). The distance between two tips along the tree is the **patristic distance**, which is the sum of the branch lengths on the path between them:
 
 ```bash
-cat > patristic.R << 'EOF'
+cat > lengths.R << 'EOF'
 library(ape)
-args <- commandArgs(trailingOnly = TRUE)
-tree <- read.tree(args[1])
+args  <- commandArgs(trailingOnly = TRUE)
+tree  <- read.tree(args[1])
 sites <- as.numeric(args[2])
 d <- cophenetic(tree)
-pairs <- which(upper.tri(d), arr.ind = TRUE)
+p <- which(upper.tri(d), arr.ind = TRUE)
+a <- rownames(d)[p[, 1]]
+b <- colnames(d)[p[, 2]]
 out <- data.frame(
-  s1 = rownames(d)[pairs[, 1]],
-  s2 = colnames(d)[pairs[, 2]],
+  pair     = paste(pmin(a, b), pmax(a, b)),
   per_site = d[upper.tri(d)],
-  scaled = round(d[upper.tri(d)] * sites, 1)
+  scaled   = round(d[upper.tri(d)] * sites, 1)
 )
-out <- out[order(out$s1, out$s2), ]
-write.table(out, sep = "\t", quote = FALSE, row.names = FALSE)
+out <- out[order(out$pair), ]
+write.table(out, sep = "	", quote = FALSE, row.names = FALSE)
 EOF
 ```
 
-The script needs the number of sites the branch lengths are relative to. IQ-TREE only saw the SNV alignment, so for these two trees that is the number of variable positions. Use the lengths you measured earlier:
+The script needs the number of sites the branch lengths are relative to. IQ-TREE only saw the SNV alignment, so for this tree that is the number of variable positions:
 
 ```bash
-UNMASKED_SNPS=$(awk '/^>/ {n++; next} n == 1 {len += length($0)} END {print len}' unmasked.snps.aln)
 MASKED_SNPS=$(awk '/^>/ {n++; next} n == 1 {len += length($0)} END {print len}' masked.snps.aln)
 
-Rscript patristic.R unmasked.treefile "$UNMASKED_SNPS"
+Rscript lengths.R masked.treefile "$MASKED_SNPS"
 ```
 
-<!-- output: patristic-distances-scaled-by-the-snp-alignment-length-no-fconst -->
+<!-- output: patristic-distances-no-fconst -->
 
 <details class="output" markdown="1">
 <summary>Expected output</summary>
 
 ```text
-s1	s2	per_site	scaled
-2020JQ-00056	2021JQ-00003	2.8814573454	59398.4
-2020JQ-00056	2021JQ-00471	0.0035822841	73.8
-2020JQ-00056	2023JQ-00512	0.115754262	2386.2
-2020JQ-00056	2023JQ-00659	0.0284210989	585.9
-2020JQ-00056	Reference	0.0040554651	83.6
-2021JQ-00003	2021JQ-00471	2.8835650367	59441.8
-2021JQ-00003	2023JQ-00512	2.9567751316	60951
-2021JQ-00003	2023JQ-00659	2.9084038515	59953.8
-2021JQ-00003	Reference	2.8844970895	59461
-2021JQ-00471	2023JQ-00659	0.0254473482	524.6
-2021JQ-00471	Reference	0.0066220282	136.5
-2023JQ-00512	2021JQ-00471	0.1178619533	2429.6
-2023JQ-00512	2023JQ-00659	0.1427007681	2941.6
-2023JQ-00512	Reference	0.1187940061	2448.8
-2023JQ-00659	Reference	0.031460843	648.5
+pair	per_site	scaled
+2020JQ-00056 2021JQ-00003	3.816000712	6975.6
+2020JQ-00056 2021JQ-00471	0.0091712147	16.8
+2020JQ-00056 2023JQ-00512	0.0130211214	23.8
+2020JQ-00056 2023JQ-00659	0.0114444068	20.9
+2020JQ-00056 Reference	0.0106131819	19.4
+2021JQ-00003 2021JQ-00471	3.816214407	6976
+2021JQ-00003 2023JQ-00512	3.820064314	6983.1
+2021JQ-00003 2023JQ-00659	3.818487599	6980.2
+2021JQ-00003 Reference	3.817660405	6978.7
+2021JQ-00471 2023JQ-00512	0.0109414225	20
+2021JQ-00471 2023JQ-00659	0.0104885209	19.2
+2021JQ-00471 Reference	0.0108309082	19.8
+2023JQ-00512 2023JQ-00659	0.0143384276	26.2
+2023JQ-00512 Reference	0.0146808149	26.8
+2023JQ-00659 Reference	0.0131041003	24
 ```
 {: .output}
 
 </details>
 
-Compare the `scaled` column with the SNV distances from `snp-dists`. They will not agree, and they will not be close.
+Set the `scaled` column against the masked `snp-dists` counts from the previous step. The closely related pairs are believable: 16.8 against a count of 14, 26.2 against 25. The five pairs involving the outgroup are not. Each comes out near 6,980 against a count of about 1,770, which is roughly four times too large.
+
+Look at the `per_site` column for those same pairs. A value above 3 means the model estimates more than three substitutions at every position, which cannot be read as a count of anything. No choice of denominator repairs that, because the problem is in the branch lengths themselves rather than in the multiplication.
 
 {% include question.html id="masking-scaled-mismatch" %}
 
-For comparison, scale the same branch lengths by the size of the reference genome instead:
-
-```bash
-REF_BP=$(awk '!/^>/ {len += length($0)} END {print len}' reference.fna)
-echo "reference genome: $REF_BP bp"
-
-Rscript patristic.R unmasked.treefile "$REF_BP"
-```
-
-<!-- output: patristic-distances-scaled-by-the-reference-genome-size-no-fconst -->
-
-<details class="output" markdown="1">
-<summary>Expected output</summary>
-
-```text
-s1	s2	per_site	scaled
-2020JQ-00056	2021JQ-00003	2.8814573454	14385301.2
-2020JQ-00056	2021JQ-00471	0.0035822841	17884.1
-2020JQ-00056	2023JQ-00512	0.115754262	577888.1
-2020JQ-00056	2023JQ-00659	0.0284210989	141888.6
-2020JQ-00056	Reference	0.0040554651	20246.4
-2021JQ-00003	2021JQ-00471	2.8835650367	14395823.6
-2021JQ-00003	2023JQ-00512	2.9567751316	14761315.5
-2021JQ-00003	2023JQ-00659	2.9084038515	14519828.1
-2021JQ-00003	Reference	2.8844970895	14400476.7
-2021JQ-00471	2023JQ-00659	0.0254473482	127042.6
-2021JQ-00471	Reference	0.0066220282	33059.6
-2023JQ-00512	2021JQ-00471	0.1178619533	588410.5
-2023JQ-00512	2023JQ-00659	0.1427007681	712415
-2023JQ-00512	Reference	0.1187940061	593063.6
-2023JQ-00659	Reference	0.031460843	157064.2
-```
-{: .output}
-
-</details>
-
-This overshoots in the other direction. Neither denominator is right, because the branch lengths themselves are wrong: they came from an alignment in which every position varies.
-
-> The reference genome size and the core alignment length are not the same number. The core is only the part of the reference that could be called in every isolate, so it is always smaller. Report which one you used.
-{: .important}
+> This is why the error is easy to miss. On the pairs a cluster investigation cares about, the numbers look reasonable, and nothing in the tree marks the long branch as untrustworthy.
+{: .warning}
 
 ## Tell the model about the constant sites
 
 IQ-TREE can be given the constant positions as counts, without the alignment they came from. `snp-sites -C` reports them, in the order A, C, G, T:
 
 ```bash
-snp-sites -C clean.full.aln
 snp-sites -C masked.full.aln
 ```
 
@@ -641,32 +609,26 @@ snp-sites -C masked.full.aln
 <summary>Expected output</summary>
 
 ```text
-1232036,1276886,1241294,1221540
 1227575,1270734,1236117,1216486
 ```
 {: .output}
 
 </details>
 
-Rebuild both trees with those counts, keeping everything else the same:
+Rebuild the masked tree with those counts, keeping every other setting the same so that the constant sites are the only thing that changed:
 
 ```bash
-UNMASKED_CONST=$(snp-sites -C clean.full.aln)
 MASKED_CONST=$(snp-sites -C masked.full.aln)
 
-iqtree2 -s unmasked.snps.aln -m GTR+G -B 1000 -seed 12345 \
-        -fconst "$UNMASKED_CONST" -pre unmasked_const
-iqtree2 -s masked.snps.aln   -m GTR+G -B 1000 -seed 12345 \
-        -fconst "$MASKED_CONST"   -pre masked_const
+iqtree2 -s masked.snps.aln -m GTR+G -B 1000 -seed 12345 \
+        -fconst "$MASKED_CONST" -pre masked_const
 ```
 
 The branch lengths are now relative to every position that was examined, so the denominator is the constant positions plus the variable ones:
 
 ```bash
-UNMASKED_TOTAL=$(( $(echo "$UNMASKED_CONST" | tr ',' '+' | bc) + UNMASKED_SNPS ))
 MASKED_TOTAL=$(( $(echo "$MASKED_CONST" | tr ',' '+' | bc) + MASKED_SNPS ))
-echo "unmasked sites: $UNMASKED_TOTAL"
-echo "masked sites:   $MASKED_TOTAL"
+echo "masked sites: $MASKED_TOTAL"
 ```
 
 <!-- output: site-totals -->
@@ -675,90 +637,124 @@ echo "masked sites:   $MASKED_TOTAL"
 <summary>Expected output</summary>
 
 ```text
-unmasked sites: 4992370
-masked sites:   4952740
+masked sites: 4952740
 ```
 {: .output}
 
 </details>
 
-The masked total is smaller, because masking replaced bases with `N` and those positions are no longer counted in either category. Each tree therefore has its own denominator. Now scale both sets of branch lengths:
+> Masking replaced bases with `N`, and those positions count as neither constant nor variable, so this total is smaller than the core alignment. The reference genome size is smaller again for a different reason: the core is only the part of the reference that could be called in every isolate. Report which number you used.
+{: .important}
+
+## Put the two trees side by side
+
+Both trees came from the same alignment under the same model. Only the constant-site counts differ. Build one table that carries the counts and both sets of scaled branch lengths, so each pair can be read across:
 
 ```bash
-Rscript patristic.R unmasked_const.treefile "$UNMASKED_TOTAL"
-Rscript patristic.R masked_const.treefile   "$MASKED_TOTAL"
+cat > combine.R << 'EOF'
+library(ape)
+args <- commandArgs(trailingOnly = TRUE)
+scaled <- function(file, sites) {
+  d <- cophenetic(read.tree(file))
+  p <- which(upper.tri(d), arr.ind = TRUE)
+  a <- rownames(d)[p[, 1]]; b <- colnames(d)[p[, 2]]
+  setNames(round(d[upper.tri(d)] * sites, 1), paste(pmin(a, b), pmax(a, b)))
+}
+snps <- read.table("dists_masked.tsv", sep = "	")
+out  <- data.frame(pair = paste(snps$V1, snps$V2), snp_dists = snps$V3)
+out$no_fconst   <- scaled(args[1], as.numeric(args[2]))[out$pair]
+out$with_fconst <- scaled(args[3], as.numeric(args[4]))[out$pair]
+out <- out[order(-out$snp_dists, out$pair), ]
+write.table(out, sep = "	", quote = FALSE, row.names = FALSE)
+EOF
+
+Rscript combine.R masked.treefile "$MASKED_SNPS" masked_const.treefile "$MASKED_TOTAL"
 ```
 
-<!-- output: patristic-distances-with-fconst file: unmasked_const.treefile, masked_const.treefile -->
+<!-- output: combined-branch-length-table file: masked_const.treefile -->
 
 <details class="output" markdown="1">
 <summary>Expected output</summary>
 
 ```text
-s1	s2	per_site	scaled
-2020JQ-00056	2021JQ-00003	0.0037988626	18965.3
-2020JQ-00056	2021JQ-00471	2.01859e-05	100.8
-2020JQ-00056	2023JQ-00512	0.0004139022	2066.4
-2020JQ-00056	2023JQ-00659	0.0001098479	548.4
-2020JQ-00056	Reference	1.99798e-05	99.7
-2021JQ-00003	2021JQ-00471	0.0038133413	19037.6
-2021JQ-00003	2023JQ-00512	0.0038994354	19467.4
-2021JQ-00003	2023JQ-00659	0.0039030033	19485.2
-2021JQ-00003	Reference	0.0038140554	19041.2
-2021JQ-00471	2023JQ-00659	9.24912e-05	461.8
-2021JQ-00471	Reference	3.53787e-05	176.6
-2023JQ-00512	2021JQ-00471	0.0004283809	2138.6
-2023JQ-00512	2023JQ-00659	0.0005180429	2586.3
-2023JQ-00512	Reference	0.000429095	2142.2
-2023JQ-00659	Reference	0.0001250407	624.2
-
-s1	s2	per_site	scaled
-2020JQ-00056	2021JQ-00003	0.0003607794	1786.8
-2020JQ-00056	2021JQ-00471	3.3133e-06	16.4
-2020JQ-00056	2023JQ-00512	4.6488e-06	23
-2020JQ-00056	2023JQ-00659	4.1458e-06	20.5
-2020JQ-00056	Reference	3.8387e-06	19
-2021JQ-00003	2021JQ-00471	0.0003608775	1787.3
-2021JQ-00003	2023JQ-00512	0.000362213	1793.9
-2021JQ-00003	2023JQ-00659	0.00036171	1791.5
-2021JQ-00003	Reference	0.0003604159	1785
-2021JQ-00471	2023JQ-00512	3.8933e-06	19.3
-2021JQ-00471	2023JQ-00659	3.8053e-06	18.8
-2023JQ-00512	2023JQ-00659	5.1408e-06	25.5
-Reference	2021JQ-00471	3.9368e-06	19.5
-Reference	2023JQ-00512	5.2723e-06	26.1
-Reference	2023JQ-00659	4.7693e-06	23.6
+pair	snp_dists	no_fconst	with_fconst
+2021JQ-00003 Reference	1781	6978.7	1785
+2021JQ-00003 2023JQ-00659	1778	6980.2	1791.5
+2021JQ-00003 2021JQ-00471	1767	6976	1787.3
+2020JQ-00056 2021JQ-00003	1766	6975.6	1786.8
+2021JQ-00003 2023JQ-00512	1748	6983.1	1793.9
+2023JQ-00512 2023JQ-00659	25	26.2	25.5
+2023JQ-00512 Reference	25	26.8	26.1
+2023JQ-00659 Reference	23	24	23.6
+2020JQ-00056 2023JQ-00512	22	23.8	23
+2021JQ-00471 2023JQ-00512	19	20	19.3
+2021JQ-00471 Reference	19	19.8	19.5
+2020JQ-00056 2023JQ-00659	18	20.9	20.5
+2020JQ-00056 Reference	18	19.4	19
+2021JQ-00471 2023JQ-00659	16	19.2	18.8
+2020JQ-00056 2021JQ-00471	14	16.8	16.4
 ```
 {: .output}
-
-[unmasked_const.treefile]({{ '/assets/files/masked-and-unmasked/unmasked_const.treefile' | relative_url }}) (208 bytes)
 
 [masked_const.treefile]({{ '/assets/files/masked-and-unmasked/masked_const.treefile' | relative_url }}) (207 bytes)
 
 </details>
 
-Put the four sets of numbers side by side for one pair of isolates, and check which came closest to the SNV distance:
-
-<!-- TODO: paste the expected output here. Keep the row labels; fill the numbers
-     from expected_outputs.md once the pipeline has been run. -->
-
-| Pair | `snp-dists` | Tree, no `-fconst` | Tree, with `-fconst` |
-|---|---|---|---|
-| 2021JQ-00471 / 2020JQ-00056, unmasked | ... | ... | ... |
-| 2021JQ-00471 / 2020JQ-00056, masked | ... | ... | ... |
+Read down the `with_fconst` column against `snp_dists`. Every pair is now within a few differences of its count, including the outgroup pairs that were four times too large a moment ago.
 
 {% include question.html id="masking-fconst-match" %}
 
-> The corrected branch lengths will come close to the SNV distances but will not match them exactly, and should not. `snp-dists` counts the differences you can see, while a branch length estimates the change that occurred, including positions that changed more than once. The model's estimate is expected to be slightly larger.
+> The corrected branch lengths come close to the SNV distances but do not match them exactly, and should not. `snp-dists` counts the differences you can see, while a branch length estimates the change that occurred, including positions that changed more than once. The model's estimate is expected to be slightly larger, and the gap grows with distance.
 {: .note}
+
+Now draw the two trees. Each panel gets its own scale bar, because the branch lengths are on scales that cannot share an axis:
+
+```bash
+cat > scaled_trees.R << 'EOF'
+library(ape)
+og     <- "2021JQ-00003"
+before <- root(read.tree("masked.treefile"),       og, resolve.root = TRUE)
+after  <- root(read.tree("masked_const.treefile"), og, resolve.root = TRUE)
+
+cat("Robinson-Foulds distance:", dist.topo(before, after), "\n")
+
+png("scaled_trees.png", width = 1600, height = 800, res = 150)
+par(mfrow = c(1, 2), mar = c(4, 1, 3, 1))
+plot(before, main = "Masked, no -fconst")
+add.scale.bar(lwd = 2, cex = 0.8)
+plot(after, main = "Masked, with -fconst")
+add.scale.bar(lwd = 2, cex = 0.8)
+dev.off()
+EOF
+
+Rscript scaled_trees.R
+```
+
+<!-- output: rscript-scaled-trees-r file: scaled_trees.png -->
+
+<details class="output" markdown="1">
+<summary>Expected output</summary>
+
+```text
+TODO: paste the expected output here
+```
+{: .output}
+
+</details>
+
+Open `scaled_trees.png` and compare the two panels. The arrangement of the tips is the same in both, and the Robinson-Foulds distance confirms it: correcting the branch lengths moved nothing. What changed is the scale bar under each panel, which differs by about three orders of magnitude for drawings of the same six isolates.
+
+{% include question.html id="masking-same-shape" %}
 
 ## What this shows
 {: .no-step}
 
-**Masking changed where two isolates sit, not just how long their branches are.** On the unmasked alignment, 2021JQ-00471 and 2023JQ-00512 carry a set of dense differences that the model has to account for as change along their branches. After masking, those differences are gone, and both isolates move to a different part of the tree. Nothing about the isolates changed between the two runs, and both trees were built with the same model, so the difference comes entirely from which positions were in the alignment.
+**Neither bias was visible in the tree.** Both trees in each comparison were well formed, carried bootstrap support, and gave no sign that anything was wrong. The unmasked tree did not look like a tree built on imported sequence, and the uncorrected tree did not look like a tree whose branch lengths were four times too long. In each case the only way to see the problem was to go back to the alignment and ask what the model had been shown.
 
-**The recombinant regions were a small part of the genome and a large part of the differences.** The Gubbins output gives you both numbers: the total length of the predicted regions, and how much the pairwise SNV distances fell once they were masked. A pair can drop from hundreds of differences to a handful, which is enough to move it across a typical outbreak threshold. This is why a distance should be reported alongside whether recombination was masked.
+**Recombination changed which isolates group together.** Masking moved 2021JQ-00471 and 2023JQ-00512 to a different part of the tree, and the Robinson-Foulds distance confirmed that the topology, not just the branch lengths, had changed. Pairwise distances fell with them, some from thousands of differences to fewer than thirty. A cluster definition built on the unmasked alignment would have drawn its boundary in a different place, which is a conclusion about who is related to whom.
 
-**Branch lengths from a SNV-only alignment cannot be converted into a count of differences.** Scaling them by the SNV alignment length, or by the reference genome size, gives numbers that do not resemble the SNV distances. Once IQ-TREE is given the constant-site counts with `-fconst`, the same multiplication produces values close to what `snp-dists` reported. The topology was usable either way, but only the corrected tree has branch lengths you can report as nucleotide differences or use for a rate estimate.
+**Ascertainment bias changed none of that, but limited what the tree could be used for.** The corrected tree has the same shape as the uncorrected one and groups the isolates identically, so any statement about clustering survives it. What did not survive was the branch lengths. Before the correction, the outgroup pairs scaled to around 6,980 differences against a count of about 1,770, and the per-site values exceeded three substitutions per position. After it, every pair landed within a few differences of its count. Until the model is told how many constant sites were examined, a tree supports claims about topology but not about distance, dates, or rates.
+
+**The dangerous part is that the bias looks fine where you are looking.** Among the closely related isolates, the uncorrected lengths were off by two or three differences, which no one would question. The error only became obvious on the longest branch. A pipeline that reports SNV distances from an uncorrected tree can be wrong by a wide margin without ever producing a number that looks implausible.
 
 **Masking is a decision that needs a rationale.** Gubbins finds regions of unusually dense differences, so it needs enough isolates and enough divergence to recognize one. In a small or very closely related collection it may find nothing, and that is not evidence that no recombination occurred. Record the tool, its version, the alignment it ran on, and what was masked, so someone reading the tree knows which positions it was built from.
