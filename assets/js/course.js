@@ -95,7 +95,7 @@
   var TERMINAL = ["bash", "shell", "sh", "zsh", "console", "shell-session", "terminal"];
   var LABELS = { python: "Python", r: "R", yaml: "YAML", json: "JSON", javascript: "JavaScript", js: "JavaScript",
     html: "HTML", css: "CSS", sql: "SQL", text: "Text", plaintext: "Text", nextflow: "Nextflow", groovy: "Groovy",
-    dockerfile: "Dockerfile", toml: "TOML", markdown: "Markdown", csv: "CSV" };
+    dockerfile: "Dockerfile", toml: "TOML", markdown: "Markdown", csv: "CSV", fasta: "FASTA" };
 
   function langOf(el) {
     var m = (el.className || "").match(/language-([\w-]+)/);
@@ -130,6 +130,19 @@
     document.body.removeChild(ta);
   }
 
+  // ```fasta blocks: Rouge has no FASTA lexer, so the header lines are marked
+  // here instead. Everything is re-escaped, because the block arrives as plain
+  // text with no tokens of its own.
+  function markFasta(code) {
+    if (code.getAttribute("data-fasta") === "done") return;
+    var html = code.textContent.replace(/\n$/, "").split("\n").map(function (line) {
+      var safe = line.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      return /^>/.test(line) ? '<span class="fasta-h">' + safe + "</span>" : safe;
+    }).join("\n");
+    code.innerHTML = html + "\n";
+    code.setAttribute("data-fasta", "done");
+  }
+
   function initCode() {
     $$("div.highlighter-rouge, figure.highlight").forEach(function (block) {
       if (block.closest(".code-block")) return;
@@ -138,6 +151,12 @@
       var lang = langOf(block) || langOf(code);
       var isOutput = block.classList.contains("output");
       var isTerm = !isOutput && TERMINAL.indexOf(lang) !== -1;
+
+      if (lang === "fasta") markFasta(code);
+
+      // Inside a collapsible panel the summary already reads "Expected output",
+      // so a labelled bar on top of the block would state it a second time.
+      if (isOutput && block.closest("details.output")) return;
 
       var wrap = document.createElement("div");
       wrap.className = "code-block" + (isTerm ? " code-block--terminal" : "") + (isOutput ? " code-block--output" : "");

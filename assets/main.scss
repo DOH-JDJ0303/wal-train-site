@@ -439,6 +439,9 @@ div.output, .code-block--output {
   .code-bar { border-color: $border-strong; border-bottom: 0; }
 }
 
+// FASTA blocks: header lines marked up by course.js
+.fasta-h { color: $accent-purple; font-weight: 600; }
+
 // ============================================================
 //  Callouts:  > text   then   {: .note }  (.tip .warning .important .checkpoint)
 // ============================================================
@@ -490,8 +493,10 @@ details.output {
   > :last-child { margin-bottom: 1rem; }
   // Style the code block directly as well, so it still reads as output if the
   // {: .output} class does not survive a kramdown change.
+  div.highlighter-rouge { margin: 0; }
   div.highlighter-rouge pre.highlight {
     background: $page-bg; border: 1px dashed $border-strong; color: $muted-text;
+    margin: 0; border-radius: $radius;
   }
   // Download links for the result files offered with the output
   > p > a[href$=".aln"], > p > a[href$=".treefile"], > p > a[href$=".tsv"],

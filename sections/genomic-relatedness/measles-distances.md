@@ -68,7 +68,7 @@ grep ">" measles.fna
 <details class="output" markdown="1">
 <summary>Expected output</summary>
 
-```text
+```fasta
 >QB017949.1 Measles virus genotype D8 strain MVs/Washington.USA/34.2026/WAPHL-853557, complete genome
 >PZ988141.1 Measles virus genotype D8 strain MVs/Washington.USA/Jun.25/1087, complete genome
 >PZ017009.1 Measles virus genotype D8 strain MVs/Washington.USA/05.2026/5[D8], complete genome
@@ -201,8 +201,9 @@ PZ017009.1      0       187
 
 </details>
 
-Gaps account for most of it. A deletion that size would be unusual in a measles genome, but we
-cannot rule it out from the count alone. To find out, we need to look at where the gaps are.
+Not one of the three sequences carries a single `N`, so every missing position here is a gap.
+A deletion that size would be unusual in a measles genome, but we cannot rule it out from the
+count alone. To find out, we need to look at where the gaps are.
 
 ### Where the gaps are
 
@@ -215,7 +216,7 @@ awk '/^>/ {c = 0} ++c <= 4' measles_aln.fasta
 <details class="output" markdown="1">
 <summary>Expected output</summary>
 
-```text
+```fasta
 >QB017949.1 Measles virus genotype D8 strain MVs/Washington.USA/34.2026/WAPHL-853557, complete genome
 ------------------------------------------------------------
 -------caggagcaggattagagatatccgagatggccacacttttaaggagcttagca
@@ -245,7 +246,7 @@ awk '/^>/ {if (name != "") print name ORS p2 ORS p1; name = $0; p1 = ""; p2 = ""
 <details class="output" markdown="1">
 <summary>Expected output</summary>
 
-```text
+```fasta
 >QB017949.1 Measles virus genotype D8 strain MVs/Washington.USA/34.2026/WAPHL-853557, complete genome
 ------------------------------------------------------------
 -------------------------
