@@ -265,7 +265,7 @@ Processing contig: ABDTZW010000108.1
 Generating core.full.aln
 Creating TSV file: core.txt
 Running: snp-sites -c -o core.aln core.full.aln
-You can mask columns using '--mask BEDFILE --mask-char X'
+Have a suggestion? Tell me at http://github.com/tseemann/snippy/issues
 Done.
 ```
 {: .output}
@@ -296,8 +296,8 @@ run_gubbins.py --prefix gubbins --threads 4 clean.full.aln
 ```text
 
 Running Gubbins to detect recombinations...
-gubbins -r -v clean.full.aln.gaps.vcf -a 100 -b 10000 -f /home/jdj0303/dev/western-region-leads/wal-train-site/activity-outputs/.work/masked-and-unmasked/tmpn84lvp1d/clean.full.aln -t clean.full.iteration_4.tre -m 3 -p 0.05 -i 1.0 -n 4 /home/jdj0303/dev/western-region-leads/wal-train-site/activity-outputs/.work/masked-and-unmasked/tmpn84lvp1d/clean.full.iteration_4.internal.joint.aln
-...done. Run time: 76.86 s
+gubbins -r -v clean.full.aln.gaps.vcf -a 100 -b 10000 -f /home/jdj0303/dev/western-region-leads/wal-train-site/activity-outputs/.work/masked-and-unmasked/tmp7zgin7xd/clean.full.aln -t clean.full.iteration_4.tre -m 3 -p 0.05 -i 1.0 -n 4 /home/jdj0303/dev/western-region-leads/wal-train-site/activity-outputs/.work/masked-and-unmasked/tmp7zgin7xd/clean.full.iteration_4.internal.joint.aln
+...done. Run time: 72.63 s
 
 Checking for convergence...
 Convergence after 4 iterations: Tree observed before.
@@ -305,7 +305,7 @@ Convergence after 4 iterations: Tree observed before.
 Exiting the main loop.
 
 Creating the final output...
-...finished. Total run time: 76.87 s
+...finished. Total run time: 72.65 s
 ```
 {: .output}
 
@@ -609,6 +609,7 @@ snp-sites -C masked.full.aln
 <summary>Expected output</summary>
 
 ```text
+1232036,1276886,1241294,1221540
 1227575,1270734,1236117,1216486
 ```
 {: .output}
@@ -637,7 +638,8 @@ echo "masked sites: $MASKED_TOTAL"
 <summary>Expected output</summary>
 
 ```text
-masked sites: 4952740
+unmasked sites: 4992370
+masked sites:   4952740
 ```
 {: .output}
 
