@@ -13,7 +13,7 @@
 #    4. Gubbins predicts at least one recombinant region, and the regions are
 #       assigned to 2021JQ-00471 and 2023JQ-00512
 #    5. Masking replaces bases in those isolates, and the SNP count falls
-#    6. The masked and unmasked trees differ in topology (Robinson-Foulds > 0)
+#    6. The masked and unmasked trees differ in topology
 #    7. On the masked tree, branch lengths scaled without -fconst overstate the
 #       outgroup pairs, and branch lengths scaled with -fconst come closer
 #
@@ -242,7 +242,6 @@ masked   <- root(read.tree("masked.treefile"),   "2021JQ-00003", resolve.root = 
 
 cat("unmasked:", write.tree(unmasked), "\n")
 cat("masked:  ", write.tree(masked), "\n")
-cat("Robinson-Foulds distance:", dist.topo(unmasked, masked), "\n")
 cat("unmasked total tree length:", sum(unmasked$edge.length), "\n")
 cat("masked total tree length:  ", sum(masked$edge.length), "\n")
 
@@ -254,7 +253,12 @@ dev.off()
 EOF
 COMPARE=$("${RUN[@]}" Rscript compare.R 2>&1 | grep -v '^null device\|^ *1$')
 printf '%s\n' "$COMPARE"
-RF=$(printf '%s\n' "$COMPARE" | awk '/Robinson-Foulds/ {print $3}')
+# Not shown in the activity: Robinson-Foulds is never introduced in the lectures,
+# so it stays here as an instructor check rather than appearing on the page.
+RF=$("${RUN[@]}" Rscript -e 'suppressWarnings(library(ape));
+  a <- root(read.tree("unmasked.treefile"), "2021JQ-00003", resolve.root = TRUE);
+  b <- root(read.tree("masked.treefile"),   "2021JQ-00003", resolve.root = TRUE);
+  cat(suppressWarnings(dist.topo(a, b)))' 2>/dev/null)
 if awk -v r="$RF" 'BEGIN {exit !(r > 0)}'; then
   pass "the two topologies differ (Robinson-Foulds = $RF)"
 else
@@ -288,7 +292,7 @@ out <- out[order(out$pair), ]
 write.table(out, sep = "\t", quote = FALSE, row.names = FALSE)
 EOF
 
-step "Masked tree: branch lengths scaled by the SNV alignment length (no -fconst)"
+step "Masked tree: branch lengths scaled by the SNV alignment length (instructor check)"
 PAT_NOCONST=$("${RUN[@]}" Rscript lengths.R masked.treefile "$MASKED_SNPS")
 printf '%s\n' "$PAT_NOCONST"
 
@@ -339,8 +343,6 @@ og     <- "2021JQ-00003"
 before <- root(read.tree("masked.treefile"),       og, resolve.root = TRUE)
 after  <- root(read.tree("masked_const.treefile"), og, resolve.root = TRUE)
 
-cat("Robinson-Foulds distance:", dist.topo(before, after), "\n")
-
 png("scaled_trees.png", width = 1600, height = 800, res = 150)
 par(mfrow = c(1, 2), mar = c(4, 1, 3, 1))
 plot(before, main = "Masked, no -fconst")
@@ -351,12 +353,15 @@ dev.off()
 EOF
 SCALED_TREES=$("${RUN[@]}" Rscript scaled_trees.R 2>&1 | grep -v '^null device\|^ *1$')
 printf '%s\n' "$SCALED_TREES"
-RF_CONST=$(printf '%s\n' "$SCALED_TREES" | awk '/Robinson-Foulds/ {print $3}')
+RF_CONST=$("${RUN[@]}" Rscript -e 'suppressWarnings(library(ape));
+  a <- root(read.tree("masked.treefile"),       "2021JQ-00003", resolve.root = TRUE);
+  b <- root(read.tree("masked_const.treefile"), "2021JQ-00003", resolve.root = TRUE);
+  cat(suppressWarnings(dist.topo(a, b)))' 2>/dev/null)
 if [ "$RF_CONST" = "0" ]; then
-  pass "-fconst left the topology unchanged (Robinson-Foulds = 0)"
+  pass "-fconst left the topology unchanged"
 else
   note "-fconst changed the topology (Robinson-Foulds = $RF_CONST). The activity says"
-  note "the two trees have the same shape, so check this before teaching it."
+  note "both panels hold the same arrangement, so check this before teaching it."
 fi
 [ -s scaled_trees.png ] || note "scaled_trees.png was not written"
 
@@ -438,11 +443,6 @@ $COMPARE
 ## snp-dists, unmasked and masked
 \`\`\`text
 $DISTS
-\`\`\`
-
-## Patristic distances no -fconst
-\`\`\`text
-$PAT_NOCONST
 \`\`\`
 
 ## snp-sites -C

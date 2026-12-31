@@ -26,10 +26,9 @@ prerequisites:
          scripts/run-all-activities.sh -c -f masked-and-unmasked
          scripts/fill-expected-outputs.py --results activity-outputs
      The teaching points do not depend on the exact values, but learners should
-     see the same numbers you do. The combined table in the last step and the
-     patristic table before it were computed from the recorded masked.treefile
-     and masked_const.treefile; both carry markers and will be overwritten by a
-     run.
+     see the same numbers you do. The combined table was computed from the
+     recorded masked.treefile and masked_const.treefile; it carries a marker and
+     will be overwritten by a run.
 
      Two things to check while verifying:
      1. Gubbins must predict at least one recombinant region on the branches
@@ -425,7 +424,7 @@ iqtree2 -s masked.snps.aln   -m GTR+G -B 1000 -seed 12345 -pre masked
 
 ## Compare the two trees
 
-Print both trees, rooted on the outgroup, with an R script that also measures how far apart their topologies are:
+Print both trees, rooted on the outgroup, and draw them facing each other so that any isolate that moved is easy to spot:
 
 ```bash
 cat > compare.R << 'EOF'
@@ -435,7 +434,6 @@ masked   <- root(read.tree("masked.treefile"),   "2021JQ-00003", resolve.root = 
 
 cat("unmasked:", write.tree(unmasked), "\n")
 cat("masked:  ", write.tree(masked), "\n")
-cat("Robinson-Foulds distance:", dist.topo(unmasked, masked), "\n")
 cat("unmasked total tree length:", sum(unmasked$edge.length), "\n")
 cat("masked total tree length:  ", sum(masked$edge.length), "\n")
 
@@ -457,10 +455,6 @@ Rscript compare.R
 ```text
 unmasked: ((((2020JQ-00056:0.0005078605,Reference:0.0035476046):0.0002294359,(2021JQ-00471:0.0003042667,2023JQ-00659:0.0251430815)69:0.002540721)69:0.0194809415,2023JQ-00512:0.0955360241)93:0,2021JQ-00003:2.861239107)Root; 
 masked:   (((2020JQ-00056:0.0044767442,Reference:0.0061364377):2.0156e-06,((2021JQ-00471:0.0035457579,2023JQ-00512:0.0073956646)64:0.0005619065,2023JQ-00659:0.0063808565)51:0.0005847905)32:0,2021JQ-00003:3.811521952)Root; 
-Robinson-Foulds distance: 4 
-Warning message:
-In dist.topo(unmasked, masked) :
-  Some trees were rooted: topological distances may be spurious.
 unmasked total tree length: 3.008529 
 masked total tree length:   3.840606 
           1 
@@ -478,8 +472,6 @@ masked total tree length:   3.840606
 `tanglegram.png` draws the two trees facing each other with a line joining each isolate to itself. Open it. The isolates whose lines cross are the ones that moved.
 
 {% include question.html id="masking-tanglegram" %}
-
-The Robinson-Foulds distance counts the splits present in one tree and absent in the other, so it tells you how much of the topology changed without telling you which part. Use it to confirm the trees differ, and the tanglegram to see where.
 
 The distances moved as well. Run `snp-dists` on both full alignments, which counts the positions where two isolates differ in A, C, G or T and skips masked positions:
 
@@ -525,79 +517,13 @@ The last two columns are the same pair before and after masking. Several pairs f
 
 {% include question.html id="masking-conclusion" %}
 
-## Turn the branch lengths into counts
+## Add the constant sites and build a second tree
 
 Recombination has been dealt with. From here on, work only with the masked alignment and the tree built from it, and ask a different question: do the branch lengths on that tree mean what they appear to mean?
 
-A tree reports branch lengths in substitutions **per site**, while an outbreak report usually gives a count of differences. To move between them, multiply the distance along the tree by the number of sites, as described in [Factors That Impact Tree Interpretation](../interpreting-trees/#ascertainment-bias). The distance between two tips along the tree is the **patristic distance**, which is the sum of the branch lengths on the path between them:
+IQ-TREE only ever saw `masked.snps.aln`, which holds the positions that vary and nothing else. As far as the model is concerned every site in the alignment differs in at least one isolate, so it estimates a far higher rate of change than really occurred. That is the ascertainment bias described in [Factors That Impact Tree Interpretation](../interpreting-trees/#ascertainment-bias).
 
-```bash
-cat > lengths.R << 'EOF'
-library(ape)
-args  <- commandArgs(trailingOnly = TRUE)
-tree  <- read.tree(args[1])
-sites <- as.numeric(args[2])
-d <- cophenetic(tree)
-p <- which(upper.tri(d), arr.ind = TRUE)
-a <- rownames(d)[p[, 1]]
-b <- colnames(d)[p[, 2]]
-out <- data.frame(
-  pair     = paste(pmin(a, b), pmax(a, b)),
-  per_site = d[upper.tri(d)],
-  scaled   = round(d[upper.tri(d)] * sites, 1)
-)
-out <- out[order(out$pair), ]
-write.table(out, sep = "	", quote = FALSE, row.names = FALSE)
-EOF
-```
-
-The script needs the number of sites the branch lengths are relative to. IQ-TREE only saw the SNV alignment, so for this tree that is the number of variable positions:
-
-```bash
-MASKED_SNPS=$(awk '/^>/ {n++; next} n == 1 {len += length($0)} END {print len}' masked.snps.aln)
-
-Rscript lengths.R masked.treefile "$MASKED_SNPS"
-```
-
-<!-- output: patristic-distances-no-fconst -->
-
-<details class="output" markdown="1">
-<summary>Expected output</summary>
-
-```text
-pair	per_site	scaled
-2020JQ-00056 2021JQ-00003	3.816000712	6975.6
-2020JQ-00056 2021JQ-00471	0.0091712147	16.8
-2020JQ-00056 2023JQ-00512	0.0130211214	23.8
-2020JQ-00056 2023JQ-00659	0.0114444068	20.9
-2020JQ-00056 Reference	0.0106131819	19.4
-2021JQ-00003 2021JQ-00471	3.816214407	6976
-2021JQ-00003 2023JQ-00512	3.820064314	6983.1
-2021JQ-00003 2023JQ-00659	3.818487599	6980.2
-2021JQ-00003 Reference	3.817660405	6978.7
-2021JQ-00471 2023JQ-00512	0.0109414225	20
-2021JQ-00471 2023JQ-00659	0.0104885209	19.2
-2021JQ-00471 Reference	0.0108309082	19.8
-2023JQ-00512 2023JQ-00659	0.0143384276	26.2
-2023JQ-00512 Reference	0.0146808149	26.8
-2023JQ-00659 Reference	0.0131041003	24
-```
-{: .output}
-
-</details>
-
-Set the `scaled` column against the masked `snp-dists` counts from the previous step. The closely related pairs are believable: 16.8 against a count of 14, 26.2 against 25. The five pairs involving the outgroup are not. Each comes out near 6,980 against a count of about 1,770, which is roughly four times too large.
-
-Look at the `per_site` column for those same pairs. A value above 3 means the model estimates more than three substitutions at every position, which cannot be read as a count of anything. No choice of denominator repairs that, because the problem is in the branch lengths themselves rather than in the multiplication.
-
-{% include question.html id="masking-scaled-mismatch" %}
-
-> This is why the error is easy to miss. On the pairs a cluster investigation cares about, the numbers look reasonable, and nothing in the tree marks the long branch as untrustworthy.
-{: .warning}
-
-## Tell the model about the constant sites
-
-IQ-TREE can be given the constant positions as counts, without the alignment they came from. `snp-sites -C` reports them, in the order A, C, G, T:
+The repair is to tell the model how many positions were examined and found not to vary. IQ-TREE takes those as four counts, without the alignment they came from, and `snp-sites -C` reports them in the order A, C, G, T:
 
 ```bash
 snp-sites -C masked.full.aln
@@ -609,23 +535,23 @@ snp-sites -C masked.full.aln
 <summary>Expected output</summary>
 
 ```text
-1232036,1276886,1241294,1221540
 1227575,1270734,1236117,1216486
 ```
 {: .output}
 
 </details>
 
-Rebuild the masked tree with those counts, keeping every other setting the same so that the constant sites are the only thing that changed:
+Rebuild the tree with those counts, keeping every other setting the same so that the constant sites are the only thing that changed:
 
 ```bash
+MASKED_SNPS=$(awk '/^>/ {n++; next} n == 1 {len += length($0)} END {print len}' masked.snps.aln)
 MASKED_CONST=$(snp-sites -C masked.full.aln)
 
 iqtree2 -s masked.snps.aln -m GTR+G -B 1000 -seed 12345 \
         -fconst "$MASKED_CONST" -pre masked_const
 ```
 
-The branch lengths are now relative to every position that was examined, so the denominator is the constant positions plus the variable ones:
+You now have two trees from the same alignment under the same model, differing only in whether the model was told about the constant positions. Each one's branch lengths are relative to the sites that model was shown, so each needs its own denominator. For `masked.treefile` that is `MASKED_SNPS`, the variable positions alone. For `masked_const.treefile` it is every position examined:
 
 ```bash
 MASKED_TOTAL=$(( $(echo "$MASKED_CONST" | tr ',' '+' | bc) + MASKED_SNPS ))
@@ -638,8 +564,7 @@ echo "masked sites: $MASKED_TOTAL"
 <summary>Expected output</summary>
 
 ```text
-unmasked sites: 4992370
-masked sites:   4952740
+masked sites: 4952740
 ```
 {: .output}
 
@@ -648,9 +573,19 @@ masked sites:   4952740
 > Masking replaced bases with `N`, and those positions count as neither constant nor variable, so this total is smaller than the core alignment. The reference genome size is smaller again for a different reason: the core is only the part of the reference that could be called in every isolate. Report which number you used.
 {: .important}
 
-## Put the two trees side by side
+## Compare the distances from both trees
 
-Both trees came from the same alignment under the same model. Only the constant-site counts differ. Build one table that carries the counts and both sets of scaled branch lengths, so each pair can be read across:
+One script now does the whole comparison, so every number for a pair lands on one row.
+
+A tree reports branch lengths in substitutions **per site**, while an outbreak report gives a count of differences. The distance between two tips along a tree is the **patristic distance**, which is the sum of the branch lengths on the path between them. Multiplying that by the number of sites the branch lengths are relative to turns it into a count that can be set against `snp-dists`.
+
+For each of the fifteen pairs, the script collects three numbers:
+
+1. **`snp_dists`**, the counted differences, read from `dists_masked.tsv` written earlier by `snp-dists`. This is the observed answer, and the one the other two columns are trying to reproduce.
+2. **`no_fconst`**, the patristic distance from `masked.treefile` multiplied by `MASKED_SNPS`. The model behind this tree saw only the variable positions.
+3. **`with_fconst`**, the patristic distance from `masked_const.treefile` multiplied by `MASKED_TOTAL`. The model behind this tree knew how many constant positions were examined as well.
+
+The `scaled` function does the per-tree work: `cophenetic` turns a tree into a matrix of patristic distances, `upper.tri` takes each pair once, and the pair is named with its two labels in a fixed order so the three sources can be joined.
 
 ```bash
 cat > combine.R << 'EOF'
@@ -662,12 +597,12 @@ scaled <- function(file, sites) {
   a <- rownames(d)[p[, 1]]; b <- colnames(d)[p[, 2]]
   setNames(round(d[upper.tri(d)] * sites, 1), paste(pmin(a, b), pmax(a, b)))
 }
-snps <- read.table("dists_masked.tsv", sep = "	")
+snps <- read.table("dists_masked.tsv", sep = "\t")
 out  <- data.frame(pair = paste(snps$V1, snps$V2), snp_dists = snps$V3)
 out$no_fconst   <- scaled(args[1], as.numeric(args[2]))[out$pair]
 out$with_fconst <- scaled(args[3], as.numeric(args[4]))[out$pair]
 out <- out[order(-out$snp_dists, out$pair), ]
-write.table(out, sep = "	", quote = FALSE, row.names = FALSE)
+write.table(out, sep = "\t", quote = FALSE, row.names = FALSE)
 EOF
 
 Rscript combine.R masked.treefile "$MASKED_SNPS" masked_const.treefile "$MASKED_TOTAL"
@@ -702,14 +637,24 @@ pair	snp_dists	no_fconst	with_fconst
 
 </details>
 
-Read down the `with_fconst` column against `snp_dists`. Every pair is now within a few differences of its count, including the outgroup pairs that were four times too large a moment ago.
+Read the table in two halves. The five rows at the top are the pairs involving the outgroup, 2021JQ-00003. The ten below are the pairs among the isolates submitted as the suspected cluster.
+
+In the bottom ten rows all three columns agree to within a few differences. The uncorrected tree gives 16.8 where the count is 14, and 26.2 where the count is 25. Nothing there would make anyone suspicious.
+
+In the top five rows `no_fconst` collapses. Every one reads close to 6,980 against a count near 1,770, roughly four times too large. The corrected column lands between 1,785 and 1,794, a few differences above the count, which is where it should be.
+
+{% include question.html id="masking-scaled-mismatch" %}
+
+Reading down `with_fconst` against `snp_dists` shows the correction worked across the whole range, close pairs and distant pairs alike.
 
 {% include question.html id="masking-fconst-match" %}
 
-> The corrected branch lengths come close to the SNV distances but do not match them exactly, and should not. `snp-dists` counts the differences you can see, while a branch length estimates the change that occurred, including positions that changed more than once. The model's estimate is expected to be slightly larger, and the gap grows with distance.
+> The corrected branch lengths come close to the counts but do not match them exactly, and should not. `snp-dists` counts the differences you can see, while a branch length estimates the change that occurred, including positions that changed more than once. The model's estimate is expected to be slightly larger, and the gap grows with distance.
 {: .note}
 
-Now draw the two trees. Each panel gets its own scale bar, because the branch lengths are on scales that cannot share an axis:
+## See it on the trees
+
+Draw both trees. Each panel gets its own scale bar, because the branch lengths are on scales that cannot share an axis:
 
 ```bash
 cat > scaled_trees.R << 'EOF'
@@ -717,8 +662,6 @@ library(ape)
 og     <- "2021JQ-00003"
 before <- root(read.tree("masked.treefile"),       og, resolve.root = TRUE)
 after  <- root(read.tree("masked_const.treefile"), og, resolve.root = TRUE)
-
-cat("Robinson-Foulds distance:", dist.topo(before, after), "\n")
 
 png("scaled_trees.png", width = 1600, height = 800, res = 150)
 par(mfrow = c(1, 2), mar = c(4, 1, 3, 1))
@@ -744,7 +687,7 @@ TODO: paste the expected output here
 
 </details>
 
-Open `scaled_trees.png` and compare the two panels. The arrangement of the tips is the same in both, and the Robinson-Foulds distance confirms it: correcting the branch lengths moved nothing. What changed is the scale bar under each panel, which differs by about three orders of magnitude for drawings of the same six isolates.
+Open `scaled_trees.png` and compare the two panels. The isolates sit in the same arrangement in both, with the same groups in the same order, so correcting the branch lengths moved nothing. What changed is the scale bar under each panel, which differs by about three orders of magnitude for drawings of the same six isolates.
 
 {% include question.html id="masking-same-shape" %}
 
@@ -753,7 +696,7 @@ Open `scaled_trees.png` and compare the two panels. The arrangement of the tips 
 
 **Neither bias was visible in the tree.** Both trees in each comparison were well formed, carried bootstrap support, and gave no sign that anything was wrong. The unmasked tree did not look like a tree built on imported sequence, and the uncorrected tree did not look like a tree whose branch lengths were four times too long. In each case the only way to see the problem was to go back to the alignment and ask what the model had been shown.
 
-**Recombination changed which isolates group together.** Masking moved 2021JQ-00471 and 2023JQ-00512 to a different part of the tree, and the Robinson-Foulds distance confirmed that the topology, not just the branch lengths, had changed. Pairwise distances fell with them, some from thousands of differences to fewer than thirty. A cluster definition built on the unmasked alignment would have drawn its boundary in a different place, which is a conclusion about who is related to whom.
+**Recombination changed which isolates group together.** Masking moved 2021JQ-00471 and 2023JQ-00512 to a different part of the tree, so the arrangement of the isolates changed and not just the branch lengths. Pairwise distances fell with them, some from thousands of differences to fewer than thirty. A cluster definition built on the unmasked alignment would have drawn its boundary in a different place, which is a conclusion about who is related to whom.
 
 **Ascertainment bias changed none of that, but limited what the tree could be used for.** The corrected tree has the same shape as the uncorrected one and groups the isolates identically, so any statement about clustering survives it. What did not survive was the branch lengths. Before the correction, the outgroup pairs scaled to around 6,980 differences against a count of about 1,770, and the per-site values exceeded three substitutions per position. After it, every pair landed within a few differences of its count. Until the model is told how many constant sites were examined, a tree supports claims about topology but not about distance, dates, or rates.
 

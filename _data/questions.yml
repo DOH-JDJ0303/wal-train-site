@@ -173,7 +173,7 @@ masking-fconst-match:
 
 masking-same-shape:
   type: choice
-  question: "The two panels of `scaled_trees.png` have the same shape and a Robinson-Foulds distance of 0. What does that tell you about the effect of ascertainment bias?"
+  question: "The two panels of `scaled_trees.png` hold the same isolates in the same arrangement, and only the scale bars differ. What does that tell you about the effect of ascertainment bias?"
   options:
     - "It had no effect on this collection, so the correction was unnecessary"
     - "It left the grouping of the isolates alone, and changed only the scale the branches are measured on"
